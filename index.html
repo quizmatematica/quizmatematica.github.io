@@ -1349,6 +1349,13 @@
   <div class="modal-caixa">
     <h2>Conforto visual e voz</h2>
     <p class="sub">Ajuste a tela e a leitura em voz alta do jeito mais confortável.</p>
+    <div class="conforto-linha" style="margin-bottom:10px;">
+      <div class="conforto-lbl">
+        <b>Modo escuro</b>
+        <span>Tema escuro moderno para PC e celular (mantém cores e animações)</span>
+      </div>
+      <button class="chave" id="btn-tema-modal" aria-pressed="false"><span class="trilho"></span><span id="tema-modal-rotulo">Off</span></button>
+    </div>
     <div class="conforto-linha">
       <div class="conforto-lbl">
         <b>Modo conforto visual</b>
@@ -5579,11 +5586,18 @@
       el.title = ttl;
       el.setAttribute('aria-pressed', temaEscuro ? 'true' : 'false');
     }
+    if ($('btn-tema-modal')) $('btn-tema-modal').setAttribute('aria-pressed', temaEscuro ? 'true' : 'false');
+    if ($('tema-modal-rotulo')) $('tema-modal-rotulo').innerHTML = temaEscuro ? 'Ligado' : 'Off';
     gravar(CHAVE_TEMA_ESCURO, temaEscuro ? 'escuro' : 'claro');
   }
   aplicarTemaEscuro(temaEscuro);
-  if ($('btn-tema-topo')) $('btn-tema-topo').onclick = function () { aplicarTemaEscuro(!temaEscuro); };
-  if ($('btn-tema-canto')) $('btn-tema-canto').onclick = function () { aplicarTemaEscuro(!temaEscuro); };
+  function alternarTemaEscuro() {
+    if (estado.conforto) aplicarConforto(false);
+    aplicarTemaEscuro(!temaEscuro);
+  }
+  if ($('btn-tema-topo')) $('btn-tema-topo').onclick = alternarTemaEscuro;
+  if ($('btn-tema-canto')) $('btn-tema-canto').onclick = alternarTemaEscuro;
+  if ($('btn-tema-modal')) $('btn-tema-modal').onclick = alternarTemaEscuro;
 
   $('btn-som').onclick = alternarSom;
   $('btn-som-canto').onclick = alternarSom;
@@ -5624,6 +5638,7 @@
     unsubJogadores: null,
     timer: null,
     verPerguntaLocal: false,
+    ativouConfortoPeloBotao: false,
     xpCreditadoSala: '',
     ultimaPergVista: -1
   };
@@ -5952,6 +5967,7 @@
     live.papel = 'aluno';
     live.codigo = '';
     live.verPerguntaLocal = !!estado.conforto;
+    live.ativouConfortoPeloBotao = false;
     $('live-aluno-entrar').hidden = false;
     $('live-aluno-ativo').hidden = true;
     $('btn-live-enxergar').hidden = true;
@@ -6067,7 +6083,7 @@
 
     if (s.status === 'pergunta' && q) {
       var jaResp = eu && eu.respostas && eu.respostas[idx];
-      var mostrarTexto = live.verPerguntaLocal || estado.conforto;
+      var mostrarTexto = !!live.verPerguntaLocal;
       $('live-al-q-local').hidden = !mostrarTexto || !!jaResp;
       if (mostrarTexto) {
         $('live-al-q-num').innerHTML = 'Pergunta ' + (idx + 1) + ' / ' + s.perguntas.length;
@@ -6175,6 +6191,10 @@
 
   function sairDaSalaLive(irParaAdmin) {
     limparListenersLive();
+    if (live.ativouConfortoPeloBotao) {
+      live.ativouConfortoPeloBotao = false;
+      aplicarConforto(false);
+    }
     try { sessionStorage.removeItem('quizPi_liveSala'); } catch (e) {}
     live.papel = null;
     live.codigo = '';
@@ -6216,7 +6236,17 @@
   };
   if ($('btn-live-enxergar')) $('btn-live-enxergar').onclick = function () {
     live.verPerguntaLocal = !live.verPerguntaLocal;
-    if (live.verPerguntaLocal && !estado.conforto) aplicarConforto(true);
+    if (live.verPerguntaLocal) {
+      if (!estado.conforto) {
+        live.ativouConfortoPeloBotao = true;
+        aplicarConforto(true);
+      }
+    } else {
+      if (live.ativouConfortoPeloBotao || estado.conforto) {
+        live.ativouConfortoPeloBotao = false;
+        aplicarConforto(false);
+      }
+    }
     atualizarBotaoEnxergar();
     renderTelaAlunoLive();
   };
