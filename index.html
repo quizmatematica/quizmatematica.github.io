@@ -1565,6 +1565,147 @@
   }
   .fim-acoes .btn { margin: 0; }
 
+
+  /* ===== POLIMENTO DE ORGANIZAÇÃO PC (DESKTOP/TV) + MOBILE/TABLET ===== */
+  .ent-nome-pin-grid { display: grid; grid-template-columns: 1fr 150px; gap: 10px; }
+
+  /* Desktop amplo: mais respiro para Painel do Professor e Telão da LiveClass */
+  @media (min-width: 960px) {
+    #tela-live-host .live-wrap { max-width: 1060px; }
+    .app { max-width: 1020px; }
+    .temas { align-items: stretch; }
+    .admin-bar { flex-wrap: nowrap; }
+    .admin-bar .select-limpo { width: auto; min-width: 170px; }
+  }
+
+  /* LiveClass Aluno no modo telão: sempre grade 2x2 estilo controle (sem rolar!) */
+  #live-al-opcoes:has(.so-simbolo) {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px;
+  }
+
+  /* Mobile & Tablets pequenos */
+  @media (max-width: 680px) {
+    .app { padding: 12px 12px max(40px, env(safe-area-inset-bottom, 24px)); }
+    .cartao { padding: 16px 14px; border-radius: 20px; }
+
+    /* Entrada limpa no celular */
+    .ent-nome-pin-grid { grid-template-columns: 1fr; }
+    #ent-avatares { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .entrada-hero .mascote { width: 82px; height: 82px; }
+    .entrada-hero h1 { font-size: 25px; }
+
+    /* Preparar Missão: seletores 4-anos e 3-modos sem cortar */
+    .seg.quatro .seg-btn, .seg.tres .seg-btn {
+      font-size: 13px; padding: 9px 4px; gap: 4px;
+    }
+    .seg-btn svg { width: 16px; height: 16px; }
+
+    /* Quiz meta organizada */
+    .quiz-meta { gap: 6px; }
+    .quiz-meta .espaco { display: none; }
+    .quiz-meta #contador { width: 100%; text-align: center; order: 10; font-size: 13.5px; margin-top: 2px; }
+
+    /* Tela de Fim compacta e simétrica */
+    .fim-hero { padding: 20px 14px 16px; }
+    .fim-linha { gap: 12px; }
+    .fim-linha .mascote { width: 106px; }
+    .fim-corpo { padding: 16px 14px 18px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .stat { min-width: 0; padding: 10px 6px; }
+    .stat b { font-size: 24px; }
+    .stat span { font-size: 11px; }
+    .fim-acoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .fim-acoes .btn { width: 100%; padding: 11px 10px; font-size: 14px; }
+
+    /* Estúdio / Lojinha em 2 colunas estilo app */
+    .loja-grade { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .loja-item { padding: 11px 9px; }
+    .loja-duplo-palco { gap: 12px; }
+    .loja-palco .mascote { width: 96px; height: 96px; }
+    .loja-palco > div:last-child { width: 100%; text-align: center !important; }
+
+    /* Painel do Professor limpo no celular */
+    .admin-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+    .admin-bar .select-limpo, .admin-busca { width: 100%; min-width: 0; }
+    .admin-item { flex-direction: column; align-items: stretch; gap: 10px; }
+    .admin-acoes { width: 100%; justify-content: flex-end; }
+    .admin-acoes .btn { flex: 1; text-align: center; }
+    .admin-form-linha { flex-direction: column; }
+    .admin-form-linha input { max-width: none !important; width: 100%; }
+
+    /* LiveClass Host & Aluno no celular */
+    .live-pin-banner { padding: 18px 14px; }
+    .live-qr-box svg { width: 132px; height: 132px; }
+    .live-q-topo { justify-content: center; text-align: center; }
+    .live-acess-bar { padding-left: 52px; }
+    .btn-enxergar { font-size: 12px; padding: 6px 10px; }
+    .podio-palco { gap: 10px; }
+    .podio-degrau { min-width: 100px; padding: 12px 8px; }
+  }
+
+
+  /* ===== LIVECLASS TELA CHEIA: RESULTADO -> PLACAR ANIMADO -> PÓDIO SEQUENCIAL ===== */
+  .live-tela-anim { animation: entrar-palco .36s var(--mov); }
+  @keyframes entrar-palco {
+    from { opacity: 0; transform: translateY(16px) scale(.98); }
+    to { opacity: 1; transform: none; }
+  }
+  .live-top-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--superficie-3); border: 2px solid var(--borda); border-bottom-width: 4px;
+    border-radius: 18px; padding: 12px 16px;
+    animation: deslizar-rank .42s var(--mola) backwards;
+  }
+  .live-top-row.lider {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #f59e0b;
+  }
+  [data-tema="escuro"] .live-top-row.lider { background: linear-gradient(135deg, #3b2d0a 0%, #4d380c 100%); border-color: #f59e0b; }
+  [data-conforto="on"] .live-top-row.lider { background: var(--superficie-3); border-color: var(--foco); }
+  @keyframes deslizar-rank {
+    from { opacity: 0; transform: translateX(-28px) scale(.96); }
+    to { opacity: 1; transform: none; }
+  }
+  .live-delta-pts {
+    display: inline-block; background: var(--verde-fundo); color: var(--verde-texto);
+    font-size: 12.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-left: 6px;
+  }
+  /* Pódio final com revelação dramática: 3º -> 2º -> 1º */
+  .podio-degrau { animation: subir-podio .55s var(--mola) backwards; }
+  .podio-degrau.p3 { animation-delay: .15s; }
+  .podio-degrau.p2 { animation-delay: .55s; }
+  .podio-degrau.p1 { animation-delay: 1.0s; }
+  @keyframes subir-podio {
+    from { opacity: 0; transform: translateY(48px) scale(.86); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .podio-degrau.p1 { transform: translateY(-10px); }
+  @keyframes subir-podio-1 {
+    from { opacity: 0; transform: translateY(56px) scale(.82); }
+    to { opacity: 1; transform: translateY(-10px) scale(1); }
+  }
+  .podio-degrau.p1 { animation-name: subir-podio-1; }
+
+  /* ===== LOUSINHA REDIMENSIONÁVEL (PRESERVA DESENHO, SEM CONFLITOS) ===== */
+  .rascunho-canvas-wrap {
+    transition: height .18s ease;
+    min-height: 140px; max-height: 520px;
+  }
+  .rascunho-alca {
+    margin-top: 6px; text-align: center; font-size: 12px; font-weight: 800; color: var(--suave);
+    padding: 5px 0 2px; cursor: ns-resize; user-select: none; touch-action: none;
+    border-top: 1.5px dashed var(--borda);
+  }
+  .rascunho-alca:hover { color: var(--azul-texto); }
+  .r-tam-btn {
+    min-width: 30px; height: 28px; border-radius: 9px; border: 2px solid var(--borda-forte);
+    background: var(--superficie-3); color: var(--tinta-forte); font-family: inherit;
+    font-weight: 900; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 6px;
+  }
+  .r-tam-btn:hover { border-color: var(--azul); color: var(--azul-texto); }
+
 </style>
 </head>
 <body>
@@ -1837,7 +1978,7 @@
             <label for="ent-turma" style="display:block;font-size:13px;font-weight:800;color:var(--suave);margin-bottom:5px;">Escolha sua turma</label>
             <select class="select-limpo" id="ent-turma" style="width:100%;"></select>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 145px;gap:10px;">
+          <div class="ent-nome-pin-grid">
             <div>
               <label for="ent-nome" style="display:block;font-size:13px;font-weight:800;color:var(--suave);margin-bottom:5px;">Nome e sobrenome</label>
               <input class="modal-input" id="ent-nome" type="text" maxlength="32" placeholder="Ex.: João Silva" autocomplete="off">
@@ -2041,12 +2182,15 @@
           <button class="r-cor sel" type="button" data-rcor="#1e293b" style="background:#1e293b;" title="Preto"></button>
           <button class="r-cor" type="button" data-rcor="#1cb0f6" style="background:#1cb0f6;" title="Azul"></button>
           <button class="r-cor" type="button" data-rcor="#ea2b2b" style="background:#ea2b2b;" title="Vermelho"></button>
+          <button class="r-tam-btn" type="button" id="btn-rasc-menos" title="Diminuir lousa">−</button>
+          <button class="r-tam-btn" type="button" id="btn-rasc-mais" title="Aumentar lousa">+</button>
           <button class="btn cinza pequeno" type="button" id="btn-rasc-borracha" style="margin:0;padding:4px 10px;font-size:12.5px;">Borracha</button>
           <button class="btn cinza pequeno" type="button" id="btn-rasc-limpar" style="margin:0;padding:4px 10px;font-size:12.5px;">Limpar</button>
           <button class="btn azul pequeno" type="button" id="btn-rasc-fechar" style="margin:0;padding:4px 10px;font-size:12.5px;">Fechar</button>
         </div>
       </div>
-      <div class="rascunho-canvas-wrap"><canvas id="canvas-rascunho"></canvas></div>
+      <div class="rascunho-canvas-wrap" id="wrap-rascunho"><canvas id="canvas-rascunho"></canvas></div>
+      <div class="rascunho-alca" id="alca-rascunho">↕ Arraste aqui ou use − / + para ajustar o tamanho</div>
     </div>
 
     <div class="area-pergunta">
@@ -2421,21 +2565,34 @@
           </div>
         </div>
 
-        <div class="live-resp-trilho"><div class="live-resp-fill" id="live-host-resp-fill" style="width:0%"></div></div>
-        <div class="live-q-card">
-          <div class="live-q-enunc" id="live-host-enunc"></div>
-          <div class="live-q-dest" id="live-host-dest"></div>
-          <div id="live-host-vis" style="margin:10px auto;max-width:320px;"></div>
+        <div class="live-resp-trilho" id="live-host-resp-trilho"><div class="live-resp-fill" id="live-host-resp-fill" style="width:0%"></div></div>
+
+        <!-- Vista A: Pergunta + 4 Alternativas -->
+        <div id="live-host-vista-pergunta" class="live-tela-anim">
+          <div class="live-q-card">
+            <div class="live-q-enunc" id="live-host-enunc"></div>
+            <div class="live-q-dest" id="live-host-dest"></div>
+            <div id="live-host-vis" style="margin:10px auto;max-width:320px;"></div>
+          </div>
+          <div class="kahoot-grade" id="live-host-opcoes"></div>
         </div>
 
-        <div class="kahoot-grade" id="live-host-opcoes"></div>
+        <!-- Vista B: Resultado da Pergunta + Gráfico em Tela Cheia -->
+        <div class="cartao live-tela-anim" id="live-host-res-box" hidden>
+          <div id="live-host-expl" style="font-size:22px;font-weight:900;color:var(--tinta-forte);margin-bottom:12px;text-align:center;"></div>
+          <div class="live-barras" id="live-host-barras" style="height:190px;"></div>
+          <div style="text-align:center;margin-top:16px;">
+            <button class="btn" id="btn-live-ver-placar" type="button" style="min-width:240px;">🏆 Ver Placar da Sala →</button>
+          </div>
+        </div>
 
-        <!-- Resultado intermediário (gráfico + explicação + Top 5) -->
-        <div class="cartao" id="live-host-res-box" style="margin-top:16px;" hidden>
-          <div id="live-host-expl" style="font-size:17px;font-weight:800;color:var(--tinta-forte);margin-bottom:10px;"></div>
-          <div class="live-barras" id="live-host-barras"></div>
-          <h3 style="margin:14px 0 8px;font-size:17px;">🏆 Top 5 da Sala</h3>
-          <div class="admin-lista" id="live-host-top5"></div>
+        <!-- Vista C: Placar Intermediário (Top 5 Animado em Tela Cheia) -->
+        <div class="cartao live-tela-anim" id="live-host-placar-box" hidden>
+          <h2 style="margin:0 0 14px;font-size:28px;text-align:center;font-family:var(--display);">🏆 Placar da Sala</h2>
+          <div class="admin-lista" id="live-host-top5" style="max-width:680px;margin:0 auto;"></div>
+          <div style="text-align:center;margin-top:18px;">
+            <button class="btn" id="btn-live-proxima-placar" type="button" style="min-width:240px;">Próxima pergunta →</button>
+          </div>
         </div>
       </div>
 
@@ -2478,12 +2635,15 @@
             <button class="r-cor sel" type="button" data-lrcor="#1e293b" style="background:#1e293b;" title="Preto"></button>
             <button class="r-cor" type="button" data-lrcor="#1cb0f6" style="background:#1cb0f6;" title="Azul"></button>
             <button class="r-cor" type="button" data-lrcor="#ea2b2b" style="background:#ea2b2b;" title="Vermelho"></button>
+            <button class="r-tam-btn" type="button" id="btn-lrasc-menos" title="Diminuir lousa">−</button>
+            <button class="r-tam-btn" type="button" id="btn-lrasc-mais" title="Aumentar lousa">+</button>
             <button class="btn cinza pequeno" type="button" id="btn-lrasc-borracha" style="margin:0;padding:4px 10px;font-size:12.5px;">Borracha</button>
             <button class="btn cinza pequeno" type="button" id="btn-lrasc-limpar" style="margin:0;padding:4px 10px;font-size:12.5px;">Limpar</button>
             <button class="btn azul pequeno" type="button" id="btn-lrasc-fechar" style="margin:0;padding:4px 10px;font-size:12.5px;">Fechar</button>
           </div>
         </div>
-        <div class="rascunho-canvas-wrap"><canvas id="canvas-live-rascunho"></canvas></div>
+        <div class="rascunho-canvas-wrap" id="wrap-live-rascunho"><canvas id="canvas-live-rascunho"></canvas></div>
+        <div class="rascunho-alca" id="alca-live-rascunho">↕ Arraste aqui ou use − / + para ajustar o tamanho</div>
       </div>
 
       <!-- Entrar na sala com código -->
@@ -5353,8 +5513,19 @@
   var relFaixaFiltro = 'todos';
   var relTemaAberto = '';
 
+  function mapaAlunosExcluidos() {
+    var exc = {};
+    for (var i = 0; i < alunosCloud.length; i++) {
+      var a = alunosCloud[i];
+      if (!a.excluido) continue;
+      exc[a._id] = true;
+      exc[(a.turma || 'GERAL') + '__' + chaveNome(a.nome || '')] = true;
+    }
+    return exc;
+  }
+
   function calcularEstatisticasAlunos(turmaFiltro) {
-    var mapa = {};
+    var mapa = {}, exc = mapaAlunosExcluidos();
     for (var i = 0; i < alunosCloud.length; i++) {
       var a = alunosCloud[i];
       if (a.excluido) continue;
@@ -5369,6 +5540,7 @@
       var t = p.turma || 'GERAL';
       if (turmaFiltro && turmaFiltro !== 'TODAS' && t !== turmaFiltro) continue;
       var aid = p.alunoId || (t + '__' + chaveNome(p.nome || ''));
+      if (exc[aid] || exc[t + '__' + chaveNome(p.nome || '')]) continue;
       if (!mapa[aid]) {
         mapa[aid] = {
           aluno: { _id: aid, nome: p.nome || 'Aluno', avatar: p.avatar || '🦊', turma: t, pontosTotal: p.pontos || 0, ganhas: [] },
@@ -5690,10 +5862,13 @@
     var estObj = calcularEstatisticasAlunos(turma);
     var porTema = {}, totalPartidas = 0;
 
+    var excRel = mapaAlunosExcluidos();
     for (var i = 0; i < partidasCloud.length; i++) {
       var p = partidasCloud[i];
       if (p.excluido || !p.total) continue;
-      if (turma !== 'TODAS' && (p.turma || 'GERAL') !== turma) continue;
+      var tp = p.turma || 'GERAL';
+      if (turma !== 'TODAS' && tp !== turma) continue;
+      if ((p.alunoId && excRel[p.alunoId]) || excRel[tp + '__' + chaveNome(p.nome || '')]) continue;
       totalPartidas++;
       var k = p.tema || 'adicao';
       if (!porTema[k]) porTema[k] = { acertos: 0, total: 0, rodadas: 0 };
@@ -6542,14 +6717,58 @@
 
   // ================= LOUSINHA DE RASCUNHO (CANVAS) =================
   var rasc = { cor: '#1e293b', borracha: false, desenhando: false, ini: false };
-  function redimensionarRascunho() {
-    var cv = $('canvas-rascunho');
+  var CHAVE_LOUSA_H = 'quizMat4_v2_lousaH';
+  var alturaLousa = Math.max(150, Math.min(480, parseInt(ler(CHAVE_LOUSA_H, 210), 10) || 210));
+
+  function redimensionarCanvasPreservando(cv) {
     if (!cv || !cv.parentNode) return;
     var r = cv.parentNode.getBoundingClientRect();
-    if (r.width > 0 && (cv.width !== Math.round(r.width) || cv.height !== Math.round(r.height))) {
-      cv.width = Math.round(r.width);
-      cv.height = Math.round(r.height);
+    var nw = Math.round(r.width), nh = Math.round(r.height);
+    if (nw <= 0 || nh <= 0) return;
+    if (cv.width === nw && cv.height === nh) return;
+    var tmp = null;
+    if (cv.width > 0 && cv.height > 0) {
+      tmp = document.createElement('canvas');
+      tmp.width = cv.width; tmp.height = cv.height;
+      tmp.getContext('2d').drawImage(cv, 0, 0);
     }
+    cv.width = nw; cv.height = nh;
+    if (tmp) cv.getContext('2d').drawImage(tmp, 0, 0);
+  }
+  function aplicarAlturaLousas(novaH) {
+    alturaLousa = Math.max(150, Math.min(480, Math.round(novaH)));
+    gravar(CHAVE_LOUSA_H, alturaLousa);
+    var w1 = $('wrap-rascunho'), w2 = $('wrap-live-rascunho');
+    if (w1) { w1.style.height = alturaLousa + 'px'; redimensionarCanvasPreservando($('canvas-rascunho')); }
+    if (w2) { w2.style.height = alturaLousa + 'px'; redimensionarCanvasPreservando($('canvas-live-rascunho')); }
+  }
+  function ligarAlcaLousa(alcaId, wrapId, canvasId) {
+    var alca = $(alcaId);
+    if (!alca) return;
+    var arrastando = false, y0 = 0, h0 = 210;
+    alca.onpointerdown = function (ev) {
+      var w = $(wrapId);
+      if (!w) return;
+      arrastando = true; y0 = ev.clientY; h0 = w.getBoundingClientRect().height;
+      if (alca.setPointerCapture) try { alca.setPointerCapture(ev.pointerId); } catch (e) {}
+    };
+    alca.onpointermove = function (ev) {
+      if (!arrastando) return;
+      var w = $(wrapId);
+      if (!w) return;
+      var nh = Math.max(150, Math.min(480, Math.round(h0 + (ev.clientY - y0))));
+      w.style.height = nh + 'px';
+      alturaLousa = nh;
+    };
+    alca.onpointerup = alca.onpointercancel = function () {
+      if (!arrastando) return;
+      arrastando = false;
+      aplicarAlturaLousas(alturaLousa);
+    };
+  }
+  function redimensionarRascunho() {
+    if ($('wrap-rascunho')) $('wrap-rascunho').style.height = alturaLousa + 'px';
+    redimensionarCanvasPreservando($('canvas-rascunho'));
   }
   function limparRascunho() {
     var cv = $('canvas-rascunho');
@@ -6635,20 +6854,22 @@
     ultimoQtdLobby: 0,
     ultimoStatusAluno: '',
     reveladoPergIdx: -1,
+    mostrandoPlacarInter: false,
     unsubSalasAtivas: null
   };
 
   // Lousinha de Rascunho dedicada da LiveClass
   var lrasc = { cor: '#1e293b', borracha: false, desenhando: false, ini: false };
   function redimensionarLiveRascunho() {
-    var cv = $('canvas-live-rascunho');
-    if (!cv || !cv.parentNode) return;
-    var r = cv.parentNode.getBoundingClientRect();
-    if (r.width > 0 && (cv.width !== Math.round(r.width) || cv.height !== Math.round(r.height))) {
-      cv.width = Math.round(r.width);
-      cv.height = Math.round(r.height);
-    }
+    if ($('wrap-live-rascunho')) $('wrap-live-rascunho').style.height = alturaLousa + 'px';
+    redimensionarCanvasPreservando($('canvas-live-rascunho'));
   }
+  if ($('btn-rasc-menos')) $('btn-rasc-menos').onclick = function () { aplicarAlturaLousas(alturaLousa - 60); };
+  if ($('btn-rasc-mais')) $('btn-rasc-mais').onclick = function () { aplicarAlturaLousas(alturaLousa + 60); };
+  if ($('btn-lrasc-menos')) $('btn-lrasc-menos').onclick = function () { aplicarAlturaLousas(alturaLousa - 60); };
+  if ($('btn-lrasc-mais')) $('btn-lrasc-mais').onclick = function () { aplicarAlturaLousas(alturaLousa + 60); };
+  ligarAlcaLousa('alca-rascunho', 'wrap-rascunho', 'canvas-rascunho');
+  ligarAlcaLousa('alca-live-rascunho', 'wrap-live-rascunho', 'canvas-live-rascunho');
   function limparLiveRascunho() {
     var cv = $('canvas-live-rascunho');
     if (!cv) return;
@@ -6956,9 +7177,13 @@
       $('live-host-opcoes').innerHTML = oh;
 
       if (s.status === 'pergunta') {
+        live.mostrandoPlacarInter = false;
+        $('live-host-vista-pergunta').hidden = false;
+        $('live-host-resp-trilho').hidden = false;
+        $('live-host-res-box').hidden = true;
+        $('live-host-placar-box').hidden = true;
         $('btn-live-revelar').hidden = false;
         $('btn-live-proxima').hidden = true;
-        $('live-host-res-box').hidden = true;
         if (jogs.length > 0 && responderam >= jogs.length && live.reveladoPergIdx !== idx) {
           revelarRespostaLiveHost();
           return;
@@ -6969,31 +7194,45 @@
         $('live-host-timer').innerHTML = '✓';
         $('live-host-timer').className = 'live-timer-pill';
         $('btn-live-revelar').hidden = true;
-        $('btn-live-proxima').hidden = false;
-        $('btn-live-proxima').innerHTML = (idx + 1 >= s.perguntas.length) ? '🏆 Ver Pódio Final' : 'Próxima pergunta →';
-        $('live-host-res-box').hidden = false;
-        $('live-host-expl').innerHTML = '✅ Resposta certa: <b>' + mostrarValor(q, q.certa) + '</b>' + (q.explicacao ? (' — ' + q.explicacao) : '');
+        $('btn-live-proxima').hidden = true;
+        $('live-host-vista-pergunta').hidden = true;
+        $('live-host-resp-trilho').hidden = true;
 
-        var maxC = Math.max(1, contOp[0], contOp[1], contOp[2], contOp[3]);
-        var bh = '';
-        for (var b = 0; b < 4; b++) {
-          var hPct = Math.round(contOp[b] / maxC * 100);
-          var isC = q.opcoes[b] === q.certa;
-          bh += '<div class="live-b-col"><div class="live-b-num">' + contOp[b] + (isC ? ' ✓' : '') + '</div>' +
-            '<div class="live-b-fill" style="height:' + Math.max(10, hPct) + '%;background:' + KAHOOT_CORES[b] + ';opacity:' + (isC ? '1' : '.55') + ';"></div>' +
-            '<div class="live-b-simb">' + KAHOOT_SIMB[b] + '</div></div>';
-        }
-        $('live-host-barras').innerHTML = bh;
+        var ehUltima = (idx + 1 >= s.perguntas.length);
+        $('live-host-res-box').hidden = live.mostrandoPlacarInter;
+        $('live-host-placar-box').hidden = !live.mostrandoPlacarInter;
 
-        var top = jogs.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); }).slice(0, 5);
-        var th = '';
-        for (var t = 0; t < top.length; t++) {
-          th += '<div class="admin-item"><div class="admin-item-info"><span style="font-weight:900;min-width:26px;">#' + (t + 1) + '</span>' +
-            avatarBadgeHTML(top[t].avatar, top[t].moldura, '') +
-            '<div><b>' + esc(primeiroNome(top[t].nome) || top[t].nome) + '</b><span>' + (top[t].acertos || 0) + ' acertos' + ((top[t].combo || 0) >= 3 ? (' · 🔥 ' + top[t].combo + 'x') : '') + '</span></div></div>' +
-            '<div style="font-family:var(--display);font-size:20px;font-weight:700;color:var(--azul-texto);">' + fmt(top[t].pontos || 0) + ' pts</div></div>';
+        if (!live.mostrandoPlacarInter) {
+          $('live-host-expl').innerHTML = '✅ Resposta certa: <span style="color:var(--verde-texto);">' + mostrarValor(q, q.certa) + '</span>' + (q.explicacao ? ('<div style="font-size:15px;font-weight:700;color:var(--suave);margin-top:4px;">' + q.explicacao + '</div>') : '');
+          if ($('btn-live-ver-placar')) $('btn-live-ver-placar').innerHTML = ehUltima ? '🏆 Revelar Pódio Final →' : '🏆 Ver Placar da Sala →';
+          var maxC = Math.max(1, contOp[0], contOp[1], contOp[2], contOp[3]);
+          var bh = '';
+          for (var b = 0; b < 4; b++) {
+            var hPct = Math.round(contOp[b] / maxC * 100);
+            var isC = q.opcoes[b] === q.certa;
+            bh += '<div class="live-b-col"><div class="live-b-num">' + contOp[b] + (isC ? ' ✓' : '') + '</div>' +
+              '<div class="live-b-fill" style="height:' + Math.max(12, hPct) + '%;background:' + KAHOOT_CORES[b] + ';opacity:' + (isC ? '1' : '.48') + ';"></div>' +
+              '<div class="live-b-simb">' + KAHOOT_SIMB[b] + '</div></div>';
+          }
+          $('live-host-barras').innerHTML = bh;
+        } else {
+          if ($('btn-live-proxima-placar')) $('btn-live-proxima-placar').innerHTML = ehUltima ? '🏆 Revelar Pódio Final →' : 'Próxima pergunta →';
+          var top = jogs.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); }).slice(0, 5);
+          var medTop = ['🥇', '🥈', '🥉'];
+          var th = '';
+          for (var t = 0; t < top.length; t++) {
+            var rUlt = top[t].respostas && (top[t].respostas[String(idx)] || top[t].respostas[idx]);
+            var ganhoRod = (rUlt && rUlt.ganhos) ? ('<span class="live-delta-pts">+' + fmt(rUlt.ganhos) + '</span>') : '';
+            var posLbl = t < 3 ? medTop[t] : ('#' + (t + 1));
+            th += '<div class="live-top-row' + (t === 0 ? ' lider' : '') + '" style="animation-delay:' + (t * 95) + 'ms;">' +
+              '<div class="admin-item-info"><span style="font-size:24px;font-weight:900;min-width:34px;text-align:center;">' + posLbl + '</span>' +
+              avatarBadgeHTML(top[t].avatar, top[t].moldura, '') +
+              '<div><b style="font-size:19px;">' + esc(primeiroNome(top[t].nome) || top[t].nome) + ganhoRod + '</b>' +
+              '<span>' + (top[t].acertos || 0) + ' acertos' + ((top[t].combo || 0) >= 3 ? (' · 🔥 ' + top[t].combo + 'x') : '') + '</span></div></div>' +
+              '<div style="font-family:var(--display);font-size:24px;font-weight:700;color:var(--azul-texto);">' + fmt(top[t].pontos || 0) + ' pts</div></div>';
+          }
+          $('live-host-top5').innerHTML = th || '<div class="vazio">Nenhum ponto registrado ainda.</div>';
         }
-        $('live-host-top5').innerHTML = th || '<div class="vazio">Nenhum ponto registrado ainda.</div>';
       }
       return;
     }
@@ -7408,6 +7647,20 @@
   if ($('btn-cancelar-sala')) $('btn-cancelar-sala').onclick = function () { encerrarSalaLiveHost(live.codigo, true); };
   if ($('btn-live-revelar')) $('btn-live-revelar').onclick = revelarRespostaLiveHost;
   if ($('btn-live-proxima')) $('btn-live-proxima').onclick = proximaPerguntaLiveHost;
+  if ($('btn-live-ver-placar')) $('btn-live-ver-placar').onclick = function () {
+    var s = live.salaData;
+    if (s && (s.perguntaAtual || 0) + 1 >= (s.perguntas || []).length) {
+      proximaPerguntaLiveHost();
+      return;
+    }
+    live.mostrandoPlacarInter = true;
+    somMedalha();
+    renderTelaHost();
+  };
+  if ($('btn-live-proxima-placar')) $('btn-live-proxima-placar').onclick = function () {
+    live.mostrandoPlacarInter = false;
+    proximaPerguntaLiveHost();
+  };
   if ($('btn-live-novo-evento')) $('btn-live-novo-evento').onclick = function () { encerrarSalaLiveHost(live.codigo, true); };
   if ($('btn-live-encerrar-jogo')) $('btn-live-encerrar-jogo').onclick = function () { encerrarSalaLiveHost(live.codigo, true); };
   if ($('btn-live-encerrar-voltar')) $('btn-live-encerrar-voltar').onclick = function () { sairDaSalaLive(true); };
