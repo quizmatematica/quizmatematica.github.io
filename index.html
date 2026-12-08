@@ -722,7 +722,7 @@
   .admin-item-info { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
   .admin-item-av { font-size: 30px; line-height: 1; flex-shrink: 0; }
   .admin-item-info b { display: block; font-size: calc(17px * var(--z)); color: var(--tinta-forte); }
-  .admin-item-info span { display: block; font-size: calc(13px * var(--z)); color: var(--suave); font-weight: 700; }
+  .admin-item-info > div > span { display: block; font-size: calc(13px * var(--z)); color: var(--suave); font-weight: 700; }
   .admin-acoes { display: flex; gap: 6px; flex-wrap: wrap; }
 
   .tag-turma {
@@ -1694,17 +1694,117 @@
   }
   .rascunho-alca {
     margin-top: 6px; text-align: center; font-size: 12px; font-weight: 800; color: var(--suave);
-    padding: 5px 0 2px; cursor: ns-resize; user-select: none; touch-action: none;
-    border-top: 1.5px dashed var(--borda);
+    padding: 10px 6px 6px; cursor: ns-resize; user-select: none; -webkit-user-select: none; touch-action: none;
+    border-top: 1.5px dashed var(--borda); display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .rascunho-alca::before {
+    content: ''; display: block; width: 46px; height: 5px; border-radius: 999px; background: var(--borda-forte);
   }
   .rascunho-alca:hover { color: var(--azul-texto); }
   .r-tam-btn {
-    min-width: 30px; height: 28px; border-radius: 9px; border: 2px solid var(--borda-forte);
+    min-width: 36px; height: 34px; border-radius: 10px; border: 2px solid var(--borda-forte);
     background: var(--superficie-3); color: var(--tinta-forte); font-family: inherit;
-    font-weight: 900; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    padding: 0 6px;
+    font-weight: 900; font-size: 17px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 8px;
   }
   .r-tam-btn:hover { border-color: var(--azul); color: var(--azul-texto); }
+
+
+  /* ===== TELA DE PERFIL DO ALUNO ===== */
+  .menu-perfil-btn {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+    background: transparent; border: 2px solid transparent; border-radius: 14px;
+    padding: 6px 8px; margin: -6px 0 -6px -8px; cursor: pointer; text-align: left;
+    font-family: inherit; transition: background .14s, border-color .14s;
+  }
+  .menu-perfil-btn:hover { background: var(--superficie); border-color: var(--borda); }
+  .menu-perfil-seta { font-size: 20px; font-weight: 900; color: var(--fraco); margin-left: auto; padding-left: 4px; }
+
+  .perfil-hero {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    background: linear-gradient(135deg, #1cb0f6 0%, #3b82f6 55%, #6366f1 100%);
+    color: #ffffff; border-radius: 24px; padding: 20px 24px; margin-bottom: 18px;
+    border: 2px solid #2563eb; border-bottom-width: 5px;
+  }
+  [data-conforto="on"] .perfil-hero { background: var(--superficie-3); color: var(--tinta-forte); border-color: var(--borda-forte); }
+  .perfil-hero-esq { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .perfil-hero .mascote { width: 92px; height: 92px; flex-shrink: 0; }
+  .perfil-hero h1 { margin: 0 0 4px; font-family: var(--display); font-size: calc(26px * var(--z)); color: #ffffff; }
+  [data-conforto="on"] .perfil-hero h1 { color: var(--tinta-forte); }
+  .perfil-hero-sub { font-size: 14px; font-weight: 800; opacity: .92; margin-bottom: 8px; }
+  .perfil-kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
+  }
+  .perfil-acoes-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px;
+  }
+  .perfil-acao-btn {
+    display: flex; align-items: center; gap: 12px; text-align: left;
+    background: var(--superficie-3); border: 2px solid var(--borda); border-bottom-width: 4px;
+    border-radius: 16px; padding: 13px 14px; cursor: pointer; font-family: inherit;
+    color: var(--tinta-forte); transition: transform .12s, border-color .15s;
+  }
+  .perfil-acao-btn:hover { transform: translateY(-2px); border-color: var(--azul); }
+  .perfil-acao-btn.perigo:hover { border-color: var(--erro); }
+  .perfil-acao-ic { font-size: 24px; width: 32px; text-align: center; flex-shrink: 0; }
+  .perfil-acao-btn b { display: block; font-size: 15px; line-height: 1.2; }
+  .perfil-acao-btn span { display: block; font-size: 12.5px; font-weight: 700; color: var(--suave); margin-top: 2px; }
+  .perfil-pin-box {
+    background: var(--superficie-3); border: 2px solid var(--azul); border-radius: 18px;
+    padding: 14px 16px; margin-bottom: 18px;
+  }
+  .perfil-temas-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px;
+  }
+  .perfil-tema-pill {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--superficie-3); border: 2px solid var(--borda); border-radius: 14px;
+    padding: 10px 12px; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 14px;
+    color: var(--tinta-forte); text-align: left;
+  }
+  .perfil-tema-pill:hover { border-color: var(--azul); }
+  @media (max-width: 680px) {
+    .perfil-hero { flex-direction: column; text-align: center; padding: 16px; }
+    .perfil-hero-esq { justify-content: center; }
+    .perfil-kpis { grid-template-columns: repeat(2, 1fr); }
+    .perfil-acoes-grid { grid-template-columns: 1fr; }
+  }
+
+
+  /* ===== CORREÇÃO DE AVATAR NO PÓDIO/PLACAR, SALAS DISCRETAS E BOTÕES MOBILE ===== */
+  .av-moldura { display: inline-flex !important; align-items: center; justify-content: center; line-height: 1 !important; }
+  .podio-av { display: flex; justify-content: center; align-items: center; margin: 4px 0 8px; }
+  .live-salas-discreta {
+    margin-top: 14px; padding: 12px 14px; border-radius: 16px;
+    background: var(--superficie-3); border: 2px dashed var(--borda-forte);
+  }
+  .live-salas-discreta .admin-item { padding: 8px 12px; }
+
+  /* Evita botões presos em hover no toque (celular/tablet) */
+  @media (hover: none) {
+    .tema:hover, .btn:hover, .btn-hamb:hover, .loja-item:hover, .perfil-acao-btn:hover, .btn-hero-amarelo:hover, .btn-hero-vidro:hover {
+      transform: none !important;
+    }
+  }
+
+  /* Botões e seletores segmentados impecáveis no mobile */
+  @media (max-width: 680px) {
+    .btn { font-size: 15px; padding: 11px 16px; letter-spacing: .2px; }
+    .btn.bloco { font-size: 17px; padding: 13px 18px; }
+    .btn.pequeno { font-size: 13px; padding: 8px 12px; }
+    .seg { padding: 3px; }
+    .seg-btn {
+      font-size: 12.5px !important; padding: 9px 4px !important;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 38px;
+    }
+    .seg-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .k-btn { font-size: 17px; padding: 12px 14px; min-height: 64px; gap: 10px; border-radius: 16px; }
+    .k-simbolo { width: 34px; height: 34px; font-size: 18px; border-radius: 10px; }
+    .k-btn.so-simbolo { min-height: 88px; }
+    .k-btn.so-simbolo .k-simbolo { width: 48px; height: 48px; font-size: 28px; }
+    .live-top-row { padding: 10px 12px; gap: 8px; }
+    .live-top-row b { font-size: 16px !important; }
+  }
 
 </style>
 </head>
@@ -1719,13 +1819,14 @@
 <div class="menu-backdrop" id="menu-backdrop" hidden></div>
 <aside class="menu-drawer" id="menu-drawer" hidden aria-label="Menu principal">
   <div class="menu-head">
-    <div class="menu-perfil">
+    <button class="menu-perfil-btn" id="menu-abrir-perfil" type="button" title="Abrir meu perfil">
       <span class="menu-perfil-av" id="menu-av">🦊</span>
       <div style="min-width:0;">
         <div class="menu-perfil-nome" id="menu-nome">Visitante</div>
-        <div class="menu-perfil-sub" id="menu-sub">Toque em Trocar para entrar</div>
+        <div class="menu-perfil-sub" id="menu-sub">Toque para entrar</div>
       </div>
-    </div>
+      <span class="menu-perfil-seta" aria-hidden="true">›</span>
+    </button>
     <button class="menu-fechar" id="btn-fechar-menu" type="button" aria-label="Fechar menu">×</button>
   </div>
   <div class="menu-corpo">
@@ -2291,6 +2392,81 @@
     <div class="centro"><button class="btn azul" id="btn-voltar-medalhas">Voltar</button></div>
   </div>
 
+  <!-- ===================== TELA 6A: PERFIL DO ALUNO ===================== -->
+  <div class="tela" id="tela-perfil">
+    <div class="prep-topo" style="margin-bottom:14px;">
+      <button class="btn-voltar-topo" id="btn-voltar-perfil">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Voltar às missões
+      </button>
+    </div>
+
+    <div class="perfil-hero">
+      <div class="perfil-hero-esq">
+        <div id="perf-av-grande"></div>
+        <div>
+          <h1 id="perf-nome">Aluno</h1>
+          <div class="perfil-hero-sub" id="perf-turma-nivel">Turma GERAL · Nível 1 · Aprendiz</div>
+          <div class="hero-xp-wrap" style="max-width:320px;">
+            <div class="hero-xp-topo"><span id="perf-xp-atual">0 XP</span><span id="perf-xp-falta"></span></div>
+            <div class="hero-xp-trilho"><div class="hero-xp-fill" id="perf-xp-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="mascote" id="masc-perfil" data-humor="feliz"></div>
+    </div>
+
+    <div class="perfil-kpis">
+      <div class="kpi-card"><div class="kpi-num" id="perf-k-xp">0</div><div class="kpi-lbl">XP Total</div></div>
+      <div class="kpi-card ok"><div class="kpi-num" id="perf-k-saldo">0 ⭐</div><div class="kpi-lbl">Saldo Lojinha</div></div>
+      <div class="kpi-card"><div class="kpi-num" id="perf-k-med">0/13</div><div class="kpi-lbl">Medalhas</div></div>
+      <div class="kpi-card"><div class="kpi-num" id="perf-k-est">0/30</div><div class="kpi-lbl">Estrelas ★</div></div>
+    </div>
+
+    <div class="cartao cartao-mb">
+      <h2 style="margin:0 0 12px;font-size:19px;">Opções da sua conta</h2>
+      <div class="perfil-acoes-grid">
+        <button class="perfil-acao-btn" id="perf-btn-loja" type="button">
+          <span class="perfil-acao-ic">🎨</span>
+          <div><b>Personalizar Bichinho e Pi</b><span>Trocar bichinho, moldura, cores e acessórios</span></div>
+        </button>
+        <button class="perfil-acao-btn" id="perf-btn-medalhas" type="button">
+          <span class="perfil-acao-ic">🎖️</span>
+          <div><b>Minhas Medalhas</b><span>Ver conquistas desbloqueadas e desafios</span></div>
+        </button>
+        <button class="perfil-acao-btn" id="perf-btn-pin" type="button">
+          <span class="perfil-acao-ic">🔑</span>
+          <div><b>Alterar meu PIN</b><span>Mudar os 4 números da sua conta</span></div>
+        </button>
+        <button class="perfil-acao-btn" id="perf-btn-conforto" type="button">
+          <span class="perfil-acao-ic">👁️</span>
+          <div><b>Conforto visual e voz</b><span>Modo escuro, letra grande e leitura em voz alta</span></div>
+        </button>
+        <button class="perfil-acao-btn perigo" id="perf-btn-sair" type="button">
+          <span class="perfil-acao-ic">🚪</span>
+          <div><b>Sair da conta</b><span>Desconectar deste aparelho ou trocar de aluno</span></div>
+        </button>
+      </div>
+
+      <!-- Formulário inline de alterar PIN -->
+      <div class="perfil-pin-box" id="perf-pin-box" hidden>
+        <h3 style="margin:0 0 8px;font-size:16px;">🔑 Alterar meu PIN (4 números)</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;">
+          <input class="modal-input" id="perf-pin-atual" type="password" inputmode="numeric" maxlength="4" placeholder="PIN atual (4 núm.)" style="letter-spacing:4px;text-align:center;">
+          <input class="modal-input" id="perf-pin-novo" type="password" inputmode="numeric" maxlength="4" placeholder="Novo PIN (4 núm.)" style="letter-spacing:4px;text-align:center;">
+        </div>
+        <div class="modal-erro" id="perf-pin-erro" style="margin-bottom:8px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn pequeno" id="perf-btn-salvar-pin" type="button" style="margin:0;">Salvar novo PIN</button>
+          <button class="btn cinza pequeno" id="perf-btn-cancelar-pin" type="button" style="margin:0;">Cancelar</button>
+        </div>
+      </div>
+
+      <h2 style="margin:6px 0 10px;font-size:19px;">⭐ Suas estrelas por missão</h2>
+      <div class="perfil-temas-grid" id="perf-temas-grid"></div>
+    </div>
+  </div>
+
   <!-- ===================== TELA 6B: LOJINHA DO PI ===================== -->
   <div class="tela" id="tela-loja">
     <div class="prep-topo" style="margin-bottom:14px;">
@@ -2512,9 +2688,9 @@
         <button class="btn bloco" id="btn-criar-sala-live">🚀 Abrir Sala ao Vivo</button>
       </div>
 
-      <div class="cartao" id="live-host-salas-ativas" style="margin-top:16px;" hidden>
+      <div class="live-salas-discreta" id="live-host-salas-ativas" hidden>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
-          <h2 style="margin:0;font-size:18px;">📋 Suas salas abertas</h2>
+          <span style="font-size:13.5px;font-weight:900;color:var(--suave);">📋 Salas abertas anteriormente</span>
           <button class="btn erro pequeno" id="btn-encerrar-todas-salas" type="button" style="margin:0;">Encerrar todas</button>
         </div>
         <div class="admin-lista" id="live-host-salas-lista"></div>
@@ -3978,7 +4154,7 @@
   }
 
   function atualizarTodosMascotes() {
-    var ids = ['masc-entrada', 'masc-inicio', 'masc-prep', 'masc-quiz', 'masc-fim', 'masc-loja'];
+    var ids = ['masc-entrada', 'masc-inicio', 'masc-prep', 'masc-quiz', 'masc-fim', 'masc-loja', 'masc-perfil'];
     var svg = mascoteSVG();
     for (var i = 0; i < ids.length; i++) {
       var el = $(ids[i]);
@@ -4335,7 +4511,6 @@
         lojaItens: perfil.lojaItens || ['cor_azul', 'ch_nenhum', 'oc_nenhum', 'ex_nenhum'],
         gastoLoja: perfil.gastoLoja || 0,
         estrelasTema: perfil.estrelasTema || {},
-        excluido: false,
         atualizadoEm: new Date().getTime()
       };
       if (pontosExtras) {
@@ -4383,7 +4558,7 @@
           p.leituraAuto = !!d.leituraAuto;
           estado.letraEnorme = p.letraEnorme;
           estado.leituraAuto = p.leituraAuto;
-          aplicarConforto(p.conforto);
+          aplicarConforto(p.conforto, true);
         }
         salvarPerfil(estado.nome, p);
         atualizarTodosMascotes();
@@ -4564,7 +4739,7 @@
   // ---------- Conforto visual e voz ----------
   function segundosRelampago() { return estado.conforto ? 90 : 60; }
 
-  function aplicarConforto(liga) {
+  function aplicarConforto(liga, semSync) {
     estado.conforto = !!liga;
     var raiz = document.documentElement;
     raiz.setAttribute('data-conforto', estado.conforto ? 'on' : 'off');
@@ -4585,7 +4760,7 @@
       p.letraEnorme = estado.letraEnorme;
       p.leituraAuto = estado.leituraAuto;
       salvarPerfil(estado.nome, p);
-      sincronizarAlunoNuvem(estado.nome, estado.turma, p, 0);
+      if (!semSync) sincronizarAlunoNuvem(estado.nome, estado.turma, p, 0);
     }
     atualizarTelaPreparar();
     moverOlhar();
@@ -4738,7 +4913,7 @@
     salvarPerfil(nome, p);
     estado.letraEnorme = !!p.letraEnorme;
     estado.leituraAuto = !!p.leituraAuto;
-    aplicarConforto(!!p.conforto);
+    aplicarConforto(!!p.conforto, true);
     atualizarResumoPerfil();
     atualizarBadgesMissoes();
     puxarPerfilDaNuvem(estado.nome, estado.turma);
@@ -5789,7 +5964,9 @@
   function apagarOuRestaurarAluno(id, excluir) {
     var al = acharAlunoPorId(id);
     if (!al || !db) return;
-    if (excluir && (estado.alunoId === id || (al.nome && chaveNome(estado.nome) === chaveNome(al.nome) && (estado.turma || 'GERAL') === (al.turma || 'GERAL')))) {
+    var salvoLoc = ler(CHAVE_ATUAL, null);
+    var mesmoSalvo = salvoLoc && (salvoLoc.alunoId === id || (al.nome && chaveNome(salvoLoc.nome) === chaveNome(al.nome) && (salvoLoc.turma || 'GERAL') === (al.turma || 'GERAL')));
+    if (excluir && (mesmoSalvo || estado.alunoId === id || (al.nome && chaveNome(estado.nome) === chaveNome(al.nome) && (estado.turma || 'GERAL') === (al.turma || 'GERAL')))) {
       try { localStorage.removeItem(CHAVE_ATUAL); } catch (e) {}
       estado.nome = ''; estado.pin = ''; estado.alunoId = '';
       atualizarResumoPerfil();
@@ -6281,8 +6458,26 @@
   $('ent-nome').onkeydown = function (ev) { if (ev.keyCode === 13) entrarComoAlunoPelaEntrada(); };
   $('btn-entrar-continuar').onclick = function () {
     var salvo = ler(CHAVE_ATUAL, null);
-    if (salvo && salvo.nome) {
-      ativarJogador(salvo.nome, salvo.avatar || AVATARES[0], salvo.turma || 'GERAL', salvo.pin || '', salvo.alunoId || '');
+    if (!salvo || !salvo.nome) return;
+    var aid = salvo.alunoId || alunoDocId(salvo.turma || 'GERAL', salvo.nome, salvo.pin || '');
+    if (db && fbOnline) {
+      db.collection('alunos').doc(aid).get().then(function (doc) {
+        if (doc.exists && (doc.data() || {}).excluido) {
+          try { localStorage.removeItem(CHAVE_ATUAL); } catch (e) {}
+          estado.nome = ''; estado.pin = ''; estado.alunoId = '';
+          atualizarCardContinuar();
+          atualizarResumoPerfil();
+          $('ent-erro').innerHTML = 'Esta conta foi removida pelo professor.';
+          return;
+        }
+        ativarJogador(salvo.nome, salvo.avatar || AVATARES[0], salvo.turma || 'GERAL', salvo.pin || '', aid);
+        mostrarTela('tela-inicio');
+      }).catch(function () {
+        ativarJogador(salvo.nome, salvo.avatar || AVATARES[0], salvo.turma || 'GERAL', salvo.pin || '', aid);
+        mostrarTela('tela-inicio');
+      });
+    } else {
+      ativarJogador(salvo.nome, salvo.avatar || AVATARES[0], salvo.turma || 'GERAL', salvo.pin || '', aid);
       mostrarTela('tela-inicio');
     }
   };
@@ -6475,7 +6670,7 @@
       var p = perfilDe(estado.nome), nv = nivelDeXP(p.pontosTotal || 0);
       $('menu-av').innerHTML = avatarBadgeHTML(estado.avatar, visualAtualPi().moldura, '');
       $('menu-nome').innerHTML = esc(primeiroNome(estado.nome) || estado.nome);
-      $('menu-sub').innerHTML = 'Turma ' + esc(estado.turma || 'GERAL') + ' · Nível ' + nv.num;
+      $('menu-sub').innerHTML = 'Turma ' + esc(estado.turma || 'GERAL') + ' · Nível ' + nv.num + ' · Ver perfil';
       $('menu-saldo-loja').innerHTML = '⭐ ' + fmt(saldoLojaAtual());
     } else {
       $('menu-av').innerHTML = '👤';
@@ -6528,6 +6723,112 @@
   if ($('btn-menu-flutuante')) $('btn-menu-flutuante').onclick = abrirMenu;
   if ($('btn-fechar-menu')) $('btn-fechar-menu').onclick = fecharMenu;
   if ($('menu-backdrop')) $('menu-backdrop').onclick = fecharMenu;
+
+  // ================= PERFIL DO ALUNO (#tela-perfil) =================
+  function abrirPerfilAluno() {
+    if (!estado.nome) { mostrarTela('tela-entrada'); return; }
+    var p = perfilDe(estado.nome);
+    var nv = nivelDeXP(p.pontosTotal || 0);
+    var vis = visualAtualPi();
+    var estMap = p.estrelasTema || {};
+    var totEst = 0;
+    for (var i = 0; i < TEMAS.length; i++) {
+      totEst += (estMap[TEMAS[i].id] || ((p.temas || []).indexOf(TEMAS[i].id) !== -1 ? 1 : 0));
+    }
+
+    $('perf-av-grande').innerHTML = avatarBadgeHTML(estado.avatar, vis.moldura, 'lg');
+    $('perf-nome').innerHTML = esc(estado.nome);
+    $('perf-turma-nivel').innerHTML = 'Turma ' + esc(nomeTurma(estado.turma)) + ' · Nível ' + nv.num + ' · ' + nv.nome;
+    $('perf-xp-atual').innerHTML = fmt(nv.xp) + ' XP';
+    $('perf-xp-falta').innerHTML = nv.falta ? ('faltam ' + fmt(nv.falta) + ' p/ Nível ' + (nv.num + 1)) : 'Nível Máximo!';
+    $('perf-xp-fill').style.width = nv.pct + '%';
+
+    $('perf-k-xp').innerHTML = fmt(nv.xp);
+    $('perf-k-saldo').innerHTML = fmt(saldoLojaAtual()) + ' ⭐';
+    $('perf-k-med').innerHTML = ((p.ganhas || []).length) + '/' + MEDALHAS.length;
+    $('perf-k-est').innerHTML = totEst + '/' + (TEMAS.length * 3);
+    $('perf-pin-box').hidden = true;
+    $('perf-pin-erro').innerHTML = '';
+
+    var th = '';
+    for (var j = 0; j < TEMAS.length; j++) {
+      var t = TEMAS[j];
+      var qEst = estMap[t.id] || ((p.temas || []).indexOf(t.id) !== -1 ? 1 : 0);
+      var stH = '';
+      for (var s = 0; s < 3; s++) stH += '<span class="' + (s < qEst ? 'st-on' : 'st-off') + '">★</span>';
+      th += '<button class="perfil-tema-pill" type="button" data-perf-tema="' + t.id + '"><span>' + esc(t.nome) + '</span><span class="tema-estrelas" style="margin:0;">' + stH + '</span></button>';
+    }
+    $('perf-temas-grid').innerHTML = th;
+    atualizarTodosMascotes();
+    mostrarTela('tela-perfil');
+    setTimeout(function () { humor('masc-perfil', 'feliz', 'acenando'); }, 180);
+  }
+
+  function salvarNovoPinAluno() {
+    if (!estado.nome) return;
+    var p = perfilDe(estado.nome);
+    var atualDigitado = limparPinStr($('perf-pin-atual').value);
+    var novoPin = limparPinStr($('perf-pin-novo').value);
+    var pinAtualReal = String(p.pin || estado.pin || '');
+    if (pinAtualReal && atualDigitado !== pinAtualReal) {
+      $('perf-pin-erro').innerHTML = 'O PIN atual não confere.';
+      return;
+    }
+    if (novoPin.length !== 4) {
+      $('perf-pin-erro').innerHTML = 'O novo PIN precisa ter exatamente 4 números.';
+      return;
+    }
+    p.pin = novoPin;
+    estado.pin = novoPin;
+    salvarPerfil(estado.nome, p);
+    var salvo = ler(CHAVE_ATUAL, null);
+    if (salvo) { salvo.pin = novoPin; gravar(CHAVE_ATUAL, salvo); }
+    if (db && fbOnline && estado.alunoId) {
+      db.collection('alunos').doc(estado.alunoId).set({ pin: novoPin, atualizadoEm: new Date().getTime() }, { merge: true }).catch(function () {});
+    }
+    $('perf-pin-atual').value = '';
+    $('perf-pin-novo').value = '';
+    $('perf-pin-erro').innerHTML = '';
+    $('perf-pin-box').hidden = true;
+    somEquipar();
+    mostrarToastDesfazer('Seu PIN foi atualizado com sucesso!');
+  }
+
+  function sairDaContaAluno() {
+    try { localStorage.removeItem(CHAVE_ATUAL); } catch (e) {}
+    estado.nome = '';
+    estado.pin = '';
+    estado.alunoId = '';
+    atualizarResumoPerfil();
+    atualizarBadgesMissoes();
+    atualizarCardContinuar();
+    atualizarEstadoMenu();
+    mostrarTela('tela-entrada');
+  }
+
+  if ($('menu-abrir-perfil')) $('menu-abrir-perfil').onclick = function () {
+    navegarPeloMenu(abrirPerfilAluno);
+  };
+  if ($('btn-voltar-perfil')) $('btn-voltar-perfil').onclick = function () { mostrarTela('tela-inicio'); };
+  if ($('perf-btn-loja')) $('perf-btn-loja').onclick = function () { abrirLoja(false); };
+  if ($('perf-btn-medalhas')) $('perf-btn-medalhas').onclick = mostrarMedalhas;
+  if ($('perf-btn-conforto')) $('perf-btn-conforto').onclick = abrirModalConforto;
+  if ($('perf-btn-pin')) $('perf-btn-pin').onclick = function () {
+    $('perf-pin-box').hidden = !$('perf-pin-box').hidden;
+    $('perf-pin-erro').innerHTML = '';
+    if (!$('perf-pin-box').hidden) $('perf-pin-atual').focus();
+  };
+  if ($('perf-btn-cancelar-pin')) $('perf-btn-cancelar-pin').onclick = function () { $('perf-pin-box').hidden = true; };
+  if ($('perf-btn-salvar-pin')) $('perf-btn-salvar-pin').onclick = salvarNovoPinAluno;
+  if ($('perf-btn-sair')) $('perf-btn-sair').onclick = sairDaContaAluno;
+  if ($('perf-temas-grid')) $('perf-temas-grid').onclick = function (ev) {
+    var b = ev.target;
+    while (b && b !== $('perf-temas-grid') && !b.getAttribute('data-perf-tema')) b = b.parentNode;
+    if (b && b.getAttribute('data-perf-tema')) {
+      estado.tema = b.getAttribute('data-perf-tema');
+      mostrarTela('tela-preparar');
+    }
+  };
 
   if ($('menu-ir-missoes')) $('menu-ir-missoes').onclick = function () {
     navegarPeloMenu(function () { mostrarTela(estado.nome ? 'tela-inicio' : 'tela-entrada'); });
@@ -6765,25 +7066,44 @@
     var alca = $(alcaId);
     if (!alca) return;
     var arrastando = false, y0 = 0, h0 = 210;
-    alca.onpointerdown = function (ev) {
+    function iniciar(y) {
       var w = $(wrapId);
       if (!w) return;
-      arrastando = true; y0 = ev.clientY; h0 = w.getBoundingClientRect().height;
+      arrastando = true; y0 = y; h0 = w.getBoundingClientRect().height;
+    }
+    function mover(y) {
+      if (!arrastando) return;
+      var w = $(wrapId);
+      if (!w) return;
+      var nh = Math.max(150, Math.min(480, Math.round(h0 + (y - y0))));
+      w.style.height = nh + 'px';
+      alturaLousa = nh;
+    }
+    function parar() {
+      if (!arrastando) return;
+      arrastando = false;
+      aplicarAlturaLousas(alturaLousa);
+    }
+    alca.onpointerdown = function (ev) {
+      if (ev.preventDefault) ev.preventDefault();
+      iniciar(ev.clientY);
       if (alca.setPointerCapture) try { alca.setPointerCapture(ev.pointerId); } catch (e) {}
     };
     alca.onpointermove = function (ev) {
       if (!arrastando) return;
-      var w = $(wrapId);
-      if (!w) return;
-      var nh = Math.max(150, Math.min(480, Math.round(h0 + (ev.clientY - y0))));
-      w.style.height = nh + 'px';
-      alturaLousa = nh;
+      if (ev.preventDefault) ev.preventDefault();
+      mover(ev.clientY);
     };
-    alca.onpointerup = alca.onpointercancel = function () {
-      if (!arrastando) return;
-      arrastando = false;
-      aplicarAlturaLousas(alturaLousa);
-    };
+    alca.onpointerup = alca.onpointercancel = parar;
+    // Fallback touch explícito para Safari iOS e navegadores mobile antigos
+    alca.addEventListener('touchstart', function (ev) {
+      if (ev.touches && ev.touches[0]) { ev.preventDefault(); iniciar(ev.touches[0].clientY); }
+    }, { passive: false });
+    alca.addEventListener('touchmove', function (ev) {
+      if (arrastando && ev.touches && ev.touches[0]) { ev.preventDefault(); mover(ev.touches[0].clientY); }
+    }, { passive: false });
+    alca.addEventListener('touchend', parar);
+    alca.addEventListener('touchcancel', parar);
   }
   function redimensionarRascunho() {
     if ($('wrap-rascunho')) $('wrap-rascunho').style.height = alturaLousa + 'px';
@@ -6983,7 +7303,7 @@
       lista.sort(function (a, b) { return (b.criadaEm || 0) - (a.criadaEm || 0); });
       var box = $('live-host-salas-ativas'), ul = $('live-host-salas-lista');
       if (!box || !ul) return;
-      if (!lista.length) { box.hidden = true; return; }
+      if (!lista.length || !$('live-host-setup') || $('live-host-setup').hidden) { box.hidden = true; return; }
       box.hidden = false;
       var stNome = { lobby: 'No Lobby', pergunta: 'Em andamento', resultado: 'Mostrando resultado', podio: 'No Pódio' };
       var h = '';
@@ -7010,6 +7330,7 @@
     $('live-host-link').innerHTML = urlSala.replace(/^https?:\/\//, '');
     if ($('live-host-qr')) $('live-host-qr').innerHTML = QR_EC_L(urlSala);
     $('live-host-setup').hidden = true;
+    if ($('live-host-salas-ativas')) $('live-host-salas-ativas').hidden = true;
     escutarSalaHost(cod);
   }
 
@@ -7104,6 +7425,7 @@
         oldSnap.forEach(function (d) { d.ref.delete().catch(function () {}); });
       }).catch(function () {});
       $('live-host-setup').hidden = true;
+      if ($('live-host-salas-ativas')) $('live-host-salas-ativas').hidden = true;
       $('live-host-lobby').hidden = false;
       escutarSalaHost(cod);
     }).catch(function (err) {
@@ -7140,6 +7462,7 @@
   function renderTelaHost() {
     var s = live.salaData;
     if (!s) return;
+    if ($('live-host-salas-ativas')) $('live-host-salas-ativas').hidden = true;
     var jogs = live.jogadores || [];
 
     if (s.status === 'lobby') {
@@ -7281,7 +7604,7 @@
       if (rank.length > 3) {
         rh += '<h3 style="margin:0 0 8px;">Demais colocações</h3><div class="admin-lista">';
         for (var k = 3; k < rank.length; k++) {
-          rh += '<div class="admin-item"><div class="admin-item-info"><span style="font-weight:900;">#' + (k + 1) + '</span><span class="admin-item-av">' + (rank[k].avatar || '🦊') + '</span>' +
+          rh += '<div class="admin-item"><div class="admin-item-info"><span style="font-weight:900;min-width:28px;">#' + (k + 1) + '</span>' + avatarBadgeHTML(rank[k].avatar, rank[k].moldura, '') +
             '<b>' + esc(rank[k].nome) + '</b></div><b>' + fmt(rank[k].pontos || 0) + ' pts</b></div>';
         }
         rh += '</div>';
@@ -7497,6 +7820,7 @@
   function renderTelaAlunoLive() {
     var s = live.salaData;
     if (!s) return;
+    if ($('live-host-salas-ativas')) $('live-host-salas-ativas').hidden = true;
     var eu = meuJogadorLive();
     $('live-al-pontos').innerHTML = fmt(eu ? (eu.pontos || 0) : 0) + ' pts';
 
