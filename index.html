@@ -2,525 +2,789 @@
 <html lang="pt-BR" data-conforto="off">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quiz de Matemática 4º Ano</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aventura do Pi — Quiz de Matemática 4º Ano</title>
 <meta name="description" content="Quiz de matemática grátis para o 4º ano: operações, frações, geometria, medidas, relógio e probleminhas. Modo relâmpago, medalhas, leitura em voz alta e modo conforto visual.">
-<meta property="og:title" content="Quiz de Matemática 4º Ano">
+<meta property="og:title" content="Aventura do Pi — Quiz de Matemática 4º Ano">
 <meta property="og:description" content="Treine matemática com o robô Pi: modo relâmpago, medalhas, geometria, relógio e modo conforto visual. Grátis, sem cadastro.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2358cc02'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-size='64' font-family='Georgia,serif' font-weight='bold' fill='%23fff'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
-  /* Sala de aula clara: cartões brancos sobre céu azul-amarelo.
-     Modo conforto visual (data-conforto="on"): grafite quente, pouca luz, letras maiores e nada se mexendo. */
+  /* Fluxo limpo em telas separadas (estilo Duolingo):
+     1. Tela de Missões: só o cabeçalho, boas-vindas do Pi e os 10 assuntos.
+     2. Tela de Preparar Missão: só o assunto escolhido, modo, nível, perguntas e Começar.
+     3. Tela do Quiz: só a pergunta, Pi, alternativas e faixa inferior de feedback.
+     4. Acessibilidade (Conforto visual + voz): modal dedicado acessível pelo ícone do olho no topo. */
   :root {
     color-scheme: light;
-    --display: "Baloo 2", "Comic Sans MS", "Trebuchet MS", cursive;
+    --display: "Fredoka", "Nunito", "Trebuchet MS", sans-serif;
     --texto: "Nunito", "Trebuchet MS", "Segoe UI", Arial, sans-serif;
     --z: 1;
 
-    --ceu1: #e0f2fe; --ceu2: #fef9c3; --simbolos: rgba(29, 78, 216, .09);
-    --superficie: #ffffff; --superficie-2: #f1f5f9; --superficie-3: #f8fafc;
-    --tinta: #1e293b; --suave: #475569; --fraco: #64748b;
-    --borda: #cbd5e1; --linha: #e2e8f0; --sombra: rgba(15, 23, 42, .08);
-    --titulo: #1d4ed8; --titulo-brilho: #fde047; --numero: #1d4ed8;
+    --fundo-pag: #f7f9fc;
+    --superficie: #ffffff;
+    --superficie-2: #f1f5f9;
+    --superficie-3: #f8fafc;
+    --tinta: #3c3c3c;
+    --tinta-forte: #1e293b;
+    --suave: #64748b;
+    --fraco: #94a3b8;
+    --borda: #e2e8f0;
+    --borda-forte: #cbd5e1;
+    --sombra: rgba(15, 23, 42, .06);
+
+    --verde: #58cc02; --verde-sombra: #58a700; --verde-fundo: #d7ffb8; --verde-texto: #46a302;
+    --azul: #1cb0f6; --azul-sombra: #1899d6; --azul-fundo: #ddf4ff; --azul-texto: #1899d6;
+    --erro: #ff4b4b; --erro-sombra: #ea2b2b; --erro-fundo: #ffdfe0; --erro-texto: #ea2b2b;
+    --laranja: #ff9600; --laranja-sombra: #e07b00; --laranja-fundo: #fff4d6; --laranja-texto: #cc7700;
+    --amarelo: #ffc800; --amarelo-sombra: #e5a400; --amarelo-fundo: #fff9db; --amarelo-texto: #9a6700;
+    --roxo: #ce82ff; --roxo-sombra: #a55eea; --roxo-fundo: #f5e8ff; --roxo-texto: #7e22ce;
+    --cinza: #afafaf; --cinza-sombra: #8c8c8c;
+
     --btn-texto: #ffffff;
-    --primaria: #3b82f6; --primaria-sombra: #1d4ed8; --primaria-fundo: #dbeafe;
-    --sucesso: #22c55e; --sucesso-sombra: #15803d; --sucesso-fundo: #dcfce7; --sucesso-texto: #15803d;
-    --erro: #ef4444; --erro-sombra: #dc2626; --erro-fundo: #fee2e2; --erro-texto: #dc2626;
-    --laranja: #f97316; --laranja-sombra: #c2410c; --laranja-fundo: #fff7ed;
-    --roxo: #a855f7; --roxo-sombra: #7e22ce;
-    --cinza: #94a3b8; --cinza-sombra: #64748b;
-    --amarelo-fundo: #fef9c3; --amarelo-borda: #facc15; --amarelo-texto: #854d0e;
-    --letra-fundo: #e0e7ff; --letra-texto: #3730a3;
-    --combo-fundo: #fff7ed; --combo-texto: #c2410c;
-    --tempo-fundo: #fef2f2; --tempo-texto: #b91c1c;
-    --foco: #f59e0b; --veu: rgba(15, 23, 42, .45);
+    --numero: #1899d6;
+    --foco: #ffc800;
+    --veu: rgba(15, 23, 42, .52);
     --gelo: #38bdf8; --gelo-fundo: #e0f2fe; --gelo-borda: #7dd3fc; --gelo-texto: #075985; --gelo-veio: rgba(255, 255, 255, .55);
-    --sombra-pi: rgba(15, 23, 42, .14);
-    /* movimento: saída suave e uma molinha leve */
-    --mov: cubic-bezier(.2, .8, .2, 1); --mola: cubic-bezier(.34, 1.45, .64, 1);
+    --sombra-pi: rgba(15, 23, 42, .12);
+    --padrao-ponto: rgba(28, 176, 246, .06);
+
+    --mov: cubic-bezier(.22, 1, .36, 1);
+    --mola: cubic-bezier(.34, 1.38, .64, 1);
   }
 
   [data-conforto="on"] {
     color-scheme: dark;
     --z: 1.2;
-    --ceu1: #171513; --ceu2: #1b1916; --simbolos: transparent;
-    --superficie: #24211d; --superficie-2: #2e2a25; --superficie-3: #29261f;
-    --tinta: #ece4d6; --suave: #cbbfad; --fraco: #ada290;
-    --borda: #4d463d; --linha: #3a352f; --sombra: rgba(0, 0, 0, .25);
-    --titulo: #e7c27a; --titulo-brilho: transparent; --numero: #a9c8ea;
-    --btn-texto: #f6f0e6;
-    --primaria: #4a6f96; --primaria-sombra: #2f4a66; --primaria-fundo: #2c3a4a;
-    --sucesso: #4f8a6c; --sucesso-sombra: #345c48; --sucesso-fundo: #23362c; --sucesso-texto: #a3d6b8;
+    --fundo-pag: #171513;
+    --superficie: #24211d;
+    --superficie-2: #2e2a25;
+    --superficie-3: #29261f;
+    --tinta: #ece4d6;
+    --tinta-forte: #f6f0e6;
+    --suave: #cbbfad;
+    --fraco: #ada290;
+    --borda: #4d463d;
+    --borda-forte: #5c5348;
+    --sombra: rgba(0, 0, 0, .25);
+
+    --verde: #4f8a6c; --verde-sombra: #345c48; --verde-fundo: #23362c; --verde-texto: #a3d6b8;
+    --azul: #4a6f96; --azul-sombra: #2f4a66; --azul-fundo: #253342; --azul-texto: #a9c8ea;
     --erro: #b5695d; --erro-sombra: #7d463e; --erro-fundo: #3d2622; --erro-texto: #eeab9c;
-    --laranja: #a8703a; --laranja-sombra: #6e4824; --laranja-fundo: #33281d;
-    --roxo: #7a68a6; --roxo-sombra: #4e4270;
+    --laranja: #a8703a; --laranja-sombra: #6e4824; --laranja-fundo: #33281d; --laranja-texto: #e7b27a;
+    --amarelo: #b89843; --amarelo-sombra: #856c2a; --amarelo-fundo: #332d1e; --amarelo-texto: #e7c27a;
+    --roxo: #7a68a6; --roxo-sombra: #4e4270; --roxo-fundo: #2e283b; --roxo-texto: #cbbde6;
     --cinza: #5d574f; --cinza-sombra: #3d3934;
-    --amarelo-fundo: #332d1e; --amarelo-borda: #8a7337; --amarelo-texto: #e7c27a;
-    --letra-fundo: #343a48; --letra-texto: #cdd8f0;
-    --combo-fundo: #33281d; --combo-texto: #e7b27a;
-    --tempo-fundo: #3a2622; --tempo-texto: #eeab9c;
-    --foco: #e7c27a; --veu: rgba(0, 0, 0, .6);
+
+    --btn-texto: #f6f0e6;
+    --numero: #a9c8ea;
+    --foco: #e7c27a;
+    --veu: rgba(0, 0, 0, .68);
     --gelo: #6b93bd; --gelo-fundo: #223040; --gelo-borda: #5e86b0; --gelo-texto: #c3dcf5; --gelo-veio: rgba(195, 220, 245, .1);
     --sombra-pi: rgba(0, 0, 0, .35);
+    --padrao-ponto: transparent;
   }
   [data-conforto="on"][data-letra="enorme"] { --z: 1.4; }
 
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   [hidden] { display: none !important; }
   html, body { margin: 0; padding: 0; }
   body {
     font-family: var(--texto);
-    background: var(--ceu1);
-    background-image: linear-gradient(160deg, var(--ceu1) 0%, var(--ceu2) 100%);
-    background-attachment: fixed;
+    background-color: var(--fundo-pag);
+    background-image: radial-gradient(var(--padrao-ponto) 2px, transparent 2px);
+    background-size: 28px 28px;
     color: var(--tinta);
     min-height: 100vh;
     overflow-x: hidden;
-    line-height: 1.4;
+    line-height: 1.45;
   }
-
-  /* ----- fundo com símbolos ----- */
-  #fundo { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  #fundo span {
-    position: absolute; bottom: -60px; font-family: var(--display); font-weight: 800;
-    color: var(--simbolos); animation: subir linear infinite;
-  }
-  @keyframes subir { from { transform: translateY(0) rotate(0); } to { transform: translateY(-120vh) rotate(160deg); } }
 
   .app {
     position: relative; z-index: 1;
-    max-width: 1000px; margin: 0 auto; padding-block: 18px 40px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    max-width: 960px; margin: 0 auto;
+    padding: 16px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
   }
   .tela { display: none; }
-  .tela.ativa { display: block; animation: entrar .4s var(--mov); }
-  @keyframes entrar { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-
-  h1.titulo {
-    font-family: var(--display); font-weight: 800; line-height: 1.05; text-wrap: balance;
-    font-size: 50px; color: var(--titulo); margin: 0; text-shadow: 3px 3px 0 var(--titulo-brilho);
-  }
-  .subtitulo { font-size: calc(19px * var(--z)); color: var(--suave); margin: 4px 0 0; }
-
-  .cartao {
-    background: var(--superficie); border-radius: 24px; padding: 20px 24px; margin-bottom: 18px;
-    box-shadow: 0 8px 0 var(--borda), 0 12px 30px var(--sombra);
-  }
-  .passo { font-weight: 800; font-size: calc(21px * var(--z)); margin: 0 0 12px; color: var(--tinta); }
-  .passo .num {
-    display: inline-block; width: 34px; height: 34px; border-radius: 50%; font-size: 19px;
-    background: var(--primaria); color: var(--btn-texto); text-align: center; line-height: 34px; margin-right: 8px;
+  .tela.ativa { display: block; animation: entrar-tela .32s var(--mov); }
+  @keyframes entrar-tela {
+    from { opacity: 0; transform: translateY(12px) scale(.99); }
+    to { opacity: 1; transform: none; }
   }
 
-  /* ----- início ----- */
-  .hero { display: flex; align-items: center; gap: 22px; margin: 6px 130px 20px 0; }
-  .hero .mascote { width: 150px; flex-shrink: 0; }
-  .hero-texto { min-width: 0; }
-  .bolha {
-    position: relative; background: var(--superficie); color: var(--tinta); border-radius: 18px; padding: 12px 16px;
-    font-size: calc(19px * var(--z)); box-shadow: 0 4px 0 var(--borda); margin-top: 12px; display: inline-block;
+  /* ----- Barra superior limpa ----- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 22px; flex-wrap: wrap;
+    background: var(--superficie); border: 2px solid var(--borda); border-radius: 20px;
+    padding: 10px 14px; box-shadow: 0 4px 0 var(--borda);
   }
-  .hero .bolha::before {
-    content: ""; position: absolute; left: -12px; top: 18px;
-    border-width: 10px 14px 10px 0; border-style: solid; border-color: transparent var(--superficie) transparent transparent;
+  .marca { display: flex; align-items: center; gap: 10px; }
+  .marca-logo {
+    width: 40px; height: 40px; border-radius: 12px; background: var(--verde);
+    box-shadow: 0 3px 0 var(--verde-sombra); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, serif; font-size: 24px; font-weight: 700; flex-shrink: 0;
+  }
+  .marca-nome {
+    font-family: var(--display); font-weight: 700; font-size: calc(21px * var(--z));
+    color: var(--verde); letter-spacing: -.3px; line-height: 1;
+  }
+  .marca-ano { display: block; font-size: calc(12px * var(--z)); font-weight: 800; color: var(--suave); margin-top: 2px; }
+
+  .topbar-dir { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-nav {
+    height: 40px; font-family: inherit; font-weight: 800; font-size: calc(14px * var(--z)); cursor: pointer;
+    border: 2px solid var(--borda); background: var(--superficie); color: var(--tinta-forte);
+    border-radius: 13px; padding: 0 12px; box-shadow: 0 3px 0 var(--borda);
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform .12s var(--mola), box-shadow .12s var(--mov), border-color .15s, background-color .15s;
+  }
+  .pill-nav:hover { background: var(--superficie-3); border-color: var(--borda-forte); transform: translateY(-1px); box-shadow: 0 4px 0 var(--borda-forte); }
+  .pill-nav:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--borda); }
+  .pill-nav svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .pill-perfil {
+    border-color: var(--azul); background: var(--azul-fundo); color: var(--azul-texto);
+    box-shadow: 0 3px 0 var(--azul);
+  }
+  .pill-perfil:hover { background: var(--azul-fundo); border-color: var(--azul-sombra); box-shadow: 0 4px 0 var(--azul-sombra); }
+  .pill-perfil .av-mini { font-size: 19px; line-height: 1; }
+  .pill-perfil .trocar-lbl {
+    font-size: calc(11px * var(--z)); text-transform: uppercase; letter-spacing: .4px;
+    background: var(--superficie); color: var(--azul-texto); padding: 2px 7px; border-radius: 999px;
   }
 
-  #nome {
-    width: 100%; font-size: calc(26px * var(--z)); padding: 12px 16px; font-family: inherit; font-weight: 700;
-    border: 3px solid var(--borda); border-radius: 16px; color: var(--tinta); background: var(--superficie-3);
+  .btn-icon {
+    width: 40px; height: 40px; border-radius: 13px; border: 2px solid var(--borda); cursor: pointer;
+    background: var(--superficie); color: var(--tinta-forte); box-shadow: 0 3px 0 var(--borda);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    transition: transform .12s var(--mola), box-shadow .12s var(--mov), border-color .15s, background-color .15s;
   }
-  #nome::placeholder { color: var(--fraco); }
-  #nome:focus { outline: none; border-color: var(--primaria); }
-  .aviso { color: var(--erro-texto); font-weight: 800; margin-top: 8px; min-height: 1.2em; font-size: 18px; }
-  .rotulo { font-weight: 800; color: var(--suave); margin: 4px 0 8px; font-size: calc(16px * var(--z)); }
-  .avatares { display: flex; flex-wrap: wrap; gap: 8px; }
-  .avatar {
-    width: 56px; height: 56px; font-size: 32px; border-radius: 16px; cursor: pointer;
-    border: 3px solid transparent; background: var(--superficie-2);
-    transition: transform .25s var(--mola), background-color .15s, border-color .15s;
-  }
-  .avatar:hover { transform: scale(1.1); }
-  .avatar.sel { border-color: var(--primaria); background: var(--primaria-fundo); transform: scale(1.1); }
+  .btn-icon:hover { background: var(--superficie-3); transform: translateY(-1px); box-shadow: 0 4px 0 var(--borda-forte); }
+  .btn-icon:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--borda); }
+  .btn-icon[aria-pressed="true"] { border-color: var(--azul); background: var(--azul-fundo); color: var(--azul-texto); box-shadow: 0 3px 0 var(--azul); }
+  .btn-icon svg { width: 19px; height: 19px; }
 
-  /* cartão do conforto visual */
-  .conforto-card { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .conforto-card .ic { font-size: 40px; line-height: 1; }
-  .conforto-texto { flex: 1; min-width: 220px; }
-  .conforto-texto b { font-size: calc(20px * var(--z)); display: block; }
-  .conforto-texto span { color: var(--suave); font-size: calc(16px * var(--z)); }
-  .chave {
-    font-family: inherit; font-weight: 800; font-size: calc(18px * var(--z)); cursor: pointer;
-    border-radius: 999px; padding: 10px 20px; border: 3px solid var(--borda); background: var(--superficie-2); color: var(--tinta);
-    display: inline-flex; align-items: center; gap: 10px;
-  }
-  .chave .trilho { width: 46px; height: 26px; border-radius: 999px; background: var(--cinza); position: relative; flex-shrink: 0; }
-  .chave .trilho::after {
-    content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--superficie);
-    transition: left .22s var(--mola);
-  }
-  .chave[aria-pressed="true"] { border-color: var(--sucesso); }
-  .chave[aria-pressed="true"] .trilho { background: var(--sucesso); }
-  .chave[aria-pressed="true"] .trilho::after { left: 23px; }
-  .conforto-extra { display: flex; gap: 10px; flex-wrap: wrap; width: 100%; padding-top: 4px; }
-
-  .modos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .modo {
-    font-family: inherit; text-align: left; cursor: pointer; color: var(--tinta);
-    border: 3px solid var(--borda); background: var(--superficie-3); border-radius: 20px; padding: 16px 18px;
-    display: flex; gap: 14px; align-items: center;
-  }
-  .modo .ic { font-size: 44px; line-height: 1; }
-  .modo b { display: block; font-size: calc(22px * var(--z)); font-family: var(--display); }
-  .modo span.d { font-size: calc(16px * var(--z)); color: var(--suave); }
-  .modo.sel { border-color: var(--laranja); background: var(--laranja-fundo); box-shadow: 0 5px 0 var(--laranja); }
-
-  .temas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-  .tema {
-    font-family: inherit; font-size: calc(17px * var(--z)); font-weight: 800; color: var(--tinta);
-    border: 3px solid transparent; border-radius: 18px; padding: 14px 6px; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 6px; transition: transform .2s var(--mov);
-  }
-  .tema .ic { font-size: 34px; line-height: 1; }
-  .modo:hover, .chip:hover:not(.sel) { border-color: var(--primaria); }
-  .tema:hover { transform: translateY(-3px); }
-  .tema.sel { background: var(--superficie) !important; transform: translateY(-3px); }
-
-  .chips { display: flex; gap: 10px; flex-wrap: wrap; }
-  .chip {
-    font-family: inherit; font-size: calc(20px * var(--z)); font-weight: 800; cursor: pointer;
-    padding: 10px 22px; border-radius: 999px; border: 3px solid var(--borda); background: var(--superficie); color: var(--tinta);
-  }
-  .chip.sel { background: var(--primaria); border-color: var(--primaria); color: var(--btn-texto); }
-  .linha-config { display: flex; gap: 28px; flex-wrap: wrap; }
-  .linha-config > div { flex: 1; min-width: 240px; }
-
-  .btn {
-    font-family: var(--display); font-size: calc(26px * var(--z)); font-weight: 800; color: var(--btn-texto); cursor: pointer;
-    border: none; border-radius: 18px; padding: 12px 34px; margin: 6px;
-    --sb: var(--sucesso-sombra);
-    background: var(--sucesso); box-shadow: 0 6px 0 var(--sb); transition: transform .12s var(--mov), box-shadow .12s var(--mov);
-  }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--sb); }
-  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--sb); transition-duration: .05s; }
-  .btn.azul { background: var(--primaria); --sb: var(--primaria-sombra); }
-  .btn.laranja { background: var(--laranja); --sb: var(--laranja-sombra); }
-  .btn.roxo { background: var(--roxo); --sb: var(--roxo-sombra); }
-  .btn.cinza { background: var(--cinza); --sb: var(--cinza-sombra); }
-  .btn.pequeno { font-size: calc(18px * var(--z)); padding: 8px 18px; }
-  .btn.gigante { font-size: calc(32px * var(--z)); padding: 14px 48px; }
-  .centro { text-align: center; }
-  .rodape { text-align: center; color: var(--fraco); font-size: calc(15px * var(--z)); margin-top: 10px; }
-
-  .canto {
+  .canto-fixo {
     position: fixed; z-index: 50; display: flex; gap: 8px;
     top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px));
   }
-  .canto button {
-    width: 50px; height: 50px; border-radius: 50%; border: 3px solid transparent; cursor: pointer;
-    background: var(--superficie); color: var(--tinta); font-size: 23px; box-shadow: 0 4px 0 var(--borda);
-    transition: transform .12s var(--mov), box-shadow .12s var(--mov);
-  }
-  .canto button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--borda); }
-  .canto button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--borda); }
-  .canto button[aria-pressed="true"] { border-color: var(--titulo); }
 
-  /* ----- mascote ----- */
+  .cartao {
+    background: var(--superficie); border-radius: 24px; padding: 22px;
+    border: 2px solid var(--borda); box-shadow: 0 4px 0 var(--borda);
+  }
+  .cartao-mb { margin-bottom: 18px; }
+
+  /* ===== TELA 1: MAPA DE MISSÕES (Limpa e sem poluição!) ===== */
+  .boas-vindas-strip {
+    display: flex; align-items: center; gap: 18px;
+    background: var(--superficie); border: 2px solid var(--borda); border-radius: 24px;
+    padding: 16px 22px; margin-bottom: 22px; box-shadow: 0 4px 0 var(--borda);
+  }
+  .boas-vindas-strip .mascote { width: 96px; flex-shrink: 0; }
+  .boas-vindas-info { flex: 1; min-width: 0; }
+  .boas-vindas-info h1 {
+    font-family: var(--display); font-size: calc(25px * var(--z)); font-weight: 700;
+    color: var(--tinta-forte); margin: 0 0 4px; line-height: 1.15;
+  }
+  .boas-vindas-info p {
+    margin: 0; font-size: calc(15px * var(--z)); font-weight: 700; color: var(--suave);
+  }
+  .prog-resumo {
+    flex-shrink: 0; min-width: 170px; background: var(--superficie-3);
+    border: 2px solid var(--borda); border-radius: 16px; padding: 10px 14px;
+  }
+  .prog-linha { display: flex; justify-content: space-between; font-size: calc(13px * var(--z)); font-weight: 800; margin-bottom: 6px; color: var(--tinta-forte); gap: 8px; }
+  .prog-trilho { height: 10px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 999px; background: var(--amarelo); transition: width .4s var(--mov); }
+
+  .titulo-secao {
+    font-family: var(--display); font-size: calc(19px * var(--z)); font-weight: 700;
+    color: var(--tinta-forte); margin: 0 0 14px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .titulo-secao span.dica { font-family: var(--texto); font-size: calc(13px * var(--z)); font-weight: 800; color: var(--fraco); }
+
+  /* Grade limpa de missões (2 colunas no PC, 1 no celular) */
+  .temas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .tema {
+    position: relative; font-family: inherit; text-align: left; color: var(--tinta-forte);
+    border: 2px solid var(--borda); border-radius: 20px; padding: 16px 18px; cursor: pointer;
+    background: var(--superficie); box-shadow: 0 4px 0 var(--borda);
+    display: flex; align-items: center; gap: 14px; min-height: 86px;
+    transition: transform .16s var(--mola), box-shadow .16s var(--mov), border-color .18s, background-color .18s;
+  }
+  .tema .ic-svg { width: 52px; height: 52px; flex-shrink: 0; transition: transform .22s var(--mola); }
+  .tema-info { min-width: 0; flex: 1; }
+  .tema-nome { display: block; font-family: var(--display); font-size: calc(19px * var(--z)); font-weight: 700; line-height: 1.15; }
+  .tema-sub { display: block; font-size: calc(14px * var(--z)); font-weight: 700; color: var(--suave); margin-top: 2px; }
+  .tema-seta {
+    width: 32px; height: 32px; border-radius: 10px; background: var(--superficie-2); color: var(--suave);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    transition: transform .16s var(--mola), background-color .15s, color .15s;
+  }
+  .tema:hover { transform: translateY(-3px); border-color: var(--azul); box-shadow: 0 7px 0 var(--azul); }
+  .tema:hover .ic-svg { transform: scale(1.08); }
+  .tema:hover .tema-seta { background: var(--azul); color: #fff; transform: translateX(3px); }
+  .tema:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--borda); }
+  .tema .badge-feito {
+    position: absolute; top: 10px; right: 56px; width: 22px; height: 22px;
+    border-radius: 50%; background: var(--amarelo); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 0 var(--amarelo-sombra);
+  }
+
+  /* ===== TELA 2: PREPARAR MISSÃO (Focada e centralizada!) ===== */
+  .prep-wrap { max-width: 600px; margin: 0 auto; }
+  .prep-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .btn-voltar-topo {
+    font-family: inherit; font-weight: 800; font-size: calc(15px * var(--z)); cursor: pointer;
+    background: var(--superficie); color: var(--tinta-forte); border: 2px solid var(--borda);
+    border-radius: 14px; padding: 9px 16px; box-shadow: 0 3px 0 var(--borda);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .12s var(--mola), border-color .15s;
+  }
+  .btn-voltar-topo:hover { border-color: var(--azul); transform: translateY(-1px); }
+  .btn-voltar-topo:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--borda); }
+
+  .faixa-missao {
+    border-radius: 24px; padding: 20px 24px; margin-bottom: 18px;
+    color: #ffffff; background: var(--verde); box-shadow: 0 5px 0 var(--verde-sombra);
+    display: flex; align-items: center; gap: 18px;
+    transition: background-color .35s var(--mov), box-shadow .35s var(--mov);
+  }
+  [data-conforto="on"] .faixa-missao {
+    background: var(--superficie) !important; box-shadow: 0 0 0 2px var(--borda) !important;
+    color: var(--tinta-forte); border: 2px solid var(--borda);
+  }
+  .faixa-ic {
+    width: 68px; height: 68px; padding: 7px; border-radius: 20px;
+    background: rgba(255, 255, 255, .94); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .12);
+  }
+  .faixa-ic .ic-svg { width: 52px; height: 52px; }
+  .faixa-tag { font-size: calc(12px * var(--z)); font-weight: 900; text-transform: uppercase; letter-spacing: .8px; opacity: .88; }
+  .faixa-titulo { font-family: var(--display); font-size: calc(30px * var(--z)); font-weight: 700; line-height: 1.1; margin: 2px 0 0; }
+  .faixa-desc { font-size: calc(15px * var(--z)); font-weight: 700; opacity: .92; margin: 4px 0 0; }
+
+  .prep-pi {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
+    padding-bottom: 16px; border-bottom: 2px solid var(--borda);
+  }
+  .prep-pi .mascote { width: 84px; flex-shrink: 0; }
+  .bolha-pi {
+    position: relative; flex: 1; background: var(--superficie-3); color: var(--tinta-forte);
+    border: 2px solid var(--borda); border-radius: 16px; padding: 10px 14px;
+    font-size: calc(15px * var(--z)); font-weight: 700;
+  }
+  .bolha-pi::before {
+    content: ""; position: absolute; left: -9px; top: 50%; margin-top: -7px;
+    width: 14px; height: 14px; background: var(--superficie-3);
+    border-left: 2px solid var(--borda); border-bottom: 2px solid var(--borda);
+    transform: rotate(45deg);
+  }
+
+  /* ----- Controles Segmentados com Pílula Deslizante ----- */
+  .sub-rotulo {
+    font-family: var(--display); font-weight: 700; font-size: calc(13px * var(--z));
+    margin: 0 0 8px; color: var(--suave); text-transform: uppercase; letter-spacing: .6px;
+  }
+  .seg {
+    position: relative; display: grid; background: var(--superficie-2);
+    border: 2px solid var(--borda); border-radius: 16px; padding: 4px; margin-bottom: 10px;
+  }
+  .seg.dois { grid-template-columns: 1fr 1fr; }
+  .seg.tres { grid-template-columns: 1fr 1fr 1fr; }
+  .seg-thumb {
+    position: absolute; top: 4px; left: 4px; bottom: 4px;
+    border-radius: 12px; background: var(--superficie);
+    border: 2px solid var(--azul); box-shadow: 0 3px 0 var(--azul);
+    pointer-events: none; z-index: 0;
+    transition: transform .32s var(--mola), background-color .25s, border-color .25s, box-shadow .25s;
+  }
+  .seg.dois .seg-thumb { width: calc((100% - 8px) / 2); }
+  .seg.tres .seg-thumb { width: calc((100% - 8px) / 3); }
+  .seg.laranja .seg-thumb { border-color: var(--laranja); box-shadow: 0 3px 0 var(--laranja); background: var(--superficie); }
+  .seg.azul-cheio .seg-thumb { background: var(--azul); border-color: var(--azul); box-shadow: 0 3px 0 var(--azul-sombra); }
+
+  .seg-btn {
+    position: relative; z-index: 1; font-family: inherit; cursor: pointer;
+    background: transparent; border: none; border-radius: 12px;
+    padding: 10px 8px; font-weight: 800; font-size: calc(15px * var(--z));
+    color: var(--suave); display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: color .2s var(--mov), transform .12s;
+  }
+  .seg-btn:active { transform: scale(.96); }
+  .seg-btn.sel { color: var(--tinta-forte); }
+  .seg.laranja .seg-btn.sel { color: var(--laranja-texto); }
+  .seg.azul-cheio .seg-btn.sel { color: var(--btn-texto); }
+  .seg-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .modo-desc {
+    font-size: calc(14px * var(--z)); font-weight: 700; color: var(--suave);
+    text-align: center; margin: -2px 0 16px; min-height: 1.3em;
+  }
+
+  .gaveta-qtd {
+    overflow: hidden; max-height: 115px; opacity: 1;
+    transition: max-height .32s var(--mov), opacity .25s var(--mov), margin-bottom .32s var(--mov);
+    margin-bottom: 18px;
+  }
+  .gaveta-qtd.fechada { max-height: 0; opacity: 0; margin-bottom: 0; pointer-events: none; }
+
+  .chips-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .chip {
+    font-family: inherit; font-size: calc(15px * var(--z)); font-weight: 800; cursor: pointer;
+    padding: 9px 6px; border-radius: 13px; border: 2px solid var(--borda); background: var(--superficie);
+    color: var(--tinta-forte); box-shadow: 0 3px 0 var(--borda); text-align: center;
+    transition: transform .12s var(--mola), background-color .18s, border-color .18s, color .18s, box-shadow .18s;
+  }
+  .chip:hover:not(.sel) { border-color: var(--azul); transform: translateY(-1px); }
+  .chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--borda); }
+  .chip.sel { background: var(--azul); border-color: var(--azul); color: var(--btn-texto); box-shadow: 0 3px 0 var(--azul-sombra); }
+
+  /* ----- Botões 3D ----- */
+  .btn {
+    font-family: var(--display); font-size: calc(18px * var(--z)); font-weight: 700; color: var(--btn-texto); cursor: pointer;
+    border: none; border-radius: 16px; padding: 13px 26px; margin: 4px;
+    letter-spacing: .5px; text-transform: uppercase;
+    --sb: var(--verde-sombra);
+    background: var(--verde); box-shadow: 0 5px 0 var(--sb);
+    transition: transform .12s var(--mola), box-shadow .12s var(--mov), filter .15s, background-color .2s;
+  }
+  .btn:hover { filter: brightness(1.04); transform: translateY(-1px); box-shadow: 0 6px 0 var(--sb); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--sb); transition-duration: .05s; }
+  .btn.azul { background: var(--azul); --sb: var(--azul-sombra); }
+  .btn.laranja { background: var(--laranja); --sb: var(--laranja-sombra); }
+  .btn.erro { background: var(--erro); --sb: var(--erro-sombra); }
+  .btn.cinza { background: var(--superficie); color: var(--tinta-forte); border: 2px solid var(--borda); --sb: var(--borda-forte); }
+  .btn.pequeno { font-size: calc(14px * var(--z)); padding: 9px 16px; text-transform: none; }
+  .btn.bloco { width: 100%; margin: 2px 0 0; font-size: calc(21px * var(--z)); padding: 15px 24px; }
+  .centro { text-align: center; }
+  .rodape { text-align: center; color: var(--fraco); font-size: calc(13px * var(--z)); margin-top: 18px; font-weight: 700; }
+
+  /* ----- Conforto Visual dentro do Modal ----- */
+  .divisor { height: 2px; background: var(--borda); margin: 14px 0; border-radius: 2px; }
+  .conforto-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
+  .conforto-lbl b { display: block; font-size: calc(16px * var(--z)); color: var(--tinta-forte); }
+  .conforto-lbl span { display: block; font-size: calc(13px * var(--z)); color: var(--suave); font-weight: 700; }
+  .chave {
+    font-family: inherit; font-weight: 800; font-size: calc(14px * var(--z)); cursor: pointer;
+    border-radius: 999px; padding: 6px 12px 6px 6px; border: 2px solid var(--borda); background: var(--superficie-2); color: var(--tinta-forte);
+    display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+  .chave .trilho { width: 40px; height: 22px; border-radius: 999px; background: var(--cinza); position: relative; flex-shrink: 0; transition: background-color .22s; }
+  .chave .trilho::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff;
+    transition: left .24s var(--mola);
+  }
+  .chave[aria-pressed="true"] { border-color: var(--verde); }
+  .chave[aria-pressed="true"] .trilho { background: var(--verde); }
+  .chave[aria-pressed="true"] .trilho::after { left: 21px; }
+  .conforto-extra { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .conforto-extra .chip { flex: 1; }
+
+  /* ----- Mascote Pi (cel-shaded e articulado) ----- */
+  .mascote { cursor: pointer; user-select: none; }
   .mascote svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .mascote .olhos-felizes, .mascote .boca, .mascote .lagrima { display: none; }
+  .mascote .olhos-felizes, .mascote .boca, .mascote .lagrima,
+  .mascote .sobr-pensando, .mascote .sobr-triste, .mascote .estrelinhas, .mascote .duvida-bolha { display: none; }
+
   .mascote[data-humor="normal"] .boca-normal,
   .mascote[data-humor="pensando"] .boca-pensando,
+  .mascote[data-humor="pensando"] .sobr-pensando,
+  .mascote[data-humor="pensando"] .duvida-bolha,
   .mascote[data-humor="triste"] .boca-triste,
+  .mascote[data-humor="triste"] .sobr-triste,
   .mascote[data-humor="triste"] .lagrima,
   .mascote[data-humor="feliz"] .boca-feliz,
-  .mascote[data-humor="festa"] .boca-feliz { display: inline; }
+  .mascote[data-humor="festa"] .boca-festa { display: inline; }
+
   .mascote[data-humor="feliz"] .olhos, .mascote[data-humor="festa"] .olhos { display: none; }
   .mascote[data-humor="feliz"] .olhos-felizes, .mascote[data-humor="festa"] .olhos-felizes { display: inline; }
-  .mascote[data-humor="pensando"] .pupila { transform: translate(3px, -3px); }
-  .mascote { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .mascote .pi-sombra { fill: var(--sombra-pi); transform-origin: 70px 166px; }
-  /* parado: respira devagar, pisca os olhos de vez em quando e a antena brilha de leve */
-  .mascote .corpo { transform-origin: 70px 150px; animation: respirar 3.2s ease-in-out infinite; }
-  @keyframes respirar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-  .mascote .piscar { transform-box: fill-box; transform-origin: center; animation: piscar-olho 5s infinite; }
-  @keyframes piscar-olho { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
-  .mascote .antena { animation: brilho 2.8s ease-in-out infinite; }
-  @keyframes brilho { 0%, 100% { fill: #f97316; } 50% { fill: #fb923c; } }
-  .mascote .olhar { transition: transform .25s var(--mov); }
-  /* jeito de cada humor */
-  .mascote .pose { transform-origin: 70px 160px; transition: transform .35s var(--mov); }
-  .mascote[data-humor="pensando"] .pose { transform: rotate(-4deg); }
-  .mascote[data-humor="triste"] .pose { transform: translateY(3px) rotate(2deg); }
-  .mascote .braco-e { transform-origin: 11px 62px; }
-  .mascote .braco-d { transform-origin: 129px 62px; }
-  /* falando: a boca abre e fecha enquanto a voz lê */
+  .mascote[data-humor="pensando"] .pupila { transform: translate(3.5px, -3.5px); }
+  .mascote[data-humor="feliz"] .estrelinhas, .mascote[data-humor="festa"] .estrelinhas { display: inline; }
+
+  .mascote .pi-sombra { fill: var(--sombra-pi); transform-origin: 90px 188px; animation: sombra-flutua 3s ease-in-out infinite; }
+  @keyframes sombra-flutua { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.88); opacity: .75; } }
+  .mascote .corpo { transform-origin: 90px 170px; animation: levitar 3s ease-in-out infinite; }
+  @keyframes levitar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .mascote .antena-grupo { transform-origin: 90px 38px; animation: antena-balanco 3.4s ease-in-out infinite; }
+  @keyframes antena-balanco { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+  .mascote .antena-luz { animation: antena-brilha 2.2s ease-in-out infinite; }
+  @keyframes antena-brilha { 0%, 100% { fill: #ff9600; } 50% { fill: #ffc800; } }
+  .mascote .piscar { transform-box: fill-box; transform-origin: center; animation: piscar-olho 4.6s infinite; }
+  @keyframes piscar-olho { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+  .mascote .led { animation: led-pulso 2s ease-in-out infinite; }
+  @keyframes led-pulso { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  .mascote .olhar { transition: transform .22s var(--mov); }
+
+  .mascote .pose { transform-origin: 90px 172px; transition: transform .32s var(--mola); }
+  .mascote .cabeca { transform-origin: 90px 116px; transition: transform .3s var(--mola); }
+  .mascote .braco-e { transform-origin: 40px 128px; transition: transform .3s var(--mola); }
+  .mascote .braco-d { transform-origin: 140px 128px; transition: transform .3s var(--mola); }
+
+  .mascote[data-humor="pensando"] .cabeca { transform: rotate(-7deg) translateY(2px); }
+  .mascote[data-humor="pensando"] .braco-d { transform: rotate(-118deg) translate(8px, -10px); }
+  .mascote[data-humor="pensando"] .duvida-bolha { animation: flutua-duvida 1.8s ease-in-out infinite; }
+  @keyframes flutua-duvida { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  .mascote[data-humor="triste"] .cabeca { transform: translateY(4px) rotate(4deg); }
+  .mascote[data-humor="triste"] .braco-e { transform: rotate(-10deg) translateY(4px); }
+  .mascote[data-humor="triste"] .braco-d { transform: rotate(10deg) translateY(4px); }
+
   .mascote .boca-fala { display: none; transform-box: fill-box; transform-origin: center; }
   .mascote.falando .boca { display: none; }
-  .mascote.falando .boca.boca-fala { display: inline; animation: falar .3s ease-in-out infinite alternate; }
-  @keyframes falar { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
-  /* reações curtinhas (data-anim): pulo de alegria, festa, balanço triste e aceno */
-  .mascote[data-anim="pulando"] .pose { animation: pular .6s var(--mov); }
-  .mascote[data-anim="festa"] .pose { animation: pular .6s var(--mov) 2; }
-  .mascote[data-anim="pulando"] .pi-sombra, .mascote[data-anim="festa"] .pi-sombra { animation: sombra-pulo .6s var(--mov); }
-  .mascote[data-anim="festa"] .pi-sombra { animation-iteration-count: 2; }
-  .mascote[data-anim="pulando"] .braco-e, .mascote[data-anim="festa"] .braco-e { animation: abre-e .6s var(--mov); }
-  .mascote[data-anim="pulando"] .braco-d, .mascote[data-anim="festa"] .braco-d { animation: abre-d .6s var(--mov); }
-  .mascote[data-anim="festa"] .braco-e, .mascote[data-anim="festa"] .braco-d { animation-iteration-count: 2; }
-  .mascote[data-anim="balancando"] .pose { animation: balancar .55s ease-in-out; }
-  .mascote[data-anim="acenando"] .braco-d { animation: acenar 1s ease-in-out; }
-  @keyframes pular {
-    0%, 100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-14px) rotate(-4deg); }
-    70% { transform: translateY(0) rotate(3deg); } 85% { transform: translateY(0) scale(1.02, .97); }
+  .mascote.falando .boca.boca-fala { display: inline; animation: falar .26s ease-in-out infinite alternate; }
+  @keyframes falar { from { transform: scaleY(.35) scaleX(1.05); } to { transform: scaleY(1) scaleX(.95); } }
+
+  .mascote[data-anim="pulando"] .pose { animation: pulo-mola .75s var(--mov); }
+  .mascote[data-anim="pulando"] .pi-sombra { animation: sombra-pulo .75s var(--mov); }
+  .mascote[data-anim="pulando"] .braco-e { animation: braco-comemora-e .75s var(--mov); }
+  .mascote[data-anim="pulando"] .braco-d { animation: braco-comemora-d .75s var(--mov); }
+  .mascote[data-anim="pulando"] .estrelinhas { animation: estourar-estrelas .8s ease-out; }
+
+  .mascote[data-anim="festa"] .pose { animation: dancinha .68s ease-in-out 2; }
+  .mascote[data-anim="festa"] .pi-sombra { animation: sombra-pulo .68s ease-in-out 2; }
+  .mascote[data-anim="festa"] .braco-e { animation: braco-danca-e .68s ease-in-out 2; }
+  .mascote[data-anim="festa"] .braco-d { animation: braco-danca-d .68s ease-in-out 2; }
+  .mascote[data-anim="festa"] .cabeca { animation: cabeca-danca .68s ease-in-out 2; }
+  .mascote[data-anim="festa"] .estrelinhas { animation: estourar-estrelas .9s ease-out 2; }
+
+  .mascote[data-anim="balancando"] .cabeca { animation: nao-triste .6s ease-in-out; }
+  .mascote[data-anim="acenando"] .cabeca { animation: inclina-oi 1s ease-in-out; }
+  .mascote[data-anim="acenando"] .braco-d { animation: acenar-oi 1s ease-in-out; }
+  .mascote[data-anim="girinho"] .pose { animation: girinho-alegre .7s var(--mola); }
+
+  @keyframes pulo-mola {
+    0% { transform: scale(1, 1) translateY(0); }
+    18% { transform: scale(1.1, .88) translateY(6px); }
+    45% { transform: scale(.93, 1.08) translateY(-22px) rotate(-4deg); }
+    72% { transform: scale(1.06, .93) translateY(2px) rotate(2deg); }
+    100% { transform: scale(1, 1) translateY(0); }
   }
-  @keyframes sombra-pulo { 35% { transform: scale(.72); opacity: .55; } }
-  @keyframes abre-e { 40% { transform: rotate(32deg); } }
-  @keyframes abre-d { 40% { transform: rotate(-32deg); } }
-  @keyframes balancar { 0%, 100% { transform: translateY(3px) rotate(2deg); } 30% { transform: translateY(3px) rotate(-6deg); } 65% { transform: translateY(3px) rotate(6deg); } }
-  @keyframes acenar {
-    0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-40deg); } 40%, 80% { transform: rotate(-18deg); }
+  @keyframes dancinha {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    25% { transform: translateY(-16px) rotate(-8deg) scale(1.03); }
+    50% { transform: translateY(2px) rotate(0) scale(1.05, .95); }
+    75% { transform: translateY(-16px) rotate(8deg) scale(1.03); }
+  }
+  @keyframes cabeca-danca { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+  @keyframes sombra-pulo { 0%, 100% { transform: scale(1); } 45% { transform: scale(.65); opacity: .45; } }
+  @keyframes braco-comemora-e { 0%, 100% { transform: rotate(0); } 40%, 65% { transform: rotate(125deg); } }
+  @keyframes braco-comemora-d { 0%, 100% { transform: rotate(0); } 40%, 65% { transform: rotate(-125deg); } }
+  @keyframes braco-danca-e { 0%, 100% { transform: rotate(20deg); } 25% { transform: rotate(135deg); } 75% { transform: rotate(50deg); } }
+  @keyframes braco-danca-d { 0%, 100% { transform: rotate(-20deg); } 25% { transform: rotate(-50deg); } 75% { transform: rotate(-135deg); } }
+  @keyframes acenar-oi {
+    0%, 100% { transform: rotate(0); }
+    18% { transform: rotate(-130deg); } 36% { transform: rotate(-95deg); }
+    54% { transform: rotate(-132deg); } 72% { transform: rotate(-98deg); }
+  }
+  @keyframes inclina-oi { 0%, 100% { transform: rotate(0); } 30%, 70% { transform: rotate(7deg); } }
+  @keyframes nao-triste { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-6px) rotate(-6deg); } 65% { transform: translateX(6px) rotate(6deg); } }
+  @keyframes girinho-alegre {
+    0% { transform: scale(1) rotate(0); }
+    35% { transform: scale(1.12, .9) translateY(-14px) rotate(-10deg); }
+    70% { transform: scale(.95, 1.06) translateY(-6px) rotate(8deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+  @keyframes estourar-estrelas {
+    0% { opacity: 0; transform: scale(.4); }
+    35% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 0; transform: scale(1.25) translateY(-10px); }
   }
 
-  /* ----- quiz ----- */
-  .topo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 180px 12px 0; }
-  .pill {
-    position: relative; background: var(--superficie); color: var(--tinta); border-radius: 999px; padding: 7px 15px;
-    font-weight: 800; font-size: calc(18px * var(--z)); box-shadow: 0 3px 0 var(--borda); white-space: nowrap;
-  }
-  .pill.combo { background: var(--combo-fundo); color: var(--combo-texto); }
-  .pill.tempo {
-    background: var(--tempo-fundo); color: var(--tempo-texto); font-variant-numeric: tabular-nums;
-    transition: background-color .6s ease, color .6s ease, box-shadow .6s ease;
-  }
-  /* tempo congelado: azul gelo, sem piscar */
-  .pill.tempo.congelado { background: var(--gelo-fundo); color: var(--gelo-texto); box-shadow: inset 0 0 0 2px var(--gelo-borda), 0 3px 0 var(--borda); }
-  .espaco { flex: 1; }
+  /* ===== TELA 3: QUIZ ===== */
+  #tela-quiz { padding-bottom: 136px; }
+  .quiz-header { display: flex; align-items: center; gap: 12px; margin: 4px 144px 14px 0; }
   .btn-sair {
-    font-family: inherit; font-size: calc(16px * var(--z)); font-weight: 800; cursor: pointer; color: var(--fraco);
-    background: var(--superficie); border: none; border-radius: 999px; padding: 9px 16px; box-shadow: 0 3px 0 var(--borda);
-    transition: transform .12s var(--mov), box-shadow .12s var(--mov), color .15s;
+    width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--borda);
+    background: var(--superficie); color: var(--suave); cursor: pointer; flex-shrink: 0;
+    font-size: 18px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 0 var(--borda); transition: color .15s, border-color .15s, transform .1s;
   }
-  .btn-sair:hover { color: var(--erro-texto); }
-  .btn-sair:active, .btn-mini:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--borda); }
-  .flutua {
-    position: absolute; left: 50%; top: -6px; transform: translateX(-50%);
-    color: var(--sucesso-texto); font-weight: 800; font-size: 22px; pointer-events: none; animation: flutuar 1s ease-out forwards;
-  }
-  @keyframes flutuar { to { transform: translate(-50%, -40px); opacity: 0; } }
+  .btn-sair:hover { color: var(--erro-texto); border-color: var(--erro); }
+  .btn-sair:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--borda); }
 
-  .progresso {
-    position: relative; height: 18px; background: var(--superficie); border-radius: 999px; overflow: hidden;
-    box-shadow: inset 0 2px 4px var(--sombra);
+  .progresso { position: relative; flex: 1; height: 18px; background: var(--borda); border-radius: 999px; overflow: hidden; }
+  #barra {
+    position: relative; height: 100%; width: 0; border-radius: 999px;
+    transition: width .45s var(--mov), background-color .4s; background: var(--verde);
   }
-  #barra { height: 100%; width: 0; border-radius: 999px; transition: width .45s var(--mov), background-color .4s; background: var(--sucesso); }
+  #barra::after {
+    content: ""; position: absolute; top: 3px; left: 8px; right: 8px; height: 4px;
+    border-radius: 999px; background: rgba(255, 255, 255, .36);
+  }
   #barra.relogio { transition: width .1s linear, background-color .6s ease; background: var(--laranja); }
   #barra.urgente { background: var(--erro); }
   #barra.congelado { background: var(--gelo); }
-  /* camada de geada por cima da barra quando o tempo congela */
   .progresso::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
     background: repeating-linear-gradient(135deg, transparent 0 8px, var(--gelo-veio) 8px 10px);
     box-shadow: inset 0 0 0 2px var(--gelo-borda); transition: opacity .6s ease;
   }
   .progresso.congelado::after { opacity: 1; }
-  .linha-contador { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
-  .contador { font-weight: 800; color: var(--suave); font-size: calc(18px * var(--z)); flex: 1; }
-  .btn-mini {
-    font-family: inherit; font-size: calc(17px * var(--z)); font-weight: 800; cursor: pointer; color: var(--amarelo-texto);
-    background: var(--amarelo-fundo); border: 3px solid var(--amarelo-borda); border-radius: 999px; padding: 6px 16px;
-    box-shadow: 0 3px 0 var(--borda); transition: transform .12s var(--mov), box-shadow .12s var(--mov), background-color .2s, color .2s;
-  }
-  .btn-mini.azul { color: var(--letra-texto); background: var(--letra-fundo); border-color: var(--primaria); }
-  .btn-mini.azul[aria-pressed="true"] { color: var(--btn-texto); background: var(--primaria); }
-  .btn-mini:disabled { opacity: .45; cursor: default; }
 
-  .area-pergunta { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center; margin-bottom: 18px; }
-  .quiz-mascote { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .quiz-mascote .mascote { width: 120px; }
-  .quiz-mascote .bolha { font-size: calc(15px * var(--z)); font-weight: 700; margin: 0; text-align: center; padding: 8px 10px; width: 140px; }
-  .quiz-mascote .bolha::before {
-    content: ""; position: absolute; top: -10px; left: 50%; margin-left: -10px;
-    border-width: 0 10px 10px 10px; border-style: solid; border-color: transparent transparent var(--superficie) transparent;
+  .quiz-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .pill {
+    position: relative; background: var(--superficie); color: var(--tinta-forte); border-radius: 12px; padding: 6px 12px;
+    font-weight: 800; font-size: calc(14px * var(--z)); border: 2px solid var(--borda); white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill.pontos { color: var(--amarelo-texto); background: var(--amarelo-fundo); border-color: var(--amarelo); }
+  .pill.combo { background: var(--laranja-fundo); color: var(--laranja-texto); border-color: var(--laranja); }
+  .pill.tempo {
+    background: var(--erro-fundo); color: var(--erro-texto); font-variant-numeric: tabular-nums;
+    border-color: var(--erro); transition: background-color .6s ease, color .6s ease;
+  }
+  .pill.tempo.congelado { background: var(--gelo-fundo); color: var(--gelo-texto); border-color: var(--gelo-borda); }
+  .espaco { flex: 1; }
+  .flutua {
+    position: absolute; left: 50%; top: -8px; transform: translateX(-50%);
+    color: var(--verde-texto); font-weight: 900; font-size: 20px; pointer-events: none; animation: flutuar 1s ease-out forwards;
+  }
+  @keyframes flutuar { to { transform: translate(-50%, -38px); opacity: 0; } }
+
+  .btn-mini {
+    font-family: inherit; font-size: calc(14px * var(--z)); font-weight: 800; cursor: pointer;
+    color: var(--amarelo-texto); background: var(--amarelo-fundo); border: 2px solid var(--amarelo);
+    border-radius: 12px; padding: 6px 13px; box-shadow: 0 3px 0 var(--amarelo-sombra);
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform .12s var(--mola), box-shadow .12s var(--mov), background-color .2s;
+  }
+  .btn-mini.azul { color: var(--azul-texto); background: var(--azul-fundo); border-color: var(--azul); box-shadow: 0 3px 0 var(--azul-sombra); }
+  .btn-mini.azul[aria-pressed="true"] { color: var(--btn-texto); background: var(--azul); }
+  .btn-mini:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--borda); }
+  .btn-mini:disabled { opacity: .4; cursor: default; }
+
+  .area-pergunta { display: grid; grid-template-columns: 146px 1fr; gap: 18px; align-items: center; margin-bottom: 18px; }
+  .quiz-mascote { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .quiz-mascote .mascote { width: 132px; }
+  .quiz-mascote .bolha {
+    background: var(--superficie); color: var(--suave); border-radius: 12px;
+    border: 2px solid var(--borda); font-size: calc(13px * var(--z)); font-weight: 800;
+    margin: 0; text-align: center; padding: 5px 8px; width: 146px;
   }
   .cartao-pergunta {
-    text-align: center; padding: 22px 24px; min-height: 190px; margin: 0;
+    position: relative; text-align: center; padding: 24px 26px; min-height: 185px; margin: 0;
     display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0;
   }
-  #enunciado { font-size: calc(27px * var(--z)); line-height: 1.4; max-width: 760px; font-weight: 700; text-wrap: balance; }
-  #destaque {
-    font-family: var(--display); font-weight: 800;
-    font-size: calc(60px * var(--z)); color: var(--numero); margin-top: 6px; letter-spacing: 1px; line-height: 1.2;
+  .cartao-pergunta::before {
+    content: ""; position: absolute; left: -11px; top: 50%; margin-top: -9px;
+    width: 18px; height: 18px; background: var(--superficie);
+    border-left: 2px solid var(--borda); border-bottom: 2px solid var(--borda);
+    transform: rotate(45deg);
   }
-  #destaque.longo { font-size: calc(38px * var(--z)); }
+  #enunciado { font-size: calc(25px * var(--z)); line-height: 1.4; max-width: 740px; font-weight: 800; color: var(--tinta-forte); text-wrap: balance; }
+  #destaque {
+    font-family: var(--display); font-weight: 700;
+    font-size: calc(58px * var(--z)); color: var(--numero); margin-top: 8px; letter-spacing: 1px; line-height: 1.15;
+  }
+  #destaque.longo { font-size: calc(36px * var(--z)); }
   #destaque .interrog { color: var(--laranja); }
   #destaque .lacuna { display: inline-block; min-width: 1.4em; padding: 0 .2em; border: 3px dashed currentColor; border-radius: .25em; line-height: 1.1; text-align: center; }
   #destaque .marca { color: var(--btn-texto); background: var(--laranja); border-radius: 10px; padding: 0 8px; margin: 0 2px; }
-  #visual { margin-top: 10px; max-width: 100%; }
+  #visual { margin-top: 12px; max-width: 100%; }
   #visual svg { max-width: 100%; height: auto; }
 
   .opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .opcao {
-    font-family: inherit; font-size: calc(30px * var(--z)); font-weight: 800; color: var(--tinta); cursor: pointer;
-    padding: 12px 14px; min-height: calc(80px * var(--z)); border-radius: 20px; border: 3px solid var(--borda); background: var(--superficie);
-    display: flex; align-items: center; gap: 12px; box-shadow: 0 5px 0 var(--borda);
-    transition: transform .08s, box-shadow .08s, background-color .2s, border-color .2s;
+    font-family: inherit; font-size: calc(28px * var(--z)); font-weight: 800; color: var(--tinta-forte); cursor: pointer;
+    padding: 14px 16px; min-height: calc(82px * var(--z)); border-radius: 18px; border: 2px solid var(--borda);
+    background: var(--superficie); display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 4px 0 var(--borda);
+    transition: transform .12s var(--mola), box-shadow .12s var(--mov), background-color .16s, border-color .16s;
   }
-  .opcao:hover { border-color: var(--primaria); transform: translateY(-2px); }
-  .opcao:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--borda); }
+  .opcao:hover:not(:disabled) { border-color: var(--azul); background: var(--azul-fundo); box-shadow: 0 4px 0 var(--azul); transform: translateY(-2px); }
+  .opcao:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--borda); }
   .opcao:disabled { cursor: default; transform: none; }
   .opcao .letra {
-    width: 44px; height: 44px; border-radius: 12px; background: var(--letra-fundo); color: var(--letra-texto); font-size: 22px;
+    width: 38px; height: 38px; border-radius: 10px; font-size: 18px; font-weight: 900;
+    border: 2px solid var(--borda); background: var(--superficie-3); color: var(--suave);
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    transition: background-color .15s, border-color .15s, color .15s;
   }
-  .opcao .txt { flex: 1; text-align: center; padding-right: 44px; }
-  .opcao.certa { background: var(--sucesso-fundo); border-color: var(--sucesso); box-shadow: 0 5px 0 var(--sucesso-sombra); animation: pulo .45s; }
-  .opcao.certa .letra { background: var(--sucesso); color: var(--btn-texto); }
-  .opcao.errada { background: var(--erro-fundo); border-color: var(--erro); box-shadow: 0 5px 0 var(--erro-sombra); animation: tremer .4s; }
-  .opcao.errada .letra { background: var(--erro); color: var(--btn-texto); }
-  .opcao.apagada { opacity: .5; }
+  .opcao:hover:not(:disabled) .letra { border-color: var(--azul); color: var(--azul-texto); background: var(--superficie); }
+  .opcao .txt { flex: 1; text-align: center; padding-right: 38px; }
+  .opcao.certa { background: var(--verde-fundo); border-color: var(--verde); box-shadow: 0 4px 0 var(--verde); color: var(--verde-texto); animation: pulo .4s; }
+  .opcao.certa .letra { background: var(--verde); border-color: var(--verde); color: var(--btn-texto); }
+  .opcao.errada { background: var(--erro-fundo); border-color: var(--erro); box-shadow: 0 4px 0 var(--erro); color: var(--erro-texto); animation: tremer .38s; }
+  .opcao.errada .letra { background: var(--erro); border-color: var(--erro); color: var(--btn-texto); }
+  .opcao.apagada { opacity: .45; }
   .opcao.removida { opacity: .2; text-decoration: line-through; }
   @keyframes tremer {
-    0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); }
-    40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); }
+    0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); }
   }
-  .pulo { animation: pulo .45s; }
-  @keyframes pulo { 0% { transform: scale(1); } 40% { transform: scale(1.05); } 100% { transform: scale(1); } }
+  @keyframes pulo { 0% { transform: scale(1); } 40% { transform: scale(1.03); } 100% { transform: scale(1); } }
 
-  #feedback { text-align: center; font-size: calc(25px * var(--z)); font-weight: 800; min-height: 40px; margin: 16px 0 4px; }
-  #feedback.bom { color: var(--sucesso-texto); }
-  #feedback.ruim { color: var(--erro-texto); }
-  #feedback .explic { display: block; font-size: calc(19px * var(--z)); color: var(--suave); font-weight: 400; margin-top: 4px; }
-  #btn-proxima { visibility: hidden; }
-
-  .frac {
-    display: inline-flex; flex-direction: column; align-items: center;
-    vertical-align: middle; line-height: 1.05; margin: 0 .12em;
+  /* Barra inferior de feedback */
+  #barra-feedback {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: var(--superficie); border-top: 2px solid var(--borda);
+    padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    animation: subir-barra .28s var(--mov);
   }
+  @keyframes subir-barra { from { transform: translateY(100%); opacity: .6; } to { transform: none; opacity: 1; } }
+  #barra-feedback.bom { background: var(--verde-fundo); border-top-color: var(--verde); }
+  #barra-feedback.ruim { background: var(--erro-fundo); border-top-color: var(--erro); }
+  .fb-inner { max-width: 928px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .fb-lado { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px; }
+  .fb-circulo {
+    width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 900; background: var(--superficie);
+  }
+  #barra-feedback.bom .fb-circulo { color: var(--verde-texto); }
+  #barra-feedback.ruim .fb-circulo { color: var(--erro-texto); }
+  #feedback { font-size: calc(21px * var(--z)); font-weight: 900; line-height: 1.25; }
+  #barra-feedback.bom #feedback { color: var(--verde-texto); }
+  #barra-feedback.ruim #feedback { color: var(--erro-texto); }
+  #feedback .explic { display: block; font-size: calc(16px * var(--z)); font-weight: 700; margin-top: 3px; opacity: .92; }
+
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 .12em; }
   .frac span:first-child { border-bottom: 3px solid currentColor; padding: 0 .2em .06em; }
   .frac span:last-child { padding-top: .06em; }
 
-  /* ----- resultado ----- */
+  /* ===== TELA 4: RESULTADO ===== */
   .fim-linha { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
   .fim-linha .mascote { width: 150px; }
-  .estrelas { font-size: 64px; letter-spacing: 8px; margin: 4px 0; }
-  .estrelas span { display: inline-block; animation: estrela .5s ease-out backwards; }
-  .estrelas span:nth-child(2) { animation-delay: .2s; }
-  .estrelas span:nth-child(3) { animation-delay: .4s; }
+  h1.titulo { font-family: var(--display); font-weight: 700; line-height: 1.1; text-wrap: balance; font-size: 38px; color: var(--tinta-forte); margin: 0; }
+  .subtitulo { font-size: calc(16px * var(--z)); color: var(--suave); margin: 4px 0 0; font-weight: 700; }
+  .estrelas { display: flex; justify-content: center; gap: 10px; margin: 10px 0; }
+  .estrelas svg { width: 52px; height: 52px; animation: estrela .5s ease-out backwards; }
+  .estrelas svg:nth-child(2) { animation-delay: .16s; }
+  .estrelas svg:nth-child(3) { animation-delay: .32s; }
   @keyframes estrela { from { transform: scale(0) rotate(-90deg); } to { transform: scale(1) rotate(0); } }
-  .estrelas .apagada { filter: grayscale(1); opacity: .25; }
-  .mensagem { font-size: calc(22px * var(--z)); margin: 6px 0 4px; max-width: 520px; }
-  .stats { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 16px 0; }
-  .stat { background: var(--superficie-2); border-radius: 18px; padding: 10px 22px; min-width: 130px; }
-  .stat b { display: block; font-family: var(--display); font-size: calc(38px * var(--z)); color: var(--numero); line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .stat span { color: var(--suave); font-weight: 700; font-size: calc(16px * var(--z)); }
-  .novas-medalhas { background: var(--amarelo-fundo); border: 3px dashed var(--amarelo-borda); border-radius: 20px; padding: 12px; margin: 6px auto 12px; max-width: 620px; }
-  .novas-medalhas h3 { margin: 0 0 8px; font-family: var(--display); font-size: calc(24px * var(--z)); color: var(--amarelo-texto); }
+  .estrelas .apagada { opacity: .22; filter: grayscale(1); }
+  .mensagem { font-size: calc(19px * var(--z)); margin: 6px 0 4px; max-width: 520px; font-weight: 700; color: var(--suave); }
+  .stats { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 18px 0; }
+  .stat { background: var(--superficie-3); border: 2px solid var(--borda); border-radius: 18px; padding: 12px 22px; min-width: 138px; box-shadow: 0 3px 0 var(--borda); }
+  .stat b { display: block; font-family: var(--display); font-size: calc(34px * var(--z)); color: var(--numero); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--suave); font-weight: 800; font-size: calc(13px * var(--z)); text-transform: uppercase; }
+  .novas-medalhas { background: var(--amarelo-fundo); border: 2px solid var(--amarelo); border-radius: 18px; padding: 14px; margin: 8px auto 16px; max-width: 640px; }
+  .novas-medalhas h3 { margin: 0 0 8px; font-family: var(--display); font-size: calc(21px * var(--z)); color: var(--amarelo-texto); }
   .medalha-mini {
-    display: inline-flex; align-items: center; gap: 6px; background: var(--superficie); color: var(--tinta);
-    border-radius: 999px; padding: 6px 14px; margin: 4px; font-weight: 800; animation: pulo .6s; font-size: calc(16px * var(--z));
+    display: inline-flex; align-items: center; gap: 6px; background: var(--superficie); color: var(--tinta-forte);
+    border: 2px solid var(--amarelo); border-radius: 999px; padding: 5px 14px; margin: 4px; font-weight: 800; font-size: calc(15px * var(--z));
   }
-  .medalha-mini .ic { font-size: 26px; }
-
-  .revisao h3 { margin: 4px 0 12px; font-size: calc(22px * var(--z)); font-family: var(--display); }
-  .item-rev { display: flex; gap: 14px; align-items: center; border-top: 2px dashed var(--linha); padding: 12px 0; font-size: calc(19px * var(--z)); }
+  .revisao h3 { margin: 4px 0 12px; font-size: calc(20px * var(--z)); font-family: var(--display); color: var(--tinta-forte); }
+  .item-rev { display: flex; gap: 14px; align-items: center; border-top: 2px solid var(--borda); padding: 12px 0; font-size: calc(18px * var(--z)); }
   .item-rev:first-of-type { border-top: none; }
   .item-rev .vis { flex-shrink: 0; }
-  .item-rev .vis svg { width: 90px; height: auto; }
+  .item-rev .vis svg { width: 88px; height: auto; }
   .item-rev .resp { margin-top: 4px; }
   .item-rev .sua { color: var(--erro-texto); font-weight: 800; }
-  .item-rev .ok { color: var(--sucesso-texto); font-weight: 800; }
-  .item-rev .expl { color: var(--fraco); font-size: calc(17px * var(--z)); margin-top: 2px; }
+  .item-rev .ok { color: var(--verde-texto); font-weight: 800; }
+  .item-rev .expl { color: var(--suave); font-size: calc(16px * var(--z)); margin-top: 2px; font-weight: 700; }
 
-  /* ----- placar e medalhas ----- */
-  .cabeca-tela { text-align: center; margin: 6px 130px 16px; }
-  .abas { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  /* ===== TELA 5 & 6: PLACAR E MEDALHAS ===== */
+  .cabeca-tela { text-align: center; margin: 6px 144px 16px; }
+  .abas-wrap { max-width: 340px; margin: 0 auto 16px; }
   .tabela-rolagem { overflow-x: auto; }
-  table.placar { width: 100%; border-collapse: collapse; font-size: calc(19px * var(--z)); }
-  table.placar th { text-align: left; color: var(--fraco); font-size: calc(15px * var(--z)); padding: 8px; border-bottom: 3px solid var(--linha); }
-  table.placar td { padding: 9px 8px; border-bottom: 2px solid var(--linha); white-space: nowrap; }
-  table.placar td.pos { font-size: 26px; width: 50px; text-align: center; }
+  table.placar { width: 100%; border-collapse: collapse; font-size: calc(17px * var(--z)); }
+  table.placar th { text-align: left; color: var(--fraco); font-size: calc(13px * var(--z)); text-transform: uppercase; padding: 8px; border-bottom: 2px solid var(--borda); }
+  table.placar td { padding: 10px 8px; border-bottom: 2px solid var(--borda); white-space: nowrap; }
+  table.placar td.pos { font-weight: 900; width: 48px; text-align: center; color: var(--suave); }
   table.placar td.num { font-variant-numeric: tabular-nums; font-weight: 800; }
-  .vazio { text-align: center; color: var(--fraco); font-size: calc(20px * var(--z)); padding: 20px; }
-  .grade-medalhas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-  .medalha { border-radius: 18px; padding: 14px; background: var(--amarelo-fundo); border: 3px solid var(--amarelo-borda); text-align: center; }
-  .medalha .ic { font-size: 46px; line-height: 1.1; }
-  .medalha b { display: block; font-family: var(--display); font-size: calc(20px * var(--z)); }
-  .medalha span { font-size: calc(15px * var(--z)); color: var(--suave); }
-  .medalha.bloqueada { background: var(--superficie-2); border-color: var(--linha); }
+  .vazio { text-align: center; color: var(--suave); font-size: calc(18px * var(--z)); padding: 24px; font-weight: 700; }
+  .grade-medalhas { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
+  .medalha { border-radius: 18px; padding: 14px; background: var(--amarelo-fundo); border: 2px solid var(--amarelo); text-align: center; box-shadow: 0 3px 0 var(--amarelo-sombra); }
+  .medalha .ic { font-size: 40px; line-height: 1.1; }
+  .medalha b { display: block; font-family: var(--display); font-size: calc(17px * var(--z)); color: var(--tinta-forte); margin-top: 4px; }
+  .medalha span { font-size: calc(13px * var(--z)); color: var(--suave); font-weight: 700; }
+  .medalha.bloqueada { background: var(--superficie-2); border-color: var(--borda); box-shadow: 0 3px 0 var(--borda); }
   .medalha.bloqueada .ic { filter: grayscale(1); opacity: .35; }
 
-  .confete {
-    position: fixed; top: -50px; font-size: 24px; pointer-events: none; z-index: 99; opacity: .9;
-    animation: cair linear forwards;
-  }
+  .confete { position: fixed; top: -40px; width: 14px; height: 14px; border-radius: 4px; pointer-events: none; z-index: 99; animation: cair linear forwards; }
   @keyframes cair { to { transform: translateY(115vh) rotate(600deg); } }
 
-  /* janelinha de confirmação */
-  #modal {
+  /* ----- Modais ----- */
+  .modal-fundo {
     position: fixed; inset: 0; z-index: 100; background: var(--veu);
     display: flex; align-items: center; justify-content: center; padding: 16px;
+    animation: aparecer .2s ease-out;
   }
-  #modal .caixa {
-    background: var(--superficie); color: var(--tinta); border-radius: 24px; padding: 26px 24px; max-width: 460px; width: 100%;
-    text-align: center; box-shadow: 0 8px 0 var(--borda);
+  .modal-caixa {
+    background: var(--superficie); color: var(--tinta-forte); border-radius: 24px; padding: 24px;
+    max-width: 490px; width: 100%; max-height: 90vh; overflow-y: auto;
+    text-align: center; box-shadow: 0 6px 0 var(--borda); border: 2px solid var(--borda);
+    animation: modal-entra .26s var(--mola) backwards;
   }
-  #modal p { font-size: calc(22px * var(--z)); margin: 0 0 16px; font-weight: 800; }
+  @keyframes modal-entra { from { opacity: 0; transform: scale(.93) translateY(10px); } to { opacity: 1; transform: none; } }
+  .modal-caixa h2 { font-family: var(--display); font-size: calc(24px * var(--z)); margin: 0 0 6px; }
+  .modal-caixa p.sub { color: var(--suave); font-weight: 700; font-size: calc(15px * var(--z)); margin: 0 0 16px; }
+  .modal-conta { font-family: var(--display); font-size: calc(36px * var(--z)); font-weight: 700; color: var(--numero); margin: 4px 0 12px; }
+  .modal-input {
+    width: 100%; font-family: inherit; font-size: calc(19px * var(--z)); font-weight: 800;
+    padding: 11px 15px; border-radius: 14px; border: 2px solid var(--borda-forte);
+    background: var(--superficie-3); color: var(--tinta-forte);
+  }
+  .modal-input:focus { outline: none; border-color: var(--azul); background: var(--superficie); }
+  .modal-input.num-box { width: 180px; text-align: center; font-size: calc(26px * var(--z)); }
+  .modal-erro { color: var(--erro-texto); font-weight: 800; font-size: calc(14px * var(--z)); min-height: 1.3em; margin: 6px 0; }
 
-  /* ----- movimento: curto, pequeno e só para mostrar o que mudou (o modo conforto desliga tudo) ----- */
-  @keyframes quicar { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.22) translateY(-3px); } }
-  .tema.sel .ic, .modo.sel .ic { display: inline-block; animation: quicar .45s var(--mov); }
-  .entra-item { animation: surgir .35s var(--mov) backwards; }
-  @keyframes surgir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .perfis-grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; text-align: left; }
+  .perfil-card {
+    font-family: inherit; cursor: pointer; background: var(--superficie-3); color: var(--tinta-forte);
+    border: 2px solid var(--borda); border-radius: 16px; padding: 10px 12px;
+    box-shadow: 0 3px 0 var(--borda); display: flex; align-items: center; gap: 10px;
+    transition: transform .12s var(--mola), border-color .15s, background-color .15s;
+  }
+  .perfil-card:hover { border-color: var(--azul); background: var(--azul-fundo); transform: translateY(-2px); }
+  .perfil-card.ativo { border-color: var(--verde); background: var(--verde-fundo); box-shadow: 0 3px 0 var(--verde); }
+  .perfil-av { font-size: 30px; line-height: 1; flex-shrink: 0; }
+  .perfil-card b { display: block; font-size: calc(16px * var(--z)); line-height: 1.15; }
+  .perfil-card span { font-size: calc(12px * var(--z)); color: var(--suave); font-weight: 800; }
+
+  .avatares-modal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0 14px; }
+  .avatar {
+    height: 48px; font-size: 26px; border-radius: 14px; cursor: pointer;
+    border: 2px solid var(--borda); background: var(--superficie-3);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .16s var(--mola), border-color .15s, background-color .15s;
+  }
+  .avatar:hover { transform: translateY(-2px); border-color: var(--azul); }
+  .avatar.sel { border-color: var(--azul); background: var(--azul-fundo); box-shadow: 0 3px 0 var(--azul); transform: translateY(-2px); }
+
+  .entra-item { animation: surgir .28s var(--mov) backwards; }
+  @keyframes surgir { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes destacar { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.12); } }
-  .cartao-pergunta.entra { animation: surgir .3s var(--mov) backwards; }
-  .opcoes.entra .opcao { animation: surgir .3s var(--mov) backwards; }
-  .opcoes.entra .opcao:nth-child(2) { animation-delay: .05s; }
-  .opcoes.entra .opcao:nth-child(3) { animation-delay: .1s; }
-  .opcoes.entra .opcao:nth-child(4) { animation-delay: .15s; }
-  .opcao.certa .letra, .opcao.errada .letra { animation: destacar .35s var(--mov); }
-  #feedback.bom, #feedback.ruim { animation: surgir .28s var(--mov) backwards; }
-  #btn-proxima.aparece { animation: surgir .28s .12s var(--mov) backwards; }
-  .pill.pop { animation: destacar .35s var(--mov); }
-  .bolha.troca { animation: aparecer .25s ease-out; }
-  .chip, .modo { transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s; }
-  #tela-fim.ativa .stat { animation: surgir .35s .15s var(--mov) backwards; }
-  #tela-fim.ativa .stat:nth-child(2) { animation-delay: .25s; }
-  #tela-fim.ativa .stat:nth-child(3) { animation-delay: .35s; }
-  #modal { animation: aparecer .2s ease-out; }
-  #modal .caixa { animation: surgir .25s var(--mov) backwards; }
+  @keyframes destacar { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.1); } }
+  .cartao-pergunta.entra { animation: surgir .26s var(--mov) backwards; }
+  .opcoes.entra .opcao { animation: surgir .26s var(--mov) backwards; }
+  .opcoes.entra .opcao:nth-child(2) { animation-delay: .04s; }
+  .opcoes.entra .opcao:nth-child(3) { animation-delay: .08s; }
+  .opcoes.entra .opcao:nth-child(4) { animation-delay: .12s; }
+  .pill.pop { animation: destacar .3s var(--mov); }
+  .bolha.troca { animation: aparecer .2s ease-out; }
 
-  button:focus-visible, input:focus-visible { outline: 4px solid var(--foco); outline-offset: 3px; }
+  button:focus-visible, input:focus-visible { outline: 4px solid var(--foco); outline-offset: 2px; }
 
-  /* ===== Modo conforto visual (fotossensibilidade e baixa visão, como no albinismo) ===== */
-  [data-conforto="on"] #fundo, [data-conforto="on"] .confete, [data-conforto="on"] .flutua { display: none; }
+  /* ===== Modo conforto visual ===== */
+  [data-conforto="on"] .confete, [data-conforto="on"] .flutua { display: none; }
   [data-conforto="on"] *, [data-conforto="on"] *::before, [data-conforto="on"] *::after {
     animation: none !important; transition: none !important;
   }
-  /* única exceção: o gelo do relógio chega devagar (só troca de cor, sem piscar nem mexer) */
   [data-conforto="on"] .progresso::after { transition: opacity .8s ease !important; }
   [data-conforto="on"] .pill.tempo, [data-conforto="on"] #barra.relogio { transition: background-color .8s ease, color .8s ease, box-shadow .8s ease !important; }
-  [data-conforto="on"] body { background-image: none; }
-  [data-conforto="on"] .cartao { box-shadow: 0 0 0 2px var(--borda); }
-  [data-conforto="on"] .tema { background: var(--superficie-2) !important; border-color: var(--linha); }
-  [data-conforto="on"] .tema.sel { border-color: var(--titulo) !important; box-shadow: 0 0 0 3px var(--titulo) !important; background: var(--superficie) !important; }
+  [data-conforto="on"] .cartao, [data-conforto="on"] .topbar, [data-conforto="on"] .boas-vindas-strip { box-shadow: none; }
   [data-conforto="on"] .tema:hover, [data-conforto="on"] .avatar:hover, [data-conforto="on"] .opcao:hover { transform: none; }
-  [data-conforto="on"] .opcao { border-width: 4px; }
-  [data-conforto="on"] .opcao:hover { border-color: var(--titulo); }
-  [data-conforto="on"] .opcao .letra { width: 52px; height: 52px; font-size: 26px; }
-  [data-conforto="on"] .opcao .txt { padding-right: 52px; }
-  [data-conforto="on"] .opcao.apagada { opacity: .35; }
-  [data-conforto="on"] .mascote svg, [data-conforto="on"] .tema .ic, [data-conforto="on"] .modo .ic,
-  [data-conforto="on"] .avatar, [data-conforto="on"] .estrelas, [data-conforto="on"] .medalha .ic { filter: brightness(.78) saturate(.75); }
+  [data-conforto="on"] .opcao { border-width: 3px; }
+  [data-conforto="on"] .opcao .letra { width: 48px; height: 48px; font-size: 24px; }
+  [data-conforto="on"] .opcao .txt { padding-right: 48px; }
+  [data-conforto="on"] .mascote svg, [data-conforto="on"] .ic-svg,
+  [data-conforto="on"] .avatar, [data-conforto="on"] .medalha .ic { filter: brightness(.82) saturate(.75); }
   [data-conforto="on"] #visual svg { min-width: 250px; }
   [data-conforto="on"] .frac span:first-child { border-bottom-width: 4px; }
   [data-conforto="on"] button:focus-visible, [data-conforto="on"] input:focus-visible { outline-width: 5px; outline-offset: 4px; }
   [data-conforto="on"], [data-conforto="on"] button, [data-conforto="on"] .opcao {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 2 L4 34 L13 25 L19 38 L25 35 L19 23 L32 23 Z' fill='%23e7c27a' stroke='%23171513' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, pointer;
   }
-  /* figuras das perguntas em tons escuros e suaves */
   [data-conforto="on"] .sv-fundo { fill: #2f2b26; }
   [data-conforto="on"] .sv-traco { stroke: #d6ccbc; }
   [data-conforto="on"] .sv-texto { fill: #ece4d6; }
@@ -539,136 +803,271 @@
   [data-conforto="on"] .sv-pm { stroke: #a9c8ea; }
   [data-conforto="on"] .sv-centro { fill: #ece4d6; }
 
-  /* Windows com "efeitos de animação" desligados (comum nos PCs de escola): tira só os movimentos grandes
-     que ocupam a tela. Os pequenos (Pi, botões, respostas) continuam. Para parar tudo, o modo conforto. */
-  @media (prefers-reduced-motion: reduce) {
-    .confete, #fundo { display: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .confete { display: none; } }
 
-  @media (max-width: 820px) {
-    .temas { grid-template-columns: repeat(2, 1fr); }
-    .area-pergunta { grid-template-columns: 1fr; }
+  /* ===== Responsividade Tablet & Celular ===== */
+  @media (max-width: 780px) {
+    .boas-vindas-strip { flex-wrap: wrap; }
+    .prog-resumo { width: 100%; }
+    .area-pergunta { grid-template-columns: 1fr; gap: 12px; }
     .quiz-mascote { flex-direction: row; justify-content: center; }
-    .quiz-mascote .mascote { width: 64px; }
+    .quiz-mascote .mascote { width: 78px; }
     .quiz-mascote .bolha { width: auto; }
-    .quiz-mascote .bolha::before { display: none; }
+    .cartao-pergunta::before { display: none; }
   }
-  @media (max-width: 640px) {
-    h1.titulo { font-size: 34px; }
-    .hero { flex-direction: column; text-align: center; margin-right: 0; margin-top: 56px; }
-    .hero .mascote { width: 110px; }
-    .hero .bolha::before { display: none; }
-    .modos { grid-template-columns: 1fr; }
-    .opcoes { grid-template-columns: 1fr; }
-    #destaque { font-size: calc(42px * var(--z)); }
-    #destaque.longo { font-size: calc(26px * var(--z)); }
-    #enunciado { font-size: calc(22px * var(--z)); }
-    .opcao { font-size: calc(25px * var(--z)); min-height: 66px; }
-    .topo { margin-right: 0; margin-top: 60px; }
-    .cabeca-tela { margin: 56px 0 16px; }
+  @media (max-width: 680px) {
+    .topbar { padding: 10px 12px; gap: 8px; }
+    .marca-ano { display: none; }
+    .topbar-dir { width: 100%; justify-content: space-between; }
+    .pill-perfil { flex: 1; justify-content: center; }
+    .pill-nav .lbl-nav { display: none; }
+    .boas-vindas-strip { padding: 14px 16px; gap: 12px; }
+    .boas-vindas-strip .mascote { width: 74px; }
+    .boas-vindas-info h1 { font-size: calc(20px * var(--z)); }
+    .temas, .opcoes, .perfis-grade { grid-template-columns: 1fr; gap: 10px; }
+    .tema { min-height: 74px; padding: 12px 14px; }
+    .faixa-missao { padding: 16px 18px; }
+    .faixa-titulo { font-size: calc(24px * var(--z)); }
+    .faixa-ic { width: 56px; height: 56px; }
+    .faixa-ic .ic-svg { width: 42px; height: 42px; }
+    #destaque { font-size: calc(40px * var(--z)); }
+    #destaque.longo { font-size: calc(25px * var(--z)); }
+    #enunciado { font-size: calc(20px * var(--z)); }
+    .opcao { font-size: calc(23px * var(--z)); min-height: 64px; padding: 12px 14px; }
+    .quiz-header { margin-right: 0; margin-top: 56px; }
+    .cabeca-tela { margin: 56px 0 14px; }
+    .fb-inner { justify-content: center; }
+    #btn-proxima { width: 100%; }
   }
 </style>
 </head>
 <body>
-<div id="fundo" aria-hidden="true"></div>
 
-<div class="canto">
-  <button id="btn-conforto-canto" title="Modo conforto visual" aria-pressed="false">👁️</button>
-  <button id="btn-tela-cheia" title="Tela cheia">⛶</button>
-  <button id="btn-som" title="Ligar/desligar som">🔊</button>
+<!-- Utilitários fixos nas telas secundárias -->
+<div class="canto-fixo" id="canto-fixo" hidden>
+  <button class="btn-icon" id="btn-conforto-canto" title="Conforto visual e voz" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+  </button>
+  <button class="btn-icon" id="btn-tela-cheia-canto" title="Tela cheia">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+  </button>
+  <button class="btn-icon" id="btn-som-canto" title="Desligar som e voz"></button>
 </div>
 
-<div id="modal" hidden>
-  <div class="caixa">
-    <p id="modal-texto"></p>
-    <button class="btn" id="modal-sim">Sim</button>
-    <button class="btn cinza" id="modal-nao">Não</button>
+<!-- Modal: Acessibilidade (Conforto visual e voz) -->
+<div class="modal-fundo" id="modal-conforto" hidden>
+  <div class="modal-caixa">
+    <h2>Conforto visual e voz</h2>
+    <p class="sub">Ajuste a tela e a leitura em voz alta do jeito mais confortável.</p>
+    <div class="conforto-linha">
+      <div class="conforto-lbl">
+        <b>Modo conforto visual</b>
+        <span>Tela escura suave, letras maiores, sem animações e mais tempo no Relâmpago</span>
+      </div>
+      <button class="chave" id="btn-conforto" aria-pressed="false"><span class="trilho"></span><span id="conforto-rotulo">Off</span></button>
+    </div>
+    <div class="conforto-extra" id="conforto-extra" hidden>
+      <button class="chip" id="btn-letra">Letra enorme</button>
+      <button class="chip" id="btn-leitura">Ler sozinho</button>
+    </div>
+    <div class="divisor"></div>
+    <div style="text-align:left;margin-bottom:14px;">
+      <p class="sub-rotulo">Velocidade da voz</p>
+      <div class="seg dois azul-cheio" id="seg-vel-voz">
+        <div class="seg-thumb" id="thumb-voz"></div>
+        <button class="seg-btn sel" data-vel="1">Normal</button>
+        <button class="seg-btn" data-vel="0.88">Mais devagar</button>
+      </div>
+      <div style="text-align:center;margin-top:6px;">
+        <button class="btn cinza pequeno" id="btn-testar-voz">Testar voz agora</button>
+      </div>
+    </div>
+    <button class="btn azul" id="btn-fechar-conforto">Pronto</button>
+  </div>
+</div>
+
+<!-- Modal: Seletor de Jogador ("Quem vai jogar?") -->
+<div class="modal-fundo" id="modal-perfil" hidden>
+  <div class="modal-caixa">
+    <h2>Quem vai jogar?</h2>
+    <p class="sub">Seu nome e bichinho ficam salvos neste aparelho.</p>
+    <div id="perfis-salvos-wrap" hidden>
+      <div class="sub-rotulo" style="text-align:left;">Escolher aluno salvo</div>
+      <div class="perfis-grade" id="perfis-grade"></div>
+      <div class="divisor"></div>
+    </div>
+    <div class="sub-rotulo" style="text-align:left;" id="novo-aluno-titulo">Novo aluno</div>
+    <input class="modal-input" id="nome" type="text" maxlength="25" placeholder="Digite seu nome..." autocomplete="off">
+    <div class="modal-erro" id="aviso-nome"></div>
+    <div class="avatares-modal" id="avatares"></div>
+    <div>
+      <button class="btn" id="btn-salvar-perfil">Entrar</button>
+      <button class="btn cinza" id="btn-fechar-perfil">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Confirmação de Saída -->
+<div class="modal-fundo" id="modal" hidden>
+  <div class="modal-caixa">
+    <h2 style="margin-bottom:10px;">Sair da rodada?</h2>
+    <p class="sub" id="modal-texto"></p>
+    <button class="btn erro" id="modal-sim">Sair</button>
+    <button class="btn cinza" id="modal-nao">Continuar</button>
+  </div>
+</div>
+
+<!-- Modal: Área do Professor -->
+<div class="modal-fundo" id="modal-prof" hidden>
+  <div class="modal-caixa">
+    <h2>Área do Professor</h2>
+    <p class="sub">Resolva a conta para apagar todo o placar:</p>
+    <div class="modal-conta" id="prof-conta"></div>
+    <input class="modal-input num-box" id="prof-resp" type="number" inputmode="numeric" placeholder="Resposta">
+    <div class="modal-erro" id="prof-erro"></div>
+    <div>
+      <button class="btn erro" id="prof-confirmar">Apagar</button>
+      <button class="btn cinza" id="prof-cancelar">Cancelar</button>
+    </div>
   </div>
 </div>
 
 <div class="app">
 
-  <!-- ===================== INÍCIO ===================== -->
+  <!-- ===================== TELA 1: MAPA DE MISSÕES ===================== -->
   <div class="tela ativa" id="tela-inicio">
-    <div class="hero">
-      <div class="mascote" id="masc-inicio" data-humor="feliz"></div>
-      <div class="hero-texto">
-        <h1 class="titulo">Quiz de Matemática</h1>
-        <p class="subtitulo">4º ano · treine, ganhe medalhas e bata o recorde!</p>
-        <div class="bolha" id="bolha-inicio">Oi! Eu sou o <b>Pi</b>, o robô da matemática. Bora jogar?</div>
-      </div>
-    </div>
-
-    <div class="cartao">
-      <p class="passo"><span class="num">1</span>Qual é o seu nome?</p>
-      <input id="nome" type="text" maxlength="25" placeholder="Digite seu nome aqui" autocomplete="off">
-      <div class="aviso" id="aviso-nome"></div>
-      <p class="rotulo">Escolha seu bichinho:</p>
-      <div class="avatares" id="avatares"></div>
-    </div>
-
-    <div class="cartao conforto-card">
-      <span class="ic" aria-hidden="true">👁️</span>
-      <div class="conforto-texto">
-        <b>Conforto visual</b>
-        <span>Tela escura e suave, letras maiores, nada piscando nem se mexendo, leitura em voz alta e mais tempo no Relâmpago.</span>
-      </div>
-      <button class="chave" id="btn-conforto" aria-pressed="false"><span class="trilho"></span><span id="conforto-rotulo">Desligado</span></button>
-      <div class="conforto-extra" id="conforto-extra" hidden>
-        <button class="chip" id="btn-letra">🔠 Letra enorme</button>
-        <button class="chip" id="btn-leitura">🔈 Ler as perguntas sozinho</button>
-      </div>
-    </div>
-
-    <div class="cartao">
-      <p class="passo"><span class="num">2</span>Como você quer jogar?</p>
-      <div class="modos" id="modos">
-        <button class="modo" data-modo="classico"><span class="ic">📝</span><span><b>Clássico</b><span class="d">Responda com calma, com 2 ajudas por rodada.</span></span></button>
-        <button class="modo" data-modo="relampago"><span class="ic">⚡</span><span><b>Relâmpago</b><span class="d" id="desc-relampago">60 segundos! Quantas você consegue acertar?</span></span></button>
-      </div>
-    </div>
-
-    <div class="cartao">
-      <p class="passo"><span class="num">3</span>Escolha o assunto</p>
-      <div class="temas" id="temas"></div>
-    </div>
-
-    <div class="cartao">
-      <div class="linha-config">
+    <div class="topbar">
+      <div class="marca">
+        <div class="marca-logo" aria-hidden="true">π</div>
         <div>
-          <p class="passo"><span class="num">4</span>Nível</p>
-          <div class="chips" id="niveis"></div>
+          <span class="marca-nome">Aventura do Pi</span>
+          <span class="marca-ano">Matemática · 4º Ano</span>
         </div>
-        <div id="bloco-quantidade">
-          <p class="passo"><span class="num">5</span>Quantas perguntas?</p>
-          <div class="chips" id="quantidades"></div>
-        </div>
+      </div>
+      <div class="topbar-dir">
+        <button class="pill-nav pill-perfil" id="btn-perfil">
+          <span class="av-mini" id="perfil-av-topo">🦊</span>
+          <span id="perfil-nome-topo">Escolher aluno</span>
+          <span class="trocar-lbl">Trocar</span>
+        </button>
+        <button class="pill-nav" id="btn-ver-placar" title="Placar">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" fill="#ffc800" stroke="#e5a400" stroke-width="2"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8" stroke="#e5a400" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="lbl-nav">Placar</span>
+        </button>
+        <button class="pill-nav" id="btn-ver-medalhas" title="Medalhas">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M8 3h8l-2 7h-4L8 3Z" fill="#ce82ff"/><circle cx="12" cy="15" r="5.5" fill="#ffc800" stroke="#e5a400" stroke-width="2"/><path d="m12 12.2.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3.8-1.6Z" fill="#fff"/></svg>
+          <span class="lbl-nav">Medalhas</span>
+        </button>
+        <button class="btn-icon" id="btn-conforto-topo" title="Conforto visual e voz" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button class="btn-icon" id="btn-tela-cheia" title="Tela cheia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+        <button class="btn-icon" id="btn-som" title="Desligar som e voz"></button>
       </div>
     </div>
 
-    <div class="centro">
-      <button class="btn gigante" id="btn-comecar">Começar! 🚀</button><br>
-      <button class="btn azul pequeno" id="btn-ver-placar">🏆 Placar</button>
-      <button class="btn roxo pequeno" id="btn-ver-medalhas">🎖️ Minhas medalhas</button>
+    <div class="boas-vindas-strip">
+      <div class="mascote" id="masc-inicio" data-humor="feliz"></div>
+      <div class="boas-vindas-info">
+        <h1 id="saudacao-titulo">Oi! Eu sou o Pi.</h1>
+        <p id="saudacao-sub">Toque em uma missão abaixo para começar a jogar!</p>
+      </div>
+      <div class="prog-resumo">
+        <div class="prog-linha">
+          <span id="prog-patente">Aprendiz</span>
+          <span id="prog-contagem">0 / 13</span>
+        </div>
+        <div class="prog-trilho"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
     </div>
-    <p class="rodape">Responda com as teclas <b>1, 2, 3, 4</b>, peça ajuda com <b>H</b>, ouça com <b>O</b> e passe com <b>Enter</b>.</p>
+
+    <div class="titulo-secao">
+      <span>Missões de Matemática</span>
+      <span class="dica">10 assuntos</span>
+    </div>
+    <div class="temas" id="temas"></div>
+
+    <p class="rodape">Toque no ícone 👁️ no topo para ligar o <b>Modo conforto visual</b> ou ajustar a voz.</p>
   </div>
 
-  <!-- ===================== QUIZ ===================== -->
+  <!-- ===================== TELA 2: PREPARAR MISSÃO ===================== -->
+  <div class="tela" id="tela-preparar">
+    <div class="prep-wrap">
+      <div class="prep-topo">
+        <button class="btn-voltar-topo" id="btn-voltar-missoes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Voltar às missões
+        </button>
+      </div>
+
+      <div class="faixa-missao" id="faixa-missao">
+        <div class="faixa-ic" id="faixa-ic"></div>
+        <div>
+          <div class="faixa-tag">Missão escolhida</div>
+          <h1 class="faixa-titulo" id="faixa-titulo">Adição</h1>
+          <p class="faixa-desc" id="faixa-desc">Somas e números faltando para treinar agilidade.</p>
+        </div>
+      </div>
+
+      <div class="cartao">
+        <div class="prep-pi">
+          <div class="mascote" id="masc-prep" data-humor="feliz"></div>
+          <div class="bolha-pi" id="bolha-prep">Escolha o modo e o nível. Quando estiver pronto, aperte <b>COMEÇAR</b>!</div>
+        </div>
+
+        <p class="sub-rotulo">Modo de jogo</p>
+        <div class="seg dois laranja" id="modos">
+          <div class="seg-thumb" id="thumb-modo"></div>
+          <button class="seg-btn sel" data-modo="classico">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="4" fill="#58cc02"/><path d="M8 9h8M8 13h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+            Clássico
+          </button>
+          <button class="seg-btn" data-modo="relampago">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 5 13h6l-1 9 9-11h-6l0-9Z" fill="#ff9600"/></svg>
+            Relâmpago
+          </button>
+        </div>
+        <div class="modo-desc" id="desc-modo">Responda com calma e use 2 ajudas por rodada.</div>
+
+        <p class="sub-rotulo">Nível</p>
+        <div class="seg tres azul-cheio" id="niveis">
+          <div class="seg-thumb" id="thumb-nivel"></div>
+          <button class="seg-btn sel" data-n="1">Fácil</button>
+          <button class="seg-btn" data-n="2">Médio</button>
+          <button class="seg-btn" data-n="3">Difícil</button>
+        </div>
+
+        <div class="gaveta-qtd" id="bloco-quantidade">
+          <p class="sub-rotulo">Quantas perguntas?</p>
+          <div class="chips-row" id="quantidades"></div>
+        </div>
+
+        <button class="btn bloco" id="btn-comecar">Começar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TELA 3: QUIZ ===================== -->
   <div class="tela" id="tela-quiz">
-    <div class="topo">
+    <div class="quiz-header">
+      <button class="btn-sair" id="btn-sair" title="Sair da rodada">✕</button>
+      <div class="progresso" id="progresso"><div id="barra"></div></div>
+    </div>
+
+    <div class="quiz-meta">
       <span class="pill" id="q-aluno"></span>
       <span class="pill" id="q-tema"></span>
-      <span class="pill" id="q-pontos">⭐ <span id="q-pontos-n">0</span></span>
+      <span class="pill pontos" id="q-pontos">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffc800"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/></svg>
+        <span id="q-pontos-n">0</span>
+      </span>
       <span class="pill combo" id="q-combo" hidden></span>
       <span class="pill tempo" id="q-tempo" hidden></span>
       <span class="espaco"></span>
-      <button class="btn-sair" id="btn-sair">✕ Sair</button>
-    </div>
-    <div class="progresso" id="progresso"><div id="barra"></div></div>
-    <div class="linha-contador">
-      <div class="contador" id="contador"></div>
-      <button class="btn-mini azul" id="btn-ouvir">🔈 Ouvir</button>
+      <span style="font-weight:800;color:var(--suave);font-size:calc(15px * var(--z));" id="contador"></span>
+      <button class="btn-mini azul" id="btn-ouvir">Ouvir</button>
       <button class="btn-mini" id="btn-ajuda"></button>
     </div>
 
@@ -685,13 +1084,21 @@
     </div>
 
     <div class="opcoes" id="opcoes"></div>
-    <div id="feedback" aria-live="polite"></div>
-    <div class="centro"><button class="btn azul" id="btn-proxima">Próxima ➜</button></div>
+
+    <div id="barra-feedback" hidden>
+      <div class="fb-inner">
+        <div class="fb-lado">
+          <div class="fb-circulo" id="fb-circulo">✓</div>
+          <div id="feedback" aria-live="polite"></div>
+        </div>
+        <button class="btn" id="btn-proxima">Continuar</button>
+      </div>
+    </div>
   </div>
 
-  <!-- ===================== RESULTADO ===================== -->
+  <!-- ===================== TELA 4: RESULTADO ===================== -->
   <div class="tela" id="tela-fim">
-    <div class="cartao centro">
+    <div class="cartao cartao-mb centro">
       <div class="fim-linha">
         <div class="mascote" id="masc-fim" data-humor="festa"></div>
         <div>
@@ -701,43 +1108,46 @@
         </div>
       </div>
       <div class="stats">
-        <div class="stat"><b id="st-acertos"></b><span>acertos</span></div>
-        <div class="stat"><b id="st-pontos"></b><span>pontos</span></div>
-        <div class="stat"><b id="st-combo"></b><span>maior sequência</span></div>
+        <div class="stat"><b id="st-acertos"></b><span>Acertos</span></div>
+        <div class="stat"><b id="st-pontos"></b><span>Pontos XP</span></div>
+        <div class="stat"><b id="st-combo"></b><span>Sequência</span></div>
       </div>
       <div id="fim-medalhas"></div>
-      <button class="btn" id="btn-de-novo">🔁 Jogar de novo</button>
-      <button class="btn laranja" id="btn-outro-tema">📚 Mudar assunto</button>
-      <button class="btn cinza" id="btn-trocar-aluno">👤 Próximo aluno</button>
+      <button class="btn" id="btn-de-novo">Jogar de novo</button>
+      <button class="btn azul" id="btn-outro-tema">Outra missão</button>
+      <button class="btn cinza" id="btn-trocar-aluno">Próximo aluno</button>
     </div>
     <div class="cartao revisao" id="fim-revisao"></div>
   </div>
 
-  <!-- ===================== PLACAR ===================== -->
+  <!-- ===================== TELA 5: PLACAR ===================== -->
   <div class="tela" id="tela-placar">
     <div class="cabeca-tela">
-      <h1 class="titulo">🏆 Placar</h1>
+      <h1 class="titulo">Placar da Turma</h1>
       <p class="subtitulo">Os melhores resultados neste aparelho</p>
     </div>
-    <div class="abas" id="abas-placar">
-      <button class="chip sel" data-aba="classico">📝 Clássico</button>
-      <button class="chip" data-aba="relampago">⚡ Relâmpago</button>
+    <div class="abas-wrap">
+      <div class="seg dois azul-cheio" id="abas-placar">
+        <div class="seg-thumb" id="thumb-placar"></div>
+        <button class="seg-btn sel" data-aba="classico">Clássico</button>
+        <button class="seg-btn" data-aba="relampago">Relâmpago</button>
+      </div>
     </div>
-    <div class="cartao" id="placar-conteudo"></div>
+    <div class="cartao cartao-mb" id="placar-conteudo"></div>
     <div class="centro">
-      <button class="btn azul" id="btn-voltar">⬅ Voltar</button>
+      <button class="btn azul" id="btn-voltar">Voltar</button>
       <button class="btn cinza pequeno" id="btn-limpar">Limpar placar (professor)</button>
     </div>
   </div>
 
-  <!-- ===================== MEDALHAS ===================== -->
+  <!-- ===================== TELA 6: MEDALHAS ===================== -->
   <div class="tela" id="tela-medalhas">
     <div class="cabeca-tela">
-      <h1 class="titulo">🎖️ Medalhas</h1>
+      <h1 class="titulo">Minhas Medalhas</h1>
       <p class="subtitulo" id="medalhas-sub"></p>
     </div>
-    <div class="cartao"><div class="grade-medalhas" id="medalhas-grade"></div></div>
-    <div class="centro"><button class="btn azul" id="btn-voltar-medalhas">⬅ Voltar</button></div>
+    <div class="cartao cartao-mb"><div class="grade-medalhas" id="medalhas-grade"></div></div>
+    <div class="centro"><button class="btn azul" id="btn-voltar-medalhas">Voltar</button></div>
   </div>
 
 </div>
@@ -757,7 +1167,6 @@
     }
     return a;
   }
-  // 4582 -> "4.582"
   function fmt(n) {
     var s = String(Math.abs(n)), out = '';
     while (s.length > 3) { out = '.' + s.slice(-3) + out; s = s.slice(0, -3); }
@@ -783,7 +1192,6 @@
     return parseInt(a[0], 10) * parseInt(b[1], 10) === parseInt(b[0], 10) * parseInt(a[1], 10);
   }
 
-  // Monta 4 alternativas numéricas: a certa + distratores plausíveis
   function montarOpcoes(certo, candidatos, formatar, minimo) {
     formatar = formatar || fmt;
     minimo = (minimo === undefined) ? 0 : minimo;
@@ -817,7 +1225,6 @@
     };
   }
 
-  // Alternativas de texto: a certa + 3 distratores diferentes
   function deTexto(o) {
     var ops = [o.certa], outras = embaralhar(o.outras.slice());
     for (var i = 0; i < outras.length && ops.length < 4; i++) if (ops.indexOf(outras[i]) === -1) ops.push(outras[i]);
@@ -829,10 +1236,9 @@
 
   var CONTA = ' = <span class="interrog">?</span>';
   var LACUNA = '<span class="interrog lacuna">?</span>';
-  // 0 = conta normal; 1 ou 2 = falta um número no meio da conta
   function formaConta() { return Math.random() < 0.6 ? 0 : (Math.random() < 0.5 ? 1 : 2); }
 
-  // ================= Operações =================
+  // ================= Operações (dificuldades preservadas intactas) =================
   function genAdicao(nv) {
     var r = nv === 1 ? [10, 99] : nv === 2 ? [100, 999] : [1000, 9999];
     var a = rand(r[0], r[1]), b = rand(r[0], r[1]), c = a + b, forma = formaConta();
@@ -938,8 +1344,8 @@
       var x1 = (cx + r * Math.cos(a1)).toFixed(2), y1 = (cy + r * Math.sin(a1)).toFixed(2);
       var x2 = (cx + r * Math.cos(a2)).toFixed(2), y2 = (cy + r * Math.sin(a2)).toFixed(2);
       s += '<path class="sv-traco ' + (i < k ? 'sv-pinta' : 'sv-fundo') + '" d="M' + cx + ',' + cy + ' L' + x1 + ',' + y1 +
-        ' A' + r + ',' + r + ' 0 0,1 ' + x2 + ',' + y2 + ' Z" fill="' + (i < k ? '#fb923c' : '#fff7ed') +
-        '" stroke="#9a3412" stroke-width="2.5"/>';
+        ' A' + r + ',' + r + ' 0 0,1 ' + x2 + ',' + y2 + ' Z" fill="' + (i < k ? '#ff9600' : '#fff7ed') +
+        '" stroke="#b45309" stroke-width="2.5"/>';
     }
     return s + '</svg>';
   }
@@ -949,16 +1355,19 @@
     var s = '<svg viewBox="0 0 ' + (w + 6) + ' ' + (h + 6) + '" width="' + (w + 6) + '" height="' + (h + 6) + '">';
     for (var i = 0; i < n; i++) {
       s += '<rect class="sv-traco ' + (i < k ? 'sv-pinta2' : 'sv-fundo') + '" x="' + (3 + i * pw).toFixed(2) + '" y="3" width="' +
-        pw.toFixed(2) + '" height="' + h + '" fill="' + (i < k ? '#60a5fa' : '#eff6ff') + '" stroke="#1e3a8a" stroke-width="2.5"/>';
+        pw.toFixed(2) + '" height="' + h + '" fill="' + (i < k ? '#1cb0f6' : '#eff6ff') + '" stroke="#1899d6" stroke-width="2.5"/>';
     }
     return s + '</svg>';
   }
 
-  var NOMES_FRAC = { 2: ['meio', 'meios'], 3: ['terço', 'terços'], 4: ['quarto', 'quartos'], 5: ['quinto', 'quintos'],
-    6: ['sexto', 'sextos'], 7: ['sétimo', 'sétimos'], 8: ['oitavo', 'oitavos'], 9: ['nono', 'nonos'], 10: ['décimo', 'décimos'] };
+  var NOMES_FRAC = {
+    2: ['meio', 'meios'], 3: ['terço', 'terços'], 4: ['quarto', 'quartos'], 5: ['quinto', 'quintos'],
+    6: ['sexto', 'sextos'], 7: ['sétimo', 'sétimos'], 8: ['oitavo', 'oitavos'], 9: ['nono', 'nonos'],
+    10: ['décimo', 'décimos'], 11: ['onze avos', 'onze avos'], 12: ['doze avos', 'doze avos']
+  };
   function nomeFracao(a, b) {
     if (NOMES_FRAC[b]) return (a === 1 ? 'um ' + NOMES_FRAC[b][0] : a + ' ' + NOMES_FRAC[b][1]);
-    return a + ' sobre ' + b;
+    return (a === 1 ? 'um ' : a + ' ') + b + ' avos';
   }
 
   function genFracaoFigura(nv) {
@@ -1055,7 +1464,7 @@
   function doisNomes() { var n = embaralhar(NOMES.slice()); return [n[0], n[1]]; }
 
   var PROBLEMAS = [
-    function (nv) { // juntar
+    function (nv) {
       var r = faixa(nv), nome = pick(NOMES), c = pick(COISAS);
       var a = rand(r[0], r[1]), b = rand(r[0], r[1]), t = a + b;
       return numerica({
@@ -1064,7 +1473,7 @@
         explicacao: 'Ganhou, então somamos: ' + fmt(a) + ' + ' + fmt(b) + ' = ' + fmt(t) + '.'
       });
     },
-    function (nv) { // tirar
+    function (nv) {
       var r = faixa(nv), nome = pick(NOMES), c = pick(COISAS);
       var a = rand(Math.round((r[0] + r[1]) / 2), r[1]), b = rand(Math.max(2, Math.round(r[0] / 2)), a - 3), t = a - b;
       return numerica({
@@ -1073,7 +1482,7 @@
         explicacao: 'Deu, então subtraímos: ' + fmt(a) + ' − ' + fmt(b) + ' = ' + fmt(t) + '.'
       });
     },
-    function (nv) { // ônibus
+    function (nv) {
       var a = nv === 1 ? rand(20, 45) : nv === 2 ? rand(40, 80) : rand(50, 90);
       var b = rand(5, a - 10);
       if (nv === 3) {
@@ -1090,7 +1499,7 @@
         explicacao: a + ' − ' + b + ' = ' + (a - b) + '.'
       });
     },
-    function (nv) { // grupos iguais (multiplicação)
+    function (nv) {
       var R = pick(RECIPIENTES);
       var a = nv === 1 ? rand(2, 6) : nv === 2 ? rand(4, 10) : rand(12, 30);
       var b = nv === 1 ? rand(2, 5) : rand(3, 9), t = a * b;
@@ -1100,7 +1509,7 @@
         explicacao: b + ' × ' + a + ' = ' + fmt(t) + '.'
       });
     },
-    function (nv) { // repartir (divisão)
+    function (nv) {
       var d = nv === 1 ? rand(2, 5) : nv === 2 ? rand(3, 9) : rand(4, 9);
       var q = nv === 1 ? rand(2, 8) : nv === 2 ? rand(3, 10) : rand(11, 25), total = d * q;
       var c = pick([{ p: 'balas', g: 'f' }, { p: 'figurinhas', g: 'f' }, { p: 'lápis', g: 'm' }, { p: 'biscoitos', g: 'm' }]);
@@ -1110,7 +1519,7 @@
         explicacao: total + ' ÷ ' + d + ' = ' + q + '.'
       });
     },
-    function (nv) { // dobro / triplo
+    function (nv) {
       var m = nv === 1 ? 2 : pick([2, 3]), n = doisNomes();
       var p = nv === 1 ? rand(5, 40) : nv === 2 ? rand(15, 150) : rand(120, 999), t = p * m;
       var palavra = m === 2 ? 'o dobro' : 'o triplo';
@@ -1120,7 +1529,7 @@
         explicacao: (m === 2 ? 'Dobro' : 'Triplo') + ' é multiplicar por ' + m + ': ' + fmt(p) + ' × ' + m + ' = ' + fmt(t) + '.'
       });
     },
-    function (nv) { // compra
+    function (nv) {
       var P = pick(PRODUTOS);
       var preco = nv === 1 ? rand(2, 9) : nv === 2 ? rand(5, 25) : rand(15, 99);
       var q = nv === 1 ? rand(2, 5) : nv === 2 ? rand(3, 8) : rand(3, 9), t = preco * q;
@@ -1130,7 +1539,7 @@
         explicacao: q + ' × ' + reais(preco) + ' = ' + reais(t) + '.'
       });
     },
-    function (nv) { // troco
+    function (nv) {
       var nota = nv === 1 ? pick([10, 20]) : nv === 2 ? pick([50, 100]) : pick([100, 200]);
       var preco = rand(Math.ceil(nota * 0.3), nota - 1), t = nota - preco, nome = pick(NOMES);
       return numerica({
@@ -1139,7 +1548,7 @@
         explicacao: reais(nota) + ' − ' + reais(preco) + ' = ' + reais(t) + '.'
       });
     },
-    function (nv) { // horas
+    function (nv) {
       var h = rand(7, 15), d = rand(1, nv === 1 ? 3 : 6), t = h + d;
       var evento = pick(['Uma festa', 'Um filme', 'Um jogo de futebol', 'Uma aula de natação']);
       return numerica({
@@ -1148,7 +1557,7 @@
         explicacao: h + 'h + ' + d + 'h = ' + t + 'h.'
       });
     },
-    function (nv) { // duas etapas
+    function (nv) {
       if (nv === 1) return PROBLEMAS[0](nv);
       var nome = pick(NOMES);
       var din = nv === 2 ? pick([20, 30, 50]) : pick([50, 100]);
@@ -1363,7 +1772,7 @@
     for (var y = 0; y < linhas; y++) for (var x = 0; x < cols; x++) {
       var p = pintadas[x + ',' + y];
       s += '<rect class="' + (p ? 'sv-verde' : 'sv-grade') + '" x="' + (x * t) + '" y="' + (y * t) + '" width="' + t + '" height="' + t +
-        '" fill="' + (p ? '#4ade80' : '#fff') + '" stroke="' + (p ? '#15803d' : '#cbd5e1') + '" stroke-width="' + (p ? 2 : 1.5) + '"/>';
+        '" fill="' + (p ? '#58cc02' : '#fff') + '" stroke="' + (p ? '#46a302' : '#cbd5e1') + '" stroke-width="' + (p ? 2 : 1.5) + '"/>';
     }
     return s + '</svg>';
   }
@@ -1470,7 +1879,7 @@
 
   function svgRelogio(h, m) {
     var s = '<svg viewBox="0 0 200 200" width="180" height="180">' +
-      '<circle class="sv-fundo sv-traco" cx="100" cy="100" r="93" fill="#fff" stroke="#1e3a8a" stroke-width="6"/>', i, a;
+      '<circle class="sv-fundo sv-traco" cx="100" cy="100" r="93" fill="#fff" stroke="#1899d6" stroke-width="6"/>', i, a;
     for (i = 0; i < 60; i++) {
       a = i * 6 * Math.PI / 180;
       var r1 = i % 5 === 0 ? 79 : 85;
@@ -1488,7 +1897,7 @@
       return '<line class="' + classe + '" x1="100" y1="100" x2="' + (100 + comp * Math.sin(b)).toFixed(1) + '" y2="' + (100 - comp * Math.cos(b)).toFixed(1) +
         '" stroke="' + cor + '" stroke-width="' + larg + '" stroke-linecap="round"/>';
     }
-    s += ponteiro(((h % 12) + m / 60) * 30, 42, 8, '#ef4444', 'sv-ph') + ponteiro(m * 6, 72, 5, '#2563eb', 'sv-pm');
+    s += ponteiro(((h % 12) + m / 60) * 30, 42, 8, '#ff4b4b', 'sv-ph') + ponteiro(m * 6, 72, 5, '#1cb0f6', 'sv-pm');
     return s + '<circle class="sv-centro" cx="100" cy="100" r="7" fill="#1e293b"/></svg>';
   }
 
@@ -1531,18 +1940,31 @@
     });
   }
 
-  // ================= Temas =================
+  // ================= Ilustrações autorais das Missões =================
+  var TEMA_SVG = {
+    adicao: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><rect x="6" y="8" width="52" height="50" rx="16" fill="#46a302"/><rect x="6" y="4" width="52" height="50" rx="16" fill="#58cc02"/><rect x="14" y="10" width="20" height="5" rx="2.5" fill="#fff" opacity=".32"/><path d="M32 17v24M20 29h24" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg>',
+    subtracao: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><rect x="6" y="8" width="52" height="50" rx="16" fill="#ea2b2b"/><rect x="6" y="4" width="52" height="50" rx="16" fill="#ff4b4b"/><rect x="14" y="10" width="20" height="5" rx="2.5" fill="#fff" opacity=".32"/><path d="M20 29h24" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg>',
+    multiplicacao: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><rect x="6" y="8" width="52" height="50" rx="16" fill="#1899d6"/><rect x="6" y="4" width="52" height="50" rx="16" fill="#1cb0f6"/><rect x="14" y="10" width="20" height="5" rx="2.5" fill="#fff" opacity=".32"/><path d="M23 20l18 18M41 20 23 38" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg>',
+    divisao: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><rect x="6" y="8" width="52" height="50" rx="16" fill="#a55eea"/><rect x="6" y="4" width="52" height="50" rx="16" fill="#ce82ff"/><rect x="14" y="10" width="20" height="5" rx="2.5" fill="#fff" opacity=".32"/><path d="M20 29h24" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><circle cx="32" cy="18" r="4.3" fill="#fff"/><circle cx="32" cy="40" r="4.3" fill="#fff"/></svg>',
+    fracoes: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="34" r="24" fill="#ffe4b5" stroke="#f59e0b" stroke-width="4"/><path d="M32 34V10A24 24 0 0 1 56 34H32Z" fill="#ff9600"/><path d="M32 34H56A24 24 0 0 1 32 58V34Z" fill="#ffc800"/><path d="M32 10v48M8 34h48" stroke="#b45309" stroke-width="3"/><circle cx="42" cy="24" r="3.5" fill="#ff4b4b"/><circle cx="42" cy="43" r="3.5" fill="#ff4b4b"/><circle cx="22" cy="24" r="3.5" fill="#ff4b4b"/></svg>',
+    problemas: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><rect x="8" y="12" width="48" height="42" rx="10" fill="#1899d6"/><path d="M12 14h18a4 4 0 0 1 2 1 4 4 0 0 1 2-1h18v34H34a4 4 0 0 0-2 1 4 4 0 0 0-2-1H12V14Z" fill="#fff"/><path d="M32 15v33" stroke="#cbd5e1" stroke-width="2.5"/><path d="M17 22h10M17 29h10M17 36h7M37 22h10M37 29h10" stroke="#1cb0f6" stroke-width="3" stroke-linecap="round"/><path d="M43 10h6v12l-3-2.5-3 2.5V10Z" fill="#ff4b4b"/></svg>',
+    numeros: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><rect x="6" y="30" width="24" height="24" rx="7" fill="#58cc02"/><rect x="34" y="30" width="24" height="24" rx="7" fill="#1cb0f6"/><rect x="20" y="10" width="24" height="24" rx="7" fill="#ffc800"/><text x="32" y="27" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Nunito,Arial">1</text><text x="18" y="47" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Nunito,Arial">2</text><text x="46" y="47" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Nunito,Arial">3</text></svg>',
+    geometria: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><circle cx="40" cy="24" r="15" fill="#1cb0f6"/><path d="M10 52 34 14l18 38H10Z" fill="#ffc800" stroke="#e5a400" stroke-width="3" stroke-linejoin="round"/><path d="M23 44l10-16 8 16H23Z" fill="#fff"/></svg>',
+    medidas: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><circle cx="16" cy="16" r="7" fill="#ff9600"/><circle cx="48" cy="16" r="7" fill="#ff9600"/><circle cx="32" cy="35" r="22" fill="#14b8a6" stroke="#0d9488" stroke-width="3"/><circle cx="32" cy="35" r="16" fill="#fff"/><path d="M32 35V24M32 35l9 4" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="35" r="3" fill="#ff4b4b"/></svg>',
+    misturado: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><rect x="10" y="12" width="44" height="44" rx="12" fill="#cbd5e1"/><rect x="10" y="8" width="44" height="44" rx="12" fill="#fff" stroke="#64748b" stroke-width="3"/><circle cx="22" cy="20" r="4.2" fill="#ff4b4b"/><circle cx="42" cy="20" r="4.2" fill="#58cc02"/><circle cx="32" cy="30" r="4.2" fill="#ffc800"/><circle cx="22" cy="40" r="4.2" fill="#1cb0f6"/><circle cx="42" cy="40" r="4.2" fill="#ce82ff"/></svg>'
+  };
+
   var TEMAS = [
-    { id: 'adicao', nome: 'Adição', ic: '➕', cor: '#22c55e', claro: '#dcfce7' },
-    { id: 'subtracao', nome: 'Subtração', ic: '➖', cor: '#ef4444', claro: '#fee2e2' },
-    { id: 'multiplicacao', nome: 'Multiplicação', ic: '✖️', cor: '#3b82f6', claro: '#dbeafe' },
-    { id: 'divisao', nome: 'Divisão', ic: '➗', cor: '#a855f7', claro: '#f3e8ff' },
-    { id: 'fracoes', nome: 'Frações', ic: '🍕', cor: '#f97316', claro: '#ffedd5' },
-    { id: 'problemas', nome: 'Probleminhas', ic: '📖', cor: '#0ea5e9', claro: '#e0f2fe' },
-    { id: 'numeros', nome: 'Números', ic: '🔢', cor: '#eab308', claro: '#fef9c3' },
-    { id: 'geometria', nome: 'Geometria', ic: '📐', cor: '#ec4899', claro: '#fce7f3' },
-    { id: 'medidas', nome: 'Medidas e horas', ic: '⏰', cor: '#14b8a6', claro: '#ccfbf1' },
-    { id: 'misturado', nome: 'Tudo misturado', ic: '🎲', cor: '#64748b', claro: '#f1f5f9' }
+    { id: 'adicao', nome: 'Adição', sub: 'Contas de somar', desc: 'Somas e números faltando para treinar agilidade.', cor: '#58cc02', sombra: '#46a302' },
+    { id: 'subtracao', nome: 'Subtração', sub: 'Contas de tirar', desc: 'Diferenças e cálculos inversos passo a passo.', cor: '#ff4b4b', sombra: '#ea2b2b' },
+    { id: 'multiplicacao', nome: 'Multiplicação', sub: 'Tabuada e vezes', desc: 'Tabuadas e multiplicações para ficar craque.', cor: '#1cb0f6', sombra: '#1899d6' },
+    { id: 'divisao', nome: 'Divisão', sub: 'Repartir igual', desc: 'Divisões exatas e raciocínio com multiplicação.', cor: '#a855f7', sombra: '#7e22ce' },
+    { id: 'fracoes', nome: 'Frações', sub: 'Partes e metades', desc: 'Pizzas, barras, metades e comparação de frações.', cor: '#ff9600', sombra: '#e07b00' },
+    { id: 'problemas', nome: 'Probleminhas', sub: 'Histórias do dia a dia', desc: 'Situações com compras, troco, grupos e viagens.', cor: '#0284c7', sombra: '#0369a1' },
+    { id: 'numeros', nome: 'Números', sub: 'Casas e ordem', desc: 'Valor posicional, decomposição e arredondamento.', cor: '#eab308', sombra: '#ca8a04' },
+    { id: 'geometria', nome: 'Geometria', sub: 'Formas, área e lados', desc: 'Figuras geométricas, vértices, perímetro e área.', cor: '#ec4899', sombra: '#be185d' },
+    { id: 'medidas', nome: 'Medidas e horas', sub: 'Relógio e unidades', desc: 'Horas no relógio, duração e conversões de medidas.', cor: '#14b8a6', sombra: '#0d9488' },
+    { id: 'misturado', nome: 'Tudo misturado', sub: 'Desafio completo', desc: 'Um pouco de cada assunto para testar tudo!', cor: '#475569', sombra: '#334155' }
   ];
   var GERADORES = {
     adicao: [genAdicao], subtracao: [genSubtracao], multiplicacao: [genMultiplicacao], divisao: [genDivisao],
@@ -1552,7 +1974,7 @@
     geometria: [genNomeFigura, genLadosVertices, genPerimetro, genArea],
     medidas: [genRelogio, genRelogio, genConversao, genUnidade, genDuracao]
   };
-  var NIVEIS = [null, { nome: 'Fácil', ic: '🙂' }, { nome: 'Médio', ic: '😎' }, { nome: 'Difícil', ic: '🔥' }];
+  var NIVEIS = [null, { nome: 'Fácil' }, { nome: 'Médio' }, { nome: 'Difícil' }];
   var QUANTIDADES = [5, 10, 15, 20];
   var AVATARES = ['🦊', '🐼', '🐯', '🦁', '🐸', '🐵', '🦄', '🐙', '🐧', '🐨', '🐶', '🐱'];
 
@@ -1568,7 +1990,6 @@
     return q;
   }
 
-  // Resumo curto de uma pergunta, para saber se ela já apareceu
   function resumo(s) {
     var h = 5381;
     for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
@@ -1576,8 +1997,6 @@
   }
   function chaveDe(q) { return resumo(q.id || (q.enunciado + '|' + q.destaque + '|' + q.visual + '|' + q.certa)); }
 
-  // Evita repetir na rodada e também o que o aluno já viu nas últimas rodadas.
-  // Se o assunto não tiver mais perguntas inéditas, aceita uma já vista (mas nunca repete na mesma rodada).
   function perguntaNova(chaves) {
     var q, c, tent = 0;
     do { q = gerarPergunta(estado.tema, estado.nivel); c = chaveDe(q); tent++; }
@@ -1603,47 +2022,72 @@
     gravar(CHAVE_VISTAS, reg);
   }
 
-  // ================= Mascote =================
-  // corpo (respira) > pose (pula, balança, inclina) > braços, rosto e olhos (piscam e seguem o mouse)
+  // ================= Mascote Pi =================
   function mascoteSVG() {
-    return '<svg viewBox="0 0 140 172" aria-hidden="true">' +
-      '<ellipse class="pi-sombra" cx="70" cy="166" rx="34" ry="4.5"/>' +
+    return '<svg viewBox="0 0 180 198" aria-hidden="true">' +
+      '<ellipse class="pi-sombra" cx="90" cy="188" rx="40" ry="6"/>' +
+      '<g class="estrelinhas">' +
+      '<path d="m26 42 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#ffc800"/>' +
+      '<path d="m154 36 2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5 2.5-5.5Z" fill="#58cc02"/>' +
+      '<circle cx="152" cy="78" r="4" fill="#ff9600"/>' +
+      '<circle cx="28" cy="84" r="3.5" fill="#1cb0f6"/>' +
+      '</g>' +
+      '<g class="duvida-bolha">' +
+      '<circle cx="148" cy="36" r="15" fill="#fff" stroke="#1899d6" stroke-width="3"/>' +
+      '<text x="148" y="42" text-anchor="middle" font-size="18" font-weight="900" fill="#1899d6" font-family="Fredoka,Nunito,Arial">?</text>' +
+      '</g>' +
       '<g class="corpo"><g class="pose">' +
-      '<line x1="70" y1="12" x2="70" y2="32" stroke="#334155" stroke-width="5" stroke-linecap="round"/>' +
-      '<circle class="antena" cx="70" cy="11" r="9" fill="#f97316"/>' +
-      '<rect class="braco braco-e" x="4" y="60" width="14" height="30" rx="7" fill="#f97316"/>' +
-      '<rect class="braco braco-d" x="122" y="60" width="14" height="30" rx="7" fill="#f97316"/>' +
-      '<rect x="14" y="30" width="112" height="92" rx="30" fill="#60a5fa" stroke="#1e3a8a" stroke-width="4"/>' +
-      '<rect x="27" y="44" width="86" height="60" rx="20" fill="#e0f2fe" stroke="#1e3a8a" stroke-width="3"/>' +
+      '<g class="pe-e"><rect x="61" y="160" width="22" height="16" rx="8" fill="#e07b00"/><rect x="61" y="157" width="22" height="15" rx="7.5" fill="#ff9600"/></g>' +
+      '<g class="pe-d"><rect x="97" y="160" width="22" height="16" rx="8" fill="#e07b00"/><rect x="97" y="157" width="22" height="15" rx="7.5" fill="#ff9600"/></g>' +
+      '<g class="braco-e"><rect x="26" y="118" width="18" height="36" rx="9" fill="#1899d6"/><circle cx="35" cy="150" r="10" fill="#ff9600"/><circle cx="32" cy="147" r="3" fill="#fff" opacity=".4"/></g>' +
+      '<g class="braco-d"><rect x="136" y="118" width="18" height="36" rx="9" fill="#1899d6"/><circle cx="145" cy="150" r="10" fill="#ff9600"/><circle cx="142" cy="147" r="3" fill="#fff" opacity=".4"/></g>' +
+      '<rect x="46" y="116" width="88" height="50" rx="22" fill="#1899d6"/>' +
+      '<rect x="46" y="113" width="88" height="46" rx="21" fill="#1cb0f6"/>' +
+      '<path d="M58 119h64" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".28"/>' +
+      '<circle cx="90" cy="136" r="16" fill="#e5a400"/>' +
+      '<circle cx="90" cy="134" r="15" fill="#ffc800"/>' +
+      '<text x="90" y="141" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" font-family="Georgia,serif">π</text>' +
+      '<circle class="led" cx="62" cy="136" r="4" fill="#58cc02"/>' +
+      '<circle class="led" cx="118" cy="136" r="4" fill="#58cc02"/>' +
+      '<g class="cabeca">' +
+      '<g class="antena-grupo"><path d="M90 36V19" stroke="#1899d6" stroke-width="6.5" stroke-linecap="round"/><circle cx="90" cy="15" r="11" fill="#e07b00"/><circle class="antena-luz" cx="90" cy="13.5" r="10" fill="#ff9600"/><circle cx="86.5" cy="10" r="3.2" fill="#fff" opacity=".6"/></g>' +
+      '<rect x="22" y="62" width="16" height="32" rx="8" fill="#e07b00"/><rect x="22" y="60" width="15" height="29" rx="7.5" fill="#ff9600"/>' +
+      '<rect x="142" y="62" width="16" height="32" rx="8" fill="#e07b00"/><rect x="143" y="60" width="15" height="29" rx="7.5" fill="#ff9600"/>' +
+      '<rect x="32" y="36" width="116" height="86" rx="36" fill="#1899d6"/>' +
+      '<rect x="32" y="31" width="116" height="84" rx="36" fill="#1cb0f6"/>' +
+      '<path d="M56 39h68" stroke="#fff" stroke-width="5.5" stroke-linecap="round" opacity=".32"/>' +
+      '<rect x="44" y="45" width="92" height="62" rx="24" fill="#0f2942"/>' +
+      '<rect x="47" y="48" width="86" height="56" rx="21" fill="#eaf7ff"/>' +
+      '<path d="M56 54l16-3" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>' +
+      '<g class="sobr-pensando"><path d="M62 56h15" stroke="#1e293b" stroke-width="3.8" stroke-linecap="round"/><path d="M101 58l14-4" stroke="#1e293b" stroke-width="3.8" stroke-linecap="round"/></g>' +
+      '<g class="sobr-triste"><path d="M62 59l13-4" stroke="#1e293b" stroke-width="3.8" stroke-linecap="round"/><path d="M105 55l13 4" stroke="#1e293b" stroke-width="3.8" stroke-linecap="round"/></g>' +
       '<g class="olhos"><g class="olhar"><g class="piscar">' +
-      '<ellipse cx="52" cy="68" rx="8" ry="10" fill="#0f172a"/><ellipse cx="88" cy="68" rx="8" ry="10" fill="#0f172a"/>' +
-      '<g class="pupila"><circle cx="55" cy="64" r="3" fill="#fff"/><circle cx="91" cy="64" r="3" fill="#fff"/></g></g></g></g>' +
-      '<g class="olhos-felizes"><path d="M43 71 Q52 58 61 71" stroke="#0f172a" stroke-width="5" fill="none" stroke-linecap="round"/>' +
-      '<path d="M79 71 Q88 58 97 71" stroke="#0f172a" stroke-width="5" fill="none" stroke-linecap="round"/></g>' +
-      '<circle cx="38" cy="86" r="6" fill="#f9a8d4"/><circle cx="102" cy="86" r="6" fill="#f9a8d4"/>' +
-      '<path class="boca boca-normal" d="M58 86 Q70 95 82 86" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-      '<path class="boca boca-feliz" d="M54 82 Q70 104 86 82 Z" fill="#0f172a"/>' +
-      '<path class="boca boca-triste" d="M58 95 Q70 85 82 95" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-      '<path class="boca boca-pensando" d="M62 91 L80 88" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>' +
-      '<ellipse class="boca boca-fala" cx="70" cy="89" rx="8" ry="6" fill="#0f172a"/>' +
-      '<path class="lagrima" d="M95 76 Q99 84 95 88 Q91 84 95 76 Z" fill="#38bdf8"/>' +
-      '<rect x="38" y="124" width="64" height="38" rx="14" fill="#3b82f6" stroke="#1e3a8a" stroke-width="4"/>' +
-      '<text x="70" y="151" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff" font-family="Georgia, serif">π</text>' +
-      '</g></g></svg>';
+      '<ellipse cx="71" cy="72" rx="9" ry="11" fill="#0f172a"/><ellipse cx="109" cy="72" rx="9" ry="11" fill="#0f172a"/>' +
+      '<g class="pupila"><circle cx="74" cy="68" r="3.6" fill="#fff"/><circle cx="112" cy="68" r="3.6" fill="#fff"/>' +
+      '<circle cx="68.5" cy="76" r="1.8" fill="#fff" opacity=".65"/><circle cx="106.5" cy="76" r="1.8" fill="#fff" opacity=".65"/></g></g></g></g>' +
+      '<g class="olhos-felizes"><path d="M61 75 Q71 60 81 75" stroke="#0f172a" stroke-width="5.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M99 75 Q109 60 119 75" stroke="#0f172a" stroke-width="5.2" fill="none" stroke-linecap="round"/></g>' +
+      '<ellipse cx="56" cy="87" rx="7" ry="4.5" fill="#fda4af"/><ellipse cx="124" cy="87" rx="7" ry="4.5" fill="#fda4af"/>' +
+      '<path class="boca boca-normal" d="M78 89 Q90 98 102 89" stroke="#0f172a" stroke-width="4.2" fill="none" stroke-linecap="round"/>' +
+      '<g class="boca boca-feliz"><path d="M74 85 Q90 105 106 85 Z" fill="#0f172a"/><path d="M83 95 Q90 101 97 95" fill="#fb7185"/></g>' +
+      '<g class="boca boca-festa"><path d="M72 83 Q90 108 108 83 Z" fill="#0f172a"/><path d="M81 96 Q90 104 99 96" fill="#fb7185"/></g>' +
+      '<path class="boca boca-triste" d="M78 96 Q90 86 102 96" stroke="#0f172a" stroke-width="4.2" fill="none" stroke-linecap="round"/>' +
+      '<path class="boca boca-pensando" d="M82 92 Q91 90 99 93" stroke="#0f172a" stroke-width="4.2" fill="none" stroke-linecap="round"/>' +
+      '<ellipse class="boca boca-fala" cx="90" cy="91" rx="8.5" ry="6.5" fill="#0f172a"/>' +
+      '<path class="lagrima" d="M118 79 Q122 87 118 91 Q114 87 118 79 Z" fill="#38bdf8"/>' +
+      '</g></g></g></svg>';
   }
 
-  // h = humor (normal, feliz, festa, pensando, triste); animacao = reação curta (pulando, festa, balancando, acenando)
   function humor(id, h, animacao) {
     var el = $(id);
+    if (!el) return;
     el.setAttribute('data-humor', h);
     if (animacao) { el.setAttribute('data-anim', ''); void el.offsetWidth; el.setAttribute('data-anim', animacao); }
   }
-  // Boca mexendo nos três Pi enquanto a voz lê
   function mascotesFalando(sim) {
     var ms = document.querySelectorAll('.mascote');
     for (var i = 0; i < ms.length; i++) ms[i].className = 'mascote' + (sim ? ' falando' : '');
   }
-  // Os olhos do Pi acompanham o mouse (bem pouquinho)
   var mouseX = -1, mouseY = -1, olharAgendado = false;
   function moverOlhar() {
     olharAgendado = false;
@@ -1658,11 +2102,18 @@
       g.style.transform = 'translate(' + (dx / d * 4 * k).toFixed(1) + 'px,' + (dy / d * 3 * k).toFixed(1) + 'px)';
     }
   }
-  var CUTUCAR = ['Hihi, faz cócegas! 😄', 'Bip bop! 🤖', 'Vamos aprender juntos!', 'Eu adoro matemática! ➕', 'Oi, oi! 👋'];
+  var CUTUCAR = [
+    { txt: 'Hihi, faz cócegas!', h: 'feliz', a: 'girinho' },
+    { txt: 'Bip bop! Pronto para o desafio?', h: 'festa', a: 'pulando' },
+    { txt: 'Oi, oi! Vamos bater o recorde!', h: 'feliz', a: 'acenando' },
+    { txt: 'Eu amo matemática!', h: 'festa', a: 'festa' }
+  ];
   function cutucarPi(el) {
-    humor(el.id, el.getAttribute('data-humor') === 'triste' ? 'normal' : el.getAttribute('data-humor'), 'pulando');
+    var r = pick(CUTUCAR);
+    humor(el.id, r.h, r.a);
     somBoop();
-    if (el.id === 'masc-inicio') $('bolha-inicio').innerHTML = pick(CUTUCAR);
+    if (el.id === 'masc-inicio') $('saudacao-sub').innerHTML = r.txt;
+    if (el.id === 'masc-prep') $('bolha-prep').innerHTML = r.txt;
   }
   function fala(texto) {
     var b = $('bolha-quiz');
@@ -1676,13 +2127,11 @@
   function movimentoReduzido() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
-  // Tira e põe a classe de novo, para a animação recomeçar
   function reanimar(el, cls) {
     el.className = el.className.replace(new RegExp('\\s*\\b' + cls + '\\b', 'g'), '');
     void el.offsetWidth;
     el.className += ' ' + cls;
   }
-  // Número que sobe contando até o valor novo (direto, sem contar, no modo conforto ou quando diminui)
   function contar(el, ate, ms) {
     var de = parseInt(el.getAttribute('data-n'), 10) || 0;
     el.setAttribute('data-n', ate);
@@ -1696,20 +2145,18 @@
     }, 30);
   }
 
-  // ================= Fundo animado =================
-  function montarFundo() {
-    var simb = ['+', '−', '×', '÷', '=', '%', '1', '2', '3', '4', '5', '7', '9', 'π', '½', '¼', '<', '>'];
-    var h = '';
-    for (var i = 0; i < 22; i++) {
-      var dur = rand(22, 45);
-      h += '<span style="left:' + rand(0, 96) + '%;font-size:' + rand(28, 70) + 'px;animation-duration:' + dur +
-        's;animation-delay:-' + rand(0, dur) + 's">' + pick(simb) + '</span>';
-    }
-    $('fundo').innerHTML = h;
-  }
-
   // ================= Som =================
+  var SVG_SOM_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg>';
+  var SVG_SOM_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+  var SVG_ESTRELA = '<svg viewBox="0 0 48 48" fill="none"><path d="m24 4 6.2 12.6 13.8 2-10 9.8 2.4 13.6L24 35.6 11.6 42 14 28.4 4 18.6l13.8-2L24 4Z" fill="#ffc800" stroke="#e5a400" stroke-width="3" stroke-linejoin="round"/></svg>';
   var somLigado = true, ctxAudio = null, ruido = null;
+
+  function atualizarBotoesSom() {
+    var svg = somLigado ? SVG_SOM_ON : SVG_SOM_OFF;
+    var tt = somLigado ? 'Desligar som e voz' : 'Ligar som e voz';
+    $('btn-som').innerHTML = svg; $('btn-som').title = tt;
+    $('btn-som-canto').innerHTML = svg; $('btn-som-canto').title = tt;
+  }
   function audio() {
     if (!somLigado) return null;
     try {
@@ -1737,7 +2184,7 @@
         o.connect(g); g.connect(ctxAudio.destination);
         o.start(ini); o.stop(ini + dur * 1.7);
       }
-    } catch (e) { /* sem som, tudo bem */ }
+    } catch (e) { /* sem som */ }
   }
   function somAcerto(combo) {
     var base = combo >= 5 ? 659 : combo >= 3 ? 587 : 523;
@@ -1749,7 +2196,6 @@
   function somTique() { tocar([1046], 0.04, 'sine', 0.07); }
   function somBoop() { tocar([660, 990], 0.06, 'sine', 0.09); }
 
-  // Clique macio: um "toc" curtinho que desce de tom, com um fiozinho de textura. Bem baixinho.
   function somClique(grave) {
     var c = audio();
     if (!c) return;
@@ -1774,20 +2220,48 @@
       gn.gain.value = 0.03;
       n.connect(f); f.connect(gn); gn.connect(c.destination);
       n.start(t);
-    } catch (e) { /* sem som, tudo bem */ }
+    } catch (e) { /* sem som */ }
   }
 
-  // ================= Leitura em voz alta =================
+  // ================= Leitura em voz alta (Seleção inteligente de voz natural pt-BR) =================
   var vozOk = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
-  var falaId = 0, falando = false;
+  var falaId = 0, falando = false, vozCache = null;
+
+  function pontuarVoz(v) {
+    var lang = (v.lang || '').replace('_', '-').toLowerCase();
+    if (lang.indexOf('pt') !== 0) return -1;
+    var nome = (v.name || '').toLowerCase();
+    var p = (lang === 'pt-br') ? 100 : 40;
+    if (/natural|neural|online/.test(nome)) p += 60;
+    if (/google/.test(nome)) p += 55;
+    if (/francisca|thalita|antonio|luciana|vitoria|camila|felipe/.test(nome)) p += 35;
+    if (/espeak|compact|eloquence/.test(nome)) p -= 40;
+    if (v.localService === false) p += 15;
+    return p;
+  }
+  function atualizarVozCache() {
+    if (!vozOk) return;
+    var vozes = window.speechSynthesis.getVoices() || [];
+    var melhor = null, melhorPt = -1;
+    for (var i = 0; i < vozes.length; i++) {
+      var pts = pontuarVoz(vozes[i]);
+      if (pts > melhorPt) { melhorPt = pts; melhor = vozes[i]; }
+    }
+    vozCache = melhor;
+  }
+  if (vozOk) {
+    atualizarVozCache();
+    if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = atualizarVozCache;
+    }
+  }
 
   function atualizarBotaoOuvir() {
     var b = $('btn-ouvir');
-    b.innerHTML = falando ? '⏹️ Parar' : '🔈 Ouvir';
+    b.innerHTML = falando ? 'Parar voz' : 'Ouvir';
     b.setAttribute('aria-pressed', falando ? 'true' : 'false');
     mascotesFalando(falando);
   }
-  // O Chrome às vezes não avisa que terminou de falar: se nada está tocando há quase 1 segundo, considera que acabou
   var silencioDesde = 0;
   function conferirFala() {
     if (!falando || !vozOk) { silencioDesde = 0; return; }
@@ -1798,32 +2272,29 @@
     else if (agora - silencioDesde > 900) { silencioDesde = 0; falaId++; falando = false; atualizarBotaoOuvir(); }
   }
   setInterval(conferirFala, 300);
-  function vozPortugues() {
-    var vozes = window.speechSynthesis.getVoices() || [], achada = null;
-    for (var i = 0; i < vozes.length; i++) {
-      var lang = (vozes[i].lang || '').replace('_', '-');
-      if (lang === 'pt-BR') return vozes[i];
-      if (!achada && lang.indexOf('pt') === 0) achada = vozes[i];
-    }
-    return achada;
-  }
-  // Fala em pedaços (frase por frase): textos longos de uma vez só às vezes travam no Chrome
+
   function falarTexto(t) {
     if (!vozOk || !t || !somLigado) return;
     try {
       window.speechSynthesis.cancel();
-      var id = ++falaId, voz = vozPortugues();
-      var partes = String(t).split(/(?:[.!?:]\s+)/);
+      if (!vozCache) atualizarVozCache();
+      var id = ++falaId;
+      // Divide apenas em fins de frase reais (. ? !), mantendo a entonação fluida
+      var partes = String(t).replace(/([.!?])\s+/g, '$1\n').split('\n');
       var lista = [];
-      for (var i = 0; i < partes.length; i++) if (partes[i].replace(/\s+/g, '')) lista.push(partes[i]);
+      for (var i = 0; i < partes.length; i++) {
+        var limpo = partes[i].replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+        if (limpo) lista.push(limpo);
+      }
       if (!lista.length) return;
       falando = true;
       atualizarBotaoOuvir();
       for (var j = 0; j < lista.length; j++) {
         var u = new window.SpeechSynthesisUtterance(lista[j]);
         u.lang = 'pt-BR';
-        u.rate = 0.92;
-        if (voz) u.voice = voz;
+        u.rate = estado.velVoz || 1;
+        u.pitch = 1.02;
+        if (vozCache) u.voice = vozCache;
         if (j === lista.length - 1) {
           u.onend = u.onerror = function () {
             if (id === falaId) { falando = false; atualizarBotaoOuvir(); }
@@ -1844,7 +2315,6 @@
     else lerPergunta();
   }
 
-  // Transforma o texto da tela em algo que a voz lê bem ("3/4" vira "3 quartos", "×" vira "vezes"...)
   function paraFala(html) {
     var s = String(html).replace(/<span class="frac"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g, function (_, a, b) {
       return ' ' + nomeFracao(parseInt(a, 10), parseInt(b, 10)) + ' ';
@@ -1858,21 +2328,26 @@
     return s.replace(/cm²/g, ' centímetros quadrados').replace(/(\d) cm/g, '$1 centímetros')
       .replace(/(\d) min\b/g, '$1 minutos').replace(/(\d)h\b/g, '$1 horas')
       .replace(/×/g, ' vezes ').replace(/÷/g, ' dividido por ').replace(/−/g, ' menos ').replace(/\+/g, ' mais ')
-      .replace(/=/g, ' é igual a ').replace(/\s+\?/g, '?').replace(/\s+/g, ' ');
+      .replace(/=/g, ' é igual a ').replace(/\s+\?/g, '?').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
   }
   function lerPergunta() {
     var q = estado.perguntas[estado.atual];
     if (!q) return;
     var t = paraFala(q.enunciado);
     if (q.destaque) t += ' ' + paraFala(q.destaque);
-    if (q.falaExtra) t += '. ' + q.falaExtra;
-    t += '. As opções são: ';
-    for (var i = 0; i < q.opcoes.length; i++) t += LETRAS[i] + ': ' + paraFala(mostrarValor(q, q.opcoes[i])) + '. ';
+    if (!/[.!?]$/.test(t)) t += '.';
+    if (q.falaExtra) t += ' ' + q.falaExtra;
+    t += ' As opções são: ';
+    for (var i = 0; i < q.opcoes.length; i++) {
+      t += 'opção ' + (i + 1) + ', ' + paraFala(mostrarValor(q, q.opcoes[i])) + '. ';
+    }
     falarTexto(t);
   }
 
-  // ================= Guardado neste aparelho =================
-  var CHAVE_PLACAR = 'quizMat4_v2_placar', CHAVE_MEDALHAS = 'quizMat4_v2_medalhas', CHAVE_CONFORTO = 'quizMat4_v2_conforto';
+  // ================= Armazenamento e Perfis Persistentes =================
+  var CHAVE_PLACAR = 'quizMat4_v2_placar', CHAVE_MEDALHAS = 'quizMat4_v2_medalhas',
+    CHAVE_CONFORTO = 'quizMat4_v2_conforto', CHAVE_ATUAL = 'quizMat4_v2_atual';
+
   function ler(chave, padrao) {
     try { var v = JSON.parse(localStorage.getItem(chave)); return v || padrao; } catch (e) { return padrao; }
   }
@@ -1883,7 +2358,7 @@
   function ordenarPlacar(lista, modo) {
     return lista.sort(function (a, b) {
       if (modo === 'classico') {
-        var pa = a.acertos / a.total, pb = b.acertos / b.total;
+        var pa = a.acertos / (a.total || 1), pb = b.acertos / (b.total || 1);
         if (pb !== pa) return pb - pa;
       } else if (b.acertos !== a.acertos) return b.acertos - a.acertos;
       if (b.pontos !== a.pontos) return b.pontos - a.pontos;
@@ -1918,15 +2393,43 @@
     for (var i = 0; i < MEDALHAS.length; i++) if (MEDALHAS[i].id === id) return MEDALHAS[i];
     return null;
   }
-  function chaveNome(n) { return n.toLowerCase().replace(/^\s+|\s+$/g, ''); }
+  function chaveNome(n) { return String(n || '').toLowerCase().replace(/^\s+|\s+$/g, ''); }
   function perfilDe(nome) {
     var reg = ler(CHAVE_MEDALHAS, {});
     return reg[chaveNome(nome)] || { ganhas: [], temas: [] };
   }
   function salvarPerfil(nome, perfil) {
     var reg = ler(CHAVE_MEDALHAS, {});
+    perfil.nomeExibicao = nome;
     reg[chaveNome(nome)] = perfil;
     gravar(CHAVE_MEDALHAS, reg);
+  }
+  function listarPerfisSalvos() {
+    var reg = ler(CHAVE_MEDALHAS, {}), placar = ler(CHAVE_PLACAR, []), mapa = {}, lista = [];
+    for (var k in reg) {
+      if (!Object.prototype.hasOwnProperty.call(reg, k) || !k) continue;
+      var p = reg[k];
+      mapa[k] = {
+        nome: p.nomeExibicao || (k.charAt(0).toUpperCase() + k.slice(1)),
+        avatar: p.avatar || AVATARES[0],
+        medalhas: (p.ganhas || []).length
+      };
+    }
+    for (var i = 0; i < placar.length; i++) {
+      var r = placar[i];
+      if (!r || !r.nome) continue;
+      var ck = chaveNome(r.nome);
+      if (!mapa[ck]) mapa[ck] = { nome: r.nome, avatar: r.avatar || AVATARES[0], medalhas: 0 };
+      else { mapa[ck].nome = r.nome; if (r.avatar) mapa[ck].avatar = r.avatar; }
+    }
+    for (var j in mapa) if (Object.prototype.hasOwnProperty.call(mapa, j)) lista.push(mapa[j]);
+    return lista.slice(0, 8);
+  }
+  function patenteDe(qtdMedalhas) {
+    if (qtdMedalhas >= 10) return 'Mestre';
+    if (qtdMedalhas >= 6) return 'Super Gênio';
+    if (qtdMedalhas >= 3) return 'Explorador';
+    return 'Aprendiz';
   }
 
   function verificarMedalhas(r) {
@@ -1951,88 +2454,192 @@
     return novas;
   }
 
-  // ================= Estado e telas =================
+  // ================= Estado =================
   var estado = {
-    nome: '', avatar: AVATARES[0], modo: 'classico', tema: 'adicao', nivel: 1, total: 10,
+    nome: '', avatar: AVATARES[0], avatarModal: AVATARES[0],
+    modo: 'classico', tema: 'adicao', nivel: 1, total: 10,
     perguntas: [], chaves: [], vistas: [], atual: 0, acertos: 0, pontos: 0, combo: 0, maxCombo: 0, erros: [],
     respondida: false, ajudas: 2, usouAjuda: false, ajudaNestaPergunta: false,
     restante: 0, ultimoTique: 0, duracao: 60000, timer: null, autoProxima: null, ultimoSegundo: 0, jogando: false,
     congelado: false, avisouGelo: false,
-    conforto: false, letraEnorme: false, leituraAuto: false
+    conforto: false, letraEnorme: false, leituraAuto: false, velVoz: 1,
+    aposPerfil: null
   };
-  var LETRAS = ['A', 'B', 'C', 'D'];
-  var ELOGIOS = ['Muito bem! 🎉', 'Isso aí! ⭐', 'Mandou bem! 👏', 'Acertou! 🥳', 'Show de bola! ⚽', 'Que craque! 🌟', 'Perfeito! ✅'];
-  var ANIMO = ['Quase! 💪', 'Não foi dessa vez! 🙂', 'Opa! Vamos aprender juntos. 🤓', 'Tudo bem errar! 😉'];
-  var FALAS_PENSAR = ['Pense com calma…', 'Você consegue!', 'Hmm, essa é boa!', 'Vamos lá!', 'Leia com atenção 👀', 'Eu confio em você!'];
+  var ELOGIOS = ['Incrível!', 'Mandou bem!', 'Acertou em cheio!', 'Show de bola!', 'Perfeito!', 'Isso aí!'];
+  var ANIMO = ['Quase lá!', 'Não foi dessa vez.', 'Tudo bem errar!'];
+  var FALAS_PENSAR = ['Pense com calma…', 'Você consegue!', 'Hmm, essa é boa!', 'Vamos lá!', 'Leia com atenção', 'Eu confio em você!'];
   var FALAS_ACERTO = ['Uhuul!', 'Boa!!', 'Arrasou!', 'Sabia que ia acertar!', 'Isso mesmo!'];
-  var FALAS_ERRO = ['Ops! Veja a explicação.', 'Errar faz parte!', 'Na próxima você pega!', 'Vamos entender juntos.'];
+  var FALAS_ERRO = ['Veja a dica abaixo!', 'Errar faz parte!', 'Na próxima você acerta!', 'Vamos aprender juntos.'];
 
   function mostrarTela(id) {
     var telas = document.querySelectorAll('.tela');
     for (var i = 0; i < telas.length; i++) telas[i].className = 'tela';
     $(id).className = 'tela ativa';
+    $('canto-fixo').hidden = (id === 'tela-inicio');
     window.scrollTo(0, 0);
     moverOlhar();
-    if (id === 'tela-inicio') setTimeout(function () { humor('masc-inicio', 'feliz', 'acenando'); }, 250);
+    if (id === 'tela-inicio') {
+      atualizarResumoPerfil();
+      atualizarBadgesMissoes();
+      setTimeout(function () { humor('masc-inicio', 'feliz', 'acenando'); }, 250);
+    }
+    if (id === 'tela-preparar') {
+      atualizarTelaPreparar();
+      setTimeout(function () { humor('masc-prep', 'feliz', 'pulando'); }, 200);
+    }
   }
 
   function mostrarValor(q, v) { return q.fracao ? fracHTML(v) : v; }
 
-  // ---------- Conforto visual ----------
+  // ---------- Conforto visual e voz ----------
   function segundosRelampago() { return estado.conforto ? 90 : 60; }
 
-  function aplicarConforto(liga, avisar) {
+  function aplicarConforto(liga) {
     estado.conforto = !!liga;
     var raiz = document.documentElement;
     raiz.setAttribute('data-conforto', estado.conforto ? 'on' : 'off');
     raiz.setAttribute('data-letra', estado.letraEnorme ? 'enorme' : 'normal');
     $('btn-conforto').setAttribute('aria-pressed', estado.conforto ? 'true' : 'false');
+    $('btn-conforto-topo').setAttribute('aria-pressed', estado.conforto ? 'true' : 'false');
     $('btn-conforto-canto').setAttribute('aria-pressed', estado.conforto ? 'true' : 'false');
-    $('conforto-rotulo').innerHTML = estado.conforto ? 'Ligado' : 'Desligado';
+    $('conforto-rotulo').innerHTML = estado.conforto ? 'Ligado' : 'Off';
     $('conforto-extra').hidden = !estado.conforto;
     $('btn-letra').className = 'chip' + (estado.letraEnorme ? ' sel' : '');
     $('btn-leitura').className = 'chip' + (estado.leituraAuto ? ' sel' : '');
     $('btn-leitura').hidden = !vozOk;
-    $('desc-relampago').innerHTML = segundosRelampago() + ' segundos! Quantas você consegue acertar?';
-    gravar(CHAVE_CONFORTO, { liga: estado.conforto, enorme: estado.letraEnorme, leitura: estado.leituraAuto });
+    atualizarVelVozUI();
+    gravar(CHAVE_CONFORTO, { liga: estado.conforto, enorme: estado.letraEnorme, leitura: estado.leituraAuto, velVoz: estado.velVoz });
+    if (estado.nome) {
+      var p = perfilDe(estado.nome);
+      p.conforto = estado.conforto;
+      p.letraEnorme = estado.letraEnorme;
+      p.leituraAuto = estado.leituraAuto;
+      salvarPerfil(estado.nome, p);
+    }
+    atualizarTelaPreparar();
     moverOlhar();
-    if (avisar) {
-      $('bolha-inicio').innerHTML = estado.conforto
-        ? 'Conforto visual <b>ligado</b>: tela suave, letras grandes e nada piscando. 😊'
-        : 'Conforto visual desligado. Bora jogar?';
+  }
+
+  function atualizarVelVozUI() {
+    var bs = $('seg-vel-voz').getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) {
+      var v = parseFloat(bs[i].getAttribute('data-vel'));
+      bs[i].className = 'seg-btn' + (Math.abs(v - estado.velVoz) < 0.01 ? ' sel' : '');
+    }
+    $('thumb-voz').style.transform = 'translateX(' + (estado.velVoz < 0.95 ? '100%' : '0%') + ')';
+  }
+
+  function abrirModalConforto() {
+    atualizarVelVozUI();
+    $('modal-conforto').hidden = false;
+  }
+  function fecharModalConforto() {
+    $('modal-conforto').hidden = true;
+    estado.ultimoTique = new Date().getTime();
+  }
+
+  // ---------- Perfil Persistente ----------
+  function atualizarResumoPerfil() {
+    if (estado.nome) {
+      var p = perfilDe(estado.nome), nMed = (p.ganhas || []).length;
+      $('perfil-av-topo').innerHTML = estado.avatar;
+      $('perfil-nome-topo').innerHTML = esc(estado.nome);
+      $('saudacao-titulo').innerHTML = 'Oi, ' + esc(estado.nome) + '!';
+      $('saudacao-sub').innerHTML = 'Qual missão de matemática você quer jogar agora?';
+      $('prog-patente').innerHTML = patenteDe(nMed);
+      $('prog-contagem').innerHTML = nMed + ' / ' + MEDALHAS.length + ' 🎖️';
+      $('prog-fill').style.width = Math.round(nMed / MEDALHAS.length * 100) + '%';
+    } else {
+      $('perfil-av-topo').innerHTML = '👤';
+      $('perfil-nome-topo').innerHTML = 'Escolher aluno';
+      $('saudacao-titulo').innerHTML = 'Oi! Eu sou o Pi.';
+      $('saudacao-sub').innerHTML = 'Toque em uma missão abaixo para começar a jogar!';
+      $('prog-patente').innerHTML = 'Aprendiz';
+      $('prog-contagem').innerHTML = '0 / ' + MEDALHAS.length + ' 🎖️';
+      $('prog-fill').style.width = '0%';
     }
   }
 
-  var ultimoNomeSaudado = '';
-  function conferirPerfilDoNome() {
-    var nome = $('nome').value.replace(/^\s+|\s+$/g, '');
-    if (!nome || chaveNome(nome) === ultimoNomeSaudado) return;
-    ultimoNomeSaudado = chaveNome(nome);
+  function ativarJogador(nome, avatar) {
+    estado.nome = nome;
+    estado.avatar = avatar || AVATARES[0];
+    gravar(CHAVE_ATUAL, { nome: estado.nome, avatar: estado.avatar });
     var p = perfilDe(nome);
-    if (p.conforto && !estado.conforto) {
-      if (p.letraEnorme) estado.letraEnorme = true;
-      if (p.leituraAuto) estado.leituraAuto = true;
-      aplicarConforto(true, false);
-      $('bolha-inicio').innerHTML = 'Oi, ' + esc(nome) + '! Liguei o <b>conforto visual</b> que você usou da última vez. 😊';
-    } else {
-      $('bolha-inicio').innerHTML = 'Oi, <b>' + esc(nome) + '</b>! 👋 Agora escolha como quer jogar.';
-    }
+    p.avatar = estado.avatar;
+    salvarPerfil(nome, p);
+    estado.letraEnorme = !!p.letraEnorme;
+    estado.leituraAuto = !!p.leituraAuto;
+    aplicarConforto(!!p.conforto);
+    atualizarResumoPerfil();
+    atualizarBadgesMissoes();
     humor('masc-inicio', 'feliz', 'acenando');
   }
 
-  // ---------- Tela inicial ----------
-  function montarInicio() {
+  function marcarAvatarModal() {
+    var bs = $('avatares').getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].className = 'avatar' + (bs[i].getAttribute('data-a') === estado.avatarModal ? ' sel' : '');
+    }
+  }
+
+  function abrirModalPerfil(callbackApos) {
+    estado.aposPerfil = callbackApos || null;
+    var salvos = listarPerfisSalvos();
+    var wrap = $('perfis-salvos-wrap');
+    if (salvos.length) {
+      var h = '';
+      for (var i = 0; i < salvos.length; i++) {
+        var s = salvos[i], ativo = estado.nome && chaveNome(s.nome) === chaveNome(estado.nome);
+        h += '<button class="perfil-card' + (ativo ? ' ativo' : '') + '" data-nome="' + esc(s.nome) + '" data-av="' + esc(s.avatar) + '">' +
+          '<span class="perfil-av">' + s.avatar + '</span>' +
+          '<div><b>' + esc(s.nome) + '</b><span>' + s.medalhas + ' medalha' + (s.medalhas === 1 ? '' : 's') + '</span></div></button>';
+      }
+      $('perfis-grade').innerHTML = h;
+      wrap.hidden = false;
+      $('novo-aluno-titulo').innerHTML = 'Ou criar novo aluno';
+    } else {
+      wrap.hidden = true;
+      $('novo-aluno-titulo').innerHTML = 'Seu nome e bichinho';
+    }
+    $('nome').value = '';
+    $('aviso-nome').innerHTML = '';
+    estado.avatarModal = estado.avatar || AVATARES[0];
+    marcarAvatarModal();
+    $('modal-perfil').hidden = false;
+    $('nome').focus();
+  }
+
+  function fecharModalPerfil() {
+    $('modal-perfil').hidden = true;
+    estado.aposPerfil = null;
+  }
+
+  function confirmarNovoPerfil() {
+    var nome = $('nome').value.replace(/^\s+|\s+$/g, '');
+    if (!nome) {
+      $('aviso-nome').innerHTML = 'Escreva seu nome primeiro.';
+      $('nome').focus();
+      return;
+    }
+    var cb = estado.aposPerfil;
+    $('modal-perfil').hidden = true;
+    estado.aposPerfil = null;
+    ativarJogador(nome, estado.avatarModal);
+    if (cb) cb();
+  }
+
+  // ---------- Tela 1 (Missões) e Tela 2 (Preparar) ----------
+  function montarTelasIniciais() {
     var html = '';
     for (var i = 0; i < TEMAS.length; i++) {
       var t = TEMAS[i];
-      html += '<button class="tema" data-id="' + t.id + '" style="background:' + t.claro + '">' +
-        '<span class="ic">' + t.ic + '</span>' + t.nome + '</button>';
+      html += '<button class="tema" data-id="' + t.id + '">' +
+        '<span class="badge-feito" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/></svg></span>' +
+        TEMA_SVG[t.id] +
+        '<div class="tema-info"><span class="tema-nome">' + t.nome + '</span><span class="tema-sub">' + t.sub + '</span></div>' +
+        '<span class="tema-seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></button>';
     }
     $('temas').innerHTML = html;
-
-    var nh = '';
-    for (var n = 1; n <= 3; n++) nh += '<button class="chip" data-n="' + n + '">' + NIVEIS[n].ic + ' ' + NIVEIS[n].nome + '</button>';
-    $('niveis').innerHTML = nh;
 
     var qh = '';
     for (var k = 0; k < QUANTIDADES.length; k++) qh += '<button class="chip" data-q="' + QUANTIDADES[k] + '">' + QUANTIDADES[k] + '</button>';
@@ -2042,34 +2649,89 @@
     for (var a = 0; a < AVATARES.length; a++) ah += '<button class="avatar" data-a="' + AVATARES[a] + '" title="Escolher bichinho">' + AVATARES[a] + '</button>';
     $('avatares').innerHTML = ah;
 
+    // Clicar em uma missão abre a tela focada de Preparar Missão!
     $('temas').onclick = function (ev) {
       var b = acharBotao(ev.target, 'tema');
-      if (b) { estado.tema = b.getAttribute('data-id'); marcarSelecoes(); }
+      if (b) {
+        estado.tema = b.getAttribute('data-id');
+        mostrarTela('tela-preparar');
+      }
+    };
+    $('modos').onclick = function (ev) {
+      var b = acharBotao(ev.target, 'seg-btn');
+      if (b) {
+        estado.modo = b.getAttribute('data-modo');
+        atualizarTelaPreparar();
+        $('bolha-prep').innerHTML = estado.modo === 'relampago'
+          ? 'Modo <b>Relâmpago</b>! ' + segundosRelampago() + ' segundos valendo recorde!'
+          : 'Modo <b>Clássico</b>: jogue com calma e 2 ajudas.';
+        humor('masc-prep', 'feliz', 'pulando');
+      }
     };
     $('niveis').onclick = function (ev) {
-      var b = acharBotao(ev.target, 'chip');
-      if (b) { estado.nivel = parseInt(b.getAttribute('data-n'), 10); marcarSelecoes(); }
+      var b = acharBotao(ev.target, 'seg-btn');
+      if (b) { estado.nivel = parseInt(b.getAttribute('data-n'), 10); atualizarTelaPreparar(); }
     };
     $('quantidades').onclick = function (ev) {
       var b = acharBotao(ev.target, 'chip');
-      if (b) { estado.total = parseInt(b.getAttribute('data-q'), 10); marcarSelecoes(); }
+      if (b) { estado.total = parseInt(b.getAttribute('data-q'), 10); atualizarTelaPreparar(); }
     };
     $('avatares').onclick = function (ev) {
       var b = acharBotao(ev.target, 'avatar');
-      if (b) { estado.avatar = b.getAttribute('data-a'); marcarSelecoes(); humor('masc-inicio', 'feliz', 'pulando'); }
+      if (b) { estado.avatarModal = b.getAttribute('data-a'); marcarAvatarModal(); }
     };
-    $('modos').onclick = function (ev) {
-      var b = acharBotao(ev.target, 'modo');
+    $('perfis-grade').onclick = function (ev) {
+      var b = acharBotao(ev.target, 'perfil-card');
       if (b) {
-        estado.modo = b.getAttribute('data-modo');
-        marcarSelecoes();
-        $('bolha-inicio').innerHTML = estado.modo === 'relampago'
-          ? 'Modo <b>Relâmpago</b>! Você tem ' + segundosRelampago() + ' segundos. Preparado? ⚡'
-          : 'Modo <b>Clássico</b>: com calma e com 2 ajudas. 📝';
-        humor('masc-inicio', 'feliz', 'pulando');
+        var cb = estado.aposPerfil;
+        $('modal-perfil').hidden = true;
+        estado.aposPerfil = null;
+        ativarJogador(b.getAttribute('data-nome'), b.getAttribute('data-av'));
+        if (cb) cb();
       }
     };
-    marcarSelecoes();
+    $('seg-vel-voz').onclick = function (ev) {
+      var b = acharBotao(ev.target, 'seg-btn');
+      if (b) {
+        estado.velVoz = parseFloat(b.getAttribute('data-vel'));
+        aplicarConforto(estado.conforto);
+      }
+    };
+  }
+
+  function atualizarBadgesMissoes() {
+    var jogados = estado.nome ? (perfilDe(estado.nome).temas || []) : [];
+    var bs = $('temas').getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) {
+      var id = bs[i].getAttribute('data-id');
+      var badge = bs[i].querySelector('.badge-feito');
+      if (badge) badge.hidden = jogados.indexOf(id) === -1;
+    }
+  }
+
+  function atualizarTelaPreparar() {
+    var tSel = temaPorId(estado.tema);
+    var faixaEl = $('faixa-missao');
+    faixaEl.style.background = tSel.cor;
+    faixaEl.style.boxShadow = '0 5px 0 ' + tSel.sombra;
+    $('faixa-titulo').innerHTML = tSel.nome;
+    $('faixa-desc').innerHTML = tSel.desc;
+    $('faixa-ic').innerHTML = TEMA_SVG[tSel.id];
+
+    var ms = $('modos').getElementsByTagName('button');
+    for (var m = 0; m < ms.length; m++) ms[m].className = 'seg-btn' + (ms[m].getAttribute('data-modo') === estado.modo ? ' sel' : '');
+    $('thumb-modo').style.transform = 'translateX(' + (estado.modo === 'relampago' ? '100%' : '0%') + ')';
+    $('desc-modo').innerHTML = estado.modo === 'relampago'
+      ? segundosRelampago() + ' segundos! Quantas você consegue acertar?'
+      : 'Responda com calma e use 2 ajudas por rodada.';
+
+    var ns = $('niveis').getElementsByTagName('button');
+    for (var j = 0; j < ns.length; j++) ns[j].className = 'seg-btn' + (parseInt(ns[j].getAttribute('data-n'), 10) === estado.nivel ? ' sel' : '');
+    $('thumb-nivel').style.transform = 'translateX(' + ((estado.nivel - 1) * 100) + '%)';
+
+    var qs = $('quantidades').getElementsByTagName('button');
+    for (var k = 0; k < qs.length; k++) qs[k].className = 'chip' + (parseInt(qs[k].getAttribute('data-q'), 10) === estado.total ? ' sel' : '');
+    $('bloco-quantidade').className = 'gaveta-qtd' + (estado.modo === 'relampago' ? ' fechada' : '');
   }
 
   function acharBotao(el, classe) {
@@ -2080,46 +2742,11 @@
     return null;
   }
 
-  function marcarSelecoes() {
-    var bs = $('temas').getElementsByTagName('button');
-    for (var i = 0; i < bs.length; i++) {
-      var t = temaPorId(bs[i].getAttribute('data-id'));
-      var sel = t.id === estado.tema;
-      bs[i].className = 'tema' + (sel ? ' sel' : '');
-      bs[i].style.borderColor = sel ? t.cor : 'transparent';
-      bs[i].style.boxShadow = sel ? '0 5px 0 ' + t.cor : 'none';
-    }
-    var ns = $('niveis').getElementsByTagName('button');
-    for (var j = 0; j < ns.length; j++) ns[j].className = 'chip' + (parseInt(ns[j].getAttribute('data-n'), 10) === estado.nivel ? ' sel' : '');
-    var qs = $('quantidades').getElementsByTagName('button');
-    for (var k = 0; k < qs.length; k++) qs[k].className = 'chip' + (parseInt(qs[k].getAttribute('data-q'), 10) === estado.total ? ' sel' : '');
-    var as = $('avatares').getElementsByTagName('button');
-    for (var a = 0; a < as.length; a++) as[a].className = 'avatar' + (as[a].getAttribute('data-a') === estado.avatar ? ' sel' : '');
-    var ms = $('modos').getElementsByTagName('button');
-    for (var m = 0; m < ms.length; m++) ms[m].className = 'modo' + (ms[m].getAttribute('data-modo') === estado.modo ? ' sel' : '');
-    $('bloco-quantidade').hidden = estado.modo === 'relampago';
-  }
-
-  function lerNome() {
-    var nome = $('nome').value.replace(/^\s+|\s+$/g, '');
-    if (!nome) {
-      $('aviso-nome').innerHTML = 'Escreva seu nome primeiro 🙂';
-      $('nome').focus();
-      return '';
-    }
-    $('aviso-nome').innerHTML = '';
-    return nome;
-  }
-
   function comecar() {
-    var nome = lerNome();
-    if (!nome) return;
-    estado.nome = nome;
-    var p = perfilDe(nome);
-    p.conforto = estado.conforto;
-    p.letraEnorme = estado.letraEnorme;
-    p.leituraAuto = estado.leituraAuto;
-    salvarPerfil(nome, p);
+    if (!estado.nome) {
+      abrirModalPerfil(novaRodada);
+      return;
+    }
     novaRodada();
   }
 
@@ -2142,7 +2769,7 @@
 
     var t = temaPorId(estado.tema);
     $('q-aluno').innerHTML = estado.avatar + ' ' + esc(estado.nome);
-    $('q-tema').innerHTML = t.ic + ' ' + t.nome + ' · ' + NIVEIS[estado.nivel].nome;
+    $('q-tema').innerHTML = t.nome + ' · ' + NIVEIS[estado.nivel].nome;
     $('q-tempo').hidden = !relampago();
     $('btn-ajuda').hidden = relampago();
     $('btn-ouvir').hidden = !vozOk;
@@ -2160,28 +2787,31 @@
       tique();
     }
     renderPergunta();
-    fala(relampago() ? 'Valendo! Rápido! ⚡' : 'Vamos lá, ' + esc(estado.nome) + '!');
+    fala(relampago() ? 'Valendo! Rápido!' : 'Vamos lá, ' + esc(estado.nome) + '!');
   }
 
-  // No conforto visual o relógio congela enquanto a voz lê, para ouvir com calma sem perder tempo
   function tempoCongelado() { return estado.conforto && falando && estado.jogando; }
+  function modalAberto() { return !$('modal').hidden || !$('modal-prof').hidden || !$('modal-perfil').hidden || !$('modal-conforto').hidden; }
+
   function mostrarGelo(liga) {
     estado.congelado = liga;
     $('q-tempo').className = 'pill tempo' + (liga ? ' congelado' : '');
     $('q-tempo').title = liga ? 'Tempo congelado enquanto o Pi lê' : '';
     $('progresso').className = 'progresso' + (liga ? ' congelado' : '');
-    if (liga && !estado.avisouGelo) { estado.avisouGelo = true; fala('❄ O tempo congela enquanto eu leio!'); }
+    if (liga && !estado.avisouGelo) { estado.avisouGelo = true; fala('Tempo congelado enquanto eu leio!'); }
   }
 
   function tique() {
-    var agora = new Date().getTime(), gelo = tempoCongelado();
+    var agora = new Date().getTime();
+    if (modalAberto()) { estado.ultimoTique = agora; return; }
+    var gelo = tempoCongelado();
     if (!gelo) estado.restante = Math.max(0, estado.restante - (agora - estado.ultimoTique));
     estado.ultimoTique = agora;
     if (gelo !== estado.congelado) mostrarGelo(gelo);
     var resta = estado.restante, seg = Math.ceil(resta / 1000);
     $('barra').style.width = (resta / estado.duracao * 100) + '%';
     $('barra').className = 'relogio' + (gelo ? ' congelado' : seg <= 10 ? ' urgente' : '');
-    $('q-tempo').innerHTML = (gelo ? '❄︎ ' : '⏱️ ') + seg + 's';
+    $('q-tempo').innerHTML = (gelo ? '❄︎ ' : '') + seg + 's';
     if (seg !== estado.ultimoSegundo) {
       estado.ultimoSegundo = seg;
       if (seg <= 5 && seg > 0) somTique();
@@ -2196,10 +2826,10 @@
     var c = $('q-combo'), comboAntes = parseInt(c.getAttribute('data-n'), 10) || 0;
     c.setAttribute('data-n', estado.combo);
     c.hidden = estado.combo < 2;
-    c.innerHTML = '🔥 ' + estado.combo + ' seguidas';
+    c.innerHTML = estado.combo + ' seguidas!';
     if (estado.combo >= 2 && estado.combo > comboAntes) reanimar(c, 'pop');
     var ab = $('btn-ajuda');
-    ab.innerHTML = '💡 Ajuda (' + estado.ajudas + ')';
+    ab.innerHTML = '50/50 (' + estado.ajudas + ')';
     ab.disabled = estado.ajudas <= 0 || estado.respondida || estado.ajudaNestaPergunta;
   }
 
@@ -2212,9 +2842,9 @@
     marcarVista(q);
     atualizarTopo();
     if (relampago()) {
-      $('contador').innerHTML = 'Pergunta <b>' + (estado.atual + 1) + '</b> · ✅ ' + estado.acertos + (estado.acertos === 1 ? ' acerto' : ' acertos');
+      $('contador').innerHTML = 'Pergunta ' + (estado.atual + 1) + ' · ' + estado.acertos + (estado.acertos === 1 ? ' acerto' : ' acertos');
     } else {
-      $('contador').innerHTML = 'Pergunta <b>' + (estado.atual + 1) + '</b> de ' + estado.total;
+      $('contador').innerHTML = (estado.atual + 1) + ' / ' + estado.total;
       $('barra').style.width = (estado.atual / estado.total * 100) + '%';
     }
     $('enunciado').innerHTML = q.enunciado;
@@ -2230,18 +2860,15 @@
 
     var html = '';
     for (var i = 0; i < q.opcoes.length; i++) {
-      html += '<button class="opcao" data-i="' + i + '"><span class="letra">' + LETRAS[i] + '</span>' +
+      html += '<button class="opcao" data-i="' + i + '"><span class="letra">' + (i + 1) + '</span>' +
         '<span class="txt">' + mostrarValor(q, q.opcoes[i]) + '</span></button>';
     }
     $('opcoes').className = 'opcoes entra';
     $('opcoes').innerHTML = html;
 
+    $('barra-feedback').hidden = true;
+    $('barra-feedback').className = '';
     $('feedback').innerHTML = '';
-    $('feedback').className = '';
-    var bp = $('btn-proxima');
-    bp.style.visibility = 'hidden';
-    bp.className = 'btn azul';
-    bp.innerHTML = (!relampago() && estado.atual === estado.total - 1) ? 'Ver resultado 🏁' : 'Próxima ➜';
 
     var c = $('cartao-pergunta');
     c.className = 'cartao cartao-pergunta';
@@ -2268,7 +2895,7 @@
     estado.ajudaNestaPergunta = true;
     atualizarTopo();
     humor('masc-quiz', 'feliz', 'pulando');
-    fala('Tirei duas erradas pra você! 💡');
+    fala('Tirei duas erradas!');
     tocar([660, 880], 0.08, 'sine');
     if (estado.conforto && estado.leituraAuto) falarTexto('Tirei duas respostas erradas.');
   }
@@ -2282,7 +2909,7 @@
   }
 
   function responder(i) {
-    if (estado.respondida || !estado.jogando) return;
+    if (estado.respondida || !estado.jogando || modalAberto()) return;
     var q = estado.perguntas[estado.atual];
     if (i < 0 || i >= q.opcoes.length) return;
     var botoes = $('opcoes').getElementsByTagName('button');
@@ -2294,14 +2921,13 @@
     for (var j = 0; j < botoes.length; j++) {
       var removida = botoes[j].className.indexOf('removida') !== -1;
       botoes[j].disabled = true;
-      // ✓ e ✗ além da cor, para quem enxerga pouco ou confunde cores
       if (q.opcoes[j] === q.certa) { botoes[j].className += ' certa'; botoes[j].firstChild.innerHTML = '✓'; }
       else if (j === i) { botoes[j].className += ' errada'; botoes[j].firstChild.innerHTML = '✗'; }
       else if (!removida) botoes[j].className += ' apagada';
     }
     $('opcoes').className = 'opcoes';
 
-    var fb = $('feedback');
+    var barraFb = $('barra-feedback'), fb = $('feedback'), bp = $('btn-proxima');
     var expl = (q.explicacao && !(relampago() && acertou)) ? '<span class="explic">' + q.explicacao + '</span>' : '';
     var falaResultado;
     if (acertou) {
@@ -2311,23 +2937,30 @@
       var ganho = 10 + (estado.combo >= 5 ? 10 : estado.combo >= 3 ? 5 : 0);
       estado.pontos += ganho;
       pontosFlutuando(ganho);
-      fb.className = 'bom';
+      barraFb.className = 'bom';
+      $('fb-circulo').innerHTML = '✓';
       fb.innerHTML = pick(ELOGIOS) + expl;
+      bp.className = 'btn';
       somAcerto(estado.combo);
-      if (estado.combo >= 3) { humor('masc-quiz', 'festa', 'festa'); fala('🔥 ' + estado.combo + ' seguidas! Bônus de pontos!'); }
+      if (estado.combo >= 3) { humor('masc-quiz', 'festa', 'festa'); fala(estado.combo + ' seguidas!'); }
       else { humor('masc-quiz', 'feliz', 'pulando'); fala(pick(FALAS_ACERTO)); }
       falaResultado = 'Acertou!';
     } else {
       estado.combo = 0;
       estado.erros.push({ q: q, resp: escolhida });
-      fb.className = 'ruim';
-      fb.innerHTML = pick(ANIMO) + ' A resposta certa é <b>' + mostrarValor(q, q.certa) + '</b>.' + expl;
+      barraFb.className = 'ruim';
+      $('fb-circulo').innerHTML = '✗';
+      fb.innerHTML = pick(ANIMO) + ' Resposta certa: ' + mostrarValor(q, q.certa) + expl;
+      bp.className = 'btn erro';
       somErro();
       humor('masc-quiz', 'triste', 'balancando');
       fala(pick(FALAS_ERRO));
       falaResultado = 'A resposta certa é ' + paraFala(mostrarValor(q, q.certa)) + '. ' + paraFala(q.explicacao);
     }
     atualizarTopo();
+    barraFb.hidden = false;
+    bp.hidden = relampago();
+    bp.innerHTML = (!relampago() && estado.atual === estado.total - 1) ? 'Ver resultado' : 'Continuar';
     if (estado.conforto && estado.leituraAuto) falarTexto(falaResultado);
 
     if (relampago()) {
@@ -2335,16 +2968,15 @@
       return;
     }
     $('barra').style.width = ((estado.atual + 1) / estado.total * 100) + '%';
-    var bp = $('btn-proxima');
-    bp.style.visibility = 'visible';
-    bp.className = 'btn azul aparece';
-    try { bp.focus(); bp.scrollIntoView({ block: 'nearest', behavior: estado.conforto ? 'auto' : 'smooth' }); } catch (e) { /* ok */ }
+    try { bp.focus(); } catch (e) { /* ok */ }
   }
 
-  // No Relâmpago com conforto visual, espera a voz terminar a explicação antes de passar
   function proximaDepoisDaFala() {
     estado.autoProxima = null;
-    if (estado.conforto && falando && estado.jogando) { estado.autoProxima = setTimeout(proximaDepoisDaFala, 250); return; }
+    if (modalAberto() || (estado.conforto && falando && estado.jogando)) {
+      estado.autoProxima = setTimeout(proximaDepoisDaFala, 250);
+      return;
+    }
     proxima();
   }
 
@@ -2370,18 +3002,18 @@
       : (pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0);
     var nome = esc(estado.nome), titulo, msg;
     if (rel) {
-      titulo = estrelas >= 3 ? 'Super veloz! 🚀' : estrelas === 2 ? 'Rapidinho! ⚡' : estrelas === 1 ? 'Bom começo! 👍' : 'Vamos de novo? 💪';
+      titulo = estrelas >= 3 ? 'Super veloz!' : estrelas === 2 ? 'Rapidinho!' : estrelas === 1 ? 'Bom começo!' : 'Vamos de novo?';
       msg = nome + ', você acertou <b>' + estado.acertos + '</b> em ' + Math.round(estado.duracao / 1000) + ' segundos!' +
         (estrelas < 3 ? ' Tente bater seu recorde!' : ' Que velocidade!');
-    } else if (pct === 100) { titulo = 'Gabaritou! 🏆'; msg = 'Incrível, ' + nome + '! Você acertou tudo!'; }
-    else if (pct >= 90) { titulo = 'Fera! 🏆'; msg = 'Excelente, ' + nome + '! Você é fera em matemática!'; }
-    else if (pct >= 70) { titulo = 'Muito bem! 🌟'; msg = 'Parabéns, ' + nome + '! Continue assim!'; }
-    else if (pct >= 50) { titulo = 'Bom trabalho! 👍'; msg = 'Boa, ' + nome + '! Treinando mais um pouco você vai longe!'; }
-    else { titulo = 'Vamos de novo? 💪'; msg = 'Não desista, ' + nome + '! Cada erro é uma chance de aprender.'; }
+    } else if (pct === 100) { titulo = 'Gabaritou!'; msg = 'Incrível, ' + nome + '! Você acertou tudo!'; }
+    else if (pct >= 90) { titulo = 'Fera!'; msg = 'Excelente, ' + nome + '! Você é fera em matemática!'; }
+    else if (pct >= 70) { titulo = 'Muito bem!'; msg = 'Parabéns, ' + nome + '! Continue assim!'; }
+    else if (pct >= 50) { titulo = 'Bom trabalho!'; msg = 'Boa, ' + nome + '! Treinando mais um pouco você vai longe!'; }
+    else { titulo = 'Vamos de novo?'; msg = 'Não desista, ' + nome + '! Cada erro é uma chance de aprender.'; }
 
     $('fim-titulo').innerHTML = titulo;
     var eh = '';
-    for (var i = 0; i < 3; i++) eh += '<span class="' + (i < estrelas ? '' : 'apagada') + '">⭐</span>';
+    for (var i = 0; i < 3; i++) eh += SVG_ESTRELA.replace('<svg ', '<svg class="' + (i < estrelas ? '' : 'apagada') + '" ');
     $('fim-estrelas').innerHTML = eh;
     $('fim-mensagem').innerHTML = msg;
     $('st-acertos').innerHTML = rel ? estado.acertos : estado.acertos + '/' + estado.total;
@@ -2394,9 +3026,9 @@
 
     var rev = $('fim-revisao');
     if (estado.erros.length === 0) {
-      rev.innerHTML = '<h3>🎯 Nenhum erro nesta rodada!</h3>';
+      rev.innerHTML = '<h3>Nenhum erro nesta rodada!</h3>';
     } else {
-      var rh = '<h3>📝 Vamos revisar o que errou:</h3>';
+      var rh = '<h3>Vamos revisar o que errou:</h3>';
       var lim = Math.min(estado.erros.length, 12);
       for (var k = 0; k < lim; k++) {
         var e = estado.erros[k], q = e.q;
@@ -2422,10 +3054,10 @@
     });
     var mh = '';
     if (novas.length) {
-      mh = '<div class="novas-medalhas"><h3>' + (novas.length > 1 ? 'Novas medalhas!' : 'Nova medalha!') + ' 🎖️</h3>';
+      mh = '<div class="novas-medalhas"><h3>' + (novas.length > 1 ? 'Novas medalhas!' : 'Nova medalha!') + '</h3>';
       for (var n = 0; n < novas.length; n++) {
         var md = medalhaPorId(novas[n]);
-        mh += '<span class="medalha-mini" title="' + md.desc + '"><span class="ic">' + md.ic + '</span>' + md.nome + '</span>';
+        mh += '<span class="medalha-mini" title="' + md.desc + '">' + md.ic + ' ' + md.nome + '</span>';
       }
       mh += '</div>';
     }
@@ -2439,16 +3071,16 @@
   }
 
   function confetes() {
-    var simbolos = ['🎉', '⭐', '🎊', '✨', '🌟', '➕', '✖️', '🧮', '🏅'];
-    for (var i = 0; i < 22; i++) {
+    var cores = ['#58cc02', '#1cb0f6', '#ffc800', '#ff9600', '#ce82ff', '#ff4b4b'];
+    for (var i = 0; i < 28; i++) {
       var s = document.createElement('span');
       s.className = 'confete';
-      s.innerHTML = pick(simbolos);
+      s.style.background = pick(cores);
       s.style.left = rand(0, 98) + 'vw';
-      s.style.animationDuration = (2 + Math.random() * 2.5) + 's';
-      s.style.animationDelay = (Math.random() * 0.8) + 's';
+      s.style.animationDuration = (1.8 + Math.random() * 2.2) + 's';
+      s.style.animationDelay = (Math.random() * 0.7) + 's';
       document.body.appendChild(s);
-      (function (el) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 6000); })(s);
+      (function (el) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 5500); })(s);
     }
   }
 
@@ -2459,45 +3091,47 @@
     for (var j = 0; j < todos.length; j++) if ((todos[j].modo || 'classico') === abaPlacar) lista.push(todos[j]);
     lista = ordenarPlacar(lista, abaPlacar).slice(0, 10);
     var abas = $('abas-placar').getElementsByTagName('button');
-    for (var a = 0; a < abas.length; a++) abas[a].className = 'chip' + (abas[a].getAttribute('data-aba') === abaPlacar ? ' sel' : '');
+    for (var a = 0; a < abas.length; a++) abas[a].className = 'seg-btn' + (abas[a].getAttribute('data-aba') === abaPlacar ? ' sel' : '');
+    $('thumb-placar').style.transform = 'translateX(' + (abaPlacar === 'relampago' ? '100%' : '0%') + ')';
 
     var c = $('placar-conteudo');
     if (!lista.length) {
-      c.innerHTML = '<div class="vazio">Ainda não tem ninguém aqui.<br>Jogue e seja o primeiro! 🚀</div>';
+      c.innerHTML = '<div class="vazio">Ainda não tem ninguém aqui.<br>Jogue uma rodada para inaugurar o placar!</div>';
     } else {
-      var medalhas = ['🥇', '🥈', '🥉'];
-      var h = '<div class="tabela-rolagem"><table class="placar"><tr><th></th><th>Nome</th><th>Assunto</th><th>Nível</th><th>Acertos</th><th>Pontos</th></tr>';
+      var h = '<div class="tabela-rolagem"><table class="placar"><tr><th>#</th><th>Nome</th><th>Assunto</th><th>Nível</th><th>Acertos</th><th>Pontos</th></tr>';
       for (var i = 0; i < lista.length; i++) {
         var r = lista[i], t = temaPorId(r.tema);
-        h += '<tr class="entra-item" style="animation-delay:' + (i * 40) + 'ms"><td class="pos">' + (medalhas[i] || (i + 1) + 'º') + '</td>' +
+        h += '<tr class="entra-item" style="animation-delay:' + (i * 35) + 'ms"><td class="pos">' + (i + 1) + 'º</td>' +
           '<td><b>' + (r.avatar || '') + ' ' + esc(r.nome) + '</b></td>' +
-          '<td>' + t.ic + ' ' + t.nome + '</td>' +
+          '<td>' + t.nome + '</td>' +
           '<td>' + (NIVEIS[r.nivel] ? NIVEIS[r.nivel].nome : '') + '</td>' +
           '<td class="num">' + (abaPlacar === 'relampago' ? r.acertos : r.acertos + '/' + r.total) + '</td>' +
           '<td class="num">' + (r.pontos || 0) + '</td></tr>';
       }
       c.innerHTML = h + '</table></div>';
     }
-    mostrarTela('tela-placar');
+    if ($('tela-placar').className.indexOf('ativa') === -1) mostrarTela('tela-placar');
   }
 
   // ---------- Medalhas ----------
   function mostrarMedalhas() {
-    var nome = lerNome();
-    if (!nome) return;
-    var m = perfilDe(nome);
-    $('medalhas-sub').innerHTML = esc(nome) + ' tem <b>' + m.ganhas.length + '</b> de ' + MEDALHAS.length + ' medalhas';
+    if (!estado.nome) {
+      abrirModalPerfil(mostrarMedalhas);
+      return;
+    }
+    var m = perfilDe(estado.nome);
+    $('medalhas-sub').innerHTML = esc(estado.nome) + ' tem <b>' + m.ganhas.length + '</b> de ' + MEDALHAS.length + ' medalhas · ' + patenteDe(m.ganhas.length);
     var h = '';
     for (var i = 0; i < MEDALHAS.length; i++) {
       var md = MEDALHAS[i], tem = m.ganhas.indexOf(md.id) !== -1;
-      h += '<div class="medalha entra-item' + (tem ? '' : ' bloqueada') + '" style="animation-delay:' + (i * 35) + 'ms"><div class="ic">' + (tem ? md.ic : '🔒') + '</div>' +
+      h += '<div class="medalha entra-item' + (tem ? '' : ' bloqueada') + '" style="animation-delay:' + (i * 30) + 'ms"><div class="ic">' + (tem ? md.ic : '🔒') + '</div>' +
         '<b>' + md.nome + '</b><span>' + md.desc + '</span></div>';
     }
     $('medalhas-grade').innerHTML = h;
     mostrarTela('tela-medalhas');
   }
 
-  // ---------- Janelinha de confirmação (confirm() não funciona em todo lugar) ----------
+  // ---------- Modais (Sair e Professor) ----------
   var acaoSim = null;
   function perguntar(texto, seSim) {
     $('modal-texto').innerHTML = texto;
@@ -2505,50 +3139,116 @@
     $('modal').hidden = false;
     $('modal-nao').focus();
   }
-  function fecharModal() { $('modal').hidden = true; acaoSim = null; }
+  function fecharModal() {
+    $('modal').hidden = true;
+    acaoSim = null;
+    estado.ultimoTique = new Date().getTime();
+  }
 
-  // ================= Eventos =================
-  montarFundo();
+  var profRespostaCerta = 0;
+  function abrirModalProfessor() {
+    var a = rand(12, 19), b = rand(12, 18);
+    profRespostaCerta = a * b;
+    $('prof-conta').innerHTML = a + ' × ' + b + ' = ?';
+    $('prof-resp').value = '';
+    $('prof-erro').innerHTML = '';
+    $('modal-prof').hidden = false;
+    $('prof-resp').focus();
+  }
+  function fecharModalProfessor() { $('modal-prof').hidden = true; }
+  function confirmarLimparPlacar() {
+    var val = parseInt($('prof-resp').value, 10);
+    if (val === profRespostaCerta) {
+      fecharModalProfessor();
+      gravar(CHAVE_PLACAR, []);
+      mostrarPlacar();
+    } else {
+      $('prof-erro').innerHTML = 'Resposta incorreta. Tente novamente.';
+      $('prof-resp').focus();
+    }
+  }
+
+  function alternarSom() {
+    somLigado = !somLigado;
+    if (!somLigado) calarVoz();
+    atualizarBotoesSom();
+  }
+  function alternarTelaCheia() {
+    try {
+      var d = document, el = d.documentElement;
+      if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else {
+        var p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+        if (p && p['catch']) p['catch'](function () { /* sem tela cheia */ });
+      }
+    } catch (e) { /* sem tela cheia */ }
+  }
+
+  // ================= Inicialização e Eventos =================
+  atualizarBotoesSom();
   $('masc-inicio').innerHTML = mascoteSVG();
+  $('masc-prep').innerHTML = mascoteSVG();
   $('masc-quiz').innerHTML = mascoteSVG();
   $('masc-fim').innerHTML = mascoteSVG();
   var mascotes = document.querySelectorAll('.mascote');
   for (var mi = 0; mi < mascotes.length; mi++) mascotes[mi].onclick = function () { cutucarPi(this); };
-  setTimeout(function () { humor('masc-inicio', 'feliz', 'acenando'); }, 600);
+  setTimeout(function () { humor('masc-inicio', 'feliz', 'acenando'); }, 450);
   document.addEventListener('mousemove', function (ev) {
     mouseX = ev.clientX; mouseY = ev.clientY;
     if (!olharAgendado) { olharAgendado = true; setTimeout(moverOlhar, 40); }
   });
-  // Clique macio em todo botão (as respostas já têm o som de acerto e erro)
   document.addEventListener('click', function (ev) {
     var b = ev.target;
     while (b && b !== document && b.tagName !== 'BUTTON') b = b.parentNode;
     if (!b || b === document || b.disabled || (' ' + b.className + ' ').indexOf(' opcao ') !== -1) return;
-    somClique(/\b(tema|chip|avatar|modo|chave)\b/.test(b.className));
+    somClique(/\b(tema|chip|avatar|seg-btn|chave|perfil-card)\b/.test(b.className));
   });
-  montarInicio();
-  var salvo = ler(CHAVE_CONFORTO, {});
-  estado.letraEnorme = !!salvo.enorme;
-  estado.leituraAuto = !!salvo.leitura;
-  aplicarConforto(!!salvo.liga, false);
 
-  $('modal-nao').onclick = fecharModal;
-  $('modal-sim').onclick = function () { var f = acaoSim; fecharModal(); if (f) f(); };
+  montarTelasIniciais();
+
+  var confSalvo = ler(CHAVE_CONFORTO, {});
+  estado.velVoz = confSalvo.velVoz || 1;
+  var atualSalvo = ler(CHAVE_ATUAL, null);
+  if (atualSalvo && atualSalvo.nome) {
+    ativarJogador(atualSalvo.nome, atualSalvo.avatar || AVATARES[0]);
+  } else {
+    estado.letraEnorme = !!confSalvo.enorme;
+    estado.leituraAuto = !!confSalvo.leitura;
+    aplicarConforto(!!confSalvo.liga);
+    atualizarResumoPerfil();
+    atualizarBadgesMissoes();
+  }
+
+  $('btn-perfil').onclick = function () { abrirModalPerfil(null); };
+  $('btn-salvar-perfil').onclick = confirmarNovoPerfil;
+  $('btn-fechar-perfil').onclick = fecharModalPerfil;
+  $('nome').onkeydown = function (ev) { if (ev.keyCode === 13) confirmarNovoPerfil(); };
+
+  $('btn-conforto-topo').onclick = abrirModalConforto;
+  $('btn-conforto-canto').onclick = abrirModalConforto;
+  $('btn-fechar-conforto').onclick = fecharModalConforto;
+  $('btn-conforto').onclick = function () { aplicarConforto(!estado.conforto); };
+  $('btn-letra').onclick = function () { estado.letraEnorme = !estado.letraEnorme; aplicarConforto(true); };
+  $('btn-leitura').onclick = function () {
+    estado.leituraAuto = !estado.leituraAuto;
+    aplicarConforto(true);
+    if (estado.leituraAuto) falarTexto('Pronto! Vou ler as perguntas para você.');
+  };
+  $('btn-testar-voz').onclick = function () {
+    falarTexto('Oi! Eu sou o Pi. Quanto é 7 vezes 8?');
+  };
+
+  $('btn-voltar-missoes').onclick = function () { mostrarTela('tela-inicio'); };
   $('btn-comecar').onclick = comecar;
   $('btn-ver-placar').onclick = mostrarPlacar;
   $('btn-ver-medalhas').onclick = mostrarMedalhas;
   $('btn-voltar').onclick = function () { mostrarTela('tela-inicio'); };
   $('btn-voltar-medalhas').onclick = function () { mostrarTela('tela-inicio'); };
   $('abas-placar').onclick = function (ev) {
-    var b = acharBotao(ev.target, 'chip');
+    var b = acharBotao(ev.target, 'seg-btn');
     if (b) { abaPlacar = b.getAttribute('data-aba'); mostrarPlacar(); }
   };
-  $('btn-limpar').onclick = function () {
-    perguntar('Apagar todos os resultados do placar?', function () {
-      gravar(CHAVE_PLACAR, []);
-      mostrarPlacar();
-    });
-  };
+  $('btn-limpar').onclick = abrirModalProfessor;
   $('opcoes').onclick = function (ev) {
     var b = acharBotao(ev.target, 'opcao');
     if (b) responder(parseInt(b.getAttribute('data-i'), 10));
@@ -2557,7 +3257,7 @@
   $('btn-ouvir').onclick = alternarOuvir;
   $('btn-proxima').onclick = proxima;
   $('btn-sair').onclick = function () {
-    perguntar('Quer mesmo sair? As respostas desta rodada serão perdidas.', function () {
+    perguntar('As respostas desta rodada serão perdidas.', function () {
       estado.jogando = false;
       pararTimers();
       calarVoz();
@@ -2567,64 +3267,46 @@
   $('btn-de-novo').onclick = novaRodada;
   $('btn-outro-tema').onclick = function () { mostrarTela('tela-inicio'); };
   $('btn-trocar-aluno').onclick = function () {
-    $('nome').value = '';
-    ultimoNomeSaudado = '';
+    estado.letraEnorme = false;
+    estado.leituraAuto = false;
+    aplicarConforto(false);
     mostrarTela('tela-inicio');
-    $('bolha-inicio').innerHTML = 'Oi! Quem vai jogar agora? Escreva seu nome! 😄';
-    $('nome').focus();
+    abrirModalPerfil(null);
   };
-  $('btn-conforto').onclick = function () { aplicarConforto(!estado.conforto, true); };
-  $('btn-conforto-canto').onclick = function () { aplicarConforto(!estado.conforto, true); };
-  $('btn-letra').onclick = function () { estado.letraEnorme = !estado.letraEnorme; aplicarConforto(true, false); };
-  $('btn-leitura').onclick = function () {
-    estado.leituraAuto = !estado.leituraAuto;
-    aplicarConforto(true, false);
-    if (estado.leituraAuto) falarTexto('Pronto! Vou ler as perguntas para você.');
-  };
-  $('btn-som').onclick = function () {
-    somLigado = !somLigado;
-    if (!somLigado) calarVoz();
-    this.innerHTML = somLigado ? '🔊' : '🔇';
-    this.title = somLigado ? 'Desligar som e voz' : 'Ligar som e voz';
-  };
-  $('btn-tela-cheia').onclick = function () {
-    try {
-      var d = document, el = d.documentElement;
-      if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-      else {
-        var p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-        if (p && p['catch']) p['catch'](function () { /* sem tela cheia */ });
-      }
-    } catch (e) { /* sem tela cheia */ }
-  };
-  $('nome').onkeydown = function (ev) {
-    if (ev.keyCode === 13) { conferirPerfilDoNome(); comecar(); }
-  };
-  $('nome').onchange = conferirPerfilDoNome;
-  $('nome').onblur = conferirPerfilDoNome;
+
+  $('modal-nao').onclick = fecharModal;
+  $('modal-sim').onclick = function () { var f = acaoSim; fecharModal(); if (f) f(); };
+  $('prof-cancelar').onclick = fecharModalProfessor;
+  $('prof-confirmar').onclick = confirmarLimparPlacar;
+  $('prof-resp').onkeydown = function (ev) { if (ev.keyCode === 13) confirmarLimparPlacar(); };
+
+  $('btn-som').onclick = alternarSom;
+  $('btn-som-canto').onclick = alternarSom;
+  $('btn-tela-cheia').onclick = alternarTelaCheia;
+  $('btn-tela-cheia-canto').onclick = alternarTelaCheia;
 
   document.onkeydown = function (ev) {
+    if (!$('modal-conforto').hidden) { if (ev.keyCode === 27) fecharModalConforto(); return; }
+    if (!$('modal-perfil').hidden) { if (ev.keyCode === 27) fecharModalPerfil(); return; }
     if (!$('modal').hidden) { if (ev.keyCode === 27) fecharModal(); return; }
+    if (!$('modal-prof').hidden) { if (ev.keyCode === 27) fecharModalProfessor(); return; }
     if ($('tela-quiz').className.indexOf('ativa') === -1) return;
     var k = ev.keyCode;
-    if (k === 79) { alternarOuvir(); return; }              // O = ouvir / parar
+    if (k === 79) { alternarOuvir(); return; }
     if (!estado.respondida) {
-      if (k >= 49 && k <= 52) responder(k - 49);           // 1-4
-      else if (k >= 97 && k <= 100) responder(k - 97);     // teclado numérico 1-4
-      else if (k >= 65 && k <= 68) responder(k - 65);      // A-D
-      else if (k === 72) usarAjuda();                      // H = ajuda
+      if (k >= 49 && k <= 52) responder(k - 49);
+      else if (k >= 97 && k <= 100) responder(k - 97);
+      else if (k >= 65 && k <= 68) responder(k - 65);
+      else if (k === 72) usarAjuda();
     } else if (k === 13 || k === 32) {
       ev.preventDefault();
       proxima();
     }
   };
 
-  // gancho para conferir o gerador de perguntas pelo console
   window.__quizTeste = function (tema, nv) { return gerarPergunta(tema, nv); };
   window.__quizFala = paraFala;
   window.__quizChave = chaveDe;
-
-  $('nome').focus();
 })();
 </script>
 </body>
