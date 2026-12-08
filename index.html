@@ -8,7 +8,7 @@
 <meta property="og:title" content="Aventura do Pi — Quiz de Matemática">
 <meta property="og:description" content="Treine matemática com o robô Pi: placar online por turma, modo relâmpago, medalhas, geometria, relógio e modo conforto visual.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2358cc02'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-size='64' font-family='Georgia,serif' font-weight='bold' fill='%23fff'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231cb0f6'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Ccircle cx='78' cy='22' r='11' fill='%23ffc800'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-size='62' font-family='Georgia,serif' font-weight='bold' fill='%23fff'%3E%CF%80%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
 <!-- Firebase Compat SDK (v10.12.2) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1467,6 +1467,45 @@
   }
   .qtd-custom-input:focus { outline: none; border-color: var(--azul); }
 
+
+  /* ===== MOLDURAS DE BICHINHO + ESTÚDIO DA LOJINHA ===== */
+  .av-moldura {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; flex-shrink: 0; position: relative;
+    width: 42px; height: 42px; font-size: 24px; line-height: 1;
+    background: var(--superficie-2); border: 2.5px solid var(--borda-forte);
+  }
+  .av-moldura.sm { width: 30px; height: 30px; font-size: 18px; border-width: 2px; }
+  .av-moldura.lg { width: 88px; height: 88px; font-size: 48px; border-width: 4px; box-shadow: 0 8px 18px var(--sombra); }
+  .av-moldura.m-fogo { background: linear-gradient(135deg, #fef08a, #f97316); border-color: #ea580c; box-shadow: 0 0 12px rgba(249,115,22,.45); }
+  .av-moldura.m-gelo { background: linear-gradient(135deg, #e0f2fe, #38bdf8); border-color: #0284c7; box-shadow: 0 0 12px rgba(56,189,248,.45); }
+  .av-moldura.m-galaxia { background: linear-gradient(135deg, #312e81, #9333ea); border-color: #c084fc; box-shadow: 0 0 14px rgba(168,85,247,.5); }
+  .av-moldura.m-arco { background: conic-gradient(#f43f5e, #f59e0b, #10b981, #3b82f6, #a855f7, #f43f5e); border-color: #ffffff; box-shadow: 0 0 14px rgba(236,72,153,.4); }
+  .av-moldura.m-ouro { background: linear-gradient(135deg, #fef9c3, #facc15, #ca8a04); border-color: #eab308; box-shadow: 0 0 16px rgba(234,179,8,.55); }
+  [data-conforto="on"] .av-moldura { box-shadow: none !important; }
+
+  .loja-duplo-palco {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center;
+  }
+  .loja-pet-card {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    background: var(--superficie); border: 2px solid var(--borda); border-radius: 20px;
+    padding: 12px 16px; min-width: 132px; text-align: center;
+  }
+  .loja-pet-lbl { font-size: 12px; font-weight: 900; color: var(--suave); text-transform: uppercase; letter-spacing: .5px; }
+  .loja-raridade {
+    font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .6px;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .rar-comum { background: var(--superficie-2); color: var(--suave); }
+  .rar-raro { background: var(--azul-fundo); color: var(--azul-texto); }
+  .rar-epico { background: var(--roxo-fundo); color: var(--roxo-texto); }
+  .rar-lendario { background: #fef3c7; color: #b45309; }
+  .loja-topo-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
 </style>
 </head>
 <body>
@@ -1784,7 +1823,22 @@
         <button class="btn-hamb" id="btn-menu-topo" type="button" title="Abrir menu" aria-label="Abrir menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
-        <div class="marca-logo" aria-hidden="true">π</div>
+        <div class="marca-logo" aria-hidden="true" style="background:none;box-shadow:none;width:46px;height:46px;">
+          <svg viewBox="0 0 64 64" width="46" height="46">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1cb0f6"/>
+                <stop offset="55%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="6" width="56" height="54" rx="16" fill="#4338ca"/>
+            <rect x="4" y="3" width="56" height="54" rx="16" fill="url(#logoGrad)"/>
+            <path d="M14 11h22" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".32"/>
+            <path d="M21 23h22M27 23v21M37 23v16c0 3 2 5 5 5" stroke="#fff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="m50 10 2.2 4.8 5.2.8-3.8 3.6.9 5.2-4.5-2.4-4.5 2.4.9-5.2-3.8-3.6 5.2-.8L50 10Z" fill="#ffc800" stroke="#b45309" stroke-width="1.4"/>
+          </svg>
+        </div>
         <div>
           <span class="marca-nome">Aventura do Pi</span>
           <span class="marca-ano"><span class="status-dot" id="status-dot"></span><span id="status-txt">Conectando...</span></span>
@@ -1822,7 +1876,7 @@
     <div id="temas"></div>
 
     <div class="rodape">
-      <span>Toque no ícone 👁️ no topo para <b>Conforto visual</b> e voz.</span>
+      <span>Toque no menu <b>☰</b> no canto superior esquerdo para <b>Modo escuro</b>, <b>Conforto visual</b> e voz.</span>
       <button class="link-admin" id="btn-abrir-admin">Painel do Professor (Admin)</button>
     </div>
   </div>
@@ -2033,31 +2087,40 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
         Voltar às missões
       </button>
+      <button class="btn cinza pequeno" id="btn-loja-surpresa" type="button" style="margin:0;">🎲 Surpreender-me</button>
     </div>
     <div class="cartao cartao-mb">
       <div class="loja-palco">
-        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;">
+        <div class="loja-duplo-palco">
+          <div class="loja-pet-card">
+            <span class="loja-pet-lbl">Seu Bichinho</span>
+            <div id="loja-pet-previa"></div>
+            <span style="font-size:12px;font-weight:800;color:var(--azul-texto);">Aparece na LiveClass</span>
+          </div>
           <div class="mascote" id="masc-loja" data-humor="feliz"></div>
-          <div>
-            <h1 class="titulo" style="font-size:27px;margin:0 0 4px;text-align:left;">Lojinha do Pi</h1>
-            <p style="margin:0;color:var(--suave);font-weight:800;font-size:14px;">Toque em qualquer item para provar no Pi antes de desbloquear! Seu XP no placar nunca diminui.</p>
+          <div style="max-width:300px;text-align:left;">
+            <h1 class="titulo" style="font-size:26px;margin:0 0 4px;text-align:left;">Estúdio e Lojinha</h1>
+            <p style="margin:0;color:var(--suave);font-weight:800;font-size:13.5px;">Personalize seu <b>Bichinho</b> (que aparece no Placar e na LiveClass) e o <b>Robô Pi</b>! Seu XP no placar nunca diminui.</p>
             <div class="loja-previa-bar" id="loja-previa-bar" hidden>
               <span id="loja-previa-txt">👁️ Prévia ativa</span>
-              <button type="button" id="btn-limpar-previa">Voltar ao meu Pi</button>
+              <button type="button" id="btn-limpar-previa">Voltar ao meu visual</button>
             </div>
           </div>
         </div>
         <div style="text-align:right;">
           <div class="loja-saldo-box">⭐ <span id="loja-saldo">0</span></div>
           <div style="font-size:12px;font-weight:800;color:var(--suave);margin-top:4px;" id="loja-xp-total">XP total: 0</div>
+          <div style="font-size:12px;font-weight:900;color:var(--verde-texto);margin-top:2px;" id="loja-colecao">0 / 0 itens</div>
         </div>
       </div>
 
       <div class="rel-filtros-grupo" id="abas-loja" style="margin-bottom:14px;">
-        <button class="chip sel" data-cat="cor">🎨 Cores</button>
+        <button class="chip sel" data-cat="bichinho">🐾 Bichinhos</button>
+        <button class="chip" data-cat="moldura">🖼️ Molduras</button>
+        <button class="chip" data-cat="cor">🎨 Cores do Pi</button>
         <button class="chip" data-cat="chapeu">🎩 Chapéus</button>
         <button class="chip" data-cat="oculos">🕶️ Óculos</button>
-        <button class="chip" data-cat="extra">🦸 Extras</button>
+        <button class="chip" data-cat="extra">✨ Extras</button>
       </div>
       <div class="loja-grade" id="loja-grade"></div>
     </div>
@@ -2351,7 +2414,8 @@
         <div class="cartao" id="live-al-espera" style="text-align:center;padding:32px 20px;">
           <div style="font-size:48px;margin-bottom:8px;" id="live-al-espera-av">🦊</div>
           <h2 style="margin:0 0 6px;font-size:24px;" id="live-al-espera-tit">Você está na sala!</h2>
-          <p style="margin:0;color:var(--suave);font-weight:800;">Olhe para o telão — o evento já vai começar!</p>
+          <p style="margin:0 0 14px;color:var(--suave);font-weight:800;">Olhe para o telão — o evento já vai começar!</p>
+          <button class="btn azul pequeno" id="btn-live-personalizar" type="button" style="margin:0;">🎨 Personalizar Bichinho e Pi</button>
         </div>
 
         <!-- Pergunta ativa do aluno -->
@@ -3450,32 +3514,79 @@
   var LOJA_CORES = {
     azul: { corpo: '#1cb0f6', sombra: '#1899d6', acento: '#ff9600', acentoS: '#e07b00' },
     verde: { corpo: '#58cc02', sombra: '#46a302', acento: '#ffc800', acentoS: '#d99b00' },
-    roxo: { corpo: '#a855f7', sombra: '#7e22ce', acento: '#38bdf8', acentoS: '#0284c7' },
     rosa: { corpo: '#ec4899', sombra: '#be185d', acento: '#fde047', acentoS: '#ca8a04' },
+    roxo: { corpo: '#a855f7', sombra: '#7e22ce', acento: '#38bdf8', acentoS: '#0284c7' },
+    laranja: { corpo: '#f97316', sombra: '#c2410c', acento: '#fde047', acentoS: '#ca8a04' },
+    turquesa: { corpo: '#14b8a6', sombra: '#0f766e', acento: '#fbbf24', acentoS: '#b45309' },
+    grafite: { corpo: '#334155', sombra: '#0f172a', acento: '#38bdf8', acentoS: '#0284c7' },
     dourado: { corpo: '#f59e0b', sombra: '#b45309', acento: '#ef4444', acentoS: '#b91c1c' }
   };
 
   var LOJA_ITENS = [
-    { id: 'cor_azul', cat: 'cor', val: 'azul', nome: 'Azul Clássico', ic: '🔵', preco: 0 },
-    { id: 'cor_verde', cat: 'cor', val: 'verde', nome: 'Verde Esmeralda', ic: '🟢', preco: 150 },
-    { id: 'cor_rosa', cat: 'cor', val: 'rosa', nome: 'Rosa Turbo', ic: '🩷', preco: 200 },
-    { id: 'cor_roxo', cat: 'cor', val: 'roxo', nome: 'Roxo Galáxia', ic: '🟣', preco: 250 },
-    { id: 'cor_dourado', cat: 'cor', val: 'dourado', nome: 'Dourado Lendário', ic: '🌟', preco: 500 },
+    // Bichinhos (iniciais grátis + exclusivos desbloqueáveis)
+    { id: 'pet_raposa', cat: 'bichinho', val: '🦊', nome: 'Raposa', ic: '🦊', preco: 0, rar: 'comum' },
+    { id: 'pet_panda', cat: 'bichinho', val: '🐼', nome: 'Panda', ic: '🐼', preco: 0, rar: 'comum' },
+    { id: 'pet_tigre', cat: 'bichinho', val: '🐯', nome: 'Tigre', ic: '🐯', preco: 0, rar: 'comum' },
+    { id: 'pet_leao', cat: 'bichinho', val: '🦁', nome: 'Leão', ic: '🦁', preco: 0, rar: 'comum' },
+    { id: 'pet_sapo', cat: 'bichinho', val: '🐸', nome: 'Sapinho', ic: '🐸', preco: 0, rar: 'comum' },
+    { id: 'pet_macaco', cat: 'bichinho', val: '🐵', nome: 'Macaquinho', ic: '🐵', preco: 0, rar: 'comum' },
+    { id: 'pet_unicornio', cat: 'bichinho', val: '🦄', nome: 'Unicórnio', ic: '🦄', preco: 0, rar: 'comum' },
+    { id: 'pet_polvo', cat: 'bichinho', val: '🐙', nome: 'Polvinho', ic: '🐙', preco: 0, rar: 'comum' },
+    { id: 'pet_pinguim', cat: 'bichinho', val: '🐧', nome: 'Pinguim', ic: '🐧', preco: 0, rar: 'comum' },
+    { id: 'pet_coala', cat: 'bichinho', val: '🐨', nome: 'Coala', ic: '🐨', preco: 0, rar: 'comum' },
+    { id: 'pet_cachorro', cat: 'bichinho', val: '🐶', nome: 'Cachorrinho', ic: '🐶', preco: 0, rar: 'comum' },
+    { id: 'pet_gato', cat: 'bichinho', val: '🐱', nome: 'Gatinho', ic: '🐱', preco: 0, rar: 'comum' },
+    { id: 'pet_coruja', cat: 'bichinho', val: '🦉', nome: 'Coruja Sábia', ic: '🦉', preco: 140, rar: 'raro' },
+    { id: 'pet_golfinho', cat: 'bichinho', val: '🐬', nome: 'Golfinho', ic: '🐬', preco: 180, rar: 'raro' },
+    { id: 'pet_borboleta', cat: 'bichinho', val: '🦋', nome: 'Borboleta', ic: '🦋', preco: 220, rar: 'raro' },
+    { id: 'pet_dino', cat: 'bichinho', val: '🦖', nome: 'Dino T-Rex', ic: '🦖', preco: 320, rar: 'epico' },
+    { id: 'pet_aguia', cat: 'bichinho', val: '🦅', nome: 'Águia Real', ic: '🦅', preco: 380, rar: 'epico' },
+    { id: 'pet_dragao', cat: 'bichinho', val: '🐉', nome: 'Dragão Místico', ic: '🐉', preco: 650, rar: 'lendario' },
 
-    { id: 'ch_nenhum', cat: 'chapeu', val: 'nenhum', nome: 'Sem chapéu', ic: '🤖', preco: 0 },
-    { id: 'ch_bone', cat: 'chapeu', val: 'bone', nome: 'Boné Vermelho', ic: '🧢', preco: 120 },
-    { id: 'ch_fone', cat: 'chapeu', val: 'fone', nome: 'Fone Gamer', ic: '🎧', preco: 220 },
-    { id: 'ch_mago', cat: 'chapeu', val: 'mago', nome: 'Chapéu de Mago', ic: '🧙', preco: 300 },
-    { id: 'ch_coroa', cat: 'chapeu', val: 'coroa', nome: 'Coroa Real', ic: '👑', preco: 600 },
+    // Molduras de Avatar (aparecem no Topo, Placar Global e LiveClass!)
+    { id: 'mol_nenhuma', cat: 'moldura', val: 'nenhuma', nome: 'Moldura Simples', ic: '⚪', preco: 0, rar: 'comum' },
+    { id: 'mol_gelo', cat: 'moldura', val: 'gelo', nome: 'Cristal de Gelo', ic: '❄️', preco: 130, rar: 'raro' },
+    { id: 'mol_fogo', cat: 'moldura', val: 'fogo', nome: 'Chama Ardente', ic: '🔥', preco: 180, rar: 'raro' },
+    { id: 'mol_galaxia', cat: 'moldura', val: 'galaxia', nome: 'Aura Galáxia', ic: '🌌', preco: 280, rar: 'epico' },
+    { id: 'mol_arco', cat: 'moldura', val: 'arco', nome: 'Arco-Íris', ic: '🌈', preco: 360, rar: 'epico' },
+    { id: 'mol_ouro', cat: 'moldura', val: 'ouro', nome: 'Ouro Campeão', ic: '🏆', preco: 550, rar: 'lendario' },
 
-    { id: 'oc_nenhum', cat: 'oculos', val: 'nenhum', nome: 'Sem óculos', ic: '👀', preco: 0 },
-    { id: 'oc_escuro', cat: 'oculos', val: 'escuro', nome: 'Óculos Escuros', ic: '🕶️', preco: 180 },
-    { id: 'oc_estrela', cat: 'oculos', val: 'estrela', nome: 'Óculos Estrela', ic: '🤩', preco: 280 },
-    { id: 'oc_visor', cat: 'oculos', val: 'visor', nome: 'Visor Ciber', ic: '🥽', preco: 400 },
+    // Cores do Pi
+    { id: 'cor_azul', cat: 'cor', val: 'azul', nome: 'Azul Clássico', ic: '🔵', preco: 0, rar: 'comum' },
+    { id: 'cor_verde', cat: 'cor', val: 'verde', nome: 'Verde Esmeralda', ic: '🟢', preco: 120, rar: 'comum' },
+    { id: 'cor_laranja', cat: 'cor', val: 'laranja', nome: 'Laranja Solar', ic: '🟠', preco: 150, rar: 'raro' },
+    { id: 'cor_turquesa', cat: 'cor', val: 'turquesa', nome: 'Turquesa Oceano', ic: '🩵', preco: 180, rar: 'raro' },
+    { id: 'cor_rosa', cat: 'cor', val: 'rosa', nome: 'Rosa Turbo', ic: '🩷', preco: 200, rar: 'raro' },
+    { id: 'cor_roxo', cat: 'cor', val: 'roxo', nome: 'Roxo Galáxia', ic: '🟣', preco: 260, rar: 'epico' },
+    { id: 'cor_grafite', cat: 'cor', val: 'grafite', nome: 'Grafite Stealth', ic: '🖤', preco: 340, rar: 'epico' },
+    { id: 'cor_dourado', cat: 'cor', val: 'dourado', nome: 'Dourado Lendário', ic: '🌟', preco: 550, rar: 'lendario' },
 
-    { id: 'ex_nenhum', cat: 'extra', val: 'nenhum', nome: 'Sem extra', ic: '✨', preco: 0 },
-    { id: 'ex_gravata', cat: 'extra', val: 'gravata', nome: 'Gravata Borboleta', ic: '🎀', preco: 150 },
-    { id: 'ex_capa', cat: 'extra', val: 'capa', nome: 'Capa de Herói', ic: '🦸', preco: 350 }
+    // Chapéus
+    { id: 'ch_nenhum', cat: 'chapeu', val: 'nenhum', nome: 'Sem chapéu', ic: '🤖', preco: 0, rar: 'comum' },
+    { id: 'ch_bone', cat: 'chapeu', val: 'bone', nome: 'Boné Vermelho', ic: '🧢', preco: 110, rar: 'comum' },
+    { id: 'ch_laco', cat: 'chapeu', val: 'laco', nome: 'Laço Festivo', ic: '🎀', preco: 140, rar: 'raro' },
+    { id: 'ch_gatinho', cat: 'chapeu', val: 'gatinho', nome: 'Orelhinhas Neon', ic: '🐱', preco: 190, rar: 'raro' },
+    { id: 'ch_fone', cat: 'chapeu', val: 'fone', nome: 'Fone Gamer', ic: '🎧', preco: 230, rar: 'raro' },
+    { id: 'ch_pirata', cat: 'chapeu', val: 'pirata', nome: 'Chapéu Pirata', ic: '🏴‍☠️', preco: 280, rar: 'epico' },
+    { id: 'ch_mago', cat: 'chapeu', val: 'mago', nome: 'Chapéu de Mago', ic: '🧙', preco: 320, rar: 'epico' },
+    { id: 'ch_espacial', cat: 'chapeu', val: 'espacial', nome: 'Antena Espacial', ic: '🛸', preco: 420, rar: 'epico' },
+    { id: 'ch_coroa', cat: 'chapeu', val: 'coroa', nome: 'Coroa Real', ic: '👑', preco: 600, rar: 'lendario' },
+
+    // Óculos
+    { id: 'oc_nenhum', cat: 'oculos', val: 'nenhum', nome: 'Sem óculos', ic: '👀', preco: 0, rar: 'comum' },
+    { id: 'oc_nerd', cat: 'oculos', val: 'nerd', nome: 'Óculos de Gênio', ic: '🤓', preco: 120, rar: 'comum' },
+    { id: 'oc_escuro', cat: 'oculos', val: 'escuro', nome: 'Óculos Escuros', ic: '🕶️', preco: 170, rar: 'raro' },
+    { id: 'oc_coracao', cat: 'oculos', val: 'coracao', nome: 'Óculos Coração', ic: '😍', preco: 220, rar: 'raro' },
+    { id: 'oc_estrela', cat: 'oculos', val: 'estrela', nome: 'Óculos Estrela', ic: '🤩', preco: 290, rar: 'epico' },
+    { id: 'oc_visor', cat: 'oculos', val: 'visor', nome: 'Visor Ciber', ic: '🥽', preco: 400, rar: 'lendario' },
+
+    // Extras
+    { id: 'ex_nenhum', cat: 'extra', val: 'nenhum', nome: 'Sem extra', ic: '✨', preco: 0, rar: 'comum' },
+    { id: 'ex_gravata', cat: 'extra', val: 'gravata', nome: 'Gravata Borboleta', ic: '👔', preco: 140, rar: 'comum' },
+    { id: 'ex_cachecol', cat: 'extra', val: 'cachecol', nome: 'Cachecol Estiloso', ic: '🧣', preco: 190, rar: 'raro' },
+    { id: 'ex_varinha', cat: 'extra', val: 'varinha', nome: 'Varinha Estrela', ic: '🪄', preco: 290, rar: 'epico' },
+    { id: 'ex_capa', cat: 'extra', val: 'capa', nome: 'Capa de Herói', ic: '🦸', preco: 380, rar: 'epico' },
+    { id: 'ex_jato', cat: 'extra', val: 'jato', nome: 'Mochila a Jato', ic: '🚀', preco: 520, rar: 'lendario' }
   ];
 
   function visualAtualPi() {
@@ -3485,8 +3596,14 @@
       cor: v.cor || 'azul',
       chapeu: v.chapeu || 'nenhum',
       oculos: v.oculos || 'nenhum',
-      extra: v.extra || 'nenhum'
+      extra: v.extra || 'nenhum',
+      moldura: v.moldura || 'nenhuma'
     };
+  }
+  function avatarBadgeHTML(avatar, moldura, tam) {
+    var mCls = (moldura && moldura !== 'nenhuma') ? (' m-' + moldura) : '';
+    var tCls = tam ? (' ' + tam) : '';
+    return '<span class="av-moldura' + mCls + tCls + '">' + (avatar || '🦊') + '</span>';
   }
   function saldoLojaAtual() {
     if (!estado.nome) return 0;
@@ -3499,16 +3616,33 @@
     var vis = visOverride || visualAtualPi();
     var c = LOJA_CORES[vis.cor] || LOJA_CORES.azul;
 
-    var svgCapa = vis.extra === 'capa'
-      ? '<path d="M46 118 L24 176 Q90 186 156 176 L134 118 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/>'
-      : '';
-    var svgGravata = vis.extra === 'gravata'
-      ? '<g><polygon points="90,120 74,112 74,128" fill="#ef4444"/><polygon points="90,120 106,112 106,128" fill="#ef4444"/><circle cx="90" cy="120" r="4.5" fill="#ffc800"/></g>'
-      : '';
+    var svgCapa = '';
+    if (vis.extra === 'capa') {
+      svgCapa = '<path d="M46 118 L24 176 Q90 186 156 176 L134 118 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/>';
+    } else if (vis.extra === 'jato') {
+      svgCapa = '<g><rect x="20" y="118" width="22" height="40" rx="9" fill="#64748b" stroke="#1e293b" stroke-width="3"/><rect x="138" y="118" width="22" height="40" rx="9" fill="#64748b" stroke="#1e293b" stroke-width="3"/><path d="M25 158 L31 178 L37 158 Z" fill="#f97316"/><path d="M143 158 L149 178 L155 158 Z" fill="#f97316"/></g>';
+    }
+
+    var svgFrenteExtra = '';
+    if (vis.extra === 'gravata') {
+      svgFrenteExtra = '<g><polygon points="90,120 74,112 74,128" fill="#ef4444"/><polygon points="90,120 106,112 106,128" fill="#ef4444"/><circle cx="90" cy="120" r="4.5" fill="#ffc800"/></g>';
+    } else if (vis.extra === 'cachecol') {
+      svgFrenteExtra = '<g><rect x="48" y="111" width="84" height="14" rx="7" fill="#ec4899" stroke="#9d174d" stroke-width="2.5"/><path d="M104 122 L116 152 L100 152 L94 124 Z" fill="#ec4899" stroke="#9d174d" stroke-width="2.5"/></g>';
+    } else if (vis.extra === 'varinha') {
+      svgFrenteExtra = '<g><path d="M148 148 L170 104" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="m170 92 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1 3-7Z" fill="#ffc800" stroke="#b45309" stroke-width="1.5"/></g>';
+    }
 
     var svgChapeu = '';
     if (vis.chapeu === 'bone') {
       svgChapeu = '<g><path d="M44 40 Q90 12 136 40 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/><rect x="40" y="36" width="112" height="10" rx="5" fill="#dc2626"/></g>';
+    } else if (vis.chapeu === 'laco') {
+      svgChapeu = '<g><polygon points="90,32 66,18 66,44" fill="#ec4899" stroke="#9d174d" stroke-width="2.5" stroke-linejoin="round"/><polygon points="90,32 114,18 114,44" fill="#ec4899" stroke="#9d174d" stroke-width="2.5" stroke-linejoin="round"/><circle cx="90" cy="32" r="7" fill="#fde047" stroke="#b45309" stroke-width="2"/></g>';
+    } else if (vis.chapeu === 'gatinho') {
+      svgChapeu = '<g><polygon points="44,42 54,10 76,34" fill="#ec4899" stroke="#9d174d" stroke-width="3" stroke-linejoin="round"/><polygon points="136,42 126,10 104,34" fill="#ec4899" stroke="#9d174d" stroke-width="3" stroke-linejoin="round"/></g>';
+    } else if (vis.chapeu === 'pirata') {
+      svgChapeu = '<g><path d="M36 40 Q90 6 144 40 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><rect x="32" y="35" width="116" height="9" rx="4.5" fill="#334155"/><circle cx="90" cy="24" r="7" fill="#fff"/><path d="M84 31l12-8M84 23l12 8" stroke="#fff" stroke-width="2.2"/></g>';
+    } else if (vis.chapeu === 'espacial') {
+      svgChapeu = '<g><ellipse cx="90" cy="34" rx="46" ry="12" fill="#38bdf8" fill-opacity=".45" stroke="#0284c7" stroke-width="3"/><path d="M68 28 Q90 8 112 28" fill="#a855f7" stroke="#6b21a8" stroke-width="2.5"/><circle cx="90" cy="14" r="5" fill="#fde047"/></g>';
     } else if (vis.chapeu === 'coroa') {
       svgChapeu = '<g><path d="M56 36 L62 12 L78 26 L90 8 L102 26 L118 12 L124 36 Z" fill="#ffc800" stroke="#d97706" stroke-width="3" stroke-linejoin="round"/><circle cx="90" cy="24" r="4" fill="#ef4444"/><circle cx="72" cy="28" r="3" fill="#38bdf8"/><circle cx="108" cy="28" r="3" fill="#58cc02"/></g>';
     } else if (vis.chapeu === 'mago') {
@@ -3518,7 +3652,11 @@
     }
 
     var svgOculos = '';
-    if (vis.oculos === 'escuro') {
+    if (vis.oculos === 'nerd') {
+      svgOculos = '<g><rect x="53" y="61" width="32" height="22" rx="6" fill="none" stroke="#1e293b" stroke-width="4"/><rect x="95" y="61" width="32" height="22" rx="6" fill="none" stroke="#1e293b" stroke-width="4"/><path d="M85 70h10" stroke="#1e293b" stroke-width="4"/></g>';
+    } else if (vis.oculos === 'coracao') {
+      svgOculos = '<g><circle cx="69" cy="72" r="14" fill="#fb7185" fill-opacity=".8" stroke="#be123c" stroke-width="3"/><circle cx="111" cy="72" r="14" fill="#fb7185" fill-opacity=".8" stroke="#be123c" stroke-width="3"/><path d="M83 72h14" stroke="#be123c" stroke-width="3"/></g>';
+    } else if (vis.oculos === 'escuro') {
       svgOculos = '<g><rect x="53" y="61" width="34" height="22" rx="7" fill="#0f172a" stroke="#334155" stroke-width="2.5"/><rect x="93" y="61" width="34" height="22" rx="7" fill="#0f172a" stroke="#334155" stroke-width="2.5"/><path d="M87 69h6" stroke="#334155" stroke-width="3"/><path d="M59 66l9-1" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5"/><path d="M99 66l9-1" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5"/></g>';
     } else if (vis.oculos === 'estrela') {
       svgOculos = '<g><path d="m70 57 4 9 10 1-7 6 2 10-9-5-9 5 2-10-7-6 10-1 4-9Z" fill="#ffc800" stroke="#d97706" stroke-width="2"/><path d="m110 57 4 9 10 1-7 6 2 10-9-5-9 5 2-10-7-6 10-1 4-9Z" fill="#ffc800" stroke="#d97706" stroke-width="2"/><path d="M84 70h12" stroke="#d97706" stroke-width="3"/></g>';
@@ -3552,7 +3690,7 @@
       '<text x="90" y="141" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff" font-family="Georgia,serif">π</text>' +
       '<circle class="led" cx="62" cy="136" r="4" fill="#58cc02"/>' +
       '<circle class="led" cx="118" cy="136" r="4" fill="#58cc02"/>' +
-      svgGravata +
+      svgFrenteExtra +
       '<g class="cabeca">' +
       (vis.chapeu === 'nenhum' ? '<g class="antena-grupo"><path d="M90 36V19" stroke="' + c.sombra + '" stroke-width="6.5" stroke-linecap="round"/><circle cx="90" cy="15" r="11" fill="' + c.acentoS + '"/><circle class="antena-luz" cx="90" cy="13.5" r="10" fill="' + c.acento + '"/><circle cx="86.5" cy="10" r="3.2" fill="#fff" opacity=".6"/></g>' : '') +
       '<rect x="22" y="62" width="16" height="32" rx="8" fill="' + c.acentoS + '"/><rect x="22" y="60" width="15" height="29" rx="7.5" fill="' + c.acento + '"/>' +
@@ -4027,8 +4165,8 @@
     ganha('gabarito', classico && r.total >= 10 && r.acertos === r.total);
     ganha('combo5', r.maxCombo >= 5);
     ganha('combo10', r.maxCombo >= 10);
-    ganha('raio10', !classico && r.acertos >= 10);
-    ganha('raio20', !classico && r.acertos >= 20);
+    ganha('raio10', r.modo === 'relampago' && r.acertos >= 10);
+    ganha('raio20', r.modo === 'relampago' && r.acertos >= 20);
     ganha('dificil', classico && r.total >= 5 && r.nivel === 3 && r.pct >= 70);
     ganha('sozinho', classico && r.total >= 10 && !r.usouAjuda && r.pct >= 80);
     ganha('explorador', m.temas.length >= 5);
@@ -4170,7 +4308,7 @@
       var p = perfilDe(estado.nome), nMed = (p.ganhas || []).length;
       var pNome = primeiroNome(estado.nome);
       var nv = nivelDeXP(p.pontosTotal || 0);
-      $('perfil-av-topo').innerHTML = estado.avatar;
+      $('perfil-av-topo').innerHTML = avatarBadgeHTML(estado.avatar, visualAtualPi().moldura, 'sm');
       $('perfil-nome-topo').innerHTML = esc(pNome);
       $('perfil-turma-topo').innerHTML = esc(estado.turma || 'GERAL');
       $('saudacao-titulo').innerHTML = 'Oi, ' + esc(pNome) + '!';
@@ -4956,7 +5094,7 @@
       h += '<div class="admin-item"' + (eu ? ' style="border-color:var(--verde);background:var(--verde-fundo);"' : '') + '>' +
         '<div class="admin-item-info">' +
           '<span style="font-size:22px;font-weight:900;min-width:34px;text-align:center;">' + pos + '</span>' +
-          '<span class="admin-item-av">' + (al.avatar || '🦊') + '</span>' +
+          avatarBadgeHTML(al.avatar, (al.piVisual && al.piVisual.moldura) || 'nenhuma', '') +
           '<div><b>' + esc(al.nome || 'Aluno') + '<span class="tag-turma">' + esc(al.turma || 'GERAL') + '</span></b>' +
           '<span>Nível ' + nv.num + ' · ' + nv.nome + ' · ' + ((al.ganhas || []).length) + ' medalhas</span></div>' +
         '</div>' +
@@ -5560,12 +5698,19 @@
   atualizarBotoesSom();
   atualizarTodosMascotes();
 
-  // ---------- Lojinha do Pi (com Prévia ao Vivo) ----------
-  var lojaCatAtiva = 'cor';
+  // ---------- Estúdio & Lojinha do Pi (Bichinho + Moldura + Pi) ----------
+  var lojaCatAtiva = 'bichinho';
   var lojaPreviaItem = null;
+  var lojaVoltarLive = false;
+  var RAR_NOME = { comum: 'Comum', raro: 'Raro', epico: 'Épico', lendario: 'Lendário' };
 
-  function abrirLoja() {
+  function abrirLoja(deLive) {
+    lojaVoltarLive = (deLive === true);
     lojaPreviaItem = null;
+    if ($('btn-voltar-loja')) {
+      $('btn-voltar-loja').innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> ' +
+        (lojaVoltarLive ? 'Voltar à Sala ao Vivo' : 'Voltar às missões');
+    }
     atualizarTodosMascotes();
     renderLoja();
     mostrarTela('tela-loja');
@@ -5577,12 +5722,14 @@
   }
   function renderLoja() {
     var p = estado.nome ? perfilDe(estado.nome) : {};
-    var comprados = p.lojaItens || ['cor_azul', 'ch_nenhum', 'oc_nenhum', 'ex_nenhum'];
+    var comprados = p.lojaItens || ['cor_azul', 'ch_nenhum', 'oc_nenhum', 'ex_nenhum', 'mol_nenhuma'];
     var visReal = visualAtualPi();
-    var visExib = { cor: visReal.cor, chapeu: visReal.chapeu, oculos: visReal.oculos, extra: visReal.extra };
+    var visExib = { cor: visReal.cor, chapeu: visReal.chapeu, oculos: visReal.oculos, extra: visReal.extra, moldura: visReal.moldura };
+    var avExib = estado.avatar || AVATARES[0];
 
     if (lojaPreviaItem) {
-      visExib[lojaPreviaItem.cat] = lojaPreviaItem.val;
+      if (lojaPreviaItem.cat === 'bichinho') avExib = lojaPreviaItem.val;
+      else visExib[lojaPreviaItem.cat] = lojaPreviaItem.val;
       if ($('loja-previa-bar')) $('loja-previa-bar').hidden = false;
       if ($('loja-previa-txt')) $('loja-previa-txt').innerHTML = '👁️ Provando: ' + esc(lojaPreviaItem.nome);
     } else {
@@ -5590,8 +5737,14 @@
     }
 
     var saldo = saldoLojaAtual();
+    var desbloq = 0;
+    for (var c0 = 0; c0 < LOJA_ITENS.length; c0++) {
+      if (LOJA_ITENS[c0].preco === 0 || comprados.indexOf(LOJA_ITENS[c0].id) !== -1) desbloq++;
+    }
     $('loja-saldo').innerHTML = fmt(saldo);
     $('loja-xp-total').innerHTML = 'XP total: ' + fmt(p.pontosTotal || 0);
+    if ($('loja-colecao')) $('loja-colecao').innerHTML = desbloq + ' / ' + LOJA_ITENS.length + ' itens';
+    if ($('loja-pet-previa')) $('loja-pet-previa').innerHTML = avatarBadgeHTML(avExib, visExib.moldura, 'lg');
     $('masc-loja').innerHTML = mascoteSVG(visExib);
 
     var h = '';
@@ -5599,13 +5752,17 @@
       var it = LOJA_ITENS[i];
       if (it.cat !== lojaCatAtiva) continue;
       var tem = it.preco === 0 || comprados.indexOf(it.id) !== -1;
-      var equipado = visReal[it.cat] === it.val;
+      var equipado = it.cat === 'bichinho' ? ((estado.avatar || AVATARES[0]) === it.val) : (visReal[it.cat] === it.val);
       var provando = lojaPreviaItem && lojaPreviaItem.id === it.id;
       var icHTML = it.cat === 'cor' && LOJA_CORES[it.val]
         ? '<span class="loja-swatch" style="background:linear-gradient(135deg,' + LOJA_CORES[it.val].corpo + ' 60%,' + LOJA_CORES[it.val].acento + ' 100%);"></span>'
+        : it.cat === 'moldura'
+        ? avatarBadgeHTML(estado.avatar || '🦊', it.val, '')
         : it.ic;
+      var rar = it.rar || 'comum';
 
       h += '<div class="loja-item' + (equipado ? ' equipado' : '') + (provando ? ' provando' : '') + '" data-provar-id="' + it.id + '">' +
+        '<span class="loja-raridade rar-' + rar + '">' + (RAR_NOME[rar] || 'Comum') + '</span>' +
         '<div class="loja-ic">' + icHTML + '</div>' +
         '<div class="loja-nome">' + it.nome + '</div>' +
         '<div class="loja-preco">' + (it.preco === 0 ? 'Grátis' : ('⭐ ' + fmt(it.preco))) + '</div>' +
@@ -5621,7 +5778,7 @@
         } else {
           h += '<button class="btn cinza pequeno" disabled style="margin:0;width:100%;">Faltam ' + fmt(it.preco - saldo) + '</button>';
         }
-        h += '<button class="btn-provar" type="button" data-provar-btn="' + it.id + '">' + (provando ? '👁️ Provando no Pi' : '👁️ Provar no Pi') + '</button>';
+        h += '<button class="btn-provar" type="button" data-provar-btn="' + it.id + '">' + (provando ? '👁️ Provando' : '👁️ Provar') + '</button>';
       }
       h += '</div></div>';
     }
@@ -5635,12 +5792,12 @@
     humor('masc-loja', 'feliz', 'pulando');
   }
   function clicarItemLoja(id) {
-    if (!estado.nome) { abrirModalPerfil(abrirLoja); return; }
+    if (!estado.nome) { abrirModalPerfil(function () { abrirLoja(lojaVoltarLive); }); return; }
     var it = acharItemLoja(id);
     if (!it) return;
     var p = perfilDe(estado.nome);
-    if (!p.lojaItens) p.lojaItens = ['cor_azul', 'ch_nenhum', 'oc_nenhum', 'ex_nenhum'];
-    if (!p.piVisual) p.piVisual = { cor: 'azul', chapeu: 'nenhum', oculos: 'nenhum', extra: 'nenhum' };
+    if (!p.lojaItens) p.lojaItens = ['cor_azul', 'ch_nenhum', 'oc_nenhum', 'ex_nenhum', 'mol_nenhuma'];
+    if (!p.piVisual) p.piVisual = { cor: 'azul', chapeu: 'nenhum', oculos: 'nenhum', extra: 'nenhum', moldura: 'nenhuma' };
     var tem = it.preco === 0 || p.lojaItens.indexOf(it.id) !== -1;
     if (!tem) {
       if (saldoLojaAtual() < it.preco) return;
@@ -5651,15 +5808,34 @@
       somClique(true);
     }
     lojaPreviaItem = null;
-    p.piVisual[it.cat] = it.val;
+    if (it.cat === 'bichinho') {
+      estado.avatar = it.val;
+      p.avatar = it.val;
+      var salvo = ler(CHAVE_ATUAL, null);
+      if (salvo) { salvo.avatar = it.val; gravar(CHAVE_ATUAL, salvo); }
+    } else {
+      p.piVisual[it.cat] = it.val;
+    }
     salvarPerfil(estado.nome, p);
     sincronizarAlunoNuvem(estado.nome, estado.turma, p, 0);
+    // Se estiver numa sala ao vivo, atualiza na hora o bichinho e moldura no telão!
+    if (db && live.codigo && live.jogadorId) {
+      db.collection('salas').doc(live.codigo).collection('jogadores').doc(live.jogadorId).update({
+        avatar: estado.avatar || AVATARES[0],
+        moldura: p.piVisual.moldura || 'nenhuma'
+      }).catch(function () {});
+    }
     atualizarTodosMascotes();
     atualizarResumoPerfil();
     renderLoja();
     humor('masc-loja', 'festa', 'festa');
   }
   if ($('btn-limpar-previa')) $('btn-limpar-previa').onclick = function () { lojaPreviaItem = null; renderLoja(); };
+  if ($('btn-loja-surpresa')) $('btn-loja-surpresa').onclick = function () {
+    var pool = [];
+    for (var i = 0; i < LOJA_ITENS.length; i++) if (LOJA_ITENS[i].cat === lojaCatAtiva) pool.push(LOJA_ITENS[i]);
+    if (pool.length) { lojaPreviaItem = pick(pool); renderLoja(); humor('masc-loja', 'festa', 'pulando'); }
+  };
   if ($('abas-loja')) $('abas-loja').onclick = function (ev) {
     var b = acharBotao(ev.target, 'chip');
     if (!b || !b.getAttribute('data-cat')) return;
@@ -5677,9 +5853,9 @@
       el = el.parentNode;
     }
   };
-  if ($('btn-ver-loja')) $('btn-ver-loja').onclick = abrirLoja;
   if ($('btn-hero-loja')) $('btn-hero-loja').onclick = abrirLoja;
-  if ($('btn-voltar-loja')) $('btn-voltar-loja').onclick = function () { mostrarTela('tela-inicio'); };
+  if ($('btn-voltar-loja')) $('btn-voltar-loja').onclick = function () { mostrarTela(lojaVoltarLive ? 'tela-live-aluno' : 'tela-inicio'); };
+  if ($('btn-live-personalizar')) $('btn-live-personalizar').onclick = function () { abrirLoja(true); };
   if ($('btn-desafio-rapido')) $('btn-desafio-rapido').onclick = function () {
     var p = estado.nome ? perfilDe(estado.nome) : {};
     var estMap = p.estrelasTema || {}, cand = [];
@@ -5721,7 +5897,7 @@
     var salvo = ler(CHAVE_ATUAL, null);
     var wrap = $('ent-continuar-wrap');
     if (salvo && salvo.nome) {
-      $('ent-cont-av').innerHTML = salvo.avatar || AVATARES[0];
+      var pSalvoCont = perfilDe(salvo.nome); $('ent-cont-av').innerHTML = avatarBadgeHTML(salvo.avatar || AVATARES[0], (pSalvoCont.piVisual && pSalvoCont.piVisual.moldura) || 'nenhuma', '');
       $('ent-cont-nome').innerHTML = esc(salvo.nome);
       $('ent-cont-turma').innerHTML = 'Turma ' + esc(salvo.turma || 'GERAL');
       wrap.hidden = false;
@@ -5780,7 +5956,6 @@
     }
   };
   $('btn-entrar-admin').onclick = function () { mostrarTela('tela-admin'); };
-  if ($('btn-admin-topo')) $('btn-admin-topo').onclick = function () { mostrarTela('tela-admin'); };
 
   var atualSalvo = ler(CHAVE_ATUAL, null);
   if (atualSalvo && atualSalvo.nome) {
@@ -5804,7 +5979,6 @@
   $('btn-fechar-perfil').onclick = fecharModalPerfil;
   $('nome').onkeydown = function (ev) { if (ev.keyCode === 13) confirmarNovoPerfil(); };
 
-  if ($('btn-conforto-topo')) $('btn-conforto-topo').onclick = abrirModalConforto;
   $('btn-conforto-canto').onclick = abrirModalConforto;
   $('btn-fechar-conforto').onclick = fecharModalConforto;
   $('btn-conforto').onclick = function () { aplicarConforto(!estado.conforto); };
@@ -5818,8 +5992,6 @@
 
   $('btn-voltar-missoes').onclick = function () { mostrarTela('tela-inicio'); };
   $('btn-comecar').onclick = comecar;
-  if ($('btn-ver-placar')) $('btn-ver-placar').onclick = mostrarPlacar;
-  if ($('btn-ver-medalhas')) $('btn-ver-medalhas').onclick = mostrarMedalhas;
   $('btn-voltar').onclick = function () { mostrarTela('tela-inicio'); };
   $('btn-voltar-medalhas').onclick = function () { mostrarTela('tela-inicio'); };
   $('sel-turma-placar').onchange = mostrarPlacar;
@@ -5960,20 +6132,18 @@
     if (estado.conforto) aplicarConforto(false);
     aplicarTemaEscuro(!temaEscuro);
   }
-  if ($('btn-tema-topo')) $('btn-tema-topo').onclick = alternarTemaEscuro;
   if ($('btn-tema-canto')) $('btn-tema-canto').onclick = alternarTemaEscuro;
   if ($('btn-tema-modal')) $('btn-tema-modal').onclick = alternarTemaEscuro;
 
   $('btn-som').onclick = alternarSom;
   $('btn-som-canto').onclick = alternarSom;
-  if ($('btn-tela-cheia')) $('btn-tela-cheia').onclick = alternarTelaCheia;
   $('btn-tela-cheia-canto').onclick = alternarTelaCheia;
 
   // ================= MENU LATERAL (GAVETA ☰) =================
   function atualizarEstadoMenu() {
     if (estado.nome) {
       var p = perfilDe(estado.nome), nv = nivelDeXP(p.pontosTotal || 0);
-      $('menu-av').innerHTML = estado.avatar || '🦊';
+      $('menu-av').innerHTML = avatarBadgeHTML(estado.avatar, visualAtualPi().moldura, '');
       $('menu-nome').innerHTML = esc(primeiroNome(estado.nome) || estado.nome);
       $('menu-sub').innerHTML = 'Turma ' + esc(estado.turma || 'GERAL') + ' · Nível ' + nv.num;
       $('menu-saldo-loja').innerHTML = '⭐ ' + fmt(saldoLojaAtual());
@@ -6072,6 +6242,12 @@
     if (!$('modal-conforto').hidden) { if (ev.keyCode === 27) fecharModalConforto(); return; }
     if (!$('modal-perfil').hidden) { if (ev.keyCode === 27) fecharModalPerfil(); return; }
     if (!$('modal').hidden) { if (ev.keyCode === 27) fecharModal(); return; }
+    if ($('tela-live-aluno') && $('tela-live-aluno').className.indexOf('ativa') !== -1 && !$('live-al-perg-wrap').hidden && !$('live-al-opcoes').hidden) {
+      var kl = ev.keyCode;
+      if (kl >= 49 && kl <= 52) { responderLiveAluno(kl - 49); return; }
+      if (kl >= 97 && kl <= 100) { responderLiveAluno(kl - 97); return; }
+      if (kl >= 65 && kl <= 68) { responderLiveAluno(kl - 65); return; }
+    }
     if ($('tela-quiz').className.indexOf('ativa') === -1) return;
     var k = ev.keyCode;
     if (k === 79) { alternarOuvir(); return; }
@@ -6451,7 +6627,7 @@
       } else {
         var h = '';
         for (var i = 0; i < jogs.length; i++) {
-          h += '<span class="live-player-chip">' + (jogs[i].avatar || '🦊') + ' ' + esc(primeiroNome(jogs[i].nome) || jogs[i].nome) +
+          h += '<span class="live-player-chip">' + avatarBadgeHTML(jogs[i].avatar, jogs[i].moldura, 'sm') + ' ' + esc(primeiroNome(jogs[i].nome) || jogs[i].nome) +
             '<button type="button" data-kick-id="' + esc(jogs[i]._id) + '" title="Remover da sala">×</button></span>';
         }
         $('live-host-lista-jog').innerHTML = h;
@@ -6527,7 +6703,7 @@
         var th = '';
         for (var t = 0; t < top.length; t++) {
           th += '<div class="admin-item"><div class="admin-item-info"><span style="font-weight:900;min-width:26px;">#' + (t + 1) + '</span>' +
-            '<span class="admin-item-av">' + (top[t].avatar || '🦊') + '</span>' +
+            avatarBadgeHTML(top[t].avatar, top[t].moldura, '') +
             '<div><b>' + esc(primeiroNome(top[t].nome) || top[t].nome) + '</b><span>' + (top[t].acertos || 0) + ' acertos' + ((top[t].combo || 0) >= 3 ? (' · 🔥 ' + top[t].combo + 'x') : '') + '</span></div></div>' +
             '<div style="font-family:var(--display);font-size:20px;font-weight:700;color:var(--azul-texto);">' + fmt(top[t].pontos || 0) + ' pts</div></div>';
         }
@@ -6550,7 +6726,7 @@
         if (!jr) continue;
         ph += '<div class="podio-degrau p' + (rIdx + 1) + '">' +
           '<div class="podio-med">' + med[rIdx] + '</div>' +
-          '<div class="podio-av">' + (jr.avatar || '🦊') + '</div>' +
+          '<div class="podio-av">' + avatarBadgeHTML(jr.avatar, jr.moldura, 'lg') + '</div>' +
           '<div class="podio-nome">' + esc(primeiroNome(jr.nome) || jr.nome) + '</div>' +
           '<div class="podio-pts">' + fmt(jr.pontos || 0) + ' pts · ' + (jr.acertos || 0) + '/' + s.perguntas.length + '</div>' +
         '</div>';
@@ -6706,6 +6882,7 @@
         var initProm = jdoc.exists ? Promise.resolve() : refJog.set({
           nome: nome,
           avatar: estado.avatar || AVATARES[0],
+          moldura: visualAtualPi().moldura || 'nenhuma',
           pontos: 0,
           acertos: 0,
           combo: 0,
@@ -6719,7 +6896,7 @@
           $('btn-live-enxergar').hidden = false;
           atualizarBotaoEnxergar();
           $('live-al-info').innerHTML = 'Sala ' + cod;
-          $('live-al-espera-av').innerHTML = estado.avatar || AVATARES[0];
+          $('live-al-espera-av').innerHTML = avatarBadgeHTML(estado.avatar, visualAtualPi().moldura, 'lg');
           $('live-al-espera-tit').innerHTML = 'Você está na sala, ' + esc(primeiroNome(nome) || nome) + '!';
           escutarSalaAluno(cod);
         });
@@ -6918,7 +7095,6 @@
   };
 
   if ($('btn-abrir-live-entrada')) $('btn-abrir-live-entrada').onclick = function () { abrirEntradaLiveAluno(''); };
-  if ($('btn-live-topo')) $('btn-live-topo').onclick = function () { abrirEntradaLiveAluno(''); };
   if ($('btn-sair-live-aluno')) $('btn-sair-live-aluno').onclick = function () { sairDaSalaLive(false); };
   if ($('btn-live-al-voltar-jogo')) $('btn-live-al-voltar-jogo').onclick = function () { sairDaSalaLive(false); };
   if ($('btn-entrar-sala-live')) $('btn-entrar-sala-live').onclick = entrarSalaLiveAluno;
@@ -6952,7 +7128,13 @@
   // Suporte a ?sala=CODIGO na URL para entrar direto no evento
   (function () {
     var mSala = /[?&]sala=([0-9]{4})/.exec(window.location.search || '');
-    if (mSala) abrirEntradaLiveAluno(mSala[1]);
+    if (mSala) { abrirEntradaLiveAluno(mSala[1]); return; }
+    var salaSalva = '';
+    try { salaSalva = sessionStorage.getItem('quizPi_liveSala') || ''; } catch (e) {}
+    if (/^[0-9]{4}$/.test(salaSalva) && estado.nome) {
+      abrirEntradaLiveAluno(salaSalva);
+      setTimeout(function () { if (db && fbOnline) entrarSalaLiveAluno(); }, 450);
+    }
   })();
 
   window.__quizTeste = function (tema, nv, ano) { return gerarPergunta(tema, nv, ano || 4); };
