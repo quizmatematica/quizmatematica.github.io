@@ -53,6 +53,47 @@
     --mola: cubic-bezier(.34, 1.38, .64, 1);
   }
 
+  /* ===== MODO ESCURO (TEMA VISUAL — MANTÉM ANIMAÇÕES E CORES VIVAS) ===== */
+  [data-tema="escuro"] {
+    color-scheme: dark;
+    --fundo-pag: #0f172a;
+    --superficie: #1e293b;
+    --superficie-2: #162033;
+    --superficie-3: #243247;
+    --tinta: #e2e8f0;
+    --tinta-forte: #f8fafc;
+    --suave: #94a3b8;
+    --fraco: #64748b;
+    --borda: #334155;
+    --borda-forte: #475569;
+    --sombra: rgba(0, 0, 0, .32);
+
+    --verde-fundo: #14361d; --verde-texto: #86efac;
+    --azul-fundo: #102a43; --azul-texto: #7dd3fc;
+    --erro-fundo: #3f151b; --erro-texto: #fca5a5;
+    --laranja-fundo: #3d2409; --laranja-texto: #fdba74;
+    --amarelo-fundo: #3a2d08; --amarelo-texto: #fde047;
+    --roxo-fundo: #2e1846; --roxo-texto: #d8b4fe;
+
+    --numero: #38bdf8;
+    --veu: rgba(2, 6, 23, .75);
+    --gelo-fundo: #132a3e; --gelo-borda: #38bdf8; --gelo-texto: #bae6fd;
+    --sombra-pi: rgba(0, 0, 0, .42);
+    --padrao-ponto: rgba(56, 189, 248, .08);
+  }
+  [data-tema="escuro"] .tema.destaque-cheio {
+    background: linear-gradient(135deg, #2d220a 0%, #3d2d0c 100%);
+    border-color: #d97706;
+  }
+  [data-tema="escuro"] .loja-palco {
+    background: linear-gradient(135deg, #172554 0%, #1e3a8a 100%);
+    border-color: #38bdf8;
+  }
+  [data-tema="escuro"] .podio-degrau.p1 { background: linear-gradient(180deg, #3b2d0a 0%, #573e0c 100%); border-color: #f59e0b; }
+  [data-tema="escuro"] .podio-degrau.p2 { background: linear-gradient(180deg, #1e293b 0%, #334155 100%); border-color: #94a3b8; }
+  [data-tema="escuro"] .podio-degrau.p3 { background: linear-gradient(180deg, #3b1d0c 0%, #572910 100%); border-color: #ea580c; }
+  [data-tema="escuro"] .loja-item.provando { background: #362809; border-color: #f59e0b; }
+
   [data-conforto="on"] {
     color-scheme: dark;
     --z: 1.2;
@@ -1155,12 +1196,139 @@
   }
   .btn-provar:hover { border-color: var(--azul); background: var(--azul-fundo); }
 
+
+  /* ===== MODO EVENTO AO VIVO (ESTILO KAHOOT) ===== */
+  .live-wrap { max-width: 920px; margin: 0 auto; }
+  .live-host-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 16px; margin-right: 144px;
+  }
+  .live-pin-banner {
+    background: linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #0ea5e9 100%);
+    color: #ffffff; border-radius: 26px; padding: 24px 28px; text-align: center;
+    border: 2px solid #1d4ed8; border-bottom-width: 6px; margin-bottom: 18px;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, .24);
+  }
+  .live-pin-codigo {
+    font-family: var(--display); font-size: clamp(54px, 10vw, 88px); font-weight: 700;
+    letter-spacing: 12px; line-height: 1.05; margin: 8px 0; text-shadow: 0 4px 0 rgba(15,23,42,.25);
+  }
+  .live-pin-link {
+    display: inline-block; background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.35);
+    border-radius: 999px; padding: 6px 16px; font-weight: 800; font-size: 14px; color: #ffffff; margin-top: 6px;
+  }
+  .live-lobby-grade {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; min-height: 80px; margin: 16px 0;
+  }
+  .live-player-chip {
+    display: inline-flex; align-items: center; gap: 8px; background: var(--superficie-3);
+    border: 2px solid var(--borda); border-bottom-width: 4px; border-radius: 999px;
+    padding: 8px 14px; font-weight: 900; font-size: 16px; color: var(--tinta-forte);
+  }
+  .live-player-chip button {
+    background: none; border: none; color: var(--erro-texto); font-weight: 900; cursor: pointer; font-size: 16px; padding: 0 2px;
+  }
+
+  /* Pergunta e 4 cores estilo Kahoot */
+  .live-q-topo {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .live-timer-pill {
+    font-family: var(--display); font-size: 28px; font-weight: 700; min-width: 78px; text-align: center;
+    background: var(--azul); color: #fff; border-radius: 999px; padding: 6px 18px;
+    box-shadow: 0 4px 0 var(--azul-sombra);
+  }
+  .live-timer-pill.urgente { background: var(--erro); box-shadow: 0 4px 0 var(--erro-sombra); }
+  .live-q-card {
+    background: var(--superficie); border: 2px solid var(--borda); border-bottom-width: 5px;
+    border-radius: 24px; padding: 24px; text-align: center; margin-bottom: 16px;
+  }
+  .live-q-enunc { font-size: clamp(22px, 3vw, 32px); font-weight: 900; color: var(--tinta-forte); margin: 0 0 8px; }
+  .live-q-dest { font-family: var(--display); font-size: clamp(32px, 5vw, 52px); font-weight: 700; color: var(--numero); margin: 6px 0; }
+
+  .kahoot-grade {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+  }
+  .k-btn {
+    position: relative; display: flex; align-items: center; gap: 14px; text-align: left;
+    border: none; border-radius: 20px; padding: 20px 22px; color: #ffffff; cursor: pointer;
+    font-family: var(--texto); font-weight: 900; font-size: clamp(20px, 2.5vw, 28px);
+    min-height: 92px; transition: transform .12s, opacity .2s, filter .2s;
+  }
+  .k-btn:active:not(:disabled) { transform: translateY(3px); }
+  .k-btn.k0 { background: #e21b3c; box-shadow: 0 6px 0 #a81029; }
+  .k-btn.k1 { background: #1368ce; box-shadow: 0 6px 0 #0d4a96; }
+  .k-btn.k2 { background: #d89e00; box-shadow: 0 6px 0 #9f7400; }
+  .k-btn.k3 { background: #26890c; box-shadow: 0 6px 0 #1b6308; }
+  .k-simbolo {
+    width: 44px; height: 44px; border-radius: 12px; background: rgba(0,0,0,.18);
+    display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;
+  }
+  .k-btn.apagada { opacity: .35; filter: grayscale(.3); }
+  .k-btn.correta { outline: 5px solid #ffc800; transform: scale(1.02); }
+  .k-btn.so-simbolo { justify-content: center; min-height: 128px; }
+  .k-btn.so-simbolo .k-simbolo { width: 64px; height: 64px; font-size: 38px; background: rgba(0,0,0,.15); }
+  .k-btn.so-simbolo .k-txt { display: none; }
+
+  /* Botão minimalista "Não consigo enxergar a tela" */
+  .live-acess-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .btn-enxergar {
+    background: var(--superficie); color: var(--suave); border: 2px solid var(--borda-forte);
+    border-radius: 999px; padding: 6px 14px; font-family: inherit; font-weight: 800;
+    font-size: calc(13px * var(--z)); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .btn-enxergar:hover { border-color: var(--azul); color: var(--azul-texto); }
+  .btn-enxergar.ativo { background: var(--azul-fundo); border-color: var(--azul); color: var(--azul-texto); }
+
+  /* Gráfico de respostas + Pódio */
+  .live-barras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end; height: 150px; margin: 16px 0; padding: 10px; background: var(--superficie-3); border-radius: 18px; border: 2px solid var(--borda); }
+  .live-b-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+  .live-b-fill { width: 100%; max-width: 72px; border-radius: 10px 10px 4px 4px; min-height: 8px; transition: height .4s var(--mov); }
+  .live-b-num { font-weight: 900; font-size: 16px; color: var(--tinta-forte); }
+  .live-b-simb { font-weight: 900; font-size: 15px; color: var(--suave); }
+
+  .podio-palco {
+    display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin: 24px 0 20px; flex-wrap: wrap;
+  }
+  .podio-degrau {
+    flex: 1; min-width: 140px; max-width: 220px; text-align: center;
+    background: var(--superficie); border: 2px solid var(--borda); border-bottom-width: 5px;
+    border-radius: 22px; padding: 18px 12px;
+  }
+  .podio-degrau.p1 { background: linear-gradient(180deg, #fffbeb 0%, #fef08a 100%); border-color: #f59e0b; padding-top: 26px; transform: translateY(-10px); }
+  .podio-degrau.p2 { background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%); border-color: #94a3b8; }
+  .podio-degrau.p3 { background: linear-gradient(180deg, #fff7ed 0%, #fed7aa 100%); border-color: #ea580c; }
+  [data-conforto="on"] .podio-degrau { background: var(--superficie); border-color: var(--borda-forte); transform: none; }
+  .podio-med { font-size: 38px; line-height: 1; margin-bottom: 6px; }
+  .podio-av { font-size: 40px; line-height: 1; margin-bottom: 6px; }
+  .podio-nome { font-family: var(--display); font-size: 20px; font-weight: 700; color: var(--tinta-forte); }
+  .podio-pts { font-weight: 900; font-size: 15px; color: var(--suave); margin-top: 4px; }
+
+  .live-xp-bonus {
+    background: var(--verde-fundo); border: 2px solid var(--verde); border-bottom-width: 4px;
+    border-radius: 18px; padding: 14px 18px; margin: 14px auto; max-width: 440px;
+    font-weight: 900; font-size: 16px; color: var(--verde-texto);
+  }
+
+  @media (max-width: 680px) {
+    .live-host-bar { margin-right: 0; margin-top: 56px; }
+    .kahoot-grade { grid-template-columns: 1fr; gap: 10px; }
+    .k-btn { min-height: 76px; padding: 14px 16px; }
+    .k-btn.so-simbolo { min-height: 92px; }
+  }
+
 </style>
 </head>
 <body>
 
 <!-- Utilitários fixos nas telas secundárias -->
 <div class="canto-fixo" id="canto-fixo" hidden>
+  <button class="btn-icon" id="btn-tema-canto" title="Alternar modo escuro / claro" aria-pressed="false">🌙</button>
   <button class="btn-icon" id="btn-conforto-canto" title="Conforto visual e voz" aria-pressed="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
   </button>
@@ -1374,6 +1542,14 @@
         <button class="btn bloco" id="btn-entrar-aluno">Criar perfil e jogar</button>
       </div>
 
+      <div class="ent-admin-card" style="margin-bottom:14px;border-color:var(--roxo);background:var(--roxo-fundo);">
+        <div class="ent-admin-info">
+          <h2 style="color:var(--roxo-texto);">🎮 Entrar em Sala ao Vivo</h2>
+          <p>O professor abriu um evento no datashow ou TV? Digite o código da sala!</p>
+        </div>
+        <button class="btn roxo pequeno" id="btn-abrir-live-entrada" style="margin:0;white-space:nowrap;">Entrar com código</button>
+      </div>
+
       <div class="ent-admin-card">
         <div class="ent-admin-info">
           <h2>🔐 Painel do Professor (Admin)</h2>
@@ -1408,6 +1584,10 @@
           <svg viewBox="0 0 24 24" fill="none"><path d="M8 3h8l-2 7h-4L8 3Z" fill="#ce82ff"/><circle cx="12" cy="15" r="5.5" fill="#ffc800" stroke="#e5a400" stroke-width="2"/><path d="m12 12.2.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3.8-1.6Z" fill="#fff"/></svg>
           <span class="lbl-nav">Medalhas</span>
         </button>
+        <button class="pill-nav" id="btn-live-topo" title="Entrar em Sala ao Vivo">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="4" fill="#ce82ff" stroke="#a55eea" stroke-width="2"/><circle cx="9" cy="12" r="1.5" fill="#fff"/><circle cx="15" cy="11" r="1.3" fill="#fff"/><circle cx="17" cy="13" r="1.3" fill="#fff"/></svg>
+          <span class="lbl-nav">Ao Vivo</span>
+        </button>
         <button class="pill-nav" id="btn-ver-loja" title="Lojinha do Pi">
           <svg viewBox="0 0 24 24" fill="none"><path d="M4 9h16l-1.2 10a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 9Z" fill="#ff9600" stroke="#e07b00" stroke-width="1.8"/><path d="M8 9V6.5a4 4 0 0 1 8 0V9" stroke="#e07b00" stroke-width="2.2" stroke-linecap="round"/></svg>
           <span class="lbl-nav">Lojinha</span>
@@ -1416,6 +1596,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="#1cb0f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 5 3.5 8 7 9 3.5-1 7-4 7-9V6l-7-3Z"/><path d="M9.5 12.5 11 14l3.5-3.5"/></svg>
           <span class="lbl-nav">Admin</span>
         </button>
+        <button class="btn-icon" id="btn-tema-topo" title="Alternar modo escuro / claro" aria-pressed="false">🌙</button>
         <button class="btn-icon" id="btn-conforto-topo" title="Conforto visual e voz" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
@@ -1592,16 +1773,17 @@
   <!-- ===================== TELA 5: PLACAR ONLINE ===================== -->
   <div class="tela" id="tela-placar">
     <div class="cabeca-tela">
-      <h1 class="titulo">Placar da Turma</h1>
+      <h1 class="titulo">Placar Geral e por Turma</h1>
       <p class="subtitulo" id="placar-sub">Ranking sincronizado online</p>
     </div>
     <div class="filtro-turma-bar">
       <select class="select-limpo" id="sel-turma-placar"></select>
     </div>
-    <div class="abas-wrap">
-      <div class="seg dois azul-cheio" id="abas-placar">
+    <div class="abas-wrap" style="max-width:460px;">
+      <div class="seg tres azul-cheio" id="abas-placar">
         <div class="seg-thumb" id="thumb-placar"></div>
-        <button class="seg-btn sel" data-aba="classico">Clássico</button>
+        <button class="seg-btn sel" data-aba="global">🏆 Ranking XP</button>
+        <button class="seg-btn" data-aba="classico">Clássico</button>
         <button class="seg-btn" data-aba="relampago">Relâmpago</button>
       </div>
     </div>
@@ -1686,7 +1868,10 @@
           <h1 class="titulo" style="font-size:26px;margin:0;text-align:left;">Painel do Professor</h1>
           <div style="font-size:13px;font-weight:800;color:var(--suave);" id="admin-email-info"></div>
         </div>
-        <button class="btn cinza pequeno" id="btn-atualizar-admin" style="margin:0;">↻ Atualizar dados</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn roxo pequeno" id="btn-abrir-host-live" style="margin:0;">🎮 Criar Evento ao Vivo</button>
+          <button class="btn cinza pequeno" id="btn-atualizar-admin" style="margin:0;">↻ Atualizar dados</button>
+        </div>
       </div>
 
       <div class="admin-kpis" id="admin-kpis">
@@ -1756,6 +1941,214 @@
             </div>
             <div class="admin-lista" id="admin-relatorio-alunos"></div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TELA 8: EVENTO AO VIVO — PROFESSOR (DATASHOW / TV) ===================== -->
+  <div class="tela" id="tela-live-host">
+    <div class="live-wrap">
+      <div class="live-host-bar">
+        <button class="btn-voltar-topo" id="btn-sair-live-host">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Voltar ao Painel
+        </button>
+        <span id="live-host-status-pill" class="badge-nivel alto" style="font-size:13px;padding:4px 12px;">Modo Telão / Datashow</span>
+      </div>
+
+      <!-- Etapa 1: Configurar Sala -->
+      <div class="cartao" id="live-host-setup">
+        <h1 class="titulo" style="font-size:28px;margin-bottom:6px;">🎮 Criar Evento ao Vivo</h1>
+        <p class="subtitulo" style="margin-bottom:18px;">Ideal para projetar no datashow ou TV enquanto a turma joga nos tablets ou computadores.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px;">
+          <div class="campo-form">
+            <label for="live-cfg-tema">Assunto</label>
+            <select class="modal-input" id="live-cfg-tema"></select>
+          </div>
+          <div class="campo-form">
+            <label for="live-cfg-nivel">Dificuldade</label>
+            <select class="modal-input" id="live-cfg-nivel">
+              <option value="1">Fácil</option>
+              <option value="2" selected>Médio</option>
+              <option value="3">Difícil</option>
+            </select>
+          </div>
+          <div class="campo-form">
+            <label for="live-cfg-qtd">Perguntas</label>
+            <select class="modal-input" id="live-cfg-qtd">
+              <option value="5">5 perguntas</option>
+              <option value="10" selected>10 perguntas</option>
+              <option value="15">15 perguntas</option>
+              <option value="20">20 perguntas</option>
+            </select>
+          </div>
+          <div class="campo-form">
+            <label for="live-cfg-tempo">Tempo por pergunta</label>
+            <select class="modal-input" id="live-cfg-tempo">
+              <option value="15">15 segundos</option>
+              <option value="20">20 segundos</option>
+              <option value="30" selected>30 segundos</option>
+              <option value="45">45 segundos</option>
+              <option value="0">Sem limite (professor avança)</option>
+            </select>
+          </div>
+          <div class="campo-form">
+            <label for="live-cfg-pontos">Pontuação</label>
+            <select class="modal-input" id="live-cfg-pontos">
+              <option value="velocidade" selected>Acerto + Velocidade (estilo Kahoot)</option>
+              <option value="calmo">Só por acerto (sem pressa)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-erro" id="live-host-erro" style="margin-bottom:10px;"></div>
+        <button class="btn bloco" id="btn-criar-sala-live">🚀 Abrir Sala ao Vivo</button>
+      </div>
+
+      <!-- Etapa 2: Lobby (Aguardando alunos) -->
+      <div id="live-host-lobby" hidden>
+        <div class="live-pin-banner">
+          <div style="font-size:15px;font-weight:900;opacity:.9;text-transform:uppercase;letter-spacing:1px;">Código da Sala</div>
+          <div class="live-pin-codigo" id="live-host-codigo">0000</div>
+          <div class="live-pin-link" id="live-host-link">quizmatematica.github.io/?sala=0000</div>
+          <div style="margin-top:10px;">
+            <button class="btn-hero-vidro" id="btn-copiar-link-sala" type="button">📋 Copiar link da sala</button>
+          </div>
+        </div>
+        <div class="cartao">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <h2 style="margin:0;font-size:20px;" id="live-host-qtd-jog">0 alunos na sala</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn" id="btn-iniciar-evento" style="margin:0;">▶ Começar Evento!</button>
+              <button class="btn cinza pequeno" id="btn-cancelar-sala" style="margin:0;">Cancelar sala</button>
+            </div>
+          </div>
+          <div class="live-lobby-grade" id="live-host-lista-jog">
+            <div class="vazio">Aguardando os alunos entrarem com o código acima...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 3: Pergunta & Resultado no Telão -->
+      <div id="live-host-jogo" hidden>
+        <div class="live-q-topo">
+          <span class="pill" id="live-host-num" style="font-size:17px;">Pergunta 1 / 10</span>
+          <div class="live-timer-pill" id="live-host-timer">30</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="pill" id="live-host-resp-count" style="font-size:16px;">0 / 0 responderam</span>
+            <button class="btn laranja pequeno" id="btn-live-revelar" style="margin:0;">Revelar resposta</button>
+            <button class="btn pequeno" id="btn-live-proxima" style="margin:0;" hidden>Próxima pergunta →</button>
+          </div>
+        </div>
+
+        <div class="live-q-card">
+          <div class="live-q-enunc" id="live-host-enunc"></div>
+          <div class="live-q-dest" id="live-host-dest"></div>
+          <div id="live-host-vis" style="margin:10px auto;max-width:320px;"></div>
+        </div>
+
+        <div class="kahoot-grade" id="live-host-opcoes"></div>
+
+        <!-- Resultado intermediário (gráfico + explicação + Top 5) -->
+        <div class="cartao" id="live-host-res-box" style="margin-top:16px;" hidden>
+          <div id="live-host-expl" style="font-size:17px;font-weight:800;color:var(--tinta-forte);margin-bottom:10px;"></div>
+          <div class="live-barras" id="live-host-barras"></div>
+          <h3 style="margin:14px 0 8px;font-size:17px;">🏆 Top 5 da Sala</h3>
+          <div class="admin-lista" id="live-host-top5"></div>
+        </div>
+      </div>
+
+      <!-- Etapa 4: Pódio Final no Telão -->
+      <div id="live-host-podio" hidden>
+        <div class="cartao" style="text-align:center;">
+          <h1 class="titulo" style="font-size:34px;margin-bottom:4px;">🏆 Pódio do Evento!</h1>
+          <p class="subtitulo" style="margin-bottom:14px;">Parabéns a todos que participaram — o XP já foi liberado para a Lojinha!</p>
+          <div class="podio-palco" id="live-host-podio-palco"></div>
+          <div id="live-host-ranking-geral" style="text-align:left;max-width:560px;margin:16px auto;"></div>
+          <div id="live-host-resumo-prof" style="text-align:left;max-width:620px;margin:18px auto 0;padding-top:16px;border-top:2px solid var(--borda);"></div>
+          <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn azul" id="btn-live-novo-evento">Novo Evento</button>
+            <button class="btn cinza" id="btn-live-encerrar-voltar">Voltar ao Painel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TELA 9: EVENTO AO VIVO — ALUNO (TABLET / PC) ===================== -->
+  <div class="tela" id="tela-live-aluno">
+    <div class="live-wrap" style="max-width:640px;">
+      <div class="live-acess-bar">
+        <button class="btn-voltar-topo" id="btn-sair-live-aluno">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Sair da sala
+        </button>
+        <button class="btn-enxergar" id="btn-live-enxergar" type="button" hidden>👁️ Não consigo enxergar a tela</button>
+      </div>
+
+      <!-- Entrar na sala com código -->
+      <div class="cartao" id="live-aluno-entrar" style="text-align:center;">
+        <h1 class="titulo" style="font-size:28px;margin-bottom:6px;">🎮 Entrar em Sala ao Vivo</h1>
+        <p class="subtitulo" style="margin-bottom:16px;">Digite o código de 4 números que aparece no telão do professor.</p>
+        <div style="max-width:340px;margin:0 auto 14px;display:flex;flex-direction:column;gap:10px;">
+          <input class="modal-input" id="live-aluno-cod" type="text" inputmode="numeric" maxlength="4" placeholder="Código (ex.: 4829)" autocomplete="off" style="font-size:26px;letter-spacing:8px;text-align:center;font-weight:900;">
+          <input class="modal-input" id="live-aluno-nome" type="text" maxlength="28" placeholder="Seu nome (se não estiver logado)" autocomplete="off">
+        </div>
+        <div class="modal-erro" id="live-aluno-erro" style="margin-bottom:10px;"></div>
+        <button class="btn bloco" id="btn-entrar-sala-live">Entrar na sala</button>
+      </div>
+
+      <!-- Aguardando / Jogando / Pódio -->
+      <div id="live-aluno-ativo" hidden>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+          <span class="pill" id="live-al-info">Sala 0000</span>
+          <span class="pill" id="live-al-pontos">0 pts</span>
+        </div>
+
+        <!-- Lobby do aluno -->
+        <div class="cartao" id="live-al-espera" style="text-align:center;padding:32px 20px;">
+          <div style="font-size:48px;margin-bottom:8px;" id="live-al-espera-av">🦊</div>
+          <h2 style="margin:0 0 6px;font-size:24px;" id="live-al-espera-tit">Você está na sala!</h2>
+          <p style="margin:0;color:var(--suave);font-weight:800;">Olhe para o telão — o evento já vai começar!</p>
+        </div>
+
+        <!-- Pergunta ativa do aluno -->
+        <div id="live-al-perg-wrap" hidden>
+          <!-- Bloco de pergunta local (aparece só se "Não consigo enxergar a tela" / Conforto Visual) -->
+          <div class="live-q-card" id="live-al-q-local" style="padding:16px;margin-bottom:12px;" hidden>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:13px;font-weight:900;color:var(--suave);" id="live-al-q-num">Pergunta 1</span>
+              <button class="btn cinza pequeno" type="button" id="btn-live-ouvir" style="margin:0;">🔊 Ouvir</button>
+            </div>
+            <div class="live-q-enunc" id="live-al-enunc" style="font-size:calc(20px * var(--z));"></div>
+            <div class="live-q-dest" id="live-al-dest" style="font-size:calc(30px * var(--z));"></div>
+            <div id="live-al-vis" style="margin:8px auto;max-width:260px;"></div>
+          </div>
+
+          <div class="kahoot-grade" id="live-al-opcoes"></div>
+
+          <div class="cartao" id="live-al-enviado" style="text-align:center;padding:28px 18px;" hidden>
+            <div style="font-size:42px;margin-bottom:6px;">✅</div>
+            <h2 style="margin:0 0 4px;">Resposta enviada!</h2>
+            <p style="margin:0;color:var(--suave);font-weight:800;">Aguarde o resultado no telão...</p>
+          </div>
+        </div>
+
+        <!-- Resultado da pergunta para o aluno -->
+        <div class="cartao" id="live-al-resultado" style="text-align:center;padding:28px 18px;" hidden>
+          <div style="font-size:48px;margin-bottom:6px;" id="live-al-res-ic">🎉</div>
+          <h2 style="margin:0 0 6px;font-size:26px;" id="live-al-res-tit">Acertou!</h2>
+          <p style="margin:0 0 8px;font-weight:800;font-size:16px;color:var(--suave);" id="live-al-res-sub"></p>
+          <div id="live-al-res-pos" style="font-weight:900;font-size:15px;color:var(--azul-texto);"></div>
+        </div>
+
+        <!-- Pódio final do aluno -->
+        <div class="cartao" id="live-al-podio" style="text-align:center;padding:28px 18px;" hidden>
+          <div style="font-size:54px;margin-bottom:6px;" id="live-al-podio-ic">🏆</div>
+          <h2 style="margin:0 0 6px;font-size:28px;" id="live-al-podio-tit">Evento concluído!</h2>
+          <p style="margin:0 0 10px;font-weight:800;font-size:16px;color:var(--suave);" id="live-al-podio-sub"></p>
+          <div class="live-xp-bonus" id="live-al-xp-bonus"></div>
+          <button class="btn azul" id="btn-live-al-voltar-jogo" style="margin-top:10px;">Voltar para minhas missões</button>
         </div>
       </div>
     </div>
@@ -4145,7 +4538,7 @@
   }
 
   // ---------- Placar Online (com fallback local) ----------
-  var abaPlacar = 'classico';
+  var abaPlacar = 'global';
   function renderListaPlacar(todos) {
     var turmaSel = $('sel-turma-placar').value || 'TODAS';
     var lista = [];
@@ -4177,14 +4570,70 @@
     c.innerHTML = h + '</table></div>';
   }
 
+  function renderRankingGlobalXP(listaAlunos) {
+    var turma = $('sel-turma-placar').value || 'TODAS';
+    var filtrados = [];
+    for (var i = 0; i < listaAlunos.length; i++) {
+      var a = listaAlunos[i];
+      if (a.excluido) continue;
+      if (turma !== 'TODAS' && (a.turma || 'GERAL') !== turma) continue;
+      filtrados.push(a);
+    }
+    filtrados.sort(function (a, b) { return (b.pontosTotal || 0) - (a.pontosTotal || 0); });
+    var box = $('placar-conteudo');
+    if (!filtrados.length) {
+      box.innerHTML = '<div class="vazio">Nenhum aluno com XP registrado ainda.</div>';
+      return;
+    }
+    var med = ['🥇', '🥈', '🥉'], h = '<div class="admin-lista">';
+    var lim = Math.min(filtrados.length, 30);
+    for (var j = 0; j < lim; j++) {
+      var al = filtrados[j], nv = nivelDeXP(al.pontosTotal || 0);
+      var pos = j < 3 ? med[j] : ('#' + (j + 1));
+      var eu = estado.nome && chaveNome(al.nome) === chaveNome(estado.nome) && (al.turma || 'GERAL') === (estado.turma || 'GERAL');
+      h += '<div class="admin-item"' + (eu ? ' style="border-color:var(--verde);background:var(--verde-fundo);"' : '') + '>' +
+        '<div class="admin-item-info">' +
+          '<span style="font-size:22px;font-weight:900;min-width:34px;text-align:center;">' + pos + '</span>' +
+          '<span class="admin-item-av">' + (al.avatar || '🦊') + '</span>' +
+          '<div><b>' + esc(al.nome || 'Aluno') + '<span class="tag-turma">' + esc(al.turma || 'GERAL') + '</span></b>' +
+          '<span>Nível ' + nv.num + ' · ' + nv.nome + ' · ' + ((al.ganhas || []).length) + ' medalhas</span></div>' +
+        '</div>' +
+        '<div style="font-family:var(--display);font-size:20px;font-weight:700;color:var(--azul-texto);">' + fmt(al.pontosTotal || 0) + ' XP</div>' +
+      '</div>';
+    }
+    h += '</div>';
+    box.innerHTML = h;
+  }
+
   function mostrarPlacar() {
     atualizarSelectsTurma();
-    if (!$('sel-turma-placar').value && estado.turma) $('sel-turma-placar').value = estado.turma;
     var abas = $('abas-placar').getElementsByTagName('button');
+    var idx = abaPlacar === 'global' ? 0 : abaPlacar === 'classico' ? 1 : 2;
     for (var a = 0; a < abas.length; a++) abas[a].className = 'seg-btn' + (abas[a].getAttribute('data-aba') === abaPlacar ? ' sel' : '');
-    $('thumb-placar').style.transform = 'translateX(' + (abaPlacar === 'relampago' ? '100%' : '0%') + ')';
+    $('thumb-placar').style.transform = 'translateX(' + (idx * 100) + '%)';
 
     if ($('tela-placar').className.indexOf('ativa') === -1) mostrarTela('tela-placar');
+
+    if (abaPlacar === 'global') {
+      if (db && fbOnline) {
+        $('placar-sub').innerHTML = 'Ranking Global de XP (maior pontuação da escola ou da turma)';
+        $('placar-conteudo').innerHTML = '<div class="vazio">Carregando ranking global...</div>';
+        db.collection('alunos').get().then(function (snap) {
+          var arr = [];
+          snap.forEach(function (doc) { arr.push(doc.data() || {}); });
+          renderRankingGlobalXP(arr);
+        }).catch(function () {
+          $('placar-sub').innerHTML = 'Ranking local (offline)';
+          renderRankingGlobalXP([]);
+        });
+      } else {
+        $('placar-sub').innerHTML = 'Ranking local deste aparelho (offline)';
+        var reg = ler(CHAVE_MEDALHAS, {}), loc = [];
+        for (var k in reg) if (Object.prototype.hasOwnProperty.call(reg, k)) loc.push({ nome: reg[k].nomeExibicao || k, avatar: reg[k].avatar || '🦊', turma: reg[k].turma || 'GERAL', pontosTotal: reg[k].pontosTotal || 0, ganhas: reg[k].ganhas || [] });
+        renderRankingGlobalXP(loc);
+      }
+      return;
+    }
 
     if (db && fbOnline) {
       $('placar-sub').innerHTML = 'Ranking online em tempo real';
@@ -5115,6 +5564,27 @@
   };
   $('modal-nao').onclick = fecharModal;
   $('modal-sim').onclick = function () { var f = acaoSim; fecharModal(); if (f) f(); };
+  var CHAVE_TEMA_ESCURO = 'quizMat4_v2_tema';
+  var temaEscuro = (ler(CHAVE_TEMA_ESCURO, 'claro') === 'escuro');
+  function aplicarTemaEscuro(ativo) {
+    temaEscuro = !!ativo;
+    document.documentElement.setAttribute('data-tema', temaEscuro ? 'escuro' : 'claro');
+    var ic = temaEscuro ? '☀️' : '🌙';
+    var ttl = temaEscuro ? 'Mudar para modo claro' : 'Mudar para modo escuro';
+    var ids = ['btn-tema-topo', 'btn-tema-canto'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = $(ids[i]);
+      if (!el) continue;
+      el.innerHTML = ic;
+      el.title = ttl;
+      el.setAttribute('aria-pressed', temaEscuro ? 'true' : 'false');
+    }
+    gravar(CHAVE_TEMA_ESCURO, temaEscuro ? 'escuro' : 'claro');
+  }
+  aplicarTemaEscuro(temaEscuro);
+  if ($('btn-tema-topo')) $('btn-tema-topo').onclick = function () { aplicarTemaEscuro(!temaEscuro); };
+  if ($('btn-tema-canto')) $('btn-tema-canto').onclick = function () { aplicarTemaEscuro(!temaEscuro); };
+
   $('btn-som').onclick = alternarSom;
   $('btn-som-canto').onclick = alternarSom;
   $('btn-tela-cheia').onclick = alternarTelaCheia;
@@ -5139,6 +5609,627 @@
       proxima();
     }
   };
+
+
+  // ================= FASE 2: MODO EVENTO AO VIVO (ESTILO KAHOOT) =================
+  var KAHOOT_SIMB = ['▲', '◆', '●', '■'];
+  var KAHOOT_CORES = ['#e21b3c', '#1368ce', '#d89e00', '#26890c'];
+  var live = {
+    papel: null, // 'host' | 'aluno'
+    codigo: '',
+    salaData: null,
+    jogadores: [],
+    jogadorId: '',
+    unsubSala: null,
+    unsubJogadores: null,
+    timer: null,
+    verPerguntaLocal: false,
+    xpCreditadoSala: '',
+    ultimaPergVista: -1
+  };
+
+  function limparListenersLive() {
+    if (live.timer) { clearInterval(live.timer); live.timer = null; }
+    if (live.unsubSala) { try { live.unsubSala(); } catch (e) {} live.unsubSala = null; }
+    if (live.unsubJogadores) { try { live.unsubJogadores(); } catch (e) {} live.unsubJogadores = null; }
+  }
+
+  // Popular select de temas do Host
+  (function () {
+    var sel = $('live-cfg-tema');
+    if (!sel) return;
+    var h = '';
+    for (var i = 0; i < TEMAS.length; i++) {
+      h += '<option value="' + TEMAS[i].id + '"' + (TEMAS[i].id === 'misturado' ? ' selected' : '') + '>' + TEMAS[i].nome + '</option>';
+    }
+    sel.innerHTML = h;
+  })();
+
+  function abrirHostLive() {
+    limparListenersLive();
+    live.papel = 'host';
+    live.codigo = '';
+    $('live-host-setup').hidden = false;
+    $('live-host-lobby').hidden = true;
+    $('live-host-jogo').hidden = true;
+    $('live-host-podio').hidden = true;
+    $('live-host-erro').innerHTML = '';
+    mostrarTela('tela-live-host');
+  }
+
+  function gerarCodigoSala() {
+    return String(rand(1000, 9999));
+  }
+
+  function criarSalaLiveHost() {
+    if (!db || !fbOnline || !usuarioAdmin) {
+      $('live-host-erro').innerHTML = 'Entre como Admin conectado à internet para criar uma sala ao vivo.';
+      return;
+    }
+    var tema = $('live-cfg-tema').value || 'misturado';
+    var nivel = parseInt($('live-cfg-nivel').value, 10) || 2;
+    var qtd = parseInt($('live-cfg-qtd').value, 10) || 10;
+    var tempoSeg = parseInt($('live-cfg-tempo').value, 10);
+    if (isNaN(tempoSeg)) tempoSeg = 30;
+    var modoPts = $('live-cfg-pontos').value || 'velocidade';
+
+    var perguntas = [];
+    for (var i = 0; i < qtd; i++) {
+      var q = gerarPergunta(tema, nivel);
+      perguntas.push({
+        enunciado: q.enunciado || '',
+        destaque: q.destaque || '',
+        visual: q.visual || '',
+        opcoes: q.opcoes || [],
+        certa: q.certa || '',
+        explicacao: q.explicacao || '',
+        fracao: !!q.fracao
+      });
+    }
+
+    var cod = gerarCodigoSala();
+    $('btn-criar-sala-live').disabled = true;
+    $('live-host-erro').innerHTML = '';
+
+    db.collection('salas').doc(cod).set({
+      codigo: cod,
+      status: 'lobby',
+      tema: tema,
+      nivel: nivel,
+      tempoSeg: tempoSeg,
+      modoPts: modoPts,
+      perguntaAtual: 0,
+      inicioPerguntaEm: 0,
+      perguntas: perguntas,
+      hostEmail: usuarioAdmin.email,
+      criadaEm: new Date().getTime()
+    }).then(function () {
+      $('btn-criar-sala-live').disabled = false;
+      live.codigo = cod;
+      $('live-host-codigo').innerHTML = cod;
+      var base = window.location.origin + window.location.pathname;
+      $('live-host-link').innerHTML = base.replace(/^https?:\/\//, '') + '?sala=' + cod;
+      $('live-host-setup').hidden = true;
+      $('live-host-lobby').hidden = false;
+      escutarSalaHost(cod);
+    }).catch(function (err) {
+      $('btn-criar-sala-live').disabled = false;
+      $('live-host-erro').innerHTML = 'Erro ao criar sala. Verifique se as regras do Firestore para "salas" já foram publicadas.';
+    });
+  }
+
+  function escutarSalaHost(cod) {
+    limparListenersLive();
+    live.unsubSala = db.collection('salas').doc(cod).onSnapshot(function (doc) {
+      if (!doc.exists) return;
+      live.salaData = doc.data() || {};
+      renderTelaHost();
+    });
+    live.unsubJogadores = db.collection('salas').doc(cod).collection('jogadores').onSnapshot(function (snap) {
+      var arr = [];
+      snap.forEach(function (d) {
+        var o = d.data() || {};
+        o._id = d.id;
+        arr.push(o);
+      });
+      live.jogadores = arr;
+      renderTelaHost();
+    });
+  }
+
+  function renderTelaHost() {
+    var s = live.salaData;
+    if (!s) return;
+    var jogs = live.jogadores || [];
+
+    if (s.status === 'lobby') {
+      $('live-host-lobby').hidden = false;
+      $('live-host-jogo').hidden = true;
+      $('live-host-podio').hidden = true;
+      $('live-host-qtd-jog').innerHTML = jogs.length + ' aluno' + (jogs.length === 1 ? '' : 's') + ' na sala';
+      if (!jogs.length) {
+        $('live-host-lista-jog').innerHTML = '<div class="vazio">Aguardando os alunos entrarem com o código acima...</div>';
+      } else {
+        var h = '';
+        for (var i = 0; i < jogs.length; i++) {
+          h += '<span class="live-player-chip">' + (jogs[i].avatar || '🦊') + ' ' + esc(primeiroNome(jogs[i].nome) || jogs[i].nome) +
+            '<button type="button" data-kick-id="' + esc(jogs[i]._id) + '" title="Remover da sala">×</button></span>';
+        }
+        $('live-host-lista-jog').innerHTML = h;
+      }
+      return;
+    }
+
+    if (s.status === 'pergunta' || s.status === 'resultado') {
+      $('live-host-lobby').hidden = true;
+      $('live-host-jogo').hidden = false;
+      $('live-host-podio').hidden = true;
+      var idx = s.perguntaAtual || 0;
+      var q = (s.perguntas || [])[idx];
+      if (!q) return;
+
+      $('live-host-num').innerHTML = 'Pergunta ' + (idx + 1) + ' / ' + s.perguntas.length;
+      $('live-host-enunc').innerHTML = q.enunciado || '';
+      $('live-host-dest').innerHTML = q.destaque || '';
+      $('live-host-vis').innerHTML = q.visual || '';
+
+      var responderam = 0;
+      var contOp = [0, 0, 0, 0];
+      for (var j = 0; j < jogs.length; j++) {
+        var r = jogs[j].respostas && jogs[j].respostas[idx];
+        if (r !== undefined && r !== null) {
+          responderam++;
+          if (r.idx >= 0 && r.idx < 4) contOp[r.idx]++;
+        }
+      }
+      $('live-host-resp-count').innerHTML = responderam + ' / ' + jogs.length + ' responderam';
+
+      var oh = '';
+      for (var o = 0; o < q.opcoes.length; o++) {
+        var certa = (q.opcoes[o] === q.certa);
+        var cls = 'k-btn k' + o;
+        if (s.status === 'resultado') cls += certa ? ' correta' : ' apagada';
+        oh += '<div class="' + cls + '" style="cursor:default;"><span class="k-simbolo">' + KAHOOT_SIMB[o] + '</span>' +
+          '<span class="k-txt">' + mostrarValor(q, q.opcoes[o]) + '</span></div>';
+      }
+      $('live-host-opcoes').innerHTML = oh;
+
+      if (s.status === 'pergunta') {
+        $('btn-live-revelar').hidden = false;
+        $('btn-live-proxima').hidden = true;
+        $('live-host-res-box').hidden = true;
+        atualizarTimerHost(s);
+        if (jogs.length > 0 && responderam >= jogs.length) {
+          revelarRespostaLiveHost();
+        }
+      } else {
+        if (live.timer) { clearInterval(live.timer); live.timer = null; }
+        $('live-host-timer').innerHTML = '✓';
+        $('live-host-timer').className = 'live-timer-pill';
+        $('btn-live-revelar').hidden = true;
+        $('btn-live-proxima').hidden = false;
+        $('btn-live-proxima').innerHTML = (idx + 1 >= s.perguntas.length) ? '🏆 Ver Pódio Final' : 'Próxima pergunta →';
+        $('live-host-res-box').hidden = false;
+        $('live-host-expl').innerHTML = '✅ Resposta certa: <b>' + mostrarValor(q, q.certa) + '</b>' + (q.explicacao ? (' — ' + q.explicacao) : '');
+
+        var maxC = Math.max(1, contOp[0], contOp[1], contOp[2], contOp[3]);
+        var bh = '';
+        for (var b = 0; b < 4; b++) {
+          var hPct = Math.round(contOp[b] / maxC * 100);
+          var isC = q.opcoes[b] === q.certa;
+          bh += '<div class="live-b-col"><div class="live-b-num">' + contOp[b] + (isC ? ' ✓' : '') + '</div>' +
+            '<div class="live-b-fill" style="height:' + Math.max(10, hPct) + '%;background:' + KAHOOT_CORES[b] + ';opacity:' + (isC ? '1' : '.55') + ';"></div>' +
+            '<div class="live-b-simb">' + KAHOOT_SIMB[b] + '</div></div>';
+        }
+        $('live-host-barras').innerHTML = bh;
+
+        var top = jogs.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); }).slice(0, 5);
+        var th = '';
+        for (var t = 0; t < top.length; t++) {
+          th += '<div class="admin-item"><div class="admin-item-info"><span style="font-weight:900;min-width:26px;">#' + (t + 1) + '</span>' +
+            '<span class="admin-item-av">' + (top[t].avatar || '🦊') + '</span>' +
+            '<div><b>' + esc(primeiroNome(top[t].nome) || top[t].nome) + '</b><span>' + (top[t].acertos || 0) + ' acertos' + ((top[t].combo || 0) >= 3 ? (' · 🔥 ' + top[t].combo + 'x') : '') + '</span></div></div>' +
+            '<div style="font-family:var(--display);font-size:20px;font-weight:700;color:var(--azul-texto);">' + fmt(top[t].pontos || 0) + ' pts</div></div>';
+        }
+        $('live-host-top5').innerHTML = th || '<div class="vazio">Nenhum ponto registrado ainda.</div>';
+      }
+      return;
+    }
+
+    if (s.status === 'podio') {
+      if (live.timer) { clearInterval(live.timer); live.timer = null; }
+      $('live-host-lobby').hidden = true;
+      $('live-host-jogo').hidden = true;
+      $('live-host-podio').hidden = false;
+
+      var rank = jogs.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
+      var ordem = [1, 0, 2]; // 2º, 1º, 3º no palco
+      var med = ['🥇', '🥈', '🥉'], ph = '';
+      for (var p = 0; p < ordem.length; p++) {
+        var rIdx = ordem[p], jr = rank[rIdx];
+        if (!jr) continue;
+        ph += '<div class="podio-degrau p' + (rIdx + 1) + '">' +
+          '<div class="podio-med">' + med[rIdx] + '</div>' +
+          '<div class="podio-av">' + (jr.avatar || '🦊') + '</div>' +
+          '<div class="podio-nome">' + esc(primeiroNome(jr.nome) || jr.nome) + '</div>' +
+          '<div class="podio-pts">' + fmt(jr.pontos || 0) + ' pts · ' + (jr.acertos || 0) + '/' + s.perguntas.length + '</div>' +
+        '</div>';
+      }
+      $('live-host-podio-palco').innerHTML = ph || '<div class="vazio">Nenhum jogador concluiu o evento.</div>';
+
+      var rh = '';
+      if (rank.length > 3) {
+        rh += '<h3 style="margin:0 0 8px;">Demais colocações</h3><div class="admin-lista">';
+        for (var k = 3; k < rank.length; k++) {
+          rh += '<div class="admin-item"><div class="admin-item-info"><span style="font-weight:900;">#' + (k + 1) + '</span><span class="admin-item-av">' + (rank[k].avatar || '🦊') + '</span>' +
+            '<b>' + esc(rank[k].nome) + '</b></div><b>' + fmt(rank[k].pontos || 0) + ' pts</b></div>';
+        }
+        rh += '</div>';
+      }
+      $('live-host-ranking-geral').innerHTML = rh;
+
+      // Resumo pedagógico rápido para o professor
+      var dif = [];
+      for (var qi = 0; qi < s.perguntas.length; qi++) {
+        var ac = 0, tot = 0;
+        for (var ji = 0; ji < jogs.length; ji++) {
+          var rp = jogs[ji].respostas && jogs[ji].respostas[qi];
+          if (rp) { tot++; if (rp.acertou) ac++; }
+        }
+        if (tot > 0) dif.push({ num: qi + 1, q: s.perguntas[qi], pct: Math.round(ac / tot * 100), ac: ac, tot: tot });
+      }
+      dif.sort(function (a, b) { return a.pct - b.pct; });
+      var rpHtml = '<h3 style="margin:0 0 8px;">📊 Perguntas para revisar com a turma</h3>';
+      if (!dif.length) {
+        rpHtml += '<div class="vazio">Sem respostas registradas.</div>';
+      } else {
+        rpHtml += '<div class="rel-barra-wrap">';
+        for (var di = 0; di < Math.min(5, dif.length); di++) {
+          var dItem = dif[di], clsB = dItem.pct >= 80 ? '' : dItem.pct >= 60 ? ' medio' : ' baixo';
+          rpHtml += '<div class="rel-item"><div class="rel-topo"><span>P' + dItem.num + ': ' + esc(textoPuro(dItem.q.enunciado || dItem.q.destaque).slice(0, 46)) + '</span><span>' + dItem.pct + '% (' + dItem.ac + '/' + dItem.tot + ')</span></div>' +
+            '<div class="rel-trilho"><div class="rel-fill' + clsB + '" style="width:' + dItem.pct + '%"></div></div></div>';
+        }
+        rpHtml += '</div>';
+      }
+      $('live-host-resumo-prof').innerHTML = rpHtml;
+      if (!estado.conforto && !movimentoReduzido()) confetes();
+      somFim();
+    }
+  }
+
+  function atualizarTimerHost(s) {
+    if (live.timer) { clearInterval(live.timer); live.timer = null; }
+    if (!s.tempoSeg || s.tempoSeg <= 0) {
+      $('live-host-timer').innerHTML = '∞';
+      $('live-host-timer').className = 'live-timer-pill';
+      return;
+    }
+    function tick() {
+      var pass = Math.floor((new Date().getTime() - (s.inicioPerguntaEm || 0)) / 1000);
+      var rest = Math.max(0, s.tempoSeg - pass);
+      $('live-host-timer').innerHTML = rest + 's';
+      $('live-host-timer').className = 'live-timer-pill' + (rest <= 5 ? ' urgente' : '');
+      if (rest <= 0) {
+        clearInterval(live.timer); live.timer = null;
+        revelarRespostaLiveHost();
+      }
+    }
+    tick();
+    live.timer = setInterval(tick, 400);
+  }
+
+  function iniciarEventoLiveHost() {
+    if (!db || !live.codigo) return;
+    db.collection('salas').doc(live.codigo).update({
+      status: 'pergunta',
+      perguntaAtual: 0,
+      inicioPerguntaEm: new Date().getTime()
+    });
+  }
+
+  function revelarRespostaLiveHost() {
+    if (!db || !live.codigo || !live.salaData || live.salaData.status !== 'pergunta') return;
+    db.collection('salas').doc(live.codigo).update({ status: 'resultado' });
+  }
+
+  function proximaPerguntaLiveHost() {
+    if (!db || !live.codigo || !live.salaData) return;
+    var prox = (live.salaData.perguntaAtual || 0) + 1;
+    if (prox >= (live.salaData.perguntas || []).length) {
+      db.collection('salas').doc(live.codigo).update({ status: 'podio' });
+    } else {
+      db.collection('salas').doc(live.codigo).update({
+        status: 'pergunta',
+        perguntaAtual: prox,
+        inicioPerguntaEm: new Date().getTime()
+      });
+    }
+  }
+
+  // ---------- ALUNO NO EVENTO AO VIVO (TABLET / PC) ----------
+  function abrirEntradaLiveAluno(codOpcional) {
+    limparListenersLive();
+    live.papel = 'aluno';
+    live.codigo = '';
+    live.verPerguntaLocal = !!estado.conforto;
+    $('live-aluno-entrar').hidden = false;
+    $('live-aluno-ativo').hidden = true;
+    $('btn-live-enxergar').hidden = true;
+    $('live-aluno-erro').innerHTML = '';
+    if (codOpcional) $('live-aluno-cod').value = codOpcional;
+    if (estado.nome) {
+      $('live-aluno-nome').value = estado.nome;
+      $('live-aluno-nome').hidden = true;
+    } else {
+      $('live-aluno-nome').hidden = false;
+    }
+    mostrarTela('tela-live-aluno');
+    if ($('live-aluno-cod')) $('live-aluno-cod').focus();
+  }
+
+  function atualizarBotaoEnxergar() {
+    var b = $('btn-live-enxergar');
+    if (!b) return;
+    b.className = 'btn-enxergar' + (live.verPerguntaLocal ? ' ativo' : '');
+    b.innerHTML = live.verPerguntaLocal ? '👁️ Modo legível ativo (voltar ao telão)' : '👁️ Não consigo enxergar a tela';
+  }
+
+  function entrarSalaLiveAluno() {
+    if (!db || !fbOnline) { $('live-aluno-erro').innerHTML = 'Você precisa estar online para entrar em uma sala ao vivo.'; return; }
+    var cod = String($('live-aluno-cod').value || '').replace(/[^0-9]/g, '').slice(0, 4);
+    var nome = estado.nome || ($('live-aluno-nome').value || '').replace(/^\s+|\s+$/g, '');
+    if (cod.length !== 4) { $('live-aluno-erro').innerHTML = 'Digite o código de 4 números da sala.'; return; }
+    if (nome.length < 2) { $('live-aluno-erro').innerHTML = 'Digite seu nome para entrar.'; return; }
+    $('live-aluno-erro').innerHTML = '';
+    $('btn-entrar-sala-live').disabled = true;
+
+    var jid = estado.alunoId || ('visit_' + chaveNome(nome).replace(/[^a-z0-9]/g, '_'));
+    db.collection('salas').doc(cod).get().then(function (doc) {
+      if (!doc.exists) {
+        $('btn-entrar-sala-live').disabled = false;
+        $('live-aluno-erro').innerHTML = 'Sala ' + cod + ' não encontrada. Confira o código no telão.';
+        return;
+      }
+      live.codigo = cod;
+      live.jogadorId = jid;
+      live.ultimaPergVista = -1;
+      try { sessionStorage.setItem('quizPi_liveSala', cod); } catch (e) {}
+
+      var refJog = db.collection('salas').doc(cod).collection('jogadores').doc(jid);
+      refJog.get().then(function (jdoc) {
+        var initProm = jdoc.exists ? Promise.resolve() : refJog.set({
+          nome: nome,
+          avatar: estado.avatar || AVATARES[0],
+          pontos: 0,
+          acertos: 0,
+          combo: 0,
+          respostas: {},
+          entrouEm: new Date().getTime()
+        });
+        initProm.then(function () {
+          $('btn-entrar-sala-live').disabled = false;
+          $('live-aluno-entrar').hidden = true;
+          $('live-aluno-ativo').hidden = false;
+          $('btn-live-enxergar').hidden = false;
+          atualizarBotaoEnxergar();
+          $('live-al-info').innerHTML = 'Sala ' + cod;
+          $('live-al-espera-av').innerHTML = estado.avatar || AVATARES[0];
+          $('live-al-espera-tit').innerHTML = 'Você está na sala, ' + esc(primeiroNome(nome) || nome) + '!';
+          escutarSalaAluno(cod);
+        });
+      });
+    }).catch(function () {
+      $('btn-entrar-sala-live').disabled = false;
+      $('live-aluno-erro').innerHTML = 'Não foi possível conectar à sala agora.';
+    });
+  }
+
+  function escutarSalaAluno(cod) {
+    limparListenersLive();
+    live.unsubSala = db.collection('salas').doc(cod).onSnapshot(function (doc) {
+      if (!doc.exists) {
+        sairDaSalaLive(false);
+        return;
+      }
+      live.salaData = doc.data() || {};
+      renderTelaAlunoLive();
+    });
+    live.unsubJogadores = db.collection('salas').doc(cod).collection('jogadores').onSnapshot(function (snap) {
+      var arr = [];
+      snap.forEach(function (d) {
+        var o = d.data() || {};
+        o._id = d.id;
+        arr.push(o);
+      });
+      live.jogadores = arr;
+      renderTelaAlunoLive();
+    });
+  }
+
+  function meuJogadorLive() {
+    for (var i = 0; i < live.jogadores.length; i++) if (live.jogadores[i]._id === live.jogadorId) return live.jogadores[i];
+    return null;
+  }
+
+  function renderTelaAlunoLive() {
+    var s = live.salaData;
+    if (!s) return;
+    var eu = meuJogadorLive();
+    $('live-al-pontos').innerHTML = fmt(eu ? (eu.pontos || 0) : 0) + ' pts';
+
+    $('live-al-espera').hidden = (s.status !== 'lobby');
+    $('live-al-perg-wrap').hidden = (s.status !== 'pergunta');
+    $('live-al-resultado').hidden = (s.status !== 'resultado');
+    $('live-al-podio').hidden = (s.status !== 'podio');
+
+    var idx = s.perguntaAtual || 0;
+    var q = (s.perguntas || [])[idx];
+
+    if (s.status === 'pergunta' && q) {
+      var jaResp = eu && eu.respostas && eu.respostas[idx];
+      var mostrarTexto = live.verPerguntaLocal || estado.conforto;
+      $('live-al-q-local').hidden = !mostrarTexto || !!jaResp;
+      if (mostrarTexto) {
+        $('live-al-q-num').innerHTML = 'Pergunta ' + (idx + 1) + ' / ' + s.perguntas.length;
+        $('live-al-enunc').innerHTML = q.enunciado || '';
+        $('live-al-dest').innerHTML = q.destaque || '';
+        $('live-al-vis').innerHTML = q.visual || '';
+      }
+      $('live-al-enviado').hidden = !jaResp;
+      $('live-al-opcoes').hidden = !!jaResp;
+
+      if (!jaResp) {
+        var oh = '';
+        for (var o = 0; o < q.opcoes.length; o++) {
+          oh += '<button class="k-btn k' + o + (mostrarTexto ? '' : ' so-simbolo') + '" type="button" data-live-op="' + o + '">' +
+            '<span class="k-simbolo">' + KAHOOT_SIMB[o] + '</span>' +
+            '<span class="k-txt">' + mostrarValor(q, q.opcoes[o]) + '</span></button>';
+        }
+        $('live-al-opcoes').innerHTML = oh;
+      }
+      if (live.ultimaPergVista !== idx) {
+        live.ultimaPergVista = idx;
+        if (mostrarTexto && estado.leituraAuto) falarTexto(paraFala(q));
+      }
+    } else if (s.status === 'resultado' && q) {
+      var rp = eu && eu.respostas && eu.respostas[idx];
+      var rank = live.jogadores.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
+      var pos = 1;
+      for (var r = 0; r < rank.length; r++) if (rank[r]._id === live.jogadorId) { pos = r + 1; break; }
+
+      if (!rp) {
+        $('live-al-res-ic').innerHTML = '⏰';
+        $('live-al-res-tit').innerHTML = 'Tempo esgotado!';
+        $('live-al-res-sub').innerHTML = 'A resposta certa era: <b>' + mostrarValor(q, q.certa) + '</b>';
+      } else if (rp.acertou) {
+        $('live-al-res-ic').innerHTML = '🎉';
+        $('live-al-res-tit').innerHTML = 'Acertou! +' + fmt(rp.ganhos || 0) + ' pts';
+        $('live-al-res-sub').innerHTML = (eu && eu.combo >= 3) ? ('🔥 Sequência de ' + eu.combo + ' acertos seguidos!') : 'Mandou muito bem!';
+      } else {
+        $('live-al-res-ic').innerHTML = '💪';
+        $('live-al-res-tit').innerHTML = 'Quase lá!';
+        $('live-al-res-sub').innerHTML = 'A resposta certa era: <b>' + mostrarValor(q, q.certa) + '</b>';
+      }
+      $('live-al-res-pos').innerHTML = 'Você está em ' + pos + 'º lugar de ' + rank.length;
+    } else if (s.status === 'podio') {
+      var rankF = live.jogadores.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
+      var posF = 1;
+      for (var f = 0; f < rankF.length; f++) if (rankF[f]._id === live.jogadorId) { posF = f + 1; break; }
+      var ptsF = eu ? (eu.pontos || 0) : 0;
+      var acF = eu ? (eu.acertos || 0) : 0;
+      var xpGanho = Math.max(30, Math.round(ptsF / 10) + (posF === 1 ? 60 : posF === 2 ? 40 : posF === 3 ? 25 : 0));
+
+      $('live-al-podio-ic').innerHTML = posF === 1 ? '🥇' : posF === 2 ? '🥈' : posF === 3 ? '🥉' : '🎉';
+      $('live-al-podio-tit').innerHTML = posF <= 3 ? (posF + 'º lugar no Pódio!') : ('Você ficou em ' + posF + 'º lugar!');
+      $('live-al-podio-sub').innerHTML = fmt(ptsF) + ' pontos · ' + acF + ' de ' + (s.perguntas || []).length + ' acertos';
+
+      if (estado.nome) {
+        $('live-al-xp-bonus').innerHTML = '⭐ +' + fmt(xpGanho) + ' XP adicionados à sua conta e à Lojinha do Pi!';
+        if (live.xpCreditadoSala !== live.codigo) {
+          live.xpCreditadoSala = live.codigo;
+          var pLive = perfilDe(estado.nome);
+          pLive.pontosTotal = (pLive.pontosTotal || 0) + xpGanho;
+          salvarPerfil(estado.nome, pLive);
+          sincronizarAlunoNuvem(estado.nome, estado.turma, pLive, xpGanho);
+          atualizarResumoPerfil();
+        }
+      } else {
+        $('live-al-xp-bonus').innerHTML = '⭐ Crie seu perfil com PIN para acumular esse XP na Lojinha do Pi!';
+      }
+      try { sessionStorage.removeItem('quizPi_liveSala'); } catch (e) {}
+    }
+  }
+
+  function responderLiveAluno(opIdx) {
+    var s = live.salaData;
+    if (!s || s.status !== 'pergunta' || !db || !live.codigo || !live.jogadorId) return;
+    var idx = s.perguntaAtual || 0;
+    var q = (s.perguntas || [])[idx];
+    if (!q) return;
+    var eu = meuJogadorLive();
+    if (eu && eu.respostas && eu.respostas[idx]) return;
+
+    var acertou = (q.opcoes[opIdx] === q.certa);
+    var ganhos = 0;
+    if (acertou) {
+      if (s.modoPts === 'calmo' || !s.tempoSeg) {
+        ganhos = 500;
+      } else {
+        var pass = Math.max(0, (new Date().getTime() - (s.inicioPerguntaEm || 0)) / 1000);
+        var fator = Math.max(0, 1 - (pass / Math.max(1, s.tempoSeg)));
+        ganhos = Math.round(500 + 500 * fator);
+      }
+    }
+    var novoCombo = acertou ? ((eu ? (eu.combo || 0) : 0) + 1) : 0;
+    if (acertou && novoCombo >= 3) ganhos += 100;
+
+    var upd = {};
+    upd['respostas.' + idx] = { idx: opIdx, acertou: acertou, ganhos: ganhos, em: new Date().getTime() };
+    upd.pontos = (eu ? (eu.pontos || 0) : 0) + ganhos;
+    upd.acertos = (eu ? (eu.acertos || 0) : 0) + (acertou ? 1 : 0);
+    upd.combo = novoCombo;
+
+    somClique(true);
+    db.collection('salas').doc(live.codigo).collection('jogadores').doc(live.jogadorId).update(upd).catch(function () { /* ok */ });
+  }
+
+  function sairDaSalaLive(irParaAdmin) {
+    limparListenersLive();
+    try { sessionStorage.removeItem('quizPi_liveSala'); } catch (e) {}
+    live.papel = null;
+    live.codigo = '';
+    if (irParaAdmin) mostrarTela('tela-admin');
+    else mostrarTela(estado.nome ? 'tela-inicio' : 'tela-entrada');
+  }
+
+  // Eventos do Modo Evento ao Vivo
+  if ($('btn-abrir-host-live')) $('btn-abrir-host-live').onclick = abrirHostLive;
+  if ($('btn-sair-live-host')) $('btn-sair-live-host').onclick = function () { sairDaSalaLive(true); };
+  if ($('btn-criar-sala-live')) $('btn-criar-sala-live').onclick = criarSalaLiveHost;
+  if ($('btn-iniciar-evento')) $('btn-iniciar-evento').onclick = iniciarEventoLiveHost;
+  if ($('btn-cancelar-sala')) $('btn-cancelar-sala').onclick = abrirHostLive;
+  if ($('btn-live-revelar')) $('btn-live-revelar').onclick = revelarRespostaLiveHost;
+  if ($('btn-live-proxima')) $('btn-live-proxima').onclick = proximaPerguntaLiveHost;
+  if ($('btn-live-novo-evento')) $('btn-live-novo-evento').onclick = abrirHostLive;
+  if ($('btn-live-encerrar-voltar')) $('btn-live-encerrar-voltar').onclick = function () { sairDaSalaLive(true); };
+  if ($('btn-copiar-link-sala')) $('btn-copiar-link-sala').onclick = function () {
+    var url = window.location.origin + window.location.pathname + '?sala=' + live.codigo;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { mostrarToastDesfazer('Link da sala ' + live.codigo + ' copiado!'); }).catch(function () { mostrarToastDesfazer('Link: ' + url); });
+    } else { mostrarToastDesfazer('Link: ' + url); }
+  };
+  if ($('live-host-lista-jog')) $('live-host-lista-jog').onclick = function (ev) {
+    var id = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-kick-id');
+    if (id && db && live.codigo) db.collection('salas').doc(live.codigo).collection('jogadores').doc(id).delete();
+  };
+
+  if ($('btn-abrir-live-entrada')) $('btn-abrir-live-entrada').onclick = function () { abrirEntradaLiveAluno(''); };
+  if ($('btn-live-topo')) $('btn-live-topo').onclick = function () { abrirEntradaLiveAluno(''); };
+  if ($('btn-sair-live-aluno')) $('btn-sair-live-aluno').onclick = function () { sairDaSalaLive(false); };
+  if ($('btn-live-al-voltar-jogo')) $('btn-live-al-voltar-jogo').onclick = function () { sairDaSalaLive(false); };
+  if ($('btn-entrar-sala-live')) $('btn-entrar-sala-live').onclick = entrarSalaLiveAluno;
+  if ($('live-aluno-cod')) $('live-aluno-cod').onkeydown = function (ev) { if (ev.keyCode === 13) entrarSalaLiveAluno(); };
+  if ($('live-al-opcoes')) $('live-al-opcoes').onclick = function (ev) {
+    var el = ev.target;
+    while (el && el !== $('live-al-opcoes') && !el.getAttribute('data-live-op')) el = el.parentNode;
+    if (el && el.getAttribute('data-live-op')) responderLiveAluno(parseInt(el.getAttribute('data-live-op'), 10));
+  };
+  if ($('btn-live-enxergar')) $('btn-live-enxergar').onclick = function () {
+    live.verPerguntaLocal = !live.verPerguntaLocal;
+    if (live.verPerguntaLocal && !estado.conforto) aplicarConforto(true);
+    atualizarBotaoEnxergar();
+    renderTelaAlunoLive();
+  };
+  if ($('btn-live-ouvir')) $('btn-live-ouvir').onclick = function () {
+    var s = live.salaData, q = s && s.perguntas && s.perguntas[s.perguntaAtual || 0];
+    if (q) falarTexto(paraFala(q));
+  };
+
+  // Suporte a ?sala=CODIGO na URL para entrar direto no evento
+  (function () {
+    var mSala = /[?&]sala=([0-9]{4})/.exec(window.location.search || '');
+    if (mSala) abrirEntradaLiveAluno(mSala[1]);
+  })();
 
   window.__quizTeste = function (tema, nv) { return gerarPergunta(tema, nv); };
   window.__quizFala = paraFala;
