@@ -4,18 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aventura do Pi — Quiz de Matemática 4º Ano</title>
-<meta name="description" content="Quiz de matemática grátis para o 4º ano: operações, frações, geometria, medidas, relógio e probleminhas. Modo relâmpago, medalhas, leitura em voz alta e modo conforto visual.">
+<meta name="description" content="Quiz de matemática grátis para o 4º ano: operações, frações, geometria, medidas, relógio e probleminhas. Placar online por turma, medalhas, leitura em voz alta e modo conforto visual.">
 <meta property="og:title" content="Aventura do Pi — Quiz de Matemática 4º Ano">
-<meta property="og:description" content="Treine matemática com o robô Pi: modo relâmpago, medalhas, geometria, relógio e modo conforto visual. Grátis, sem cadastro.">
+<meta property="og:description" content="Treine matemática com o robô Pi: placar online por turma, modo relâmpago, medalhas, geometria, relógio e modo conforto visual.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2358cc02'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-size='64' font-family='Georgia,serif' font-weight='bold' fill='%23fff'%3E%CF%80%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
+<!-- Firebase Compat SDK (v10.12.2) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
-  /* Fluxo limpo em telas separadas (estilo Duolingo):
-     1. Tela de Missões: só o cabeçalho, boas-vindas do Pi e os 10 assuntos.
-     2. Tela de Preparar Missão: só o assunto escolhido, modo, nível, perguntas e Começar.
-     3. Tela do Quiz: só a pergunta, Pi, alternativas e faixa inferior de feedback.
-     4. Acessibilidade (Conforto visual + voz): modal dedicado acessível pelo ícone do olho no topo. */
   :root {
     color-scheme: light;
     --display: "Fredoka", "Nunito", "Trebuchet MS", sans-serif;
@@ -104,7 +103,7 @@
   .app {
     position: relative; z-index: 1;
     max-width: 960px; margin: 0 auto;
-    padding: 16px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
+    padding: 16px max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px));
   }
   .tela { display: none; }
   .tela.ativa { display: block; animation: entrar-tela .32s var(--mov); }
@@ -113,10 +112,10 @@
     to { opacity: 1; transform: none; }
   }
 
-  /* ----- Barra superior limpa ----- */
+  /* ----- Barra superior ----- */
   .topbar {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    margin-bottom: 22px; flex-wrap: wrap;
+    margin-bottom: 20px; flex-wrap: wrap;
     background: var(--superficie); border: 2px solid var(--borda); border-radius: 20px;
     padding: 10px 14px; box-shadow: 0 4px 0 var(--borda);
   }
@@ -128,16 +127,18 @@
     font-family: Georgia, serif; font-size: 24px; font-weight: 700; flex-shrink: 0;
   }
   .marca-nome {
-    font-family: var(--display); font-weight: 700; font-size: calc(21px * var(--z));
+    font-family: var(--display); font-weight: 700; font-size: calc(20px * var(--z));
     color: var(--verde); letter-spacing: -.3px; line-height: 1;
   }
-  .marca-ano { display: block; font-size: calc(12px * var(--z)); font-weight: 800; color: var(--suave); margin-top: 2px; }
+  .marca-ano { display: flex; align-items: center; gap: 6px; font-size: calc(12px * var(--z)); font-weight: 800; color: var(--suave); margin-top: 2px; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cinza); display: inline-block; }
+  .status-dot.on { background: var(--verde); }
 
-  .topbar-dir { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .topbar-dir { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .pill-nav {
     height: 40px; font-family: inherit; font-weight: 800; font-size: calc(14px * var(--z)); cursor: pointer;
     border: 2px solid var(--borda); background: var(--superficie); color: var(--tinta-forte);
-    border-radius: 13px; padding: 0 12px; box-shadow: 0 3px 0 var(--borda);
+    border-radius: 13px; padding: 0 11px; box-shadow: 0 3px 0 var(--borda);
     display: inline-flex; align-items: center; gap: 6px;
     transition: transform .12s var(--mola), box-shadow .12s var(--mov), border-color .15s, background-color .15s;
   }
@@ -178,23 +179,21 @@
   }
   .cartao-mb { margin-bottom: 18px; }
 
-  /* ===== TELA 1: MAPA DE MISSÕES (Limpa e sem poluição!) ===== */
+  /* ===== TELA 1: MAPA DE MISSÕES ===== */
   .boas-vindas-strip {
     display: flex; align-items: center; gap: 18px;
     background: var(--superficie); border: 2px solid var(--borda); border-radius: 24px;
     padding: 16px 22px; margin-bottom: 22px; box-shadow: 0 4px 0 var(--borda);
   }
-  .boas-vindas-strip .mascote { width: 96px; flex-shrink: 0; }
+  .boas-vindas-strip .mascote { width: 94px; flex-shrink: 0; }
   .boas-vindas-info { flex: 1; min-width: 0; }
   .boas-vindas-info h1 {
     font-family: var(--display); font-size: calc(25px * var(--z)); font-weight: 700;
     color: var(--tinta-forte); margin: 0 0 4px; line-height: 1.15;
   }
-  .boas-vindas-info p {
-    margin: 0; font-size: calc(15px * var(--z)); font-weight: 700; color: var(--suave);
-  }
+  .boas-vindas-info p { margin: 0; font-size: calc(15px * var(--z)); font-weight: 700; color: var(--suave); }
   .prog-resumo {
-    flex-shrink: 0; min-width: 170px; background: var(--superficie-3);
+    flex-shrink: 0; min-width: 175px; background: var(--superficie-3);
     border: 2px solid var(--borda); border-radius: 16px; padding: 10px 14px;
   }
   .prog-linha { display: flex; justify-content: space-between; font-size: calc(13px * var(--z)); font-weight: 800; margin-bottom: 6px; color: var(--tinta-forte); gap: 8px; }
@@ -208,7 +207,6 @@
   }
   .titulo-secao span.dica { font-family: var(--texto); font-size: calc(13px * var(--z)); font-weight: 800; color: var(--fraco); }
 
-  /* Grade limpa de missões (2 colunas no PC, 1 no celular) */
   .temas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .tema {
     position: relative; font-family: inherit; text-align: left; color: var(--tinta-forte);
@@ -237,7 +235,7 @@
     box-shadow: 0 2px 0 var(--amarelo-sombra);
   }
 
-  /* ===== TELA 2: PREPARAR MISSÃO (Focada e centralizada!) ===== */
+  /* ===== TELA 2: PREPARAR MISSÃO ===== */
   .prep-wrap { max-width: 600px; margin: 0 auto; }
   .prep-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
   .btn-voltar-topo {
@@ -288,7 +286,7 @@
     transform: rotate(45deg);
   }
 
-  /* ----- Controles Segmentados com Pílula Deslizante ----- */
+  /* ----- Controles Segmentados ----- */
   .sub-rotulo {
     font-family: var(--display); font-weight: 700; font-size: calc(13px * var(--z));
     margin: 0 0 8px; color: var(--suave); text-transform: uppercase; letter-spacing: .6px;
@@ -324,10 +322,7 @@
   .seg.azul-cheio .seg-btn.sel { color: var(--btn-texto); }
   .seg-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
-  .modo-desc {
-    font-size: calc(14px * var(--z)); font-weight: 700; color: var(--suave);
-    text-align: center; margin: -2px 0 16px; min-height: 1.3em;
-  }
+  .modo-desc { font-size: calc(14px * var(--z)); font-weight: 700; color: var(--suave); text-align: center; margin: -2px 0 16px; min-height: 1.3em; }
 
   .gaveta-qtd {
     overflow: hidden; max-height: 115px; opacity: 1;
@@ -358,16 +353,22 @@
   }
   .btn:hover { filter: brightness(1.04); transform: translateY(-1px); box-shadow: 0 6px 0 var(--sb); }
   .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--sb); transition-duration: .05s; }
+  .btn:disabled { opacity: .45; cursor: default; transform: none; }
   .btn.azul { background: var(--azul); --sb: var(--azul-sombra); }
   .btn.laranja { background: var(--laranja); --sb: var(--laranja-sombra); }
   .btn.erro { background: var(--erro); --sb: var(--erro-sombra); }
   .btn.cinza { background: var(--superficie); color: var(--tinta-forte); border: 2px solid var(--borda); --sb: var(--borda-forte); }
-  .btn.pequeno { font-size: calc(14px * var(--z)); padding: 9px 16px; text-transform: none; }
+  .btn.pequeno { font-size: calc(14px * var(--z)); padding: 8px 15px; text-transform: none; }
   .btn.bloco { width: 100%; margin: 2px 0 0; font-size: calc(21px * var(--z)); padding: 15px 24px; }
   .centro { text-align: center; }
-  .rodape { text-align: center; color: var(--fraco); font-size: calc(13px * var(--z)); margin-top: 18px; font-weight: 700; }
+  .rodape { text-align: center; color: var(--fraco); font-size: calc(13px * var(--z)); margin-top: 20px; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .link-admin {
+    background: none; border: none; color: var(--suave); font-family: inherit; font-weight: 800;
+    font-size: calc(13px * var(--z)); cursor: pointer; text-decoration: underline; padding: 4px 6px;
+  }
+  .link-admin:hover { color: var(--azul-texto); }
 
-  /* ----- Conforto Visual dentro do Modal ----- */
+  /* ----- Conforto Visual ----- */
   .divisor { height: 2px; background: var(--borda); margin: 14px 0; border-radius: 2px; }
   .conforto-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
   .conforto-lbl b { display: block; font-size: calc(16px * var(--z)); color: var(--tinta-forte); }
@@ -388,7 +389,7 @@
   .conforto-extra { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
   .conforto-extra .chip { flex: 1; }
 
-  /* ----- Mascote Pi (cel-shaded e articulado) ----- */
+  /* ----- Mascote Pi ----- */
   .mascote { cursor: pointer; user-select: none; }
   .mascote svg { width: 100%; height: auto; display: block; overflow: visible; }
   .mascote .olhos-felizes, .mascote .boca, .mascote .lagrima,
@@ -422,7 +423,6 @@
   .mascote .led { animation: led-pulso 2s ease-in-out infinite; }
   @keyframes led-pulso { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
   .mascote .olhar { transition: transform .22s var(--mov); }
-
   .mascote .pose { transform-origin: 90px 172px; transition: transform .32s var(--mola); }
   .mascote .cabeca { transform-origin: 90px 116px; transition: transform .3s var(--mola); }
   .mascote .braco-e { transform-origin: 40px 128px; transition: transform .3s var(--mola); }
@@ -432,7 +432,6 @@
   .mascote[data-humor="pensando"] .braco-d { transform: rotate(-118deg) translate(8px, -10px); }
   .mascote[data-humor="pensando"] .duvida-bolha { animation: flutua-duvida 1.8s ease-in-out infinite; }
   @keyframes flutua-duvida { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-
   .mascote[data-humor="triste"] .cabeca { transform: translateY(4px) rotate(4deg); }
   .mascote[data-humor="triste"] .braco-e { transform: rotate(-10deg) translateY(4px); }
   .mascote[data-humor="triste"] .braco-d { transform: rotate(10deg) translateY(4px); }
@@ -447,31 +446,25 @@
   .mascote[data-anim="pulando"] .braco-e { animation: braco-comemora-e .75s var(--mov); }
   .mascote[data-anim="pulando"] .braco-d { animation: braco-comemora-d .75s var(--mov); }
   .mascote[data-anim="pulando"] .estrelinhas { animation: estourar-estrelas .8s ease-out; }
-
   .mascote[data-anim="festa"] .pose { animation: dancinha .68s ease-in-out 2; }
   .mascote[data-anim="festa"] .pi-sombra { animation: sombra-pulo .68s ease-in-out 2; }
   .mascote[data-anim="festa"] .braco-e { animation: braco-danca-e .68s ease-in-out 2; }
   .mascote[data-anim="festa"] .braco-d { animation: braco-danca-d .68s ease-in-out 2; }
   .mascote[data-anim="festa"] .cabeca { animation: cabeca-danca .68s ease-in-out 2; }
   .mascote[data-anim="festa"] .estrelinhas { animation: estourar-estrelas .9s ease-out 2; }
-
   .mascote[data-anim="balancando"] .cabeca { animation: nao-triste .6s ease-in-out; }
   .mascote[data-anim="acenando"] .cabeca { animation: inclina-oi 1s ease-in-out; }
   .mascote[data-anim="acenando"] .braco-d { animation: acenar-oi 1s ease-in-out; }
   .mascote[data-anim="girinho"] .pose { animation: girinho-alegre .7s var(--mola); }
 
   @keyframes pulo-mola {
-    0% { transform: scale(1, 1) translateY(0); }
-    18% { transform: scale(1.1, .88) translateY(6px); }
+    0% { transform: scale(1, 1) translateY(0); } 18% { transform: scale(1.1, .88) translateY(6px); }
     45% { transform: scale(.93, 1.08) translateY(-22px) rotate(-4deg); }
-    72% { transform: scale(1.06, .93) translateY(2px) rotate(2deg); }
-    100% { transform: scale(1, 1) translateY(0); }
+    72% { transform: scale(1.06, .93) translateY(2px) rotate(2deg); } 100% { transform: scale(1, 1) translateY(0); }
   }
   @keyframes dancinha {
-    0%, 100% { transform: translateY(0) rotate(0); }
-    25% { transform: translateY(-16px) rotate(-8deg) scale(1.03); }
-    50% { transform: translateY(2px) rotate(0) scale(1.05, .95); }
-    75% { transform: translateY(-16px) rotate(8deg) scale(1.03); }
+    0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-16px) rotate(-8deg) scale(1.03); }
+    50% { transform: translateY(2px) rotate(0) scale(1.05, .95); } 75% { transform: translateY(-16px) rotate(8deg) scale(1.03); }
   }
   @keyframes cabeca-danca { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
   @keyframes sombra-pulo { 0%, 100% { transform: scale(1); } 45% { transform: scale(.65); opacity: .45; } }
@@ -480,23 +473,16 @@
   @keyframes braco-danca-e { 0%, 100% { transform: rotate(20deg); } 25% { transform: rotate(135deg); } 75% { transform: rotate(50deg); } }
   @keyframes braco-danca-d { 0%, 100% { transform: rotate(-20deg); } 25% { transform: rotate(-50deg); } 75% { transform: rotate(-135deg); } }
   @keyframes acenar-oi {
-    0%, 100% { transform: rotate(0); }
-    18% { transform: rotate(-130deg); } 36% { transform: rotate(-95deg); }
+    0%, 100% { transform: rotate(0); } 18% { transform: rotate(-130deg); } 36% { transform: rotate(-95deg); }
     54% { transform: rotate(-132deg); } 72% { transform: rotate(-98deg); }
   }
   @keyframes inclina-oi { 0%, 100% { transform: rotate(0); } 30%, 70% { transform: rotate(7deg); } }
   @keyframes nao-triste { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-6px) rotate(-6deg); } 65% { transform: translateX(6px) rotate(6deg); } }
   @keyframes girinho-alegre {
-    0% { transform: scale(1) rotate(0); }
-    35% { transform: scale(1.12, .9) translateY(-14px) rotate(-10deg); }
-    70% { transform: scale(.95, 1.06) translateY(-6px) rotate(8deg); }
-    100% { transform: scale(1) rotate(0); }
+    0% { transform: scale(1) rotate(0); } 35% { transform: scale(1.12, .9) translateY(-14px) rotate(-10deg); }
+    70% { transform: scale(.95, 1.06) translateY(-6px) rotate(8deg); } 100% { transform: scale(1) rotate(0); }
   }
-  @keyframes estourar-estrelas {
-    0% { opacity: 0; transform: scale(.4); }
-    35% { opacity: 1; transform: scale(1.08); }
-    100% { opacity: 0; transform: scale(1.25) translateY(-10px); }
-  }
+  @keyframes estourar-estrelas { 0% { opacity: 0; transform: scale(.4); } 35% { opacity: 1; transform: scale(1.08); } 100% { opacity: 0; transform: scale(1.25) translateY(-10px); } }
 
   /* ===== TELA 3: QUIZ ===== */
   #tela-quiz { padding-bottom: 136px; }
@@ -511,14 +497,8 @@
   .btn-sair:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--borda); }
 
   .progresso { position: relative; flex: 1; height: 18px; background: var(--borda); border-radius: 999px; overflow: hidden; }
-  #barra {
-    position: relative; height: 100%; width: 0; border-radius: 999px;
-    transition: width .45s var(--mov), background-color .4s; background: var(--verde);
-  }
-  #barra::after {
-    content: ""; position: absolute; top: 3px; left: 8px; right: 8px; height: 4px;
-    border-radius: 999px; background: rgba(255, 255, 255, .36);
-  }
+  #barra { position: relative; height: 100%; width: 0; border-radius: 999px; transition: width .45s var(--mov), background-color .4s; background: var(--verde); }
+  #barra::after { content: ""; position: absolute; top: 3px; left: 8px; right: 8px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .36); }
   #barra.relogio { transition: width .1s linear, background-color .6s ease; background: var(--laranja); }
   #barra.urgente { background: var(--erro); }
   #barra.congelado { background: var(--gelo); }
@@ -537,24 +517,17 @@
   }
   .pill.pontos { color: var(--amarelo-texto); background: var(--amarelo-fundo); border-color: var(--amarelo); }
   .pill.combo { background: var(--laranja-fundo); color: var(--laranja-texto); border-color: var(--laranja); }
-  .pill.tempo {
-    background: var(--erro-fundo); color: var(--erro-texto); font-variant-numeric: tabular-nums;
-    border-color: var(--erro); transition: background-color .6s ease, color .6s ease;
-  }
+  .pill.tempo { background: var(--erro-fundo); color: var(--erro-texto); font-variant-numeric: tabular-nums; border-color: var(--erro); transition: background-color .6s ease, color .6s ease; }
   .pill.tempo.congelado { background: var(--gelo-fundo); color: var(--gelo-texto); border-color: var(--gelo-borda); }
   .espaco { flex: 1; }
-  .flutua {
-    position: absolute; left: 50%; top: -8px; transform: translateX(-50%);
-    color: var(--verde-texto); font-weight: 900; font-size: 20px; pointer-events: none; animation: flutuar 1s ease-out forwards;
-  }
+  .flutua { position: absolute; left: 50%; top: -8px; transform: translateX(-50%); color: var(--verde-texto); font-weight: 900; font-size: 20px; pointer-events: none; animation: flutuar 1s ease-out forwards; }
   @keyframes flutuar { to { transform: translate(-50%, -38px); opacity: 0; } }
 
   .btn-mini {
     font-family: inherit; font-size: calc(14px * var(--z)); font-weight: 800; cursor: pointer;
     color: var(--amarelo-texto); background: var(--amarelo-fundo); border: 2px solid var(--amarelo);
     border-radius: 12px; padding: 6px 13px; box-shadow: 0 3px 0 var(--amarelo-sombra);
-    display: inline-flex; align-items: center; gap: 6px;
-    transition: transform .12s var(--mola), box-shadow .12s var(--mov), background-color .2s;
+    display: inline-flex; align-items: center; gap: 6px; transition: transform .12s var(--mola), box-shadow .12s var(--mov), background-color .2s;
   }
   .btn-mini.azul { color: var(--azul-texto); background: var(--azul-fundo); border-color: var(--azul); box-shadow: 0 3px 0 var(--azul-sombra); }
   .btn-mini.azul[aria-pressed="true"] { color: var(--btn-texto); background: var(--azul); }
@@ -564,11 +537,7 @@
   .area-pergunta { display: grid; grid-template-columns: 146px 1fr; gap: 18px; align-items: center; margin-bottom: 18px; }
   .quiz-mascote { display: flex; flex-direction: column; align-items: center; gap: 6px; }
   .quiz-mascote .mascote { width: 132px; }
-  .quiz-mascote .bolha {
-    background: var(--superficie); color: var(--suave); border-radius: 12px;
-    border: 2px solid var(--borda); font-size: calc(13px * var(--z)); font-weight: 800;
-    margin: 0; text-align: center; padding: 5px 8px; width: 146px;
-  }
+  .quiz-mascote .bolha { background: var(--superficie); color: var(--suave); border-radius: 12px; border: 2px solid var(--borda); font-size: calc(13px * var(--z)); font-weight: 800; margin: 0; text-align: center; padding: 5px 8px; width: 146px; }
   .cartao-pergunta {
     position: relative; text-align: center; padding: 24px 26px; min-height: 185px; margin: 0;
     display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0;
@@ -576,14 +545,10 @@
   .cartao-pergunta::before {
     content: ""; position: absolute; left: -11px; top: 50%; margin-top: -9px;
     width: 18px; height: 18px; background: var(--superficie);
-    border-left: 2px solid var(--borda); border-bottom: 2px solid var(--borda);
-    transform: rotate(45deg);
+    border-left: 2px solid var(--borda); border-bottom: 2px solid var(--borda); transform: rotate(45deg);
   }
   #enunciado { font-size: calc(25px * var(--z)); line-height: 1.4; max-width: 740px; font-weight: 800; color: var(--tinta-forte); text-wrap: balance; }
-  #destaque {
-    font-family: var(--display); font-weight: 700;
-    font-size: calc(58px * var(--z)); color: var(--numero); margin-top: 8px; letter-spacing: 1px; line-height: 1.15;
-  }
+  #destaque { font-family: var(--display); font-weight: 700; font-size: calc(58px * var(--z)); color: var(--numero); margin-top: 8px; letter-spacing: 1px; line-height: 1.15; }
   #destaque.longo { font-size: calc(36px * var(--z)); }
   #destaque .interrog { color: var(--laranja); }
   #destaque .lacuna { display: inline-block; min-width: 1.4em; padding: 0 .2em; border: 3px dashed currentColor; border-radius: .25em; line-height: 1.1; text-align: center; }
@@ -595,8 +560,7 @@
   .opcao {
     font-family: inherit; font-size: calc(28px * var(--z)); font-weight: 800; color: var(--tinta-forte); cursor: pointer;
     padding: 14px 16px; min-height: calc(82px * var(--z)); border-radius: 18px; border: 2px solid var(--borda);
-    background: var(--superficie); display: flex; align-items: center; gap: 12px;
-    box-shadow: 0 4px 0 var(--borda);
+    background: var(--superficie); display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 0 var(--borda);
     transition: transform .12s var(--mola), box-shadow .12s var(--mov), background-color .16s, border-color .16s;
   }
   .opcao:hover:not(:disabled) { border-color: var(--azul); background: var(--azul-fundo); box-shadow: 0 4px 0 var(--azul); transform: translateY(-2px); }
@@ -606,7 +570,6 @@
     width: 38px; height: 38px; border-radius: 10px; font-size: 18px; font-weight: 900;
     border: 2px solid var(--borda); background: var(--superficie-3); color: var(--suave);
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    transition: background-color .15s, border-color .15s, color .15s;
   }
   .opcao:hover:not(:disabled) .letra { border-color: var(--azul); color: var(--azul-texto); background: var(--superficie); }
   .opcao .txt { flex: 1; text-align: center; padding-right: 38px; }
@@ -616,13 +579,9 @@
   .opcao.errada .letra { background: var(--erro); border-color: var(--erro); color: var(--btn-texto); }
   .opcao.apagada { opacity: .45; }
   .opcao.removida { opacity: .2; text-decoration: line-through; }
-  @keyframes tremer {
-    0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); }
-    40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); }
-  }
+  @keyframes tremer { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
   @keyframes pulo { 0% { transform: scale(1); } 40% { transform: scale(1.03); } 100% { transform: scale(1); } }
 
-  /* Barra inferior de feedback */
   #barra-feedback {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     background: var(--superficie); border-top: 2px solid var(--borda);
@@ -634,11 +593,7 @@
   #barra-feedback.ruim { background: var(--erro-fundo); border-top-color: var(--erro); }
   .fb-inner { max-width: 928px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .fb-lado { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px; }
-  .fb-circulo {
-    width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 26px; font-weight: 900; background: var(--superficie);
-  }
+  .fb-circulo { width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; background: var(--superficie); }
   #barra-feedback.bom .fb-circulo { color: var(--verde-texto); }
   #barra-feedback.ruim .fb-circulo { color: var(--erro-texto); }
   #feedback { font-size: calc(21px * var(--z)); font-weight: 900; line-height: 1.25; }
@@ -650,7 +605,7 @@
   .frac span:first-child { border-bottom: 3px solid currentColor; padding: 0 .2em .06em; }
   .frac span:last-child { padding-top: .06em; }
 
-  /* ===== TELA 4: RESULTADO ===== */
+  /* ===== RESULTADO, PLACAR E MEDALHAS ===== */
   .fim-linha { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
   .fim-linha .mascote { width: 150px; }
   h1.titulo { font-family: var(--display); font-weight: 700; line-height: 1.1; text-wrap: balance; font-size: 38px; color: var(--tinta-forte); margin: 0; }
@@ -668,10 +623,7 @@
   .stat span { color: var(--suave); font-weight: 800; font-size: calc(13px * var(--z)); text-transform: uppercase; }
   .novas-medalhas { background: var(--amarelo-fundo); border: 2px solid var(--amarelo); border-radius: 18px; padding: 14px; margin: 8px auto 16px; max-width: 640px; }
   .novas-medalhas h3 { margin: 0 0 8px; font-family: var(--display); font-size: calc(21px * var(--z)); color: var(--amarelo-texto); }
-  .medalha-mini {
-    display: inline-flex; align-items: center; gap: 6px; background: var(--superficie); color: var(--tinta-forte);
-    border: 2px solid var(--amarelo); border-radius: 999px; padding: 5px 14px; margin: 4px; font-weight: 800; font-size: calc(15px * var(--z));
-  }
+  .medalha-mini { display: inline-flex; align-items: center; gap: 6px; background: var(--superficie); color: var(--tinta-forte); border: 2px solid var(--amarelo); border-radius: 999px; padding: 5px 14px; margin: 4px; font-weight: 800; font-size: calc(15px * var(--z)); }
   .revisao h3 { margin: 4px 0 12px; font-size: calc(20px * var(--z)); font-family: var(--display); color: var(--tinta-forte); }
   .item-rev { display: flex; gap: 14px; align-items: center; border-top: 2px solid var(--borda); padding: 12px 0; font-size: calc(18px * var(--z)); }
   .item-rev:first-of-type { border-top: none; }
@@ -682,9 +634,14 @@
   .item-rev .ok { color: var(--verde-texto); font-weight: 800; }
   .item-rev .expl { color: var(--suave); font-size: calc(16px * var(--z)); margin-top: 2px; font-weight: 700; }
 
-  /* ===== TELA 5 & 6: PLACAR E MEDALHAS ===== */
   .cabeca-tela { text-align: center; margin: 6px 144px 16px; }
-  .abas-wrap { max-width: 340px; margin: 0 auto 16px; }
+  .abas-wrap { max-width: 340px; margin: 0 auto 14px; }
+  .filtro-turma-bar { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+  .select-limpo {
+    font-family: inherit; font-weight: 800; font-size: calc(15px * var(--z));
+    padding: 9px 14px; border-radius: 13px; border: 2px solid var(--borda-forte);
+    background: var(--superficie); color: var(--tinta-forte); cursor: pointer;
+  }
   .tabela-rolagem { overflow-x: auto; }
   table.placar { width: 100%; border-collapse: collapse; font-size: calc(17px * var(--z)); }
   table.placar th { text-align: left; color: var(--fraco); font-size: calc(13px * var(--z)); text-transform: uppercase; padding: 8px; border-bottom: 2px solid var(--borda); }
@@ -700,6 +657,72 @@
   .medalha.bloqueada { background: var(--superficie-2); border-color: var(--borda); box-shadow: 0 3px 0 var(--borda); }
   .medalha.bloqueada .ic { filter: grayscale(1); opacity: .35; }
 
+  /* ===== TELA DO ADMINISTRADOR (PROFESSORA) ===== */
+  .admin-topo {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 18px; margin-right: 144px;
+  }
+  .admin-login-box { max-width: 460px; margin: 30px auto; text-align: center; }
+  .admin-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .admin-busca {
+    flex: 1; min-width: 190px; font-family: inherit; font-weight: 700; font-size: calc(15px * var(--z));
+    padding: 9px 14px; border-radius: 13px; border: 2px solid var(--borda-forte);
+    background: var(--superficie-3); color: var(--tinta-forte);
+  }
+  .admin-lista { display: flex; flex-direction: column; gap: 10px; }
+  .admin-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: var(--superficie-3); border: 2px solid var(--borda); border-radius: 16px; padding: 12px 14px;
+  }
+  .admin-item.excluido { opacity: .65; border-style: dashed; }
+  .admin-item-info { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+  .admin-item-av { font-size: 30px; line-height: 1; flex-shrink: 0; }
+  .admin-item-info b { display: block; font-size: calc(17px * var(--z)); color: var(--tinta-forte); }
+  .admin-item-info span { display: block; font-size: calc(13px * var(--z)); color: var(--suave); font-weight: 700; }
+  .admin-acoes { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .tag-turma {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 900;
+    background: var(--azul-fundo); color: var(--azul-texto); margin-left: 6px; vertical-align: middle;
+  }
+  .admin-form-linha { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .admin-form-linha input { flex: 1; min-width: 150px; }
+
+  .rel-barra-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .rel-item { display: flex; flex-direction: column; gap: 5px; }
+  .rel-topo { display: flex; justify-content: space-between; font-weight: 800; font-size: calc(15px * var(--z)); }
+  .rel-trilho { height: 14px; background: var(--superficie-2); border-radius: 999px; overflow: hidden; }
+  .rel-fill { height: 100%; border-radius: 999px; background: var(--verde); transition: width .4s var(--mov); }
+  .rel-fill.medio { background: var(--laranja); }
+  .rel-fill.baixo { background: var(--erro); }
+
+  /* Grade de medalhas editáveis no modal do admin */
+  .edit-medalhas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; text-align: left; max-height: 200px; overflow-y: auto; margin: 8px 0 14px; padding: 4px; }
+  .chk-med {
+    display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 12px;
+    border: 2px solid var(--borda); background: var(--superficie-3); cursor: pointer; font-weight: 800; font-size: 13px;
+  }
+  .chk-med input { width: 17px; height: 17px; accent-color: var(--verde); }
+
+  /* Toast flutuante de Desfazer */
+  #toast-desfazer {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 120;
+    background: var(--tinta-forte); color: #ffffff; border-radius: 16px;
+    padding: 12px 16px; display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .28); max-width: calc(100vw - 24px);
+    animation: subir-barra .25s var(--mov);
+  }
+  [data-conforto="on"] #toast-desfazer { background: #3a352f; color: #f6f0e6; border: 2px solid var(--borda); }
+  #toast-desfazer span { font-weight: 800; font-size: 15px; }
+  #toast-desfazer button {
+    font-family: var(--display); font-weight: 700; font-size: 14px; text-transform: uppercase;
+    background: var(--amarelo); color: #1e293b; border: none; border-radius: 10px;
+    padding: 7px 14px; cursor: pointer; flex-shrink: 0;
+  }
+
   .confete { position: fixed; top: -40px; width: 14px; height: 14px; border-radius: 4px; pointer-events: none; z-index: 99; animation: cair linear forwards; }
   @keyframes cair { to { transform: translateY(115vh) rotate(600deg); } }
 
@@ -711,22 +734,22 @@
   }
   .modal-caixa {
     background: var(--superficie); color: var(--tinta-forte); border-radius: 24px; padding: 24px;
-    max-width: 490px; width: 100%; max-height: 90vh; overflow-y: auto;
+    max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto;
     text-align: center; box-shadow: 0 6px 0 var(--borda); border: 2px solid var(--borda);
     animation: modal-entra .26s var(--mola) backwards;
   }
   @keyframes modal-entra { from { opacity: 0; transform: scale(.93) translateY(10px); } to { opacity: 1; transform: none; } }
   .modal-caixa h2 { font-family: var(--display); font-size: calc(24px * var(--z)); margin: 0 0 6px; }
   .modal-caixa p.sub { color: var(--suave); font-weight: 700; font-size: calc(15px * var(--z)); margin: 0 0 16px; }
-  .modal-conta { font-family: var(--display); font-size: calc(36px * var(--z)); font-weight: 700; color: var(--numero); margin: 4px 0 12px; }
   .modal-input {
-    width: 100%; font-family: inherit; font-size: calc(19px * var(--z)); font-weight: 800;
-    padding: 11px 15px; border-radius: 14px; border: 2px solid var(--borda-forte);
+    width: 100%; font-family: inherit; font-size: calc(18px * var(--z)); font-weight: 800;
+    padding: 11px 14px; border-radius: 14px; border: 2px solid var(--borda-forte);
     background: var(--superficie-3); color: var(--tinta-forte);
   }
   .modal-input:focus { outline: none; border-color: var(--azul); background: var(--superficie); }
-  .modal-input.num-box { width: 180px; text-align: center; font-size: calc(26px * var(--z)); }
   .modal-erro { color: var(--erro-texto); font-weight: 800; font-size: calc(14px * var(--z)); min-height: 1.3em; margin: 6px 0; }
+  .campo-form { text-align: left; margin-bottom: 12px; }
+  .campo-form label { display: block; font-weight: 800; font-size: 13px; color: var(--suave); text-transform: uppercase; margin-bottom: 5px; }
 
   .perfis-grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; text-align: left; }
   .perfil-card {
@@ -741,9 +764,9 @@
   .perfil-card b { display: block; font-size: calc(16px * var(--z)); line-height: 1.15; }
   .perfil-card span { font-size: calc(12px * var(--z)); color: var(--suave); font-weight: 800; }
 
-  .avatares-modal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0 14px; }
+  .avatares-modal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 10px 0 14px; }
   .avatar {
-    height: 48px; font-size: 26px; border-radius: 14px; cursor: pointer;
+    height: 46px; font-size: 25px; border-radius: 14px; cursor: pointer;
     border: 2px solid var(--borda); background: var(--superficie-3);
     display: flex; align-items: center; justify-content: center;
     transition: transform .16s var(--mola), border-color .15s, background-color .15s;
@@ -763,13 +786,11 @@
   .pill.pop { animation: destacar .3s var(--mov); }
   .bolha.troca { animation: aparecer .2s ease-out; }
 
-  button:focus-visible, input:focus-visible { outline: 4px solid var(--foco); outline-offset: 2px; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px solid var(--foco); outline-offset: 2px; }
 
   /* ===== Modo conforto visual ===== */
   [data-conforto="on"] .confete, [data-conforto="on"] .flutua { display: none; }
-  [data-conforto="on"] *, [data-conforto="on"] *::before, [data-conforto="on"] *::after {
-    animation: none !important; transition: none !important;
-  }
+  [data-conforto="on"] *, [data-conforto="on"] *::before, [data-conforto="on"] *::after { animation: none !important; transition: none !important; }
   [data-conforto="on"] .progresso::after { transition: opacity .8s ease !important; }
   [data-conforto="on"] .pill.tempo, [data-conforto="on"] #barra.relogio { transition: background-color .8s ease, color .8s ease, box-shadow .8s ease !important; }
   [data-conforto="on"] .cartao, [data-conforto="on"] .topbar, [data-conforto="on"] .boas-vindas-strip { box-shadow: none; }
@@ -777,8 +798,7 @@
   [data-conforto="on"] .opcao { border-width: 3px; }
   [data-conforto="on"] .opcao .letra { width: 48px; height: 48px; font-size: 24px; }
   [data-conforto="on"] .opcao .txt { padding-right: 48px; }
-  [data-conforto="on"] .mascote svg, [data-conforto="on"] .ic-svg,
-  [data-conforto="on"] .avatar, [data-conforto="on"] .medalha .ic { filter: brightness(.82) saturate(.75); }
+  [data-conforto="on"] .mascote svg, [data-conforto="on"] .ic-svg, [data-conforto="on"] .avatar, [data-conforto="on"] .medalha .ic { filter: brightness(.82) saturate(.75); }
   [data-conforto="on"] #visual svg { min-width: 250px; }
   [data-conforto="on"] .frac span:first-child { border-bottom-width: 4px; }
   [data-conforto="on"] button:focus-visible, [data-conforto="on"] input:focus-visible { outline-width: 5px; outline-offset: 4px; }
@@ -805,7 +825,6 @@
 
   @media (prefers-reduced-motion: reduce) { .confete { display: none; } }
 
-  /* ===== Responsividade Tablet & Celular ===== */
   @media (max-width: 780px) {
     .boas-vindas-strip { flex-wrap: wrap; }
     .prog-resumo { width: 100%; }
@@ -814,17 +833,17 @@
     .quiz-mascote .mascote { width: 78px; }
     .quiz-mascote .bolha { width: auto; }
     .cartao-pergunta::before { display: none; }
+    .admin-topo { margin-right: 0; margin-top: 56px; }
   }
   @media (max-width: 680px) {
     .topbar { padding: 10px 12px; gap: 8px; }
-    .marca-ano { display: none; }
     .topbar-dir { width: 100%; justify-content: space-between; }
     .pill-perfil { flex: 1; justify-content: center; }
     .pill-nav .lbl-nav { display: none; }
     .boas-vindas-strip { padding: 14px 16px; gap: 12px; }
     .boas-vindas-strip .mascote { width: 74px; }
     .boas-vindas-info h1 { font-size: calc(20px * var(--z)); }
-    .temas, .opcoes, .perfis-grade { grid-template-columns: 1fr; gap: 10px; }
+    .temas, .opcoes, .perfis-grade, .edit-medalhas { grid-template-columns: 1fr; gap: 10px; }
     .tema { min-height: 74px; padding: 12px 14px; }
     .faixa-missao { padding: 16px 18px; }
     .faixa-titulo { font-size: calc(24px * var(--z)); }
@@ -852,6 +871,12 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
   </button>
   <button class="btn-icon" id="btn-som-canto" title="Desligar som e voz"></button>
+</div>
+
+<!-- Toast de Desfazer (Admin) -->
+<div id="toast-desfazer" hidden>
+  <span id="toast-texto">Alteração salva.</span>
+  <button id="btn-desfazer-toast">Desfazer</button>
 </div>
 
 <!-- Modal: Acessibilidade (Conforto visual e voz) -->
@@ -890,7 +915,11 @@
 <div class="modal-fundo" id="modal-perfil" hidden>
   <div class="modal-caixa">
     <h2>Quem vai jogar?</h2>
-    <p class="sub">Seu nome e bichinho ficam salvos neste aparelho.</p>
+    <p class="sub">Seu nome, turma e bichinho ficam salvos neste aparelho.</p>
+    <div class="campo-form">
+      <label for="sel-turma-perfil">Sua turma</label>
+      <select class="modal-input" id="sel-turma-perfil"></select>
+    </div>
     <div id="perfis-salvos-wrap" hidden>
       <div class="sub-rotulo" style="text-align:left;">Escolher aluno salvo</div>
       <div class="perfis-grade" id="perfis-grade"></div>
@@ -907,6 +936,48 @@
   </div>
 </div>
 
+<!-- Modal: Editar Aluno (Admin) -->
+<div class="modal-fundo" id="modal-edit-aluno" hidden>
+  <div class="modal-caixa">
+    <h2>Editar aluno</h2>
+    <p class="sub">Qualquer alteração pode ser revertida com o botão Desfazer.</p>
+    <div class="campo-form">
+      <label for="edit-nome">Nome</label>
+      <input class="modal-input" id="edit-nome" type="text" maxlength="25">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="campo-form">
+        <label for="edit-turma">Turma</label>
+        <select class="modal-input" id="edit-turma"></select>
+      </div>
+      <div class="campo-form">
+        <label for="edit-pontos">Pontos totais (XP)</label>
+        <input class="modal-input" id="edit-pontos" type="number" min="0" inputmode="numeric">
+      </div>
+    </div>
+    <div class="campo-form">
+      <label>Bichinho</label>
+      <div class="avatares-modal" id="edit-avatares"></div>
+    </div>
+    <div class="campo-form">
+      <label>Medalhas do aluno</label>
+      <div class="edit-medalhas" id="edit-medalhas"></div>
+    </div>
+    <div class="conforto-linha" style="margin-bottom:14px;">
+      <div class="conforto-lbl">
+        <b>Modo conforto visual</b>
+        <span>Ativa automaticamente para este aluno</span>
+      </div>
+      <input type="checkbox" id="edit-conforto" style="width:22px;height:22px;accent-color:var(--verde);">
+    </div>
+    <div class="modal-erro" id="edit-erro"></div>
+    <div>
+      <button class="btn" id="btn-salvar-edit">Salvar alterações</button>
+      <button class="btn cinza" id="btn-cancelar-edit">Cancelar</button>
+    </div>
+  </div>
+</div>
+
 <!-- Modal: Confirmação de Saída -->
 <div class="modal-fundo" id="modal" hidden>
   <div class="modal-caixa">
@@ -914,21 +985,6 @@
     <p class="sub" id="modal-texto"></p>
     <button class="btn erro" id="modal-sim">Sair</button>
     <button class="btn cinza" id="modal-nao">Continuar</button>
-  </div>
-</div>
-
-<!-- Modal: Área do Professor -->
-<div class="modal-fundo" id="modal-prof" hidden>
-  <div class="modal-caixa">
-    <h2>Área do Professor</h2>
-    <p class="sub">Resolva a conta para apagar todo o placar:</p>
-    <div class="modal-conta" id="prof-conta"></div>
-    <input class="modal-input num-box" id="prof-resp" type="number" inputmode="numeric" placeholder="Resposta">
-    <div class="modal-erro" id="prof-erro"></div>
-    <div>
-      <button class="btn erro" id="prof-confirmar">Apagar</button>
-      <button class="btn cinza" id="prof-cancelar">Cancelar</button>
-    </div>
   </div>
 </div>
 
@@ -941,14 +997,14 @@
         <div class="marca-logo" aria-hidden="true">π</div>
         <div>
           <span class="marca-nome">Aventura do Pi</span>
-          <span class="marca-ano">Matemática · 4º Ano</span>
+          <span class="marca-ano"><span class="status-dot" id="status-dot"></span><span id="status-txt">4º Ano · Conectando...</span></span>
         </div>
       </div>
       <div class="topbar-dir">
         <button class="pill-nav pill-perfil" id="btn-perfil">
           <span class="av-mini" id="perfil-av-topo">🦊</span>
           <span id="perfil-nome-topo">Escolher aluno</span>
-          <span class="trocar-lbl">Trocar</span>
+          <span class="trocar-lbl" id="perfil-turma-topo">Trocar</span>
         </button>
         <button class="pill-nav" id="btn-ver-placar" title="Placar">
           <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" fill="#ffc800" stroke="#e5a400" stroke-width="2"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8" stroke="#e5a400" stroke-width="2" stroke-linecap="round"/></svg>
@@ -977,7 +1033,7 @@
       <div class="prog-resumo">
         <div class="prog-linha">
           <span id="prog-patente">Aprendiz</span>
-          <span id="prog-contagem">0 / 13</span>
+          <span id="prog-contagem">0 / 13 🎖️</span>
         </div>
         <div class="prog-trilho"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
       </div>
@@ -989,7 +1045,10 @@
     </div>
     <div class="temas" id="temas"></div>
 
-    <p class="rodape">Toque no ícone 👁️ no topo para ligar o <b>Modo conforto visual</b> ou ajustar a voz.</p>
+    <div class="rodape">
+      <span>Toque no ícone 👁️ no topo para <b>Conforto visual</b> e voz.</span>
+      <button class="link-admin" id="btn-abrir-admin">Área da Professora (Admin)</button>
+    </div>
   </div>
 
   <!-- ===================== TELA 2: PREPARAR MISSÃO ===================== -->
@@ -1120,11 +1179,14 @@
     <div class="cartao revisao" id="fim-revisao"></div>
   </div>
 
-  <!-- ===================== TELA 5: PLACAR ===================== -->
+  <!-- ===================== TELA 5: PLACAR ONLINE ===================== -->
   <div class="tela" id="tela-placar">
     <div class="cabeca-tela">
       <h1 class="titulo">Placar da Turma</h1>
-      <p class="subtitulo">Os melhores resultados neste aparelho</p>
+      <p class="subtitulo" id="placar-sub">Ranking sincronizado online</p>
+    </div>
+    <div class="filtro-turma-bar">
+      <select class="select-limpo" id="sel-turma-placar"></select>
     </div>
     <div class="abas-wrap">
       <div class="seg dois azul-cheio" id="abas-placar">
@@ -1136,7 +1198,6 @@
     <div class="cartao cartao-mb" id="placar-conteudo"></div>
     <div class="centro">
       <button class="btn azul" id="btn-voltar">Voltar</button>
-      <button class="btn cinza pequeno" id="btn-limpar">Limpar placar (professor)</button>
     </div>
   </div>
 
@@ -1150,11 +1211,155 @@
     <div class="centro"><button class="btn azul" id="btn-voltar-medalhas">Voltar</button></div>
   </div>
 
+  <!-- ===================== TELA 7: PAINEL DO ADMINISTRADOR ===================== -->
+  <div class="tela" id="tela-admin">
+    <div class="admin-topo">
+      <button class="btn-voltar-topo" id="btn-voltar-admin">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Voltar ao jogo
+      </button>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="btn laranja pequeno" id="btn-desfazer-topo" hidden>↩ Desfazer (<span id="qtd-desfazer">0</span>)</button>
+        <button class="btn cinza pequeno" id="btn-sair-admin" hidden>Sair do Admin</button>
+      </div>
+    </div>
+
+    <!-- Login do Admin -->
+    <div class="cartao admin-login-box" id="admin-login-box">
+      <h1 class="titulo" style="font-size:30px;margin-bottom:8px;">Área da Professora</h1>
+      <p class="subtitulo" style="margin-bottom:20px;">Entre com a sua conta Google autorizada para gerenciar turmas, alunos, pontos e relatórios.</p>
+      <button class="btn azul" id="btn-login-google">Entrar com Google</button>
+      <div class="modal-erro" id="admin-login-erro" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- Painel autenticado -->
+    <div id="admin-painel" hidden>
+      <div class="cartao cartao-mb">
+        <div class="abas-wrap" style="max-width:480px;margin-bottom:18px;">
+          <div class="seg tres azul-cheio" id="abas-admin">
+            <div class="seg-thumb" id="thumb-admin"></div>
+            <button class="seg-btn sel" data-aba="alunos">Alunos</button>
+            <button class="seg-btn" data-aba="turmas">Turmas</button>
+            <button class="seg-btn" data-aba="relatorio">Relatório</button>
+          </div>
+        </div>
+
+        <!-- Aba 1: Alunos -->
+        <div id="admin-aba-alunos">
+          <div class="admin-bar">
+            <select class="select-limpo" id="admin-filtro-turma"></select>
+            <input class="admin-busca" id="admin-busca" type="text" placeholder="Buscar aluno pelo nome...">
+            <button class="chip" id="btn-toggle-lixeira">Lixeira</button>
+          </div>
+          <div class="admin-lista" id="admin-lista-alunos"></div>
+        </div>
+
+        <!-- Aba 2: Turmas -->
+        <div id="admin-aba-turmas" hidden>
+          <p class="sub-rotulo">Criar nova turma</p>
+          <div class="admin-form-linha">
+            <input class="modal-input" id="nova-turma-nome" type="text" maxlength="30" placeholder="Nome (ex.: 4º Ano A)">
+            <input class="modal-input" id="nova-turma-cod" type="text" maxlength="10" placeholder="Código (ex.: 4A)" style="max-width:160px;text-transform:uppercase;">
+            <button class="btn pequeno" id="btn-criar-turma" style="margin:0;">Criar turma</button>
+          </div>
+          <div class="modal-erro" id="turma-erro"></div>
+          <div class="admin-lista" id="admin-lista-turmas"></div>
+        </div>
+
+        <!-- Aba 3: Relatório -->
+        <div id="admin-aba-relatorio" hidden>
+          <div class="admin-bar">
+            <select class="select-limpo" id="rel-filtro-turma"></select>
+            <span style="font-weight:800;color:var(--suave);font-size:14px;" id="rel-resumo"></span>
+          </div>
+          <div class="rel-barra-wrap" id="admin-relatorio-lista"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script>
 (function () {
   'use strict';
+
+  // ================= Configuração do Firebase =================
+  var ADMIN_EMAIL = '997139072a@gmail.com';
+  var FIREBASE_CONFIG = {
+    apiKey: 'AIzaSyDVRUJ0y7rHLxQxhorpORS1ATv_S_3xjNM',
+    authDomain: 'quiz-matematica-63375.firebaseapp.com',
+    projectId: 'quiz-matematica-63375',
+    storageBucket: 'quiz-matematica-63375.firebasestorage.app',
+    messagingSenderId: '27376578258',
+    appId: '1:27376578258:web:521a86e63967107cb9070b',
+    measurementId: 'G-T06PMJTSDR'
+  };
+
+  var db = null, auth = null, fbOnline = false, usuarioAdmin = null;
+  var turmasCache = [{ codigo: 'GERAL', nome: 'Turma Geral', ativa: true }];
+  var alunosCloud = [], partidasCloud = [];
+  var pilhaDesfazer = []; // Pilha de operações reversíveis do Admin
+
+  function iniciarFirebase() {
+    try {
+      if (typeof window.firebase === 'undefined' || !window.firebase.initializeApp) {
+        atualizarStatusConexao(false, 'Modo local');
+        return;
+      }
+      if (!window.firebase.apps.length) window.firebase.initializeApp(FIREBASE_CONFIG);
+      db = window.firebase.firestore();
+      auth = window.firebase.auth();
+      fbOnline = true;
+      atualizarStatusConexao(true, 'Online');
+
+      // Carrega turmas disponíveis
+      db.collection('turmas').onSnapshot(function (snap) {
+        var lista = [];
+        snap.forEach(function (doc) {
+          var d = doc.data() || {};
+          if (!d.excluida) lista.push({ codigo: doc.id, nome: d.nome || doc.id, ativa: d.ativa !== false });
+        });
+        if (!lista.length) lista.push({ codigo: 'GERAL', nome: 'Turma Geral', ativa: true });
+        lista.sort(function (a, b) { return a.nome.localeCompare(b.nome); });
+        turmasCache = lista;
+        atualizarSelectsTurma();
+        if (usuarioAdmin && $('tela-admin').className.indexOf('ativa') !== -1) renderAdminTurmas();
+      }, function () {
+        atualizarStatusConexao(false, 'Modo local');
+      });
+
+      auth.onAuthStateChanged(function (user) {
+        if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL) {
+          usuarioAdmin = user;
+          $('admin-login-box').hidden = true;
+          $('admin-painel').hidden = false;
+          $('btn-sair-admin').hidden = false;
+          atualizarBotaoDesfazer();
+          if ($('tela-admin').className.indexOf('ativa') !== -1) carregarDadosAdmin();
+        } else {
+          if (user && user.email) {
+            $('admin-login-erro').innerHTML = 'O e-mail ' + esc(user.email) + ' não tem permissão de administrador.';
+            try { auth.signOut(); } catch (e) { /* ok */ }
+          }
+          usuarioAdmin = null;
+          $('admin-login-box').hidden = false;
+          $('admin-painel').hidden = true;
+          $('btn-sair-admin').hidden = true;
+          $('btn-desfazer-topo').hidden = true;
+        }
+      });
+    } catch (e) {
+      fbOnline = false;
+      atualizarStatusConexao(false, 'Modo local');
+    }
+  }
+
+  function atualizarStatusConexao(ok, texto) {
+    fbOnline = ok;
+    $('status-dot').className = 'status-dot' + (ok ? ' on' : '');
+    $('status-txt').innerHTML = '4º Ano · ' + texto;
+  }
 
   // ================= Utilidades =================
   function $(id) { return document.getElementById(id); }
@@ -1190,6 +1395,15 @@
   function equivalentes(f1, f2) {
     var a = f1.split('/'), b = f2.split('/');
     return parseInt(a[0], 10) * parseInt(b[1], 10) === parseInt(b[0], 10) * parseInt(a[1], 10);
+  }
+  function alunoDocId(turma, nome) {
+    var t = String(turma || 'GERAL').toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    var n = chaveNome(nome).replace(/[^a-z0-9_-]/g, '_');
+    return (t || 'GERAL') + '__' + (n || 'aluno');
+  }
+  function nomeTurma(cod) {
+    for (var i = 0; i < turmasCache.length; i++) if (turmasCache[i].codigo === cod) return turmasCache[i].nome;
+    return cod || 'Turma Geral';
   }
 
   function montarOpcoes(certo, candidatos, formatar, minimo) {
@@ -1940,7 +2154,7 @@
     });
   }
 
-  // ================= Ilustrações autorais das Missões =================
+  // ================= Missões =================
   var TEMA_SVG = {
     adicao: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><rect x="6" y="8" width="52" height="50" rx="16" fill="#46a302"/><rect x="6" y="4" width="52" height="50" rx="16" fill="#58cc02"/><rect x="14" y="10" width="20" height="5" rx="2.5" fill="#fff" opacity=".32"/><path d="M32 17v24M20 29h24" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg>',
     subtracao: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><rect x="6" y="8" width="52" height="50" rx="16" fill="#ea2b2b"/><rect x="6" y="4" width="52" height="50" rx="16" fill="#ff4b4b"/><rect x="14" y="10" width="20" height="5" rx="2.5" fill="#fff" opacity=".32"/><path d="M20 29h24" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg>',
@@ -2122,11 +2336,9 @@
     reanimar(b, 'troca');
   }
 
-  // ================= Movimento =================
+  // ================= Movimento e Som =================
   function semMovimento() { return estado.conforto; }
-  function movimentoReduzido() {
-    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }
+  function movimentoReduzido() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function reanimar(el, cls) {
     el.className = el.className.replace(new RegExp('\\s*\\b' + cls + '\\b', 'g'), '');
     void el.offsetWidth;
@@ -2145,7 +2357,6 @@
     }, 30);
   }
 
-  // ================= Som =================
   var SVG_SOM_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14"/></svg>';
   var SVG_SOM_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
   var SVG_ESTRELA = '<svg viewBox="0 0 48 48" fill="none"><path d="m24 4 6.2 12.6 13.8 2-10 9.8 2.4 13.6L24 35.6 11.6 42 14 28.4 4 18.6l13.8-2L24 4Z" fill="#ffc800" stroke="#e5a400" stroke-width="3" stroke-linejoin="round"/></svg>';
@@ -2184,18 +2395,14 @@
         o.connect(g); g.connect(ctxAudio.destination);
         o.start(ini); o.stop(ini + dur * 1.7);
       }
-    } catch (e) { /* sem som */ }
+    } catch (e) { /* ok */ }
   }
-  function somAcerto(combo) {
-    var base = combo >= 5 ? 659 : combo >= 3 ? 587 : 523;
-    tocar([base, base * 1.26, base * 1.5], 0.1, 'triangle');
-  }
+  function somAcerto(combo) { var base = combo >= 5 ? 659 : combo >= 3 ? 587 : 523; tocar([base, base * 1.26, base * 1.5], 0.1, 'triangle'); }
   function somErro() { tocar([300, 220], 0.18, 'sine', 0.2); }
   function somFim() { tocar([523, 659, 784, 1047], 0.14, 'triangle', 0.2); }
   function somMedalha() { tocar([784, 988, 1175, 1568], 0.12, 'triangle', 0.16); }
   function somTique() { tocar([1046], 0.04, 'sine', 0.07); }
   function somBoop() { tocar([660, 990], 0.06, 'sine', 0.09); }
-
   function somClique(grave) {
     var c = audio();
     if (!c) return;
@@ -2220,10 +2427,10 @@
       gn.gain.value = 0.03;
       n.connect(f); f.connect(gn); gn.connect(c.destination);
       n.start(t);
-    } catch (e) { /* sem som */ }
+    } catch (e) { /* ok */ }
   }
 
-  // ================= Leitura em voz alta (Seleção inteligente de voz natural pt-BR) =================
+  // ================= Voz natural pt-BR =================
   var vozOk = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
   var falaId = 0, falando = false, vozCache = null;
 
@@ -2251,11 +2458,8 @@
   }
   if (vozOk) {
     atualizarVozCache();
-    if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
-      window.speechSynthesis.onvoiceschanged = atualizarVozCache;
-    }
+    if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') window.speechSynthesis.onvoiceschanged = atualizarVozCache;
   }
-
   function atualizarBotaoOuvir() {
     var b = $('btn-ouvir');
     b.innerHTML = falando ? 'Parar voz' : 'Ouvir';
@@ -2263,15 +2467,14 @@
     mascotesFalando(falando);
   }
   var silencioDesde = 0;
-  function conferirFala() {
+  setInterval(function () {
     if (!falando || !vozOk) { silencioDesde = 0; return; }
     var ss = window.speechSynthesis;
     if (ss.speaking || ss.pending) { silencioDesde = 0; return; }
     var agora = new Date().getTime();
     if (!silencioDesde) silencioDesde = agora;
     else if (agora - silencioDesde > 900) { silencioDesde = 0; falaId++; falando = false; atualizarBotaoOuvir(); }
-  }
-  setInterval(conferirFala, 300);
+  }, 300);
 
   function falarTexto(t) {
     if (!vozOk || !t || !somLigado) return;
@@ -2279,7 +2482,6 @@
       window.speechSynthesis.cancel();
       if (!vozCache) atualizarVozCache();
       var id = ++falaId;
-      // Divide apenas em fins de frase reais (. ? !), mantendo a entonação fluida
       var partes = String(t).replace(/([.!?])\s+/g, '$1\n').split('\n');
       var lista = [];
       for (var i = 0; i < partes.length; i++) {
@@ -2296,24 +2498,17 @@
         u.pitch = 1.02;
         if (vozCache) u.voice = vozCache;
         if (j === lista.length - 1) {
-          u.onend = u.onerror = function () {
-            if (id === falaId) { falando = false; atualizarBotaoOuvir(); }
-          };
+          u.onend = u.onerror = function () { if (id === falaId) { falando = false; atualizarBotaoOuvir(); } };
         }
         window.speechSynthesis.speak(u);
       }
     } catch (e) { falando = false; atualizarBotaoOuvir(); }
   }
   function calarVoz() {
-    falaId++;
-    falando = false;
-    atualizarBotaoOuvir();
+    falaId++; falando = false; atualizarBotaoOuvir();
     try { if (vozOk) window.speechSynthesis.cancel(); } catch (e) { /* ok */ }
   }
-  function alternarOuvir() {
-    if (falando) calarVoz();
-    else lerPergunta();
-  }
+  function alternarOuvir() { if (falando) calarVoz(); else lerPergunta(); }
 
   function paraFala(html) {
     var s = String(html).replace(/<span class="frac"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g, function (_, a, b) {
@@ -2338,13 +2533,11 @@
     if (!/[.!?]$/.test(t)) t += '.';
     if (q.falaExtra) t += ' ' + q.falaExtra;
     t += ' As opções são: ';
-    for (var i = 0; i < q.opcoes.length; i++) {
-      t += 'opção ' + (i + 1) + ', ' + paraFala(mostrarValor(q, q.opcoes[i])) + '. ';
-    }
+    for (var i = 0; i < q.opcoes.length; i++) t += 'opção ' + (i + 1) + ', ' + paraFala(mostrarValor(q, q.opcoes[i])) + '. ';
     falarTexto(t);
   }
 
-  // ================= Armazenamento e Perfis Persistentes =================
+  // ================= Armazenamento Local + Sincronização Firebase =================
   var CHAVE_PLACAR = 'quizMat4_v2_placar', CHAVE_MEDALHAS = 'quizMat4_v2_medalhas',
     CHAVE_CONFORTO = 'quizMat4_v2_conforto', CHAVE_ATUAL = 'quizMat4_v2_atual';
 
@@ -2363,15 +2556,92 @@
       } else if (b.acertos !== a.acertos) return b.acertos - a.acertos;
       if (b.pontos !== a.pontos) return b.pontos - a.pontos;
       if (b.nivel !== a.nivel) return b.nivel - a.nivel;
-      return a.quando - b.quando;
+      return (a.quando || 0) - (b.quando || 0);
     });
   }
+
   function registrarResultado(r) {
+    // 1. Salva localmente
     var lista = ler(CHAVE_PLACAR, []);
     lista.push(r);
     var cl = [], rl = [];
     for (var i = 0; i < lista.length; i++) (lista[i].modo === 'relampago' ? rl : cl).push(lista[i]);
     gravar(CHAVE_PLACAR, ordenarPlacar(cl, 'classico').slice(0, 30).concat(ordenarPlacar(rl, 'relampago').slice(0, 30)));
+
+    // 2. Sincroniza com o Firestore
+    if (db && fbOnline) {
+      var aid = alunoDocId(r.turma, r.nome);
+      try {
+        db.collection('partidas').add({
+          turma: r.turma || 'GERAL',
+          alunoId: aid,
+          nome: r.nome,
+          avatar: r.avatar,
+          modo: r.modo,
+          tema: r.tema,
+          nivel: r.nivel,
+          acertos: r.acertos,
+          total: r.total,
+          pontos: r.pontos,
+          quando: r.quando,
+          excluido: false
+        }).catch(function () { /* ignora offline */ });
+      } catch (e) { /* ok */ }
+    }
+  }
+
+  function sincronizarAlunoNuvem(nome, turma, perfil, pontosExtras) {
+    if (!db || !fbOnline || !nome) return;
+    var aid = alunoDocId(turma, nome);
+    try {
+      var ref = db.collection('alunos').doc(aid);
+      var dados = {
+        turma: turma || 'GERAL',
+        nome: nome,
+        chave: chaveNome(nome),
+        avatar: perfil.avatar || estado.avatar || AVATARES[0],
+        ganhas: perfil.ganhas || [],
+        temas: perfil.temas || [],
+        conforto: !!perfil.conforto,
+        letraEnorme: !!perfil.letraEnorme,
+        leituraAuto: !!perfil.leituraAuto,
+        excluido: false,
+        atualizadoEm: new Date().getTime()
+      };
+      if (pontosExtras) {
+        dados.pontosTotal = window.firebase.firestore.FieldValue.increment(pontosExtras);
+        dados.partidas = window.firebase.firestore.FieldValue.increment(1);
+      }
+      ref.set(dados, { merge: true }).catch(function () { /* ok */ });
+    } catch (e) { /* ok */ }
+  }
+
+  function puxarPerfilDaNuvem(nome, turma) {
+    if (!db || !fbOnline || !nome) return;
+    var aid = alunoDocId(turma, nome);
+    try {
+      db.collection('alunos').doc(aid).get().then(function (doc) {
+        if (!doc.exists) return;
+        var d = doc.data() || {};
+        if (d.excluido) return;
+        var p = perfilDe(nome);
+        if (d.ganhas && d.ganhas.length >= (p.ganhas || []).length) p.ganhas = d.ganhas;
+        if (d.temas && d.temas.length >= (p.temas || []).length) p.temas = d.temas;
+        if (d.avatar) { p.avatar = d.avatar; estado.avatar = d.avatar; }
+        if (d.nome) estado.nome = d.nome;
+        if (typeof d.conforto === 'boolean') {
+          p.conforto = d.conforto;
+          p.letraEnorme = !!d.letraEnorme;
+          p.leituraAuto = !!d.leituraAuto;
+          estado.letraEnorme = p.letraEnorme;
+          estado.leituraAuto = p.leituraAuto;
+          aplicarConforto(p.conforto);
+        }
+        salvarPerfil(estado.nome, p);
+        atualizarResumoPerfil();
+        atualizarBadgesMissoes();
+      }).catch(function () { /* ok */ });
+    } catch (e) { /* ok */ }
   }
 
   var MEDALHAS = [
@@ -2412,6 +2682,7 @@
       mapa[k] = {
         nome: p.nomeExibicao || (k.charAt(0).toUpperCase() + k.slice(1)),
         avatar: p.avatar || AVATARES[0],
+        turma: p.turma || 'GERAL',
         medalhas: (p.ganhas || []).length
       };
     }
@@ -2419,7 +2690,7 @@
       var r = placar[i];
       if (!r || !r.nome) continue;
       var ck = chaveNome(r.nome);
-      if (!mapa[ck]) mapa[ck] = { nome: r.nome, avatar: r.avatar || AVATARES[0], medalhas: 0 };
+      if (!mapa[ck]) mapa[ck] = { nome: r.nome, avatar: r.avatar || AVATARES[0], turma: r.turma || 'GERAL', medalhas: 0 };
       else { mapa[ck].nome = r.nome; if (r.avatar) mapa[ck].avatar = r.avatar; }
     }
     for (var j in mapa) if (Object.prototype.hasOwnProperty.call(mapa, j)) lista.push(mapa[j]);
@@ -2450,13 +2721,16 @@
     ganha('formas', classico && r.total >= 5 && r.tema === 'geometria' && r.pct >= 80);
     ganha('relogio', classico && r.total >= 5 && r.tema === 'medidas' && r.pct >= 80);
     ganha('colecao', m.ganhas.length >= 8);
+    m.turma = estado.turma;
+    m.avatar = estado.avatar;
     salvarPerfil(estado.nome, m);
+    sincronizarAlunoNuvem(estado.nome, estado.turma, m, estado.pontos);
     return novas;
   }
 
   // ================= Estado =================
   var estado = {
-    nome: '', avatar: AVATARES[0], avatarModal: AVATARES[0],
+    nome: '', avatar: AVATARES[0], turma: 'GERAL', avatarModal: AVATARES[0],
     modo: 'classico', tema: 'adicao', nivel: 1, total: 10,
     perguntas: [], chaves: [], vistas: [], atual: 0, acertos: 0, pontos: 0, combo: 0, maxCombo: 0, erros: [],
     respondida: false, ajudas: 2, usouAjuda: false, ajudaNestaPergunta: false,
@@ -2487,9 +2761,40 @@
       atualizarTelaPreparar();
       setTimeout(function () { humor('masc-prep', 'feliz', 'pulando'); }, 200);
     }
+    if (id === 'tela-admin' && usuarioAdmin) {
+      carregarDadosAdmin();
+    }
   }
 
   function mostrarValor(q, v) { return q.fracao ? fracHTML(v) : v; }
+
+  // ---------- Selects de Turma ----------
+  function atualizarSelectsTurma() {
+    var h = '', hTodas = '<option value="TODAS">Todas as turmas</option>';
+    for (var i = 0; i < turmasCache.length; i++) {
+      var t = turmasCache[i];
+      var opt = '<option value="' + esc(t.codigo) + '">' + esc(t.nome) + ' (' + esc(t.codigo) + ')</option>';
+      h += opt;
+      hTodas += opt;
+    }
+    var idsSimples = ['sel-turma-perfil', 'edit-turma'];
+    for (var a = 0; a < idsSimples.length; a++) {
+      var el = $(idsSimples[a]);
+      if (!el) continue;
+      var valAntes = el.value;
+      el.innerHTML = h;
+      if (valAntes) el.value = valAntes;
+    }
+    var idsTodas = ['sel-turma-placar', 'admin-filtro-turma', 'rel-filtro-turma'];
+    for (var b = 0; b < idsTodas.length; b++) {
+      var el2 = $(idsTodas[b]);
+      if (!el2) continue;
+      var val2 = el2.value;
+      el2.innerHTML = hTodas;
+      if (val2) el2.value = val2;
+    }
+    if (estado.turma && $('sel-turma-perfil')) $('sel-turma-perfil').value = estado.turma;
+  }
 
   // ---------- Conforto visual e voz ----------
   function segundosRelampago() { return estado.conforto ? 90 : 60; }
@@ -2515,6 +2820,7 @@
       p.letraEnorme = estado.letraEnorme;
       p.leituraAuto = estado.leituraAuto;
       salvarPerfil(estado.nome, p);
+      sincronizarAlunoNuvem(estado.nome, estado.turma, p, 0);
     }
     atualizarTelaPreparar();
     moverOlhar();
@@ -2528,15 +2834,8 @@
     }
     $('thumb-voz').style.transform = 'translateX(' + (estado.velVoz < 0.95 ? '100%' : '0%') + ')';
   }
-
-  function abrirModalConforto() {
-    atualizarVelVozUI();
-    $('modal-conforto').hidden = false;
-  }
-  function fecharModalConforto() {
-    $('modal-conforto').hidden = true;
-    estado.ultimoTique = new Date().getTime();
-  }
+  function abrirModalConforto() { atualizarVelVozUI(); $('modal-conforto').hidden = false; }
+  function fecharModalConforto() { $('modal-conforto').hidden = true; estado.ultimoTique = new Date().getTime(); }
 
   // ---------- Perfil Persistente ----------
   function atualizarResumoPerfil() {
@@ -2544,14 +2843,16 @@
       var p = perfilDe(estado.nome), nMed = (p.ganhas || []).length;
       $('perfil-av-topo').innerHTML = estado.avatar;
       $('perfil-nome-topo').innerHTML = esc(estado.nome);
+      $('perfil-turma-topo').innerHTML = esc(estado.turma || 'GERAL');
       $('saudacao-titulo').innerHTML = 'Oi, ' + esc(estado.nome) + '!';
-      $('saudacao-sub').innerHTML = 'Qual missão de matemática você quer jogar agora?';
+      $('saudacao-sub').innerHTML = 'Turma: ' + esc(nomeTurma(estado.turma)) + ' · Toque em uma missão abaixo para jogar!';
       $('prog-patente').innerHTML = patenteDe(nMed);
       $('prog-contagem').innerHTML = nMed + ' / ' + MEDALHAS.length + ' 🎖️';
       $('prog-fill').style.width = Math.round(nMed / MEDALHAS.length * 100) + '%';
     } else {
       $('perfil-av-topo').innerHTML = '👤';
       $('perfil-nome-topo').innerHTML = 'Escolher aluno';
+      $('perfil-turma-topo').innerHTML = 'Entrar';
       $('saudacao-titulo').innerHTML = 'Oi! Eu sou o Pi.';
       $('saudacao-sub').innerHTML = 'Toque em uma missão abaixo para começar a jogar!';
       $('prog-patente').innerHTML = 'Aprendiz';
@@ -2560,39 +2861,44 @@
     }
   }
 
-  function ativarJogador(nome, avatar) {
+  function ativarJogador(nome, avatar, turma) {
     estado.nome = nome;
     estado.avatar = avatar || AVATARES[0];
-    gravar(CHAVE_ATUAL, { nome: estado.nome, avatar: estado.avatar });
+    estado.turma = turma || 'GERAL';
+    gravar(CHAVE_ATUAL, { nome: estado.nome, avatar: estado.avatar, turma: estado.turma });
     var p = perfilDe(nome);
     p.avatar = estado.avatar;
+    p.turma = estado.turma;
     salvarPerfil(nome, p);
     estado.letraEnorme = !!p.letraEnorme;
     estado.leituraAuto = !!p.leituraAuto;
     aplicarConforto(!!p.conforto);
     atualizarResumoPerfil();
     atualizarBadgesMissoes();
+    puxarPerfilDaNuvem(estado.nome, estado.turma);
     humor('masc-inicio', 'feliz', 'acenando');
   }
 
-  function marcarAvatarModal() {
-    var bs = $('avatares').getElementsByTagName('button');
+  function marcarAvatarModal(containerId, selecionado) {
+    var bs = $(containerId).getElementsByTagName('button');
     for (var i = 0; i < bs.length; i++) {
-      bs[i].className = 'avatar' + (bs[i].getAttribute('data-a') === estado.avatarModal ? ' sel' : '');
+      bs[i].className = 'avatar' + (bs[i].getAttribute('data-a') === selecionado ? ' sel' : '');
     }
   }
 
   function abrirModalPerfil(callbackApos) {
     estado.aposPerfil = callbackApos || null;
+    atualizarSelectsTurma();
+    $('sel-turma-perfil').value = estado.turma || (turmasCache[0] ? turmasCache[0].codigo : 'GERAL');
     var salvos = listarPerfisSalvos();
     var wrap = $('perfis-salvos-wrap');
     if (salvos.length) {
       var h = '';
       for (var i = 0; i < salvos.length; i++) {
         var s = salvos[i], ativo = estado.nome && chaveNome(s.nome) === chaveNome(estado.nome);
-        h += '<button class="perfil-card' + (ativo ? ' ativo' : '') + '" data-nome="' + esc(s.nome) + '" data-av="' + esc(s.avatar) + '">' +
+        h += '<button class="perfil-card' + (ativo ? ' ativo' : '') + '" data-nome="' + esc(s.nome) + '" data-av="' + esc(s.avatar) + '" data-turma="' + esc(s.turma || 'GERAL') + '">' +
           '<span class="perfil-av">' + s.avatar + '</span>' +
-          '<div><b>' + esc(s.nome) + '</b><span>' + s.medalhas + ' medalha' + (s.medalhas === 1 ? '' : 's') + '</span></div></button>';
+          '<div><b>' + esc(s.nome) + '</b><span>' + esc(s.turma || 'GERAL') + ' · ' + s.medalhas + ' med.</span></div></button>';
       }
       $('perfis-grade').innerHTML = h;
       wrap.hidden = false;
@@ -2604,15 +2910,12 @@
     $('nome').value = '';
     $('aviso-nome').innerHTML = '';
     estado.avatarModal = estado.avatar || AVATARES[0];
-    marcarAvatarModal();
+    marcarAvatarModal('avatares', estado.avatarModal);
     $('modal-perfil').hidden = false;
     $('nome').focus();
   }
 
-  function fecharModalPerfil() {
-    $('modal-perfil').hidden = true;
-    estado.aposPerfil = null;
-  }
+  function fecharModalPerfil() { $('modal-perfil').hidden = true; estado.aposPerfil = null; }
 
   function confirmarNovoPerfil() {
     var nome = $('nome').value.replace(/^\s+|\s+$/g, '');
@@ -2621,14 +2924,15 @@
       $('nome').focus();
       return;
     }
+    var turma = $('sel-turma-perfil').value || 'GERAL';
     var cb = estado.aposPerfil;
     $('modal-perfil').hidden = true;
     estado.aposPerfil = null;
-    ativarJogador(nome, estado.avatarModal);
+    ativarJogador(nome, estado.avatarModal, turma);
     if (cb) cb();
   }
 
-  // ---------- Tela 1 (Missões) e Tela 2 (Preparar) ----------
+  // ---------- Montagem das Telas ----------
   function montarTelasIniciais() {
     var html = '';
     for (var i = 0; i < TEMAS.length; i++) {
@@ -2648,14 +2952,11 @@
     var ah = '';
     for (var a = 0; a < AVATARES.length; a++) ah += '<button class="avatar" data-a="' + AVATARES[a] + '" title="Escolher bichinho">' + AVATARES[a] + '</button>';
     $('avatares').innerHTML = ah;
+    $('edit-avatares').innerHTML = ah;
 
-    // Clicar em uma missão abre a tela focada de Preparar Missão!
     $('temas').onclick = function (ev) {
       var b = acharBotao(ev.target, 'tema');
-      if (b) {
-        estado.tema = b.getAttribute('data-id');
-        mostrarTela('tela-preparar');
-      }
+      if (b) { estado.tema = b.getAttribute('data-id'); mostrarTela('tela-preparar'); }
     };
     $('modos').onclick = function (ev) {
       var b = acharBotao(ev.target, 'seg-btn');
@@ -2678,7 +2979,7 @@
     };
     $('avatares').onclick = function (ev) {
       var b = acharBotao(ev.target, 'avatar');
-      if (b) { estado.avatarModal = b.getAttribute('data-a'); marcarAvatarModal(); }
+      if (b) { estado.avatarModal = b.getAttribute('data-a'); marcarAvatarModal('avatares', estado.avatarModal); }
     };
     $('perfis-grade').onclick = function (ev) {
       var b = acharBotao(ev.target, 'perfil-card');
@@ -2686,16 +2987,13 @@
         var cb = estado.aposPerfil;
         $('modal-perfil').hidden = true;
         estado.aposPerfil = null;
-        ativarJogador(b.getAttribute('data-nome'), b.getAttribute('data-av'));
+        ativarJogador(b.getAttribute('data-nome'), b.getAttribute('data-av'), b.getAttribute('data-turma') || 'GERAL');
         if (cb) cb();
       }
     };
     $('seg-vel-voz').onclick = function (ev) {
       var b = acharBotao(ev.target, 'seg-btn');
-      if (b) {
-        estado.velVoz = parseFloat(b.getAttribute('data-vel'));
-        aplicarConforto(estado.conforto);
-      }
+      if (b) { estado.velVoz = parseFloat(b.getAttribute('data-vel')); aplicarConforto(estado.conforto); }
     };
   }
 
@@ -2743,10 +3041,7 @@
   }
 
   function comecar() {
-    if (!estado.nome) {
-      abrirModalPerfil(novaRodada);
-      return;
-    }
+    if (!estado.nome) { abrirModalPerfil(novaRodada); return; }
     novaRodada();
   }
 
@@ -2755,7 +3050,6 @@
     if (estado.timer) { clearInterval(estado.timer); estado.timer = null; }
     if (estado.autoProxima) { clearTimeout(estado.autoProxima); estado.autoProxima = null; }
   }
-
   function relampago() { return estado.modo === 'relampago'; }
 
   function novaRodada() {
@@ -2791,7 +3085,7 @@
   }
 
   function tempoCongelado() { return estado.conforto && falando && estado.jogando; }
-  function modalAberto() { return !$('modal').hidden || !$('modal-prof').hidden || !$('modal-perfil').hidden || !$('modal-conforto').hidden; }
+  function modalAberto() { return !$('modal').hidden || !$('modal-perfil').hidden || !$('modal-conforto').hidden || !$('modal-edit-aluno').hidden; }
 
   function mostrarGelo(liga) {
     estado.congelado = liga;
@@ -2812,10 +3106,7 @@
     $('barra').style.width = (resta / estado.duracao * 100) + '%';
     $('barra').className = 'relogio' + (gelo ? ' congelado' : seg <= 10 ? ' urgente' : '');
     $('q-tempo').innerHTML = (gelo ? '❄︎ ' : '') + seg + 's';
-    if (seg !== estado.ultimoSegundo) {
-      estado.ultimoSegundo = seg;
-      if (seg <= 5 && seg > 0) somTique();
-    }
+    if (seg !== estado.ultimoSegundo) { estado.ultimoSegundo = seg; if (seg <= 5 && seg > 0) somTique(); }
     if (resta <= 0) fim();
   }
 
@@ -3044,9 +3335,9 @@
     }
 
     registrarResultado({
-      nome: estado.nome, avatar: estado.avatar, modo: estado.modo, tema: estado.tema, nivel: estado.nivel,
-      acertos: estado.acertos, total: rel ? respondidas : estado.total, pontos: estado.pontos,
-      quando: new Date().getTime()
+      turma: estado.turma || 'GERAL', nome: estado.nome, avatar: estado.avatar, modo: estado.modo,
+      tema: estado.tema, nivel: estado.nivel, acertos: estado.acertos,
+      total: rel ? respondidas : estado.total, pontos: estado.pontos, quando: new Date().getTime()
     });
     var novas = verificarMedalhas({
       modo: estado.modo, tema: estado.tema, nivel: estado.nivel, acertos: estado.acertos,
@@ -3084,41 +3375,68 @@
     }
   }
 
-  // ---------- Placar ----------
+  // ---------- Placar Online (com fallback local) ----------
   var abaPlacar = 'classico';
+  function renderListaPlacar(todos) {
+    var turmaSel = $('sel-turma-placar').value || 'TODAS';
+    var lista = [];
+    for (var j = 0; j < todos.length; j++) {
+      var item = todos[j];
+      if (item.excluido) continue;
+      if ((item.modo || 'classico') !== abaPlacar) continue;
+      if (turmaSel !== 'TODAS' && (item.turma || 'GERAL') !== turmaSel) continue;
+      lista.push(item);
+    }
+    lista = ordenarPlacar(lista, abaPlacar).slice(0, 15);
+
+    var c = $('placar-conteudo');
+    if (!lista.length) {
+      c.innerHTML = '<div class="vazio">Ainda não tem ninguém aqui nesta turma.<br>Jogue uma rodada para inaugurar o placar!</div>';
+      return;
+    }
+    var h = '<div class="tabela-rolagem"><table class="placar"><tr><th>#</th><th>Aluno</th><th>Turma</th><th>Assunto</th><th>Nível</th><th>Acertos</th><th>XP</th></tr>';
+    for (var i = 0; i < lista.length; i++) {
+      var r = lista[i], t = temaPorId(r.tema);
+      h += '<tr class="entra-item" style="animation-delay:' + (i * 30) + 'ms"><td class="pos">' + (i + 1) + 'º</td>' +
+        '<td><b>' + (r.avatar || '') + ' ' + esc(r.nome) + '</b></td>' +
+        '<td><span class="tag-turma" style="margin:0;">' + esc(r.turma || 'GERAL') + '</span></td>' +
+        '<td>' + t.nome + '</td>' +
+        '<td>' + (NIVEIS[r.nivel] ? NIVEIS[r.nivel].nome : '') + '</td>' +
+        '<td class="num">' + (abaPlacar === 'relampago' ? r.acertos : r.acertos + '/' + r.total) + '</td>' +
+        '<td class="num">' + (r.pontos || 0) + '</td></tr>';
+    }
+    c.innerHTML = h + '</table></div>';
+  }
+
   function mostrarPlacar() {
-    var todos = ler(CHAVE_PLACAR, []), lista = [];
-    for (var j = 0; j < todos.length; j++) if ((todos[j].modo || 'classico') === abaPlacar) lista.push(todos[j]);
-    lista = ordenarPlacar(lista, abaPlacar).slice(0, 10);
+    atualizarSelectsTurma();
+    if (!$('sel-turma-placar').value && estado.turma) $('sel-turma-placar').value = estado.turma;
     var abas = $('abas-placar').getElementsByTagName('button');
     for (var a = 0; a < abas.length; a++) abas[a].className = 'seg-btn' + (abas[a].getAttribute('data-aba') === abaPlacar ? ' sel' : '');
     $('thumb-placar').style.transform = 'translateX(' + (abaPlacar === 'relampago' ? '100%' : '0%') + ')';
 
-    var c = $('placar-conteudo');
-    if (!lista.length) {
-      c.innerHTML = '<div class="vazio">Ainda não tem ninguém aqui.<br>Jogue uma rodada para inaugurar o placar!</div>';
-    } else {
-      var h = '<div class="tabela-rolagem"><table class="placar"><tr><th>#</th><th>Nome</th><th>Assunto</th><th>Nível</th><th>Acertos</th><th>Pontos</th></tr>';
-      for (var i = 0; i < lista.length; i++) {
-        var r = lista[i], t = temaPorId(r.tema);
-        h += '<tr class="entra-item" style="animation-delay:' + (i * 35) + 'ms"><td class="pos">' + (i + 1) + 'º</td>' +
-          '<td><b>' + (r.avatar || '') + ' ' + esc(r.nome) + '</b></td>' +
-          '<td>' + t.nome + '</td>' +
-          '<td>' + (NIVEIS[r.nivel] ? NIVEIS[r.nivel].nome : '') + '</td>' +
-          '<td class="num">' + (abaPlacar === 'relampago' ? r.acertos : r.acertos + '/' + r.total) + '</td>' +
-          '<td class="num">' + (r.pontos || 0) + '</td></tr>';
-      }
-      c.innerHTML = h + '</table></div>';
-    }
     if ($('tela-placar').className.indexOf('ativa') === -1) mostrarTela('tela-placar');
+
+    if (db && fbOnline) {
+      $('placar-sub').innerHTML = 'Ranking online em tempo real';
+      $('placar-conteudo').innerHTML = '<div class="vazio">Carregando placar online...</div>';
+      db.collection('partidas').limit(200).get().then(function (snap) {
+        var arr = [];
+        snap.forEach(function (doc) { arr.push(doc.data()); });
+        renderListaPlacar(arr);
+      }).catch(function () {
+        $('placar-sub').innerHTML = 'Ranking deste aparelho (offline)';
+        renderListaPlacar(ler(CHAVE_PLACAR, []));
+      });
+    } else {
+      $('placar-sub').innerHTML = 'Ranking deste aparelho (offline)';
+      renderListaPlacar(ler(CHAVE_PLACAR, []));
+    }
   }
 
   // ---------- Medalhas ----------
   function mostrarMedalhas() {
-    if (!estado.nome) {
-      abrirModalPerfil(mostrarMedalhas);
-      return;
-    }
+    if (!estado.nome) { abrirModalPerfil(mostrarMedalhas); return; }
     var m = perfilDe(estado.nome);
     $('medalhas-sub').innerHTML = esc(estado.nome) + ' tem <b>' + m.ganhas.length + '</b> de ' + MEDALHAS.length + ' medalhas · ' + patenteDe(m.ganhas.length);
     var h = '';
@@ -3131,57 +3449,298 @@
     mostrarTela('tela-medalhas');
   }
 
-  // ---------- Modais (Sair e Professor) ----------
-  var acaoSim = null;
-  function perguntar(texto, seSim) {
-    $('modal-texto').innerHTML = texto;
-    acaoSim = seSim;
-    $('modal').hidden = false;
-    $('modal-nao').focus();
+  // ================= PAINEL DO ADMINISTRADOR + DESFAZER =================
+  var abaAdmin = 'alunos', mostrarLixeira = false, toastTimer = null;
+  var editAlunoId = null, editAvatarSel = AVATARES[0];
+
+  function registrarDesfazer(rotulo, fnDesfazer) {
+    pilhaDesfazer.push({ rotulo: rotulo, desfazer: fnDesfazer });
+    if (pilhaDesfazer.length > 20) pilhaDesfazer.shift();
+    atualizarBotaoDesfazer();
+    mostrarToastDesfazer(rotulo);
   }
-  function fecharModal() {
-    $('modal').hidden = true;
-    acaoSim = null;
-    estado.ultimoTique = new Date().getTime();
+  function atualizarBotaoDesfazer() {
+    var b = $('btn-desfazer-topo');
+    $('qtd-desfazer').innerHTML = pilhaDesfazer.length;
+    b.hidden = !usuarioAdmin || pilhaDesfazer.length === 0;
+  }
+  function mostrarToastDesfazer(texto) {
+    $('toast-texto').innerHTML = texto;
+    $('toast-desfazer').hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $('toast-desfazer').hidden = true; }, 7000);
+  }
+  function executarDesfazer() {
+    if (!pilhaDesfazer.length) return;
+    var item = pilhaDesfazer.pop();
+    $('toast-desfazer').hidden = true;
+    atualizarBotaoDesfazer();
+    try {
+      Promise.resolve(item.desfazer()).then(function () {
+        carregarDadosAdmin();
+      });
+    } catch (e) { carregarDadosAdmin(); }
   }
 
-  var profRespostaCerta = 0;
-  function abrirModalProfessor() {
-    var a = rand(12, 19), b = rand(12, 18);
-    profRespostaCerta = a * b;
-    $('prof-conta').innerHTML = a + ' × ' + b + ' = ?';
-    $('prof-resp').value = '';
-    $('prof-erro').innerHTML = '';
-    $('modal-prof').hidden = false;
-    $('prof-resp').focus();
+  function trocarAbaAdmin(aba) {
+    abaAdmin = aba;
+    var bs = $('abas-admin').getElementsByTagName('button');
+    var idx = aba === 'alunos' ? 0 : aba === 'turmas' ? 1 : 2;
+    for (var i = 0; i < bs.length; i++) bs[i].className = 'seg-btn' + (bs[i].getAttribute('data-aba') === aba ? ' sel' : '');
+    $('thumb-admin').style.transform = 'translateX(' + (idx * 100) + '%)';
+    $('admin-aba-alunos').hidden = (aba !== 'alunos');
+    $('admin-aba-turmas').hidden = (aba !== 'turmas');
+    $('admin-aba-relatorio').hidden = (aba !== 'relatorio');
+    if (aba === 'alunos') renderAdminAlunos();
+    if (aba === 'turmas') renderAdminTurmas();
+    if (aba === 'relatorio') renderAdminRelatorio();
   }
-  function fecharModalProfessor() { $('modal-prof').hidden = true; }
-  function confirmarLimparPlacar() {
-    var val = parseInt($('prof-resp').value, 10);
-    if (val === profRespostaCerta) {
-      fecharModalProfessor();
-      gravar(CHAVE_PLACAR, []);
-      mostrarPlacar();
-    } else {
-      $('prof-erro').innerHTML = 'Resposta incorreta. Tente novamente.';
-      $('prof-resp').focus();
+
+  function carregarDadosAdmin() {
+    if (!db || !usuarioAdmin) return;
+    atualizarSelectsTurma();
+    db.collection('alunos').get().then(function (snap) {
+      alunosCloud = [];
+      snap.forEach(function (doc) {
+        var d = doc.data() || {};
+        d._id = doc.id;
+        alunosCloud.push(d);
+      });
+      alunosCloud.sort(function (a, b) { return String(a.nome || '').localeCompare(String(b.nome || '')); });
+      if (abaAdmin === 'alunos') renderAdminAlunos();
+    }).catch(function () { /* ok */ });
+
+    db.collection('partidas').limit(400).get().then(function (snap) {
+      partidasCloud = [];
+      snap.forEach(function (doc) {
+        var d = doc.data() || {};
+        d._id = doc.id;
+        partidasCloud.push(d);
+      });
+      if (abaAdmin === 'relatorio') renderAdminRelatorio();
+    }).catch(function () { /* ok */ });
+
+    if (abaAdmin === 'turmas') renderAdminTurmas();
+  }
+
+  function renderAdminAlunos() {
+    var turma = $('admin-filtro-turma').value || 'TODAS';
+    var busca = chaveNome($('admin-busca').value || '');
+    var lista = [];
+    for (var i = 0; i < alunosCloud.length; i++) {
+      var a = alunosCloud[i];
+      if (!!a.excluido !== mostrarLixeira) continue;
+      if (turma !== 'TODAS' && (a.turma || 'GERAL') !== turma) continue;
+      if (busca && chaveNome(a.nome).indexOf(busca) === -1) continue;
+      lista.push(a);
+    }
+    var box = $('admin-lista-alunos');
+    if (!lista.length) {
+      box.innerHTML = '<div class="vazio">' + (mostrarLixeira ? 'Lixeira vazia.' : 'Nenhum aluno encontrado nesta turma.') + '</div>';
+      return;
+    }
+    var h = '';
+    for (var j = 0; j < lista.length; j++) {
+      var al = lista[j];
+      h += '<div class="admin-item' + (al.excluido ? ' excluido' : '') + '">' +
+        '<div class="admin-item-info"><span class="admin-item-av">' + (al.avatar || '🦊') + '</span>' +
+        '<div><b>' + esc(al.nome || al._id) + '<span class="tag-turma">' + esc(al.turma || 'GERAL') + '</span></b>' +
+        '<span>' + fmt(al.pontosTotal || 0) + ' XP · ' + ((al.ganhas || []).length) + ' medalhas' + (al.conforto ? ' · Conforto visual' : '') + '</span></div></div>' +
+        '<div class="admin-acoes">';
+      if (al.excluido) {
+        h += '<button class="btn pequeno" data-acao="restaurar" data-id="' + esc(al._id) + '">Restaurar</button>';
+      } else {
+        h += '<button class="btn azul pequeno" data-acao="editar" data-id="' + esc(al._id) + '">Editar</button>' +
+          '<button class="btn erro pequeno" data-acao="apagar" data-id="' + esc(al._id) + '">Apagar</button>';
+      }
+      h += '</div></div>';
+    }
+    box.innerHTML = h;
+  }
+
+  function acharAlunoPorId(id) {
+    for (var i = 0; i < alunosCloud.length; i++) if (alunosCloud[i]._id === id) return alunosCloud[i];
+    return null;
+  }
+
+  function abrirModalEditAluno(id) {
+    var al = acharAlunoPorId(id);
+    if (!al) return;
+    editAlunoId = id;
+    atualizarSelectsTurma();
+    $('edit-nome').value = al.nome || '';
+    $('edit-turma').value = al.turma || 'GERAL';
+    $('edit-pontos').value = al.pontosTotal || 0;
+    $('edit-conforto').checked = !!al.conforto;
+    $('edit-erro').innerHTML = '';
+    editAvatarSel = al.avatar || AVATARES[0];
+    marcarAvatarModal('edit-avatares', editAvatarSel);
+
+    var ganhas = al.ganhas || [], mh = '';
+    for (var i = 0; i < MEDALHAS.length; i++) {
+      var md = MEDALHAS[i], chk = ganhas.indexOf(md.id) !== -1 ? ' checked' : '';
+      mh += '<label class="chk-med"><input type="checkbox" value="' + md.id + '"' + chk + '> ' + md.ic + ' ' + md.nome + '</label>';
+    }
+    $('edit-medalhas').innerHTML = mh;
+    $('modal-edit-aluno').hidden = false;
+    $('edit-nome').focus();
+  }
+
+  function salvarEdicaoAluno() {
+    var al = acharAlunoPorId(editAlunoId);
+    if (!al || !db) return;
+    var novoNome = $('edit-nome').value.replace(/^\s+|\s+$/g, '');
+    if (!novoNome) { $('edit-erro').innerHTML = 'O nome não pode ficar vazio.'; return; }
+    var novaTurma = $('edit-turma').value || 'GERAL';
+    var novosPontos = Math.max(0, parseInt($('edit-pontos').value, 10) || 0);
+    var novoConforto = $('edit-conforto').checked;
+    var chks = $('edit-medalhas').getElementsByTagName('input'), novasMed = [];
+    for (var i = 0; i < chks.length; i++) if (chks[i].checked) novasMed.push(chks[i].value);
+
+    // Snapshot anterior para o botão Desfazer
+    var antes = {
+      nome: al.nome || '', chave: al.chave || chaveNome(al.nome), turma: al.turma || 'GERAL',
+      avatar: al.avatar || AVATARES[0], pontosTotal: al.pontosTotal || 0,
+      ganhas: (al.ganhas || []).slice(), conforto: !!al.conforto
+    };
+    var docId = editAlunoId;
+    var depois = {
+      nome: novoNome, chave: chaveNome(novoNome), turma: novaTurma,
+      avatar: editAvatarSel, pontosTotal: novosPontos,
+      ganhas: novasMed, conforto: novoConforto, atualizadoEm: new Date().getTime()
+    };
+
+    $('modal-edit-aluno').hidden = true;
+    db.collection('alunos').doc(docId).set(depois, { merge: true }).then(function () {
+      registrarDesfazer('Aluno "' + novoNome + '" atualizado.', function () {
+        return db.collection('alunos').doc(docId).set(antes, { merge: true });
+      });
+      carregarDadosAdmin();
+    });
+  }
+
+  function apagarOuRestaurarAluno(id, excluir) {
+    var al = acharAlunoPorId(id);
+    if (!al || !db) return;
+    db.collection('alunos').doc(id).set({ excluido: excluir }, { merge: true }).then(function () {
+      registrarDesfazer((excluir ? 'Aluno "' + al.nome + '" apagado.' : 'Aluno "' + al.nome + '" restaurado.'), function () {
+        return db.collection('alunos').doc(id).set({ excluido: !excluir }, { merge: true });
+      });
+      carregarDadosAdmin();
+    });
+  }
+
+  function renderAdminTurmas() {
+    var box = $('admin-lista-turmas');
+    var h = '';
+    for (var i = 0; i < turmasCache.length; i++) {
+      var t = turmasCache[i];
+      h += '<div class="admin-item"><div class="admin-item-info">' +
+        '<div><b>' + esc(t.nome) + '<span class="tag-turma">' + esc(t.codigo) + '</span></b>' +
+        '<span>Código para os alunos entrarem nesta turma</span></div></div>' +
+        '<div class="admin-acoes">' +
+        '<button class="btn laranja pequeno" data-tacao="limpar" data-cod="' + esc(t.codigo) + '">Zerar placar</button>' +
+        (t.codigo !== 'GERAL' ? '<button class="btn erro pequeno" data-tacao="apagar" data-cod="' + esc(t.codigo) + '">Excluir</button>' : '') +
+        '</div></div>';
+    }
+    box.innerHTML = h;
+  }
+
+  function criarNovaTurma() {
+    if (!db || !usuarioAdmin) return;
+    var nome = $('nova-turma-nome').value.replace(/^\s+|\s+$/g, '');
+    var cod = $('nova-turma-cod').value.toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    if (!nome || !cod) { $('turma-erro').innerHTML = 'Preencha o nome e o código da turma (ex.: 4A).'; return; }
+    $('turma-erro').innerHTML = '';
+    db.collection('turmas').doc(cod).set({ nome: nome, codigo: cod, ativa: true, excluida: false, criadaEm: new Date().getTime() }).then(function () {
+      $('nova-turma-nome').value = '';
+      $('nova-turma-cod').value = '';
+      registrarDesfazer('Turma "' + nome + '" criada.', function () {
+        return db.collection('turmas').doc(cod).set({ excluida: true }, { merge: true });
+      });
+    });
+  }
+
+  function acaoTurma(acao, cod) {
+    if (!db || !usuarioAdmin) return;
+    if (acao === 'apagar') {
+      db.collection('turmas').doc(cod).set({ excluida: true }, { merge: true }).then(function () {
+        registrarDesfazer('Turma ' + cod + ' excluída.', function () {
+          return db.collection('turmas').doc(cod).set({ excluida: false }, { merge: true });
+        });
+      });
+    } else if (acao === 'limpar') {
+      db.collection('partidas').where('turma', '==', cod).get().then(function (snap) {
+        var ids = [], batch = db.batch();
+        snap.forEach(function (doc) {
+          if (!doc.data().excluido) { ids.push(doc.id); batch.update(doc.ref, { excluido: true }); }
+        });
+        if (!ids.length) { mostrarToastDesfazer('Nenhuma partida para limpar em ' + cod + '.'); return; }
+        batch.commit().then(function () {
+          registrarDesfazer('Placar de ' + cod + ' zerado (' + ids.length + ' partidas).', function () {
+            var b2 = db.batch();
+            for (var i = 0; i < ids.length; i++) b2.update(db.collection('partidas').doc(ids[i]), { excluido: false });
+            return b2.commit();
+          });
+          carregarDadosAdmin();
+        });
+      });
     }
   }
 
-  function alternarSom() {
-    somLigado = !somLigado;
-    if (!somLigado) calarVoz();
-    atualizarBotoesSom();
+  function renderAdminRelatorio() {
+    var turma = $('rel-filtro-turma').value || 'TODAS';
+    var porTema = {}, totalPartidas = 0;
+    for (var i = 0; i < partidasCloud.length; i++) {
+      var p = partidasCloud[i];
+      if (p.excluido) continue;
+      if (turma !== 'TODAS' && (p.turma || 'GERAL') !== turma) continue;
+      if (!p.total) continue;
+      totalPartidas++;
+      var k = p.tema || 'adicao';
+      if (!porTema[k]) porTema[k] = { acertos: 0, total: 0, rodadas: 0 };
+      porTema[k].acertos += (p.acertos || 0);
+      porTema[k].total += (p.total || 0);
+      porTema[k].rodadas++;
+    }
+    $('rel-resumo').innerHTML = totalPartidas + ' rodada' + (totalPartidas === 1 ? '' : 's') + ' registradas';
+    var box = $('admin-relatorio-lista');
+    if (!totalPartidas) {
+      box.innerHTML = '<div class="vazio">Ainda não há rodadas registradas para gerar relatório.</div>';
+      return;
+    }
+    var arr = [];
+    for (var tid in porTema) {
+      if (!Object.prototype.hasOwnProperty.call(porTema, tid)) continue;
+      var info = porTema[tid], pct = Math.round(info.acertos / info.total * 100);
+      arr.push({ tema: temaPorId(tid).nome, pct: pct, rodadas: info.rodadas });
+    }
+    // Ordena do assunto com MENOR acerto para o maior (mostra primeiro onde a turma precisa de reforço!)
+    arr.sort(function (a, b) { return a.pct - b.pct; });
+    var h = '';
+    for (var j = 0; j < arr.length; j++) {
+      var it = arr[j], cls = it.pct >= 75 ? '' : it.pct >= 50 ? ' medio' : ' baixo';
+      h += '<div class="rel-item"><div class="rel-topo"><span>' + esc(it.tema) + ' (' + it.rodadas + 'x)</span><span>' + it.pct + '% de acerto</span></div>' +
+        '<div class="rel-trilho"><div class="rel-fill' + cls + '" style="width:' + it.pct + '%"></div></div></div>';
+    }
+    box.innerHTML = h;
   }
+
+  // ---------- Modais de saída e som ----------
+  var acaoSim = null;
+  function perguntar(texto, seSim) { $('modal-texto').innerHTML = texto; acaoSim = seSim; $('modal').hidden = false; $('modal-nao').focus(); }
+  function fecharModal() { $('modal').hidden = true; acaoSim = null; estado.ultimoTique = new Date().getTime(); }
+
+  function alternarSom() { somLigado = !somLigado; if (!somLigado) calarVoz(); atualizarBotoesSom(); }
   function alternarTelaCheia() {
     try {
       var d = document, el = d.documentElement;
       if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
       else {
         var p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-        if (p && p['catch']) p['catch'](function () { /* sem tela cheia */ });
+        if (p && p['catch']) p['catch'](function () { /* ok */ });
       }
-    } catch (e) { /* sem tela cheia */ }
+    } catch (e) { /* ok */ }
   }
 
   // ================= Inicialização e Eventos =================
@@ -3193,6 +3752,7 @@
   var mascotes = document.querySelectorAll('.mascote');
   for (var mi = 0; mi < mascotes.length; mi++) mascotes[mi].onclick = function () { cutucarPi(this); };
   setTimeout(function () { humor('masc-inicio', 'feliz', 'acenando'); }, 450);
+
   document.addEventListener('mousemove', function (ev) {
     mouseX = ev.clientX; mouseY = ev.clientY;
     if (!olharAgendado) { olharAgendado = true; setTimeout(moverOlhar, 40); }
@@ -3205,12 +3765,14 @@
   });
 
   montarTelasIniciais();
+  atualizarSelectsTurma();
+  iniciarFirebase();
 
   var confSalvo = ler(CHAVE_CONFORTO, {});
   estado.velVoz = confSalvo.velVoz || 1;
   var atualSalvo = ler(CHAVE_ATUAL, null);
   if (atualSalvo && atualSalvo.nome) {
-    ativarJogador(atualSalvo.nome, atualSalvo.avatar || AVATARES[0]);
+    ativarJogador(atualSalvo.nome, atualSalvo.avatar || AVATARES[0], atualSalvo.turma || 'GERAL');
   } else {
     estado.letraEnorme = !!confSalvo.enorme;
     estado.leituraAuto = !!confSalvo.leitura;
@@ -3234,9 +3796,7 @@
     aplicarConforto(true);
     if (estado.leituraAuto) falarTexto('Pronto! Vou ler as perguntas para você.');
   };
-  $('btn-testar-voz').onclick = function () {
-    falarTexto('Oi! Eu sou o Pi. Quanto é 7 vezes 8?');
-  };
+  $('btn-testar-voz').onclick = function () { falarTexto('Oi! Eu sou o Pi. Quanto é 7 vezes 8?'); };
 
   $('btn-voltar-missoes').onclick = function () { mostrarTela('tela-inicio'); };
   $('btn-comecar').onclick = comecar;
@@ -3244,11 +3804,64 @@
   $('btn-ver-medalhas').onclick = mostrarMedalhas;
   $('btn-voltar').onclick = function () { mostrarTela('tela-inicio'); };
   $('btn-voltar-medalhas').onclick = function () { mostrarTela('tela-inicio'); };
+  $('sel-turma-placar').onchange = mostrarPlacar;
   $('abas-placar').onclick = function (ev) {
     var b = acharBotao(ev.target, 'seg-btn');
     if (b) { abaPlacar = b.getAttribute('data-aba'); mostrarPlacar(); }
   };
-  $('btn-limpar').onclick = abrirModalProfessor;
+
+  // Eventos do Admin
+  $('btn-abrir-admin').onclick = function () { mostrarTela('tela-admin'); };
+  $('btn-voltar-admin').onclick = function () { mostrarTela('tela-inicio'); };
+  $('btn-login-google').onclick = function () {
+    $('admin-login-erro').innerHTML = '';
+    if (!auth) { $('admin-login-erro').innerHTML = 'Firebase indisponível no modo offline.'; return; }
+    var provider = new window.firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider).catch(function (err) {
+      $('admin-login-erro').innerHTML = 'Não foi possível entrar (' + esc(err && err.code ? err.code : 'erro') + '). Verifique se este domínio está autorizado no Firebase.';
+    });
+  };
+  $('btn-sair-admin').onclick = function () {
+    if (auth) auth.signOut();
+  };
+  $('abas-admin').onclick = function (ev) {
+    var b = acharBotao(ev.target, 'seg-btn');
+    if (b) trocarAbaAdmin(b.getAttribute('data-aba'));
+  };
+  $('admin-filtro-turma').onchange = renderAdminAlunos;
+  $('admin-busca').oninput = renderAdminAlunos;
+  $('btn-toggle-lixeira').onclick = function () {
+    mostrarLixeira = !mostrarLixeira;
+    this.className = 'chip' + (mostrarLixeira ? ' sel' : '');
+    renderAdminAlunos();
+  };
+  $('admin-lista-alunos').onclick = function (ev) {
+    var b = ev.target;
+    while (b && b !== $('admin-lista-alunos') && !b.getAttribute('data-acao')) b = b.parentNode;
+    if (!b || !b.getAttribute('data-acao')) return;
+    var acao = b.getAttribute('data-acao'), id = b.getAttribute('data-id');
+    if (acao === 'editar') abrirModalEditAluno(id);
+    if (acao === 'apagar') apagarOuRestaurarAluno(id, true);
+    if (acao === 'restaurar') apagarOuRestaurarAluno(id, false);
+  };
+  $('edit-avatares').onclick = function (ev) {
+    var b = acharBotao(ev.target, 'avatar');
+    if (b) { editAvatarSel = b.getAttribute('data-a'); marcarAvatarModal('edit-avatares', editAvatarSel); }
+  };
+  $('btn-salvar-edit').onclick = salvarEdicaoAluno;
+  $('btn-cancelar-edit').onclick = function () { $('modal-edit-aluno').hidden = true; };
+
+  $('btn-criar-turma').onclick = criarNovaTurma;
+  $('admin-lista-turmas').onclick = function (ev) {
+    var b = ev.target;
+    while (b && b !== $('admin-lista-turmas') && !b.getAttribute('data-tacao')) b = b.parentNode;
+    if (b && b.getAttribute('data-tacao')) acaoTurma(b.getAttribute('data-tacao'), b.getAttribute('data-cod'));
+  };
+  $('rel-filtro-turma').onchange = renderAdminRelatorio;
+  $('btn-desfazer-topo').onclick = executarDesfazer;
+  $('btn-desfazer-toast').onclick = executarDesfazer;
+
+  // Eventos do Quiz
   $('opcoes').onclick = function (ev) {
     var b = acharBotao(ev.target, 'opcao');
     if (b) responder(parseInt(b.getAttribute('data-i'), 10));
@@ -3258,38 +3871,27 @@
   $('btn-proxima').onclick = proxima;
   $('btn-sair').onclick = function () {
     perguntar('As respostas desta rodada serão perdidas.', function () {
-      estado.jogando = false;
-      pararTimers();
-      calarVoz();
-      mostrarTela('tela-inicio');
+      estado.jogando = false; pararTimers(); calarVoz(); mostrarTela('tela-inicio');
     });
   };
   $('btn-de-novo').onclick = novaRodada;
   $('btn-outro-tema').onclick = function () { mostrarTela('tela-inicio'); };
   $('btn-trocar-aluno').onclick = function () {
-    estado.letraEnorme = false;
-    estado.leituraAuto = false;
-    aplicarConforto(false);
-    mostrarTela('tela-inicio');
-    abrirModalPerfil(null);
+    estado.letraEnorme = false; estado.leituraAuto = false; aplicarConforto(false);
+    mostrarTela('tela-inicio'); abrirModalPerfil(null);
   };
-
   $('modal-nao').onclick = fecharModal;
   $('modal-sim').onclick = function () { var f = acaoSim; fecharModal(); if (f) f(); };
-  $('prof-cancelar').onclick = fecharModalProfessor;
-  $('prof-confirmar').onclick = confirmarLimparPlacar;
-  $('prof-resp').onkeydown = function (ev) { if (ev.keyCode === 13) confirmarLimparPlacar(); };
-
   $('btn-som').onclick = alternarSom;
   $('btn-som-canto').onclick = alternarSom;
   $('btn-tela-cheia').onclick = alternarTelaCheia;
   $('btn-tela-cheia-canto').onclick = alternarTelaCheia;
 
   document.onkeydown = function (ev) {
+    if (!$('modal-edit-aluno').hidden) { if (ev.keyCode === 27) $('modal-edit-aluno').hidden = true; return; }
     if (!$('modal-conforto').hidden) { if (ev.keyCode === 27) fecharModalConforto(); return; }
     if (!$('modal-perfil').hidden) { if (ev.keyCode === 27) fecharModalPerfil(); return; }
     if (!$('modal').hidden) { if (ev.keyCode === 27) fecharModal(); return; }
-    if (!$('modal-prof').hidden) { if (ev.keyCode === 27) fecharModalProfessor(); return; }
     if ($('tela-quiz').className.indexOf('ativa') === -1) return;
     var k = ev.keyCode;
     if (k === 79) { alternarOuvir(); return; }
