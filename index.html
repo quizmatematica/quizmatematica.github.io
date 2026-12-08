@@ -3842,6 +3842,35 @@
   function somMedalha() { tocar([784, 988, 1175, 1568], 0.12, 'triangle', 0.16); }
   function somTique() { tocar([1046], 0.04, 'sine', 0.07); }
   function somBoop() { tocar([660, 990], 0.06, 'sine', 0.09); }
+  function somSlide(f1, f2, dur, vol) {
+    var c = audio();
+    if (!c) return;
+    try {
+      var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f1, t);
+      o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    } catch (e) {}
+  }
+  function somMenuAbrir() { somSlide(320, 620, 0.11, 0.07); }
+  function somMenuFechar() { somSlide(540, 280, 0.1, 0.06); }
+  function somTrocarTema(escuro) { somSlide(escuro ? 520 : 340, escuro ? 300 : 600, 0.12, 0.08); }
+  function somComecar() { tocar([392, 523, 659], 0.085, 'triangle', 0.16); }
+  function somSubirNivel() { tocar([523, 659, 784, 1047, 1319], 0.1, 'triangle', 0.22); }
+  function somProvar() { tocar([587, 880], 0.055, 'sine', 0.09); }
+  function somEquipar() { tocar([523, 659], 0.06, 'triangle', 0.12); }
+  function somComprar() { tocar([988, 1319, 1568], 0.08, 'triangle', 0.18); }
+  function somRascunhoLimpar() { somSlide(460, 240, 0.1, 0.06); }
+  function somAlunoEntrou() { tocar([659, 880], 0.065, 'sine', 0.1); }
+  function somLiveLargada() { tocar([440, 554, 659, 880], 0.08, 'triangle', 0.16); }
+  function somLiveEnvio() { tocar([587, 784], 0.055, 'sine', 0.11); }
+  function somLiveTique(urgente) { tocar([urgente ? 1175 : 880], 0.045, 'sine', urgente ? 0.12 : 0.08); }
+  function somPodio() { tocar([523, 659, 784, 659, 1047], 0.13, 'triangle', 0.22); }
   function somClique(grave) {
     var c = audio();
     if (!c) return;
@@ -4718,6 +4747,7 @@
       estado.timer = setInterval(tique, 100);
       tique();
     }
+    somComecar();
     renderPergunta();
     fala(relampago() ? 'Valendo! Rápido!' : 'Vamos lá, ' + esc(primeiroNome(estado.nome) || estado.nome) + '!');
   }
@@ -5018,7 +5048,8 @@
 
     mostrarTela('tela-fim');
     somFim();
-    if (novas.length) setTimeout(somMedalha, 650);
+    if (nvDepois.num > nvAntes) setTimeout(somSubirNivel, 550);
+    else if (novas.length) setTimeout(somMedalha, 650);
     if (!estado.conforto && !movimentoReduzido() && (estrelas >= 2 || novas.length)) confetes();
     if (estado.conforto && estado.leituraAuto) falarTexto(textoPuro(titulo) + '. ' + textoPuro(msg));
   }
@@ -5788,6 +5819,7 @@
     var it = acharItemLoja(id);
     if (!it) return;
     lojaPreviaItem = (lojaPreviaItem && lojaPreviaItem.id === id) ? null : it;
+    somProvar();
     renderLoja();
     humor('masc-loja', 'feliz', 'pulando');
   }
@@ -5803,9 +5835,9 @@
       if (saldoLojaAtual() < it.preco) return;
       p.gastoLoja = (p.gastoLoja || 0) + it.preco;
       p.lojaItens.push(it.id);
-      somMedalha();
+      somComprar();
     } else {
-      somClique(true);
+      somEquipar();
     }
     lojaPreviaItem = null;
     if (it.cat === 'bichinho') {
@@ -6131,6 +6163,7 @@
   function alternarTemaEscuro() {
     if (estado.conforto) aplicarConforto(false);
     aplicarTemaEscuro(!temaEscuro);
+    somTrocarTema(temaEscuro);
   }
   if ($('btn-tema-canto')) $('btn-tema-canto').onclick = alternarTemaEscuro;
   if ($('btn-tema-modal')) $('btn-tema-modal').onclick = alternarTemaEscuro;
@@ -6169,6 +6202,7 @@
     }
   }
   function abrirMenu() {
+    somMenuAbrir();
     atualizarEstadoMenu();
     $('menu-backdrop').hidden = false;
     $('menu-drawer').hidden = false;
@@ -6176,6 +6210,7 @@
     if ($('btn-menu-flutuante')) $('btn-menu-flutuante').setAttribute('aria-expanded', 'true');
   }
   function fecharMenu() {
+    if (!$('menu-drawer').hidden) somMenuFechar();
     $('menu-backdrop').hidden = true;
     $('menu-drawer').hidden = true;
     if ($('btn-menu-topo')) $('btn-menu-topo').setAttribute('aria-expanded', 'false');
@@ -6462,7 +6497,7 @@
     if (!box.hidden) { iniciarRascunho(); redimensionarRascunho(); }
   };
   if ($('btn-rasc-fechar')) $('btn-rasc-fechar').onclick = function () { $('painel-rascunho').hidden = true; };
-  if ($('btn-rasc-limpar')) $('btn-rasc-limpar').onclick = limparRascunho;
+  if ($('btn-rasc-limpar')) $('btn-rasc-limpar').onclick = function () { limparRascunho(); somRascunhoLimpar(); };
   if ($('btn-rasc-borracha')) $('btn-rasc-borracha').onclick = function () {
     rasc.borracha = !rasc.borracha;
     this.className = 'btn ' + (rasc.borracha ? 'azul' : 'cinza') + ' pequeno';
@@ -6492,7 +6527,9 @@
     verPerguntaLocal: false,
     ativouConfortoPeloBotao: false,
     xpCreditadoSala: '',
-    ultimaPergVista: -1
+    ultimaPergVista: -1,
+    ultimoQtdLobby: 0,
+    ultimoStatusAluno: ''
   };
 
   function limparListenersLive() {
@@ -6607,6 +6644,8 @@
         o._id = d.id;
         arr.push(o);
       });
+      if (live.salaData && live.salaData.status === 'lobby' && arr.length > live.ultimoQtdLobby) somAlunoEntrou();
+      live.ultimoQtdLobby = arr.length;
       live.jogadores = arr;
       renderTelaHost();
     });
@@ -6769,7 +6808,7 @@
       }
       $('live-host-resumo-prof').innerHTML = rpHtml;
       if (!estado.conforto && !movimentoReduzido()) confetes();
-      somFim();
+      somPodio();
     }
   }
 
@@ -6787,7 +6826,7 @@
       $('live-host-timer').className = 'live-timer-pill' + (rest <= 5 ? ' urgente' : '');
       if (rest > 0 && rest <= 5 && live.ultimoSegTick !== rest) {
         live.ultimoSegTick = rest;
-        if (somLigado) somClique(false);
+        somLiveTique(rest <= 2);
       }
       if (rest <= 0) {
         clearInterval(live.timer); live.timer = null;
@@ -6800,6 +6839,7 @@
 
   function iniciarEventoLiveHost() {
     if (!db || !live.codigo) return;
+    somLiveLargada();
     db.collection('salas').doc(live.codigo).update({
       status: 'pergunta',
       perguntaAtual: 0,
@@ -6819,6 +6859,7 @@
     if (prox >= (live.salaData.perguntas || []).length) {
       db.collection('salas').doc(live.codigo).update({ status: 'podio' });
     } else {
+      somLiveLargada();
       db.collection('salas').doc(live.codigo).update({
         status: 'pergunta',
         perguntaAtual: prox,
@@ -6994,6 +7035,11 @@
         $('live-al-res-sub').innerHTML = 'A resposta certa era: <b>' + mostrarValor(q, q.certa) + '</b>';
       }
       $('live-al-res-pos').innerHTML = 'Você está em ' + pos + 'º lugar de ' + rank.length;
+      var chaveRes = 'res_' + idx;
+      if (live.ultimoStatusAluno !== chaveRes) {
+        live.ultimoStatusAluno = chaveRes;
+        if (rp && rp.acertou) somAcerto(eu ? (eu.combo || 1) : 1); else somErro();
+      }
     } else if (s.status === 'podio') {
       var rankF = live.jogadores.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
       var posF = 1;
@@ -7019,6 +7065,7 @@
       } else {
         $('live-al-xp-bonus').innerHTML = '⭐ Crie seu perfil com PIN para acumular esse XP na Lojinha do Pi!';
       }
+      if (live.ultimoStatusAluno !== 'podio') { live.ultimoStatusAluno = 'podio'; somPodio(); }
       try { sessionStorage.removeItem('quizPi_liveSala'); } catch (e) {}
     }
   }
@@ -7052,7 +7099,7 @@
     upd.acertos = (eu ? (eu.acertos || 0) : 0) + (acertou ? 1 : 0);
     upd.combo = novoCombo;
 
-    somClique(true);
+    somLiveEnvio();
     db.collection('salas').doc(live.codigo).collection('jogadores').doc(live.jogadorId).update(upd).catch(function () { /* ok */ });
   }
 
