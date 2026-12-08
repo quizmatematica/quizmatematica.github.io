@@ -1322,9 +1322,219 @@
     .k-btn.so-simbolo { min-height: 92px; }
   }
 
+
+  /* ===== MENU LATERAL (TRÊS TRACINHOS NO CANTO SUPERIOR ESQUERDO) ===== */
+  .btn-hamb {
+    width: 44px; height: 44px; border-radius: 14px; cursor: pointer; flex-shrink: 0;
+    background: var(--superficie); color: var(--tinta-forte);
+    border: 2px solid var(--borda); border-bottom-width: 4px;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    transition: transform .12s, border-color .15s, background .15s;
+  }
+  .btn-hamb:hover { border-color: var(--azul); transform: translateY(-1px); }
+  .btn-hamb:active { transform: translateY(2px); }
+  .btn-hamb span {
+    display: block; width: 20px; height: 2.8px; border-radius: 3px; background: currentColor;
+  }
+  #btn-menu-flutuante {
+    position: fixed; top: 14px; left: 14px; z-index: 95;
+    box-shadow: 0 4px 14px var(--sombra);
+  }
+  /* Evita qualquer sobreposição do botão ☰ nas telas secundárias */
+  .app { padding-top: 16px; }
+  .prep-topo, .admin-topo, .live-host-bar, .live-acess-bar, .quiz-header {
+    padding-left: 54px; margin-right: 0 !important;
+  }
+  .cabeca-tela { padding-left: 48px; padding-right: 48px; }
+  @media (max-width: 720px) { #tela-entrada .entrada-wrap { padding-top: 48px; } }
+  #canto-fixo { display: none !important; }
+
+  .menu-backdrop {
+    position: fixed; inset: 0; z-index: 140; background: var(--veu);
+    backdrop-filter: blur(2px); animation: fade-in .18s ease;
+  }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  .menu-drawer {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 150;
+    width: min(320px, 86vw); background: var(--superficie);
+    border-right: 2px solid var(--borda);
+    box-shadow: 12px 0 36px rgba(0, 0, 0, .25);
+    display: flex; flex-direction: column;
+    transform: translateX(0); animation: entrar-drawer .22s var(--mov);
+    overflow-y: auto;
+  }
+  @keyframes entrar-drawer { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+  [data-conforto="on"] .menu-drawer, [data-conforto="on"] .menu-backdrop { animation: none; }
+
+  .menu-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 16px 16px 14px; border-bottom: 2px solid var(--borda);
+    background: var(--superficie-3);
+  }
+  .menu-perfil { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .menu-perfil-av { font-size: 30px; line-height: 1; flex-shrink: 0; }
+  .menu-perfil-nome { font-weight: 900; font-size: 16px; color: var(--tinta-forte); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .menu-perfil-sub { font-size: 12px; font-weight: 800; color: var(--suave); }
+  .menu-fechar {
+    width: 36px; height: 36px; border-radius: 12px; border: 2px solid var(--borda);
+    background: var(--superficie); color: var(--tinta-forte); font-size: 20px; font-weight: 900;
+    cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .menu-fechar:hover { border-color: var(--erro); color: var(--erro-texto); }
+
+  .menu-corpo { padding: 12px 14px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .menu-sec-lbl {
+    font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .8px;
+    color: var(--fraco); margin: 10px 6px 4px;
+  }
+  .menu-sec-lbl:first-child { margin-top: 2px; }
+  .menu-item {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 12px; border-radius: 14px; border: 2px solid transparent;
+    background: transparent; color: var(--tinta-forte); font-family: inherit;
+    font-weight: 800; font-size: calc(15px * var(--z)); cursor: pointer; text-align: left;
+    transition: background .12s, border-color .12s, transform .1s;
+  }
+  .menu-item:hover { background: var(--superficie-3); border-color: var(--borda); }
+  .menu-item:active { transform: scale(.99); }
+  .menu-item-esq { display: flex; align-items: center; gap: 11px; }
+  .menu-item-ic { font-size: 20px; width: 26px; text-align: center; flex-shrink: 0; }
+  .menu-pill {
+    font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+    background: var(--superficie-2); color: var(--suave);
+  }
+  .menu-pill.on { background: var(--verde-fundo); color: var(--verde-texto); }
+  .menu-pill.ouro { background: #fef3c7; color: #92400e; }
+  .menu-pill.roxo { background: var(--roxo-fundo); color: var(--roxo-texto); }
+  .menu-rodape {
+    padding: 12px 14px 16px; border-top: 2px solid var(--borda); background: var(--superficie-3);
+  }
+  @media (max-width: 680px) {
+    .quiz-header, .admin-topo, .live-host-bar { margin-top: 0 !important; }
+    .cabeca-tela { margin-top: 12px !important; }
+  }
+
+
+  /* ===== QR CODE NO LOBBY + BARRA DE RESPOSTAS LIVECLASS ===== */
+  .live-pin-grid {
+    display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap;
+  }
+  .live-qr-box {
+    background: #ffffff; padding: 12px; border-radius: 20px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, .22); flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .live-qr-box svg { width: 154px; height: 154px; display: block; }
+  .live-qr-cap { font-size: 11.5px; font-weight: 900; color: #1e293b; text-transform: uppercase; letter-spacing: .5px; }
+  .live-resp-trilho {
+    height: 8px; background: var(--superficie-2); border-radius: 999px; overflow: hidden; margin-bottom: 12px;
+  }
+  .live-resp-fill { height: 100%; background: linear-gradient(90deg, #ce82ff, #58cc02); border-radius: 999px; transition: width .3s var(--mov); }
+
+  /* ===== LOUSINHA DE RASCUNHO (CANVAS) ===== */
+  .rascunho-box {
+    background: var(--superficie); border: 2px solid var(--borda); border-bottom-width: 4px;
+    border-radius: 20px; padding: 12px 14px; margin: 12px 0 14px;
+  }
+  .rascunho-topo {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .rascunho-titulo { font-weight: 900; font-size: 14px; color: var(--tinta-forte); display: flex; align-items: center; gap: 6px; }
+  .rascunho-ferr { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .r-cor {
+    width: 24px; height: 24px; border-radius: 50%; border: 2.5px solid var(--borda-forte); cursor: pointer;
+    transition: transform .12s;
+  }
+  .r-cor.sel { transform: scale(1.18); border-color: var(--tinta-forte); box-shadow: 0 0 0 2px var(--azul); }
+  .rascunho-canvas-wrap {
+    position: relative; width: 100%; height: 190px; border-radius: 14px;
+    border: 2px dashed var(--borda-forte); background: var(--superficie-3); overflow: hidden;
+    touch-action: none;
+  }
+  .rascunho-canvas-wrap canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+
+  .seg.quatro { grid-template-columns: repeat(4, 1fr); }
+  .seg.quatro .seg-thumb { width: calc((100% - 8px) / 4); }
+  .qtd-custom-wrap {
+    display: inline-flex; align-items: center; gap: 6px; margin-left: 4px;
+  }
+  .qtd-custom-input {
+    width: 78px; font-family: inherit; font-weight: 900; font-size: calc(16px * var(--z));
+    padding: 7px 10px; border-radius: 12px; border: 2px solid var(--borda-forte);
+    background: var(--superficie-3); color: var(--tinta-forte); text-align: center;
+  }
+  .qtd-custom-input:focus { outline: none; border-color: var(--azul); }
+
 </style>
 </head>
 <body>
+
+<!-- Botão flutuante ☰ (canto superior esquerdo nas telas secundárias) -->
+<button class="btn-hamb" id="btn-menu-flutuante" type="button" title="Abrir menu" aria-label="Abrir menu" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- Menu Lateral Deslizante (Gaveta) -->
+<div class="menu-backdrop" id="menu-backdrop" hidden></div>
+<aside class="menu-drawer" id="menu-drawer" hidden aria-label="Menu principal">
+  <div class="menu-head">
+    <div class="menu-perfil">
+      <span class="menu-perfil-av" id="menu-av">🦊</span>
+      <div style="min-width:0;">
+        <div class="menu-perfil-nome" id="menu-nome">Visitante</div>
+        <div class="menu-perfil-sub" id="menu-sub">Toque em Trocar para entrar</div>
+      </div>
+    </div>
+    <button class="menu-fechar" id="btn-fechar-menu" type="button" aria-label="Fechar menu">×</button>
+  </div>
+  <div class="menu-corpo">
+    <div class="menu-sec-lbl">Jogar e explorar</div>
+    <button class="menu-item" id="menu-ir-missoes" type="button">
+      <span class="menu-item-esq"><span class="menu-item-ic">🗺️</span><span>Missões</span></span>
+    </button>
+    <button class="menu-item" id="menu-ir-live" type="button">
+      <span class="menu-item-esq"><span class="menu-item-ic">🎮</span><span>Sala ao Vivo</span></span>
+      <span class="menu-pill roxo">Ao Vivo</span>
+    </button>
+    <button class="menu-item" id="menu-ir-placar" type="button">
+      <span class="menu-item-esq"><span class="menu-item-ic">🏆</span><span>Placar Geral</span></span>
+    </button>
+    <button class="menu-item" id="menu-ir-medalhas" type="button">
+      <span class="menu-item-esq"><span class="menu-item-ic">🎖️</span><span>Minhas Medalhas</span></span>
+    </button>
+    <button class="menu-item" id="menu-ir-loja" type="button">
+      <span class="menu-item-esq"><span class="menu-item-ic">🛍️</span><span>Lojinha do Pi</span></span>
+      <span class="menu-pill ouro" id="menu-saldo-loja">⭐ 0</span>
+    </button>
+    <button class="menu-item" id="menu-btn-trocar" type="button">
+      <span class="menu-item-esq"><span class="menu-item-ic">🔄</span><span>Trocar aluno / Entrar</span></span>
+    </button>
+
+    <div class="menu-sec-lbl">Configurações e modos</div>
+    <button class="menu-item" id="menu-btn-escuro" type="button">
+      <span class="menu-item-esq"><span class="menu-item-ic" id="menu-ic-escuro">🌙</span><span>Modo escuro</span></span>
+      <span class="menu-pill" id="menu-st-escuro">Off</span>
+    </button>
+    <button class="menu-item" id="menu-btn-conforto" type="button">
+      <span class="menu-item-esq"><span class="menu-item-ic">👁️</span><span>Conforto visual e voz</span></span>
+      <span class="menu-pill" id="menu-st-conforto">Off</span>
+    </button>
+    <button class="menu-item" id="menu-btn-som" type="button">
+      <span class="menu-item-esq"><span class="menu-item-ic" id="menu-ic-som">🔊</span><span>Som e voz</span></span>
+      <span class="menu-pill on" id="menu-st-som">Ligado</span>
+    </button>
+    <button class="menu-item" id="menu-btn-telacheia" type="button">
+      <span class="menu-item-esq"><span class="menu-item-ic">⛶</span><span>Tela cheia</span></span>
+    </button>
+  </div>
+  <div class="menu-rodape">
+    <button class="menu-item" id="menu-ir-admin" type="button" style="padding:9px 10px;">
+      <span class="menu-item-esq"><span class="menu-item-ic">🔐</span><span>Painel do Professor (Admin)</span></span>
+    </button>
+  </div>
+</aside>
 
 <!-- Utilitários fixos nas telas secundárias -->
 <div class="canto-fixo" id="canto-fixo" hidden>
@@ -1571,6 +1781,9 @@
   <div class="tela" id="tela-inicio">
     <div class="topbar">
       <div class="marca">
+        <button class="btn-hamb" id="btn-menu-topo" type="button" title="Abrir menu" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
         <div class="marca-logo" aria-hidden="true">π</div>
         <div>
           <span class="marca-nome">Aventura do Pi</span>
@@ -1582,33 +1795,6 @@
           <span class="av-mini" id="perfil-av-topo">🦊</span>
           <span id="perfil-nome-topo">Escolher aluno</span>
           <span class="trocar-lbl" id="perfil-turma-topo">Trocar</span>
-        </button>
-        <button class="pill-nav" id="btn-ver-placar" title="Placar">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" fill="#ffc800" stroke="#e5a400" stroke-width="2"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8" stroke="#e5a400" stroke-width="2" stroke-linecap="round"/></svg>
-          <span class="lbl-nav">Placar</span>
-        </button>
-        <button class="pill-nav" id="btn-ver-medalhas" title="Medalhas">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M8 3h8l-2 7h-4L8 3Z" fill="#ce82ff"/><circle cx="12" cy="15" r="5.5" fill="#ffc800" stroke="#e5a400" stroke-width="2"/><path d="m12 12.2.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3.8-1.6Z" fill="#fff"/></svg>
-          <span class="lbl-nav">Medalhas</span>
-        </button>
-        <button class="pill-nav" id="btn-live-topo" title="Entrar em Sala ao Vivo">
-          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="4" fill="#ce82ff" stroke="#a55eea" stroke-width="2"/><circle cx="9" cy="12" r="1.5" fill="#fff"/><circle cx="15" cy="11" r="1.3" fill="#fff"/><circle cx="17" cy="13" r="1.3" fill="#fff"/></svg>
-          <span class="lbl-nav">Ao Vivo</span>
-        </button>
-        <button class="pill-nav" id="btn-ver-loja" title="Lojinha do Pi">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M4 9h16l-1.2 10a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 9Z" fill="#ff9600" stroke="#e07b00" stroke-width="1.8"/><path d="M8 9V6.5a4 4 0 0 1 8 0V9" stroke="#e07b00" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <span class="lbl-nav">Lojinha</span>
-        </button>
-        <button class="pill-nav" id="btn-admin-topo" title="Painel do Professor (Admin)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#1cb0f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 5 3.5 8 7 9 3.5-1 7-4 7-9V6l-7-3Z"/><path d="M9.5 12.5 11 14l3.5-3.5"/></svg>
-          <span class="lbl-nav">Admin</span>
-        </button>
-        <button class="btn-icon" id="btn-tema-topo" title="Alternar modo escuro / claro" aria-pressed="false">🌙</button>
-        <button class="btn-icon" id="btn-conforto-topo" title="Conforto visual e voz" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-        </button>
-        <button class="btn-icon" id="btn-tela-cheia" title="Tela cheia">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
         </button>
         <button class="btn-icon" id="btn-som" title="Desligar som e voz"></button>
       </div>
@@ -1666,26 +1852,39 @@
           <div class="bolha-pi" id="bolha-prep">Escolha o modo e o nível. Quando estiver pronto, aperte <b>COMEÇAR</b>!</div>
         </div>
 
+        <p class="sub-rotulo">Ano escolar</p>
+        <div class="seg quatro azul-cheio" id="anos" style="margin-bottom:14px;">
+          <div class="seg-thumb" id="thumb-ano"></div>
+          <button class="seg-btn" type="button" data-ano="2">2º Ano</button>
+          <button class="seg-btn" type="button" data-ano="3">3º Ano</button>
+          <button class="seg-btn sel" type="button" data-ano="4">4º Ano</button>
+          <button class="seg-btn" type="button" data-ano="5">5º Ano</button>
+        </div>
+
         <p class="sub-rotulo">Modo de jogo</p>
-        <div class="seg dois laranja" id="modos">
+        <div class="seg tres laranja" id="modos">
           <div class="seg-thumb" id="thumb-modo"></div>
-          <button class="seg-btn sel" data-modo="classico">
+          <button class="seg-btn sel" type="button" data-modo="classico">
             <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="4" fill="#58cc02"/><path d="M8 9h8M8 13h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
             Clássico
           </button>
-          <button class="seg-btn" data-modo="relampago">
+          <button class="seg-btn" type="button" data-modo="relampago">
             <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 5 13h6l-1 9 9-11h-6l0-9Z" fill="#ff9600"/></svg>
             Relâmpago
+          </button>
+          <button class="seg-btn" type="button" data-modo="infinito">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7.5 16a4 4 0 1 1 0-8c2.2 0 3.5 2 4.5 4 1 2 2.3 4 4.5 4a4 4 0 1 0 0-8c-2.2 0-3.5 2-4.5 4-1 2-2.3 4-4.5 4Z" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round"/></svg>
+            Infinito
           </button>
         </div>
         <div class="modo-desc" id="desc-modo">Responda com calma e use 2 ajudas por rodada.</div>
 
-        <p class="sub-rotulo">Nível</p>
+        <p class="sub-rotulo">Nível de dificuldade</p>
         <div class="seg tres azul-cheio" id="niveis">
           <div class="seg-thumb" id="thumb-nivel"></div>
-          <button class="seg-btn sel" data-n="1">Fácil</button>
-          <button class="seg-btn" data-n="2">Médio</button>
-          <button class="seg-btn" data-n="3">Difícil</button>
+          <button class="seg-btn sel" type="button" data-n="1">Fácil</button>
+          <button class="seg-btn" type="button" data-n="2">Médio</button>
+          <button class="seg-btn" type="button" data-n="3">Difícil</button>
         </div>
 
         <div class="gaveta-qtd" id="bloco-quantidade">
@@ -1717,7 +1916,24 @@
       <span class="espaco"></span>
       <span style="font-weight:800;color:var(--suave);font-size:calc(15px * var(--z));" id="contador"></span>
       <button class="btn-mini azul" id="btn-ouvir">Ouvir</button>
+      <button class="btn-mini" id="btn-rascunho" type="button" title="Abrir lousinha para fazer contas">✏️ Rascunho</button>
       <button class="btn-mini" id="btn-ajuda"></button>
+      <button class="btn-mini" id="btn-encerrar-infinito" type="button" style="background:var(--roxo-fundo);border-color:var(--roxo);color:var(--roxo-texto);" hidden>🏁 Encerrar</button>
+    </div>
+
+    <div class="rascunho-box" id="painel-rascunho" hidden>
+      <div class="rascunho-topo">
+        <span class="rascunho-titulo">✏️ Lousinha de Rascunho</span>
+        <div class="rascunho-ferr">
+          <button class="r-cor sel" type="button" data-rcor="#1e293b" style="background:#1e293b;" title="Preto"></button>
+          <button class="r-cor" type="button" data-rcor="#1cb0f6" style="background:#1cb0f6;" title="Azul"></button>
+          <button class="r-cor" type="button" data-rcor="#ea2b2b" style="background:#ea2b2b;" title="Vermelho"></button>
+          <button class="btn cinza pequeno" type="button" id="btn-rasc-borracha" style="margin:0;padding:4px 10px;font-size:12.5px;">Borracha</button>
+          <button class="btn cinza pequeno" type="button" id="btn-rasc-limpar" style="margin:0;padding:4px 10px;font-size:12.5px;">Limpar</button>
+          <button class="btn azul pequeno" type="button" id="btn-rasc-fechar" style="margin:0;padding:4px 10px;font-size:12.5px;">Fechar</button>
+        </div>
+      </div>
+      <div class="rascunho-canvas-wrap"><canvas id="canvas-rascunho"></canvas></div>
     </div>
 
     <div class="area-pergunta">
@@ -1877,6 +2093,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn roxo pequeno" id="btn-abrir-host-live" style="margin:0;">🎮 Criar Evento ao Vivo</button>
+          <button class="btn azul pequeno" id="btn-testar-aluno-admin" style="margin:0;">🎒 Testar como Aluno</button>
           <button class="btn cinza pequeno" id="btn-atualizar-admin" style="margin:0;">↻ Atualizar dados</button>
         </div>
       </div>
@@ -1974,6 +2191,15 @@
             <select class="modal-input" id="live-cfg-tema"></select>
           </div>
           <div class="campo-form">
+            <label for="live-cfg-ano">Ano Escolar</label>
+            <select class="modal-input" id="live-cfg-ano">
+              <option value="2">2º Ano</option>
+              <option value="3">3º Ano</option>
+              <option value="4" selected>4º Ano</option>
+              <option value="5">5º Ano</option>
+            </select>
+          </div>
+          <div class="campo-form">
             <label for="live-cfg-nivel">Dificuldade</label>
             <select class="modal-input" id="live-cfg-nivel">
               <option value="1">Fácil</option>
@@ -2003,7 +2229,7 @@
           <div class="campo-form">
             <label for="live-cfg-pontos">Pontuação</label>
             <select class="modal-input" id="live-cfg-pontos">
-              <option value="velocidade" selected>Acerto + Velocidade (estilo Kahoot)</option>
+              <option value="velocidade" selected>Acerto + Velocidade (LiveClass)</option>
               <option value="calmo">Só por acerto (sem pressa)</option>
             </select>
           </div>
@@ -2015,11 +2241,19 @@
       <!-- Etapa 2: Lobby (Aguardando alunos) -->
       <div id="live-host-lobby" hidden>
         <div class="live-pin-banner">
-          <div style="font-size:15px;font-weight:900;opacity:.9;text-transform:uppercase;letter-spacing:1px;">Código da Sala</div>
-          <div class="live-pin-codigo" id="live-host-codigo">0000</div>
-          <div class="live-pin-link" id="live-host-link">quizmatematica.github.io/?sala=0000</div>
-          <div style="margin-top:10px;">
-            <button class="btn-hero-vidro" id="btn-copiar-link-sala" type="button">📋 Copiar link da sala</button>
+          <div class="live-pin-grid">
+            <div>
+              <div style="font-size:15px;font-weight:900;opacity:.9;text-transform:uppercase;letter-spacing:1px;">Código da Sala</div>
+              <div class="live-pin-codigo" id="live-host-codigo">0000</div>
+              <div class="live-pin-link" id="live-host-link">quizmatematica.github.io/?sala=0000</div>
+              <div style="margin-top:10px;">
+                <button class="btn-hero-vidro" id="btn-copiar-link-sala" type="button">📋 Copiar link da sala</button>
+              </div>
+            </div>
+            <div class="live-qr-box">
+              <div id="live-host-qr"></div>
+              <span class="live-qr-cap">Aponte a câmera</span>
+            </div>
           </div>
         </div>
         <div class="cartao">
@@ -2048,6 +2282,7 @@
           </div>
         </div>
 
+        <div class="live-resp-trilho"><div class="live-resp-fill" id="live-host-resp-fill" style="width:0%"></div></div>
         <div class="live-q-card">
           <div class="live-q-enunc" id="live-host-enunc"></div>
           <div class="live-q-dest" id="live-host-dest"></div>
@@ -2340,9 +2575,15 @@
   function formaConta() { return Math.random() < 0.6 ? 0 : (Math.random() < 0.5 ? 1 : 2); }
 
   // ================= Operações (dificuldades preservadas intactas) =================
-  function genAdicao(nv) {
-    var r = nv === 1 ? [10, 99] : nv === 2 ? [100, 999] : [1000, 9999];
-    var a = rand(r[0], r[1]), b = rand(r[0], r[1]), c = a + b, forma = formaConta();
+  function genAdicao(nv, ano) {
+    ano = ano || 4;
+    var r;
+    if (ano === 2) r = nv === 1 ? [1, 20] : nv === 2 ? [10, 50] : [20, 99];
+    else if (ano === 3) r = nv === 1 ? [10, 60] : nv === 2 ? [50, 300] : [100, 999];
+    else if (ano === 5) r = nv === 1 ? [100, 999] : nv === 2 ? [1000, 9999] : [10000, 49999];
+    else r = nv === 1 ? [10, 99] : nv === 2 ? [100, 999] : [1000, 9999];
+    var a = rand(r[0], r[1]), b = rand(r[0], r[1]), c = a + b;
+    var forma = (ano === 2 && nv === 1) ? 0 : formaConta();
     if (forma) {
       var x = forma === 1 ? a : b, y = forma === 1 ? b : a;
       return numerica({
@@ -2359,12 +2600,27 @@
     });
   }
 
-  function genSubtracao(nv) {
+  function genSubtracao(nv, ano) {
+    ano = ano || 4;
     var a, b;
-    if (nv === 1) { a = rand(30, 99); b = rand(10, a - 5); }
-    else if (nv === 2) { a = rand(200, 999); b = rand(100, a - 10); }
-    else { a = rand(2000, 9999); b = rand(1000, a - 100); }
-    var c = a - b, forma = formaConta();
+    if (ano === 2) {
+      if (nv === 1) { a = rand(10, 25); b = rand(1, a - 2); }
+      else if (nv === 2) { a = rand(20, 60); b = rand(5, a - 5); }
+      else { a = rand(40, 99); b = rand(10, a - 10); }
+    } else if (ano === 3) {
+      if (nv === 1) { a = rand(20, 90); b = rand(5, a - 5); }
+      else if (nv === 2) { a = rand(100, 400); b = rand(25, a - 10); }
+      else { a = rand(200, 999); b = rand(100, a - 20); }
+    } else if (ano === 5) {
+      if (nv === 1) { a = rand(300, 999); b = rand(100, a - 20); }
+      else if (nv === 2) { a = rand(2000, 9999); b = rand(1000, a - 100); }
+      else { a = rand(10000, 50000); b = rand(2500, a - 500); }
+    } else {
+      if (nv === 1) { a = rand(30, 99); b = rand(10, a - 5); }
+      else if (nv === 2) { a = rand(200, 999); b = rand(100, a - 10); }
+      else { a = rand(2000, 9999); b = rand(1000, a - 100); }
+    }
+    var c = a - b, forma = (ano === 2 && nv === 1) ? 0 : formaConta();
     if (forma === 1) {
       return numerica({
         enunciado: 'Qual número está faltando?', destaque: LACUNA + ' − ' + fmt(b) + ' = ' + fmt(c),
@@ -2386,11 +2642,26 @@
     });
   }
 
-  function genMultiplicacao(nv) {
+  function genMultiplicacao(nv, ano) {
+    ano = ano || 4;
     var a, b;
-    if (nv === 1) { a = rand(2, 5); b = rand(1, 10); }
-    else if (nv === 2) { a = rand(2, 10); b = rand(2, 10); }
-    else { a = rand(12, 99); b = rand(2, 9); }
+    if (ano === 2) {
+      if (nv === 1) { a = rand(2, 3); b = rand(1, 5); }
+      else if (nv === 2) { a = rand(2, 5); b = rand(1, 10); }
+      else { a = rand(2, 6); b = rand(2, 10); }
+    } else if (ano === 3) {
+      if (nv === 1) { a = rand(2, 5); b = rand(1, 10); }
+      else if (nv === 2) { a = rand(2, 8); b = rand(2, 10); }
+      else { a = rand(2, 10); b = rand(2, 10); }
+    } else if (ano === 5) {
+      if (nv === 1) { a = rand(12, 45); b = rand(2, 9); }
+      else if (nv === 2) { a = rand(12, 99); b = rand(4, 12); }
+      else { a = rand(15, 99); b = rand(11, 25); }
+    } else {
+      if (nv === 1) { a = rand(2, 5); b = rand(1, 10); }
+      else if (nv === 2) { a = rand(2, 10); b = rand(2, 10); }
+      else { a = rand(12, 99); b = rand(2, 9); }
+    }
     var c = a * b, forma = formaConta();
     if (forma && b > 1) {
       var falta = forma === 1 ? b : a, outro = forma === 1 ? a : b;
@@ -2408,11 +2679,26 @@
     });
   }
 
-  function genDivisao(nv) {
+  function genDivisao(nv, ano) {
+    ano = ano || 4;
     var d, q;
-    if (nv === 1) { d = rand(2, 5); q = rand(1, 10); }
-    else if (nv === 2) { d = rand(2, 10); q = rand(2, 10); }
-    else { d = rand(2, 9); q = rand(11, 40); }
+    if (ano === 2) {
+      if (nv === 1) { d = 2; q = rand(1, 10); }
+      else if (nv === 2) { d = rand(2, 4); q = rand(1, 10); }
+      else { d = rand(2, 5); q = rand(2, 10); }
+    } else if (ano === 3) {
+      if (nv === 1) { d = rand(2, 4); q = rand(1, 10); }
+      else if (nv === 2) { d = rand(2, 6); q = rand(2, 10); }
+      else { d = rand(2, 9); q = rand(2, 10); }
+    } else if (ano === 5) {
+      if (nv === 1) { d = rand(2, 9); q = rand(11, 30); }
+      else if (nv === 2) { d = rand(3, 12); q = rand(15, 50); }
+      else { d = rand(6, 15); q = rand(20, 80); }
+    } else {
+      if (nv === 1) { d = rand(2, 5); q = rand(1, 10); }
+      else if (nv === 2) { d = rand(2, 10); q = rand(2, 10); }
+      else { d = rand(2, 9); q = rand(11, 40); }
+    }
     var t = d * q, forma = formaConta();
     if (forma === 1) {
       return numerica({
@@ -3076,7 +3362,7 @@
     medidas: [genRelogio, genRelogio, genConversao, genUnidade, genDuracao]
   };
   var NIVEIS = [null, { nome: 'Fácil' }, { nome: 'Médio' }, { nome: 'Difícil' }];
-  var QUANTIDADES = [5, 10, 15, 20];
+  var QUANTIDADES = [5, 10];
   var AVATARES = ['🦊', '🐼', '🐯', '🦁', '🐸', '🐵', '🦄', '🐙', '🐧', '🐨', '🐶', '🐱'];
 
   function temaPorId(id) {
@@ -3084,9 +3370,19 @@
     return TEMAS[0];
   }
 
-  function gerarPergunta(tema, nv) {
+  function gerarPergunta(tema, nv, ano) {
+    ano = ano || estado.ano || 4;
     if (tema === 'misturado') tema = pick(['adicao', 'subtracao', 'multiplicacao', 'divisao', 'fracoes', 'problemas', 'numeros', 'geometria', 'medidas']);
-    var q = pick(GERADORES[tema])(nv);
+    // Para 2º e 3º ano em temas visuais/contextuais, ajusta suavemente o nível efetivo sem alterar o 4º ano
+    var nvEf = nv;
+    if (ano === 2 && tema !== 'adicao' && tema !== 'subtracao' && tema !== 'multiplicacao' && tema !== 'divisao') {
+      nvEf = 1;
+    } else if (ano === 3 && tema !== 'adicao' && tema !== 'subtracao' && tema !== 'multiplicacao' && tema !== 'divisao') {
+      nvEf = Math.max(1, nv - 1);
+    } else if (ano === 5 && tema !== 'adicao' && tema !== 'subtracao' && tema !== 'multiplicacao' && tema !== 'divisao') {
+      nvEf = Math.min(3, nv + (nv === 1 ? 1 : 0));
+    }
+    var q = pick(GERADORES[tema])(nvEf, ano);
     q.tema = tema;
     return q;
   }
@@ -3750,7 +4046,7 @@
   // ================= Estado =================
   var estado = {
     nome: '', avatar: AVATARES[0], turma: 'GERAL', avatarModal: AVATARES[0],
-    modo: 'classico', tema: 'adicao', nivel: 1, total: 10,
+    modo: 'classico', tema: 'adicao', ano: 4, nivel: 1, total: 10,
     perguntas: [], chaves: [], vistas: [], atual: 0, acertos: 0, pontos: 0, combo: 0, maxCombo: 0, erros: [],
     respondida: false, ajudas: 2, usouAjuda: false, ajudaNestaPergunta: false,
     restante: 0, ultimoTique: 0, duracao: 60000, timer: null, autoProxima: null, ultimoSegundo: 0, jogando: false,
@@ -3768,7 +4064,8 @@
     var telas = document.querySelectorAll('.tela');
     for (var i = 0; i < telas.length; i++) telas[i].className = 'tela';
     $(id).className = 'tela ativa';
-    $('canto-fixo').hidden = (id === 'tela-inicio');
+    $('canto-fixo').hidden = true;
+    if ($('btn-menu-flutuante')) $('btn-menu-flutuante').hidden = (id === 'tela-inicio');
     window.scrollTo(0, 0);
     moverOlhar();
     if (id === 'tela-entrada') {
@@ -3835,7 +4132,7 @@
     raiz.setAttribute('data-conforto', estado.conforto ? 'on' : 'off');
     raiz.setAttribute('data-letra', estado.letraEnorme ? 'enorme' : 'normal');
     $('btn-conforto').setAttribute('aria-pressed', estado.conforto ? 'true' : 'false');
-    $('btn-conforto-topo').setAttribute('aria-pressed', estado.conforto ? 'true' : 'false');
+    if ($('btn-conforto-topo')) $('btn-conforto-topo').setAttribute('aria-pressed', estado.conforto ? 'true' : 'false');
     $('btn-conforto-canto').setAttribute('aria-pressed', estado.conforto ? 'true' : 'false');
     $('conforto-rotulo').innerHTML = estado.conforto ? 'Ligado' : 'Off';
     $('conforto-extra').hidden = !estado.conforto;
@@ -3991,6 +4288,8 @@
     estado.nome = nome;
     estado.avatar = avatar || AVATARES[0];
     estado.turma = turma || 'GERAL';
+    var mAno = /([2-5])/.exec(estado.turma);
+    if (mAno) estado.ano = parseInt(mAno[1], 10);
     var p = perfilDe(nome);
     if (pin) p.pin = pin;
     estado.pin = p.pin || '';
@@ -4089,7 +4388,12 @@
     $('temas').innerHTML = html;
 
     var qh = '';
-    for (var k = 0; k < QUANTIDADES.length; k++) qh += '<button class="chip" data-q="' + QUANTIDADES[k] + '">' + QUANTIDADES[k] + '</button>';
+    for (var k = 0; k < QUANTIDADES.length; k++) qh += '<button class="chip" type="button" data-q="' + QUANTIDADES[k] + '">' + QUANTIDADES[k] + '</button>';
+    qh += '<button class="chip" type="button" id="btn-qtd-custom" data-q="custom">Personalizada</button>' +
+      '<span class="qtd-custom-wrap" id="qtd-custom-wrap" hidden>' +
+        '<input class="qtd-custom-input" id="qtd-personalizada" type="number" min="1" max="50" value="15" inputmode="numeric">' +
+        '<span style="font-size:13px;font-weight:800;color:var(--suave);">perg.</span>' +
+      '</span>';
     $('quantidades').innerHTML = qh;
 
     var ah = '';
@@ -4101,6 +4405,14 @@
       var b = acharBotao(ev.target, 'tema');
       if (b) { estado.tema = b.getAttribute('data-id'); mostrarTela('tela-preparar'); }
     };
+    if ($('anos')) $('anos').onclick = function (ev) {
+      var b = acharBotao(ev.target, 'seg-btn');
+      if (b && b.getAttribute('data-ano')) {
+        estado.ano = parseInt(b.getAttribute('data-ano'), 10);
+        atualizarTelaPreparar();
+        humor('masc-prep', 'feliz', 'pulando');
+      }
+    };
     $('modos').onclick = function (ev) {
       var b = acharBotao(ev.target, 'seg-btn');
       if (b) {
@@ -4108,6 +4420,8 @@
         atualizarTelaPreparar();
         $('bolha-prep').innerHTML = estado.modo === 'relampago'
           ? 'Modo <b>Relâmpago</b>! ' + segundosRelampago() + ' segundos valendo recorde!'
+          : estado.modo === 'infinito'
+          ? 'Modo <b>Infinito</b>! Perguntas sem parar — encerre quando quiser!'
           : 'Modo <b>Clássico</b>: jogue com calma e 2 ajudas.';
         humor('masc-prep', 'feliz', 'pulando');
       }
@@ -4118,7 +4432,23 @@
     };
     $('quantidades').onclick = function (ev) {
       var b = acharBotao(ev.target, 'chip');
-      if (b) { estado.total = parseInt(b.getAttribute('data-q'), 10); atualizarTelaPreparar(); }
+      if (!b) return;
+      var qv = b.getAttribute('data-q');
+      if (qv === 'custom') {
+        var val = parseInt($('qtd-personalizada').value, 10) || 15;
+        estado.total = Math.max(1, Math.min(50, val));
+        $('qtd-custom-wrap').hidden = false;
+        atualizarTelaPreparar();
+        $('qtd-personalizada').focus();
+      } else {
+        estado.total = parseInt(qv, 10);
+        $('qtd-custom-wrap').hidden = true;
+        atualizarTelaPreparar();
+      }
+    };
+    if ($('qtd-personalizada')) $('qtd-personalizada').oninput = function () {
+      var v = parseInt(this.value, 10);
+      if (!isNaN(v) && v >= 1) estado.total = Math.min(50, v);
     };
     $('avatares').onclick = function (ev) {
       var b = acharBotao(ev.target, 'avatar');
@@ -4168,20 +4498,35 @@
     $('faixa-desc').innerHTML = tSel.desc;
     $('faixa-ic').innerHTML = TEMA_SVG[tSel.id];
 
+    if ($('anos')) {
+      var as = $('anos').getElementsByTagName('button');
+      for (var a = 0; a < as.length; a++) as[a].className = 'seg-btn' + (parseInt(as[a].getAttribute('data-ano'), 10) === estado.ano ? ' sel' : '');
+      $('thumb-ano').style.transform = 'translateX(' + ((estado.ano - 2) * 100) + '%)';
+    }
+
     var ms = $('modos').getElementsByTagName('button');
     for (var m = 0; m < ms.length; m++) ms[m].className = 'seg-btn' + (ms[m].getAttribute('data-modo') === estado.modo ? ' sel' : '');
-    $('thumb-modo').style.transform = 'translateX(' + (estado.modo === 'relampago' ? '100%' : '0%') + ')';
+    var mIdx = estado.modo === 'classico' ? 0 : estado.modo === 'relampago' ? 1 : 2;
+    $('thumb-modo').style.transform = 'translateX(' + (mIdx * 100) + '%)';
     $('desc-modo').innerHTML = estado.modo === 'relampago'
       ? segundosRelampago() + ' segundos! Quantas você consegue acertar?'
+      : estado.modo === 'infinito'
+      ? 'Questões infinitas no seu ritmo! Encerre quando quiser para ver seu XP.'
       : 'Responda com calma e use 2 ajudas por rodada.';
 
     var ns = $('niveis').getElementsByTagName('button');
     for (var j = 0; j < ns.length; j++) ns[j].className = 'seg-btn' + (parseInt(ns[j].getAttribute('data-n'), 10) === estado.nivel ? ' sel' : '');
     $('thumb-nivel').style.transform = 'translateX(' + ((estado.nivel - 1) * 100) + '%)';
 
+    var ehFixo = (estado.total === 5 || estado.total === 10);
     var qs = $('quantidades').getElementsByTagName('button');
-    for (var k = 0; k < qs.length; k++) qs[k].className = 'chip' + (parseInt(qs[k].getAttribute('data-q'), 10) === estado.total ? ' sel' : '');
-    $('bloco-quantidade').className = 'gaveta-qtd' + (estado.modo === 'relampago' ? ' fechada' : '');
+    for (var k = 0; k < qs.length; k++) {
+      var dq = qs[k].getAttribute('data-q');
+      var sel = (dq === 'custom') ? !ehFixo : (parseInt(dq, 10) === estado.total);
+      qs[k].className = 'chip' + (sel ? ' sel' : '');
+    }
+    if ($('qtd-custom-wrap')) $('qtd-custom-wrap').hidden = ehFixo;
+    $('bloco-quantidade').className = 'gaveta-qtd' + (estado.modo !== 'classico' ? ' fechada' : '');
   }
 
   function acharBotao(el, classe) {
@@ -4203,6 +4548,8 @@
     if (estado.autoProxima) { clearTimeout(estado.autoProxima); estado.autoProxima = null; }
   }
   function relampago() { return estado.modo === 'relampago'; }
+  function infinito() { return estado.modo === 'infinito'; }
+  function semFim() { return relampago() || infinito(); }
 
   function novaRodada() {
     pararTimers();
@@ -4211,13 +4558,14 @@
     estado.erros = []; estado.ajudas = 2; estado.usouAjuda = false; estado.chaves = []; estado.perguntas = [];
     estado.jogando = true;
     carregarVistas();
-    if (!relampago()) for (var i = 0; i < estado.total; i++) estado.perguntas.push(perguntaNova(estado.chaves));
+    if (!semFim()) for (var i = 0; i < estado.total; i++) estado.perguntas.push(perguntaNova(estado.chaves));
 
     var t = temaPorId(estado.tema);
     $('q-aluno').innerHTML = estado.avatar + ' ' + esc(primeiroNome(estado.nome) || estado.nome);
-    $('q-tema').innerHTML = t.nome + ' · ' + NIVEIS[estado.nivel].nome;
+    $('q-tema').innerHTML = t.nome + ' · ' + estado.ano + 'º · ' + NIVEIS[estado.nivel].nome;
     $('q-tempo').hidden = !relampago();
     $('btn-ajuda').hidden = relampago();
+    if ($('btn-encerrar-infinito')) $('btn-encerrar-infinito').hidden = !infinito();
     $('btn-ouvir').hidden = !vozOk;
     $('barra').className = relampago() ? 'relogio' : '';
     mostrarTela('tela-quiz');
@@ -4277,15 +4625,17 @@
   }
 
   function renderPergunta() {
+    limparRascunho();
     calarVoz();
-    if (relampago() && !estado.perguntas[estado.atual]) estado.perguntas.push(perguntaNova(estado.chaves));
+    if (semFim() && !estado.perguntas[estado.atual]) estado.perguntas.push(perguntaNova(estado.chaves));
     var q = estado.perguntas[estado.atual];
     estado.respondida = false;
     estado.ajudaNestaPergunta = false;
     marcarVista(q);
     atualizarTopo();
-    if (relampago()) {
-      $('contador').innerHTML = 'Pergunta ' + (estado.atual + 1) + ' · ' + estado.acertos + (estado.acertos === 1 ? ' acerto' : ' acertos');
+    if (semFim()) {
+      $('contador').innerHTML = (infinito() ? '∞ ' : '') + 'Pergunta ' + (estado.atual + 1) + ' · ' + estado.acertos + (estado.acertos === 1 ? ' acerto' : ' acertos');
+      if (infinito()) $('barra').style.width = '100%';
     } else {
       $('contador').innerHTML = (estado.atual + 1) + ' / ' + estado.total;
       $('barra').style.width = (estado.atual / estado.total * 100) + '%';
@@ -4403,14 +4753,14 @@
     atualizarTopo();
     barraFb.hidden = false;
     bp.hidden = relampago();
-    bp.innerHTML = (!relampago() && estado.atual === estado.total - 1) ? 'Ver resultado' : 'Continuar';
+    bp.innerHTML = (!semFim() && estado.atual === estado.total - 1) ? 'Ver resultado' : 'Continuar';
     if (estado.conforto && estado.leituraAuto) falarTexto(falaResultado);
 
     if (relampago()) {
       estado.autoProxima = setTimeout(proximaDepoisDaFala, acertou ? 650 : 1900);
       return;
     }
-    $('barra').style.width = ((estado.atual + 1) / estado.total * 100) + '%';
+    if (!semFim()) $('barra').style.width = ((estado.atual + 1) / estado.total * 100) + '%';
     try { bp.focus(); } catch (e) { /* ok */ }
   }
 
@@ -4427,7 +4777,7 @@
     if (!estado.respondida || !estado.jogando) return;
     if (estado.autoProxima) { clearTimeout(estado.autoProxima); estado.autoProxima = null; }
     estado.atual++;
-    if (!relampago() && estado.atual >= estado.total) fim();
+    if (!semFim() && estado.atual >= estado.total) fim();
     else renderPergunta();
   }
 
@@ -4437,17 +4787,22 @@
     estado.jogando = false;
     pararTimers();
     calarVoz();
-    var rel = relampago();
-    var respondidas = rel ? estado.acertos + estado.erros.length : estado.total;
+    var rel = relampago(), inf = infinito();
+    var respondidas = (rel || inf) ? (estado.acertos + estado.erros.length) : estado.total;
     var pct = respondidas ? Math.round(estado.acertos / respondidas * 100) : 0;
     var estrelas = rel
       ? (estado.acertos >= 15 ? 3 : estado.acertos >= 10 ? 2 : estado.acertos >= 5 ? 1 : 0)
+      : inf
+      ? (estado.acertos >= 15 ? 3 : estado.acertos >= 8 ? 2 : estado.acertos >= 3 ? 1 : 0)
       : (pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0);
     var nome = esc(primeiroNome(estado.nome) || estado.nome), titulo, msg;
     if (rel) {
       titulo = estrelas >= 3 ? 'Super veloz!' : estrelas === 2 ? 'Rapidinho!' : estrelas === 1 ? 'Bom começo!' : 'Vamos de novo?';
       msg = nome + ', você acertou <b>' + estado.acertos + '</b> em ' + Math.round(estado.duracao / 1000) + ' segundos!' +
         (estrelas < 3 ? ' Tente bater seu recorde!' : ' Que velocidade!');
+    } else if (inf) {
+      titulo = estrelas >= 3 ? 'Maratonista!' : estrelas === 2 ? 'Mandou muito!' : estrelas === 1 ? 'Bom treino!' : 'Vamos de novo?';
+      msg = nome + ', você completou <b>' + respondidas + '</b> perguntas no modo Infinito e acertou <b>' + estado.acertos + '</b>!';
     } else if (pct === 100) { titulo = 'Gabaritou!'; msg = 'Incrível, ' + nome + '! Você acertou tudo!'; }
     else if (pct >= 90) { titulo = 'Fera!'; msg = 'Excelente, ' + nome + '! Você é fera em matemática!'; }
     else if (pct >= 70) { titulo = 'Muito bem!'; msg = 'Parabéns, ' + nome + '! Continue assim!'; }
@@ -4459,7 +4814,7 @@
     for (var i = 0; i < 3; i++) eh += SVG_ESTRELA.replace('<svg ', '<svg class="' + (i < estrelas ? '' : 'apagada') + '" ');
     $('fim-estrelas').innerHTML = eh;
     $('fim-mensagem').innerHTML = msg;
-    $('st-acertos').innerHTML = rel ? estado.acertos : estado.acertos + '/' + estado.total;
+    $('st-acertos').innerHTML = (rel || inf) ? (estado.acertos + (inf ? ('/' + respondidas) : '')) : estado.acertos + '/' + estado.total;
     $('st-pontos').setAttribute('data-n', 0);
     $('st-pontos').innerHTML = '0';
     contar($('st-pontos'), estado.pontos, 900);
@@ -4506,7 +4861,7 @@
     registrarResultado({
       turma: estado.turma || 'GERAL', nome: estado.nome, avatar: estado.avatar, modo: estado.modo,
       tema: estado.tema, nivel: estado.nivel, acertos: estado.acertos,
-      total: rel ? respondidas : estado.total, pontos: estado.pontos, quando: new Date().getTime()
+      total: (rel || inf) ? respondidas : estado.total, pontos: estado.pontos, quando: new Date().getTime()
     });
     var novas = verificarMedalhas({
       modo: estado.modo, tema: estado.tema, nivel: estado.nivel, acertos: estado.acertos,
@@ -5425,7 +5780,7 @@
     }
   };
   $('btn-entrar-admin').onclick = function () { mostrarTela('tela-admin'); };
-  $('btn-admin-topo').onclick = function () { mostrarTela('tela-admin'); };
+  if ($('btn-admin-topo')) $('btn-admin-topo').onclick = function () { mostrarTela('tela-admin'); };
 
   var atualSalvo = ler(CHAVE_ATUAL, null);
   if (atualSalvo && atualSalvo.nome) {
@@ -5449,7 +5804,7 @@
   $('btn-fechar-perfil').onclick = fecharModalPerfil;
   $('nome').onkeydown = function (ev) { if (ev.keyCode === 13) confirmarNovoPerfil(); };
 
-  $('btn-conforto-topo').onclick = abrirModalConforto;
+  if ($('btn-conforto-topo')) $('btn-conforto-topo').onclick = abrirModalConforto;
   $('btn-conforto-canto').onclick = abrirModalConforto;
   $('btn-fechar-conforto').onclick = fecharModalConforto;
   $('btn-conforto').onclick = function () { aplicarConforto(!estado.conforto); };
@@ -5463,8 +5818,8 @@
 
   $('btn-voltar-missoes').onclick = function () { mostrarTela('tela-inicio'); };
   $('btn-comecar').onclick = comecar;
-  $('btn-ver-placar').onclick = mostrarPlacar;
-  $('btn-ver-medalhas').onclick = mostrarMedalhas;
+  if ($('btn-ver-placar')) $('btn-ver-placar').onclick = mostrarPlacar;
+  if ($('btn-ver-medalhas')) $('btn-ver-medalhas').onclick = mostrarMedalhas;
   $('btn-voltar').onclick = function () { mostrarTela('tela-inicio'); };
   $('btn-voltar-medalhas').onclick = function () { mostrarTela('tela-inicio'); };
   $('sel-turma-placar').onchange = mostrarPlacar;
@@ -5558,6 +5913,16 @@
   $('btn-ajuda').onclick = usarAjuda;
   $('btn-ouvir').onclick = alternarOuvir;
   $('btn-proxima').onclick = proxima;
+  if ($('btn-encerrar-infinito')) $('btn-encerrar-infinito').onclick = function () {
+    if (!estado.jogando || !infinito()) return;
+    if (estado.acertos + estado.erros.length === 0) {
+      perguntar('Você ainda não respondeu nenhuma pergunta. Sair mesmo assim?', function () {
+        estado.jogando = false; pararTimers(); calarVoz(); mostrarTela('tela-inicio');
+      });
+    } else {
+      fim();
+    }
+  };
   $('btn-sair').onclick = function () {
     perguntar('As respostas desta rodada serão perdidas.', function () {
       estado.jogando = false; pararTimers(); calarVoz(); mostrarTela('tela-inicio');
@@ -5601,10 +5966,107 @@
 
   $('btn-som').onclick = alternarSom;
   $('btn-som-canto').onclick = alternarSom;
-  $('btn-tela-cheia').onclick = alternarTelaCheia;
+  if ($('btn-tela-cheia')) $('btn-tela-cheia').onclick = alternarTelaCheia;
   $('btn-tela-cheia-canto').onclick = alternarTelaCheia;
 
+  // ================= MENU LATERAL (GAVETA ☰) =================
+  function atualizarEstadoMenu() {
+    if (estado.nome) {
+      var p = perfilDe(estado.nome), nv = nivelDeXP(p.pontosTotal || 0);
+      $('menu-av').innerHTML = estado.avatar || '🦊';
+      $('menu-nome').innerHTML = esc(primeiroNome(estado.nome) || estado.nome);
+      $('menu-sub').innerHTML = 'Turma ' + esc(estado.turma || 'GERAL') + ' · Nível ' + nv.num;
+      $('menu-saldo-loja').innerHTML = '⭐ ' + fmt(saldoLojaAtual());
+    } else {
+      $('menu-av').innerHTML = '👤';
+      $('menu-nome').innerHTML = 'Visitante';
+      $('menu-sub').innerHTML = 'Toque em Trocar para entrar';
+      $('menu-saldo-loja').innerHTML = '⭐ 0';
+    }
+    if ($('menu-st-escuro')) {
+      $('menu-st-escuro').innerHTML = temaEscuro ? 'Ligado' : 'Off';
+      $('menu-st-escuro').className = 'menu-pill' + (temaEscuro ? ' on' : '');
+      $('menu-ic-escuro').innerHTML = temaEscuro ? '☀️' : '🌙';
+    }
+    if ($('menu-st-conforto')) {
+      $('menu-st-conforto').innerHTML = estado.conforto ? 'Ligado' : 'Off';
+      $('menu-st-conforto').className = 'menu-pill' + (estado.conforto ? ' on' : '');
+    }
+    if ($('menu-st-som')) {
+      $('menu-st-som').innerHTML = somLigado ? 'Ligado' : 'Mudo';
+      $('menu-st-som').className = 'menu-pill' + (somLigado ? ' on' : '');
+      $('menu-ic-som').innerHTML = somLigado ? '🔊' : '🔇';
+    }
+  }
+  function abrirMenu() {
+    atualizarEstadoMenu();
+    $('menu-backdrop').hidden = false;
+    $('menu-drawer').hidden = false;
+    if ($('btn-menu-topo')) $('btn-menu-topo').setAttribute('aria-expanded', 'true');
+    if ($('btn-menu-flutuante')) $('btn-menu-flutuante').setAttribute('aria-expanded', 'true');
+  }
+  function fecharMenu() {
+    $('menu-backdrop').hidden = true;
+    $('menu-drawer').hidden = true;
+    if ($('btn-menu-topo')) $('btn-menu-topo').setAttribute('aria-expanded', 'false');
+    if ($('btn-menu-flutuante')) $('btn-menu-flutuante').setAttribute('aria-expanded', 'false');
+  }
+  function navegarPeloMenu(acao) {
+    fecharMenu();
+    if (estado.jogando) {
+      perguntar('As respostas desta rodada serão perdidas.', function () {
+        estado.jogando = false; pararTimers(); calarVoz(); acao();
+      });
+    } else {
+      acao();
+    }
+  }
+
+  if ($('btn-menu-topo')) $('btn-menu-topo').onclick = abrirMenu;
+  if ($('btn-menu-flutuante')) $('btn-menu-flutuante').onclick = abrirMenu;
+  if ($('btn-fechar-menu')) $('btn-fechar-menu').onclick = fecharMenu;
+  if ($('menu-backdrop')) $('menu-backdrop').onclick = fecharMenu;
+
+  if ($('menu-ir-missoes')) $('menu-ir-missoes').onclick = function () {
+    navegarPeloMenu(function () { mostrarTela(estado.nome ? 'tela-inicio' : 'tela-entrada'); });
+  };
+  if ($('menu-ir-live')) $('menu-ir-live').onclick = function () {
+    navegarPeloMenu(function () { abrirEntradaLiveAluno(''); });
+  };
+  if ($('menu-ir-placar')) $('menu-ir-placar').onclick = function () {
+    navegarPeloMenu(mostrarPlacar);
+  };
+  if ($('menu-ir-medalhas')) $('menu-ir-medalhas').onclick = function () {
+    navegarPeloMenu(mostrarMedalhas);
+  };
+  if ($('menu-ir-loja')) $('menu-ir-loja').onclick = function () {
+    navegarPeloMenu(abrirLoja);
+  };
+  if ($('menu-btn-trocar')) $('menu-btn-trocar').onclick = function () {
+    navegarPeloMenu(function () { mostrarTela('tela-entrada'); });
+  };
+  if ($('menu-ir-admin')) $('menu-ir-admin').onclick = function () {
+    navegarPeloMenu(function () { mostrarTela('tela-admin'); });
+  };
+  if ($('menu-btn-escuro')) $('menu-btn-escuro').onclick = function () {
+    alternarTemaEscuro();
+    atualizarEstadoMenu();
+  };
+  if ($('menu-btn-conforto')) $('menu-btn-conforto').onclick = function () {
+    fecharMenu();
+    abrirModalConforto();
+  };
+  if ($('menu-btn-som')) $('menu-btn-som').onclick = function () {
+    alternarSom();
+    atualizarEstadoMenu();
+  };
+  if ($('menu-btn-telacheia')) $('menu-btn-telacheia').onclick = function () {
+    fecharMenu();
+    alternarTelaCheia();
+  };
+
   document.onkeydown = function (ev) {
+    if (!$('menu-drawer').hidden) { if (ev.keyCode === 27) fecharMenu(); return; }
     if (!$('modal-det-aluno').hidden) { if (ev.keyCode === 27) $('modal-det-aluno').hidden = true; return; }
     if (!$('modal-edit-aluno').hidden) { if (ev.keyCode === 27) $('modal-edit-aluno').hidden = true; return; }
     if (!$('modal-conforto').hidden) { if (ev.keyCode === 27) fecharModalConforto(); return; }
@@ -5624,6 +6086,220 @@
     }
   };
 
+
+  // ================= GERADOR DE QR CODE OFFLINE (SVG PURO, ISO 18004 BYTE MODE) =================
+  var QR_EC_L = (function () {
+    var EXP = new Array(256), LOG = new Array(256);
+    for (var i = 0, x = 1; i < 256; i++) {
+      EXP[i] = x; LOG[x] = i;
+      x = (x << 1) ^ (x >= 128 ? 0x11d : 0);
+    }
+    function mul(a, b) { return a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0; }
+    function polyMul(p, q) {
+      var r = new Array(p.length + q.length - 1);
+      for (var i = 0; i < r.length; i++) r[i] = 0;
+      for (var i2 = 0; i2 < p.length; i2++)
+        for (var j = 0; j < q.length; j++) r[i2 + j] ^= mul(p[i2], q[j]);
+      return r;
+    }
+    function rsGen(deg) {
+      var g = [1];
+      for (var i = 0; i < deg; i++) g = polyMul(g, [1, EXP[i]]);
+      return g;
+    }
+    function rsRem(data, deg) {
+      var gen = rsGen(deg), res = data.slice();
+      for (var i = 0; i < deg; i++) res.push(0);
+      for (var k = 0; k < data.length; k++) {
+        var f = res[k];
+        if (!f) continue;
+        for (var j = 0; j < gen.length; j++) res[k + j] ^= mul(gen[j], f);
+      }
+      return res.slice(data.length);
+    }
+    // Versões 1..4 ECC-L: [size, totalDataCodewords, ecCodewordsPerBlock, alignPos]
+    var VERS = [
+      null,
+      { sz: 21, dc: 19, ec: 7, al: [] },
+      { sz: 25, dc: 34, ec: 10, al: [6, 18] },
+      { sz: 29, dc: 55, ec: 15, al: [6, 22] },
+      { sz: 33, dc: 80, ec: 20, al: [6, 26] }
+    ];
+    return function gerarQRSVG(texto) {
+      var bytes = [];
+      for (var i = 0; i < texto.length; i++) {
+        var c = texto.charCodeAt(i);
+        bytes.push(c < 128 ? c : 63);
+      }
+      var ver = 1;
+      while (ver <= 4 && bytes.length + 2 > VERS[ver].dc) ver++;
+      if (ver > 4) ver = 4;
+      var cfg = VERS[ver], n = cfg.sz;
+
+      // Monta bits: modo Byte (0100), tamanho (8 bits), dados, terminador
+      var bits = [];
+      function pushBits(val, len) { for (var b = len - 1; b >= 0; b--) bits.push((val >> b) & 1); }
+      pushBits(4, 4);
+      pushBits(Math.min(bytes.length, cfg.dc - 2), 8);
+      for (var bi = 0; bi < bytes.length && bits.length + 8 <= cfg.dc * 8; bi++) pushBits(bytes[bi], 8);
+      for (var t = 0; t < 4 && bits.length < cfg.dc * 8; t++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      var pad = [0xec, 0x11], pi = 0;
+      while (bits.length < cfg.dc * 8) { pushBits(pad[pi % 2], 8); pi++; }
+
+      var cw = [];
+      for (var ci = 0; ci < bits.length; ci += 8) {
+        var v = 0;
+        for (var b2 = 0; b2 < 8; b2++) v = (v << 1) | bits[ci + b2];
+        cw.push(v);
+      }
+      var all = cw.concat(rsRem(cw, cfg.ec));
+
+      var m = [], func = [];
+      for (var r = 0; r < n; r++) {
+        m.push(new Array(n)); func.push(new Array(n));
+        for (var col = 0; col < n; col++) { m[r][col] = 0; func[r][col] = false; }
+      }
+      function setF(r, c, val) { if (r >= 0 && r < n && c >= 0 && c < n) { m[r][c] = val; func[r][c] = true; } }
+      function drawFinder(r0, c0) {
+        for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {
+          var v2 = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) &&
+            (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)) ? 1 : 0;
+          setF(r0 + dr, c0 + dc, v2);
+        }
+      }
+      drawFinder(0, 0); drawFinder(0, n - 7); drawFinder(n - 7, 0);
+      if (cfg.al.length) {
+        var ar = cfg.al[1], ac = cfg.al[1];
+        for (var dr2 = -2; dr2 <= 2; dr2++) for (var dc2 = -2; dc2 <= 2; dc2++) {
+          setF(ar + dr2, ac + dc2, (Math.max(Math.abs(dr2), Math.abs(dc2)) !== 1) ? 1 : 0);
+        }
+      }
+      for (var k = 8; k < n - 8; k++) { setF(6, k, k % 2 === 0 ? 1 : 0); setF(k, 6, k % 2 === 0 ? 1 : 0); }
+      setF(n - 8, 8, 1);
+      // Reserva área de formato
+      for (var fk = 0; fk < 9; fk++) { if (fk !== 6) { setF(8, fk, 0); setF(fk, 8, 0); } }
+      for (var fk2 = 0; fk2 < 8; fk2++) { setF(8, n - 1 - fk2, 0); setF(n - 1 - fk2, 8, 0); }
+
+      // Preenche dados em zigue-zague + máscara 0 ((r + c) % 2 === 0)
+      var bitIdx = 0, up = true;
+      for (var right = n - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (var step = 0; step < n; step++) {
+          var row = up ? (n - 1 - step) : step;
+          for (var dx = 0; dx < 2; dx++) {
+            var cc = right - dx;
+            if (func[row][cc]) continue;
+            var bit = 0;
+            if (bitIdx < all.length * 8) {
+              bit = (all[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+              bitIdx++;
+            }
+            if ((row + cc) % 2 === 0) bit ^= 1;
+            m[row][cc] = bit;
+          }
+        }
+        up = !up;
+      }
+
+      // Formato ECC-L (01) + Máscara 0 (000) -> 01000 -> BCH + XOR 101010000010010 = 0x77c4
+      var fmt = 0x77c4;
+      for (var fi = 0; fi < 15; fi++) {
+        var fb = (fmt >> fi) & 1;
+        if (fi < 6) setF(8, fi, fb);
+        else if (fi < 8) setF(8, fi + 1, fb);
+        else setF(n - 15 + fi, 8, fb);
+
+        if (fi < 8) setF(n - 1 - fi, 8, fb);
+        else if (fi < 9) setF(8, 15 - fi, fb);
+        else setF(8, 14 - fi, fb);
+      }
+
+      var paths = '';
+      for (var rr = 0; rr < n; rr++) {
+        for (var cc2 = 0; cc2 < n; cc2++) {
+          if (m[rr][cc2]) paths += '<rect x="' + (cc2 + 2) + '" y="' + (rr + 2) + '" width="1" height="1"/>';
+        }
+      }
+      var vb = n + 4;
+      return '<svg viewBox="0 0 ' + vb + ' ' + vb + '" shape-rendering="crispEdges" aria-label="QR Code da sala"><rect width="' + vb + '" height="' + vb + '" fill="#ffffff"/><g fill="#0f172a">' + paths + '</g></svg>';
+    };
+  })();
+
+  // ================= LOUSINHA DE RASCUNHO (CANVAS) =================
+  var rasc = { cor: '#1e293b', borracha: false, desenhando: false, ini: false };
+  function redimensionarRascunho() {
+    var cv = $('canvas-rascunho');
+    if (!cv || !cv.parentNode) return;
+    var r = cv.parentNode.getBoundingClientRect();
+    if (r.width > 0 && (cv.width !== Math.round(r.width) || cv.height !== Math.round(r.height))) {
+      cv.width = Math.round(r.width);
+      cv.height = Math.round(r.height);
+    }
+  }
+  function limparRascunho() {
+    var cv = $('canvas-rascunho');
+    if (!cv) return;
+    var ctx = cv.getContext('2d');
+    if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+  }
+  function iniciarRascunho() {
+    if (rasc.ini) return;
+    var cv = $('canvas-rascunho');
+    if (!cv) return;
+    rasc.ini = true;
+    var ctx = cv.getContext('2d');
+    function pt(ev) {
+      var rect = cv.getBoundingClientRect();
+      return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+    }
+    cv.onpointerdown = function (ev) {
+      redimensionarRascunho();
+      rasc.desenhando = true;
+      var p = pt(ev);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      if (cv.setPointerCapture) try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+    };
+    cv.onpointermove = function (ev) {
+      if (!rasc.desenhando) return;
+      var p = pt(ev);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (rasc.borracha) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineWidth = 18;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = (document.documentElement.getAttribute('data-conforto') === 'on' || document.documentElement.getAttribute('data-tema') === 'escuro') && rasc.cor === '#1e293b'
+          ? '#f8fafc' : rasc.cor;
+        ctx.lineWidth = 3.5;
+      }
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    };
+    cv.onpointerup = cv.onpointercancel = function () { rasc.desenhando = false; };
+  }
+  if ($('btn-rascunho')) $('btn-rascunho').onclick = function () {
+    var box = $('painel-rascunho');
+    box.hidden = !box.hidden;
+    if (!box.hidden) { iniciarRascunho(); redimensionarRascunho(); }
+  };
+  if ($('btn-rasc-fechar')) $('btn-rasc-fechar').onclick = function () { $('painel-rascunho').hidden = true; };
+  if ($('btn-rasc-limpar')) $('btn-rasc-limpar').onclick = limparRascunho;
+  if ($('btn-rasc-borracha')) $('btn-rasc-borracha').onclick = function () {
+    rasc.borracha = !rasc.borracha;
+    this.className = 'btn ' + (rasc.borracha ? 'azul' : 'cinza') + ' pequeno';
+  };
+  if ($('painel-rascunho')) $('painel-rascunho').onclick = function (ev) {
+    var cor = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-rcor');
+    if (!cor) return;
+    rasc.cor = cor;
+    rasc.borracha = false;
+    if ($('btn-rasc-borracha')) $('btn-rasc-borracha').className = 'btn cinza pequeno';
+    var bs = $('painel-rascunho').querySelectorAll('.r-cor');
+    for (var i = 0; i < bs.length; i++) bs[i].className = 'r-cor' + (bs[i].getAttribute('data-rcor') === cor ? ' sel' : '');
+  };
 
   // ================= FASE 2: MODO EVENTO AO VIVO (ESTILO KAHOOT) =================
   var KAHOOT_SIMB = ['▲', '◆', '●', '■'];
@@ -5681,6 +6357,7 @@
       $('live-host-erro').innerHTML = 'Entre como Admin conectado à internet para criar uma sala ao vivo.';
       return;
     }
+    var anoLive = $('live-cfg-ano') ? (parseInt($('live-cfg-ano').value, 10) || 4) : 4;
     var tema = $('live-cfg-tema').value || 'misturado';
     var nivel = parseInt($('live-cfg-nivel').value, 10) || 2;
     var qtd = parseInt($('live-cfg-qtd').value, 10) || 10;
@@ -5690,7 +6367,7 @@
 
     var perguntas = [];
     for (var i = 0; i < qtd; i++) {
-      var q = gerarPergunta(tema, nivel);
+      var q = gerarPergunta(tema, nivel, anoLive);
       perguntas.push({
         enunciado: q.enunciado || '',
         destaque: q.destaque || '',
@@ -5723,7 +6400,14 @@
       live.codigo = cod;
       $('live-host-codigo').innerHTML = cod;
       var base = window.location.origin + window.location.pathname;
-      $('live-host-link').innerHTML = base.replace(/^https?:\/\//, '') + '?sala=' + cod;
+      var urlSala = base + '?sala=' + cod;
+      $('live-host-link').innerHTML = urlSala.replace(/^https?:\/\//, '');
+      if ($('live-host-qr')) $('live-host-qr').innerHTML = QR_EC_L(urlSala);
+      // Limpa salas antigas com mais de 24h silenciosamente
+      var corte = new Date().getTime() - 86400000;
+      db.collection('salas').where('criadaEm', '<', corte).limit(15).get().then(function (oldSnap) {
+        oldSnap.forEach(function (d) { d.ref.delete().catch(function () {}); });
+      }).catch(function () {});
       $('live-host-setup').hidden = true;
       $('live-host-lobby').hidden = false;
       escutarSalaHost(cod);
@@ -5798,6 +6482,7 @@
         }
       }
       $('live-host-resp-count').innerHTML = responderam + ' / ' + jogs.length + ' responderam';
+      if ($('live-host-resp-fill')) $('live-host-resp-fill').style.width = (jogs.length ? Math.round(responderam / jogs.length * 100) : 0) + '%';
 
       var oh = '';
       for (var o = 0; o < q.opcoes.length; o++) {
@@ -5924,6 +6609,10 @@
       var rest = Math.max(0, s.tempoSeg - pass);
       $('live-host-timer').innerHTML = rest + 's';
       $('live-host-timer').className = 'live-timer-pill' + (rest <= 5 ? ' urgente' : '');
+      if (rest > 0 && rest <= 5 && live.ultimoSegTick !== rest) {
+        live.ultimoSegTick = rest;
+        if (somLigado) somClique(false);
+      }
       if (rest <= 0) {
         clearInterval(live.timer); live.timer = null;
         revelarRespostaLiveHost();
@@ -5944,6 +6633,7 @@
 
   function revelarRespostaLiveHost() {
     if (!db || !live.codigo || !live.salaData || live.salaData.status !== 'pergunta') return;
+    if (somLigado) somAcerto();
     db.collection('salas').doc(live.codigo).update({ status: 'resultado' });
   }
 
@@ -6204,6 +6894,10 @@
 
   // Eventos do Modo Evento ao Vivo
   if ($('btn-abrir-host-live')) $('btn-abrir-host-live').onclick = abrirHostLive;
+  if ($('btn-testar-aluno-admin')) $('btn-testar-aluno-admin').onclick = function () {
+    if (!estado.nome) ativarJogador('Teste Professor', AVATARES[0], 'GERAL', '0000');
+    mostrarTela('tela-inicio');
+  };
   if ($('btn-sair-live-host')) $('btn-sair-live-host').onclick = function () { sairDaSalaLive(true); };
   if ($('btn-criar-sala-live')) $('btn-criar-sala-live').onclick = criarSalaLiveHost;
   if ($('btn-iniciar-evento')) $('btn-iniciar-evento').onclick = iniciarEventoLiveHost;
@@ -6261,7 +6955,7 @@
     if (mSala) abrirEntradaLiveAluno(mSala[1]);
   })();
 
-  window.__quizTeste = function (tema, nv) { return gerarPergunta(tema, nv); };
+  window.__quizTeste = function (tema, nv, ano) { return gerarPergunta(tema, nv, ano || 4); };
   window.__quizFala = paraFala;
   window.__quizChave = chaveDe;
 })();
