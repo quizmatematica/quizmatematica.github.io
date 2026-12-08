@@ -858,6 +858,45 @@
     .fb-inner { justify-content: center; }
     #btn-proxima { width: 100%; }
   }
+
+  /* ----- Tela de Entrada / Login ----- */
+  .entrada-wrap { width: 100%; max-width: 580px; margin: 8px auto 0; }
+  .entrada-head {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 18px;
+    background: var(--superficie); border: 2px solid var(--borda); border-bottom-width: 4px;
+    border-radius: 22px; padding: 16px 20px;
+  }
+  .entrada-head .mascote { width: 88px; height: 88px; flex: 0 0 auto; }
+  .entrada-head h1 { margin: 0 0 4px; font-size: calc(25px * var(--z)); font-weight: 900; line-height: 1.15; }
+  .entrada-head p { margin: 0; color: var(--suave); font-weight: 700; font-size: calc(14.5px * var(--z)); }
+  .entrada-status {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+    font-size: calc(12.5px * var(--z)); font-weight: 800; color: var(--suave);
+    background: var(--superficie-3); border: 2px solid var(--borda); border-radius: 999px; padding: 3px 10px;
+  }
+  .ent-continuar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: var(--verde-fundo); border: 2px solid var(--verde); border-bottom-width: 4px;
+    border-radius: 20px; padding: 14px 18px; margin-bottom: 16px;
+  }
+  .ent-cont-info { display: flex; align-items: center; gap: 12px; }
+  .ent-cont-av { font-size: 32px; line-height: 1; }
+  .ent-cont-nome { font-weight: 900; font-size: calc(17px * var(--z)); color: var(--tinta-forte); }
+  .ent-cont-sub { font-size: calc(13px * var(--z)); font-weight: 800; color: var(--verde-texto); }
+  .ent-card { margin-bottom: 16px; }
+  .ent-sec-titulo { font-size: calc(18px * var(--z)); font-weight: 900; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .ent-admin-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    background: var(--superficie); border: 2px solid var(--borda); border-bottom-width: 4px;
+    border-radius: 20px; padding: 16px 20px;
+  }
+  .ent-admin-info h2 { margin: 0 0 3px; font-size: calc(16.5px * var(--z)); font-weight: 900; }
+  .ent-admin-info p { margin: 0; font-size: calc(13.5px * var(--z)); font-weight: 700; color: var(--suave); }
+  @media (max-width: 600px) {
+    .entrada-head { flex-direction: column; text-align: center; }
+    .ent-admin-card { flex-direction: column; align-items: stretch; text-align: center; }
+  }
+
 </style>
 </head>
 <body>
@@ -990,8 +1029,59 @@
 
 <div class="app">
 
+  <!-- ===================== TELA 0: ENTRADA / LOGIN ===================== -->
+  <div class="tela ativa" id="tela-entrada">
+    <div class="entrada-wrap">
+      <div class="entrada-head">
+        <div class="mascote" id="masc-entrada" data-humor="feliz"></div>
+        <div>
+          <h1>Aventura do Pi</h1>
+          <p>Quiz de Matemática · 4º Ano</p>
+          <span class="entrada-status"><span class="status-dot" id="status-dot-ent"></span><span id="status-txt-ent">Conectando...</span></span>
+        </div>
+      </div>
+
+      <div class="ent-continuar" id="ent-continuar-wrap" hidden>
+        <div class="ent-cont-info">
+          <span class="ent-cont-av" id="ent-cont-av">🦊</span>
+          <div>
+            <div class="ent-cont-nome" id="ent-cont-nome">Aluno</div>
+            <div class="ent-cont-sub" id="ent-cont-turma">Turma GERAL</div>
+          </div>
+        </div>
+        <button class="btn pequeno" id="btn-entrar-continuar" style="margin:0;">Continuar jogando</button>
+      </div>
+
+      <div class="cartao ent-card">
+        <h2 class="ent-sec-titulo">🎒 Entrar como Aluno</h2>
+        <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px;">
+          <div>
+            <label for="ent-turma" style="display:block;font-size:13px;font-weight:800;color:var(--suave);margin-bottom:5px;">Escolha sua turma</label>
+            <select class="select-limpo" id="ent-turma" style="width:100%;"></select>
+          </div>
+          <div>
+            <label for="ent-nome" style="display:block;font-size:13px;font-weight:800;color:var(--suave);margin-bottom:5px;">Seu nome</label>
+            <input class="modal-input" id="ent-nome" type="text" maxlength="22" placeholder="Digite seu nome..." autocomplete="off">
+          </div>
+        </div>
+        <p style="font-size:13px;font-weight:800;color:var(--suave);margin:0 0 8px;">Escolha seu avatar</p>
+        <div class="avatares-modal" id="ent-avatares" style="margin-bottom:12px;"></div>
+        <div class="modal-erro" id="ent-erro" style="margin-bottom:8px;"></div>
+        <button class="btn bloco" id="btn-entrar-aluno">Entrar e jogar</button>
+      </div>
+
+      <div class="ent-admin-card">
+        <div class="ent-admin-info">
+          <h2>🔐 Painel do Professor (Admin)</h2>
+          <p>Entre com sua conta Google para criar turmas, editar alunos e ver relatórios.</p>
+        </div>
+        <button class="btn azul pequeno" id="btn-entrar-admin" style="margin:0;white-space:nowrap;">Entrar como Admin</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================== TELA 1: MAPA DE MISSÕES ===================== -->
-  <div class="tela ativa" id="tela-inicio">
+  <div class="tela" id="tela-inicio">
     <div class="topbar">
       <div class="marca">
         <div class="marca-logo" aria-hidden="true">π</div>
@@ -1013,6 +1103,10 @@
         <button class="pill-nav" id="btn-ver-medalhas" title="Medalhas">
           <svg viewBox="0 0 24 24" fill="none"><path d="M8 3h8l-2 7h-4L8 3Z" fill="#ce82ff"/><circle cx="12" cy="15" r="5.5" fill="#ffc800" stroke="#e5a400" stroke-width="2"/><path d="m12 12.2.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3.8-1.6Z" fill="#fff"/></svg>
           <span class="lbl-nav">Medalhas</span>
+        </button>
+        <button class="pill-nav" id="btn-admin-topo" title="Painel do Professor (Admin)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1cb0f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 5 3.5 8 7 9 3.5-1 7-4 7-9V6l-7-3Z"/><path d="M9.5 12.5 11 14l3.5-3.5"/></svg>
+          <span class="lbl-nav">Admin</span>
         </button>
         <button class="btn-icon" id="btn-conforto-topo" title="Conforto visual e voz" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -1047,7 +1141,7 @@
 
     <div class="rodape">
       <span>Toque no ícone 👁️ no topo para <b>Conforto visual</b> e voz.</span>
-      <button class="link-admin" id="btn-abrir-admin">Área da Professora (Admin)</button>
+      <button class="link-admin" id="btn-abrir-admin">Painel do Professor (Admin)</button>
     </div>
   </div>
 
@@ -1226,7 +1320,7 @@
 
     <!-- Login do Admin -->
     <div class="cartao admin-login-box" id="admin-login-box">
-      <h1 class="titulo" style="font-size:30px;margin-bottom:8px;">Área da Professora</h1>
+      <h1 class="titulo" style="font-size:30px;margin-bottom:8px;">Painel do Professor (Admin)</h1>
       <p class="subtitulo" style="margin-bottom:20px;">Entre com a sua conta Google autorizada para gerenciar turmas, alunos, pontos e relatórios.</p>
       <button class="btn azul" id="btn-login-google">Entrar com Google</button>
       <div class="modal-erro" id="admin-login-erro" style="margin-top:12px;"></div>
@@ -1359,6 +1453,8 @@
     fbOnline = ok;
     $('status-dot').className = 'status-dot' + (ok ? ' on' : '');
     $('status-txt').innerHTML = '4º Ano · ' + texto;
+    if ($('status-dot-ent')) $('status-dot-ent').className = 'status-dot' + (ok ? ' on' : '');
+    if ($('status-txt-ent')) $('status-txt-ent').innerHTML = texto;
   }
 
   // ================= Utilidades =================
@@ -2752,6 +2848,10 @@
     $('canto-fixo').hidden = (id === 'tela-inicio');
     window.scrollTo(0, 0);
     moverOlhar();
+    if (id === 'tela-entrada') {
+      atualizarCardContinuar();
+      setTimeout(function () { humor('masc-entrada', 'feliz', 'acenando'); }, 200);
+    }
     if (id === 'tela-inicio') {
       atualizarResumoPerfil();
       atualizarBadgesMissoes();
@@ -2777,7 +2877,7 @@
       h += opt;
       hTodas += opt;
     }
-    var idsSimples = ['sel-turma-perfil', 'edit-turma'];
+    var idsSimples = ['ent-turma', 'sel-turma-perfil', 'edit-turma'];
     for (var a = 0; a < idsSimples.length; a++) {
       var el = $(idsSimples[a]);
       if (!el) continue;
@@ -3745,6 +3845,7 @@
 
   // ================= Inicialização e Eventos =================
   atualizarBotoesSom();
+  $('masc-entrada').innerHTML = mascoteSVG();
   $('masc-inicio').innerHTML = mascoteSVG();
   $('masc-prep').innerHTML = mascoteSVG();
   $('masc-quiz').innerHTML = mascoteSVG();
@@ -3770,6 +3871,57 @@
 
   var confSalvo = ler(CHAVE_CONFORTO, {});
   estado.velVoz = confSalvo.velVoz || 1;
+  var entAvatarSel = AVATARES[0];
+  (function montarAvataresEntrada() {
+    var ah = '';
+    for (var i = 0; i < AVATARES.length; i++) {
+      ah += '<button class="avatar' + (i === 0 ? ' sel' : '') + '" type="button" data-a="' + AVATARES[i] + '">' + AVATARES[i] + '</button>';
+    }
+    $('ent-avatares').innerHTML = ah;
+  })();
+
+  function atualizarCardContinuar() {
+    var salvo = ler(CHAVE_ATUAL, null);
+    var wrap = $('ent-continuar-wrap');
+    if (salvo && salvo.nome) {
+      $('ent-cont-av').innerHTML = salvo.avatar || AVATARES[0];
+      $('ent-cont-nome').innerHTML = esc(salvo.nome);
+      $('ent-cont-turma').innerHTML = 'Turma ' + esc(salvo.turma || 'GERAL');
+      wrap.hidden = false;
+    } else {
+      wrap.hidden = true;
+    }
+  }
+
+  function entrarComoAlunoPelaEntrada() {
+    var nome = ($('ent-nome').value || '').replace(/^\s+|\s+$/g, '');
+    if (nome.length < 2) {
+      $('ent-erro').innerHTML = 'Digite seu nome (pelo menos 2 letras) para começar.';
+      $('ent-nome').focus();
+      return;
+    }
+    $('ent-erro').innerHTML = '';
+    var turma = $('ent-turma').value || 'GERAL';
+    ativarJogador(nome, entAvatarSel, turma);
+    mostrarTela('tela-inicio');
+  }
+
+  $('ent-avatares').onclick = function (ev) {
+    var b = acharBotao(ev.target, 'avatar');
+    if (b) { entAvatarSel = b.getAttribute('data-a'); marcarAvatarModal('ent-avatares', entAvatarSel); }
+  };
+  $('btn-entrar-aluno').onclick = entrarComoAlunoPelaEntrada;
+  $('ent-nome').onkeydown = function (ev) { if (ev.keyCode === 13) entrarComoAlunoPelaEntrada(); };
+  $('btn-entrar-continuar').onclick = function () {
+    var salvo = ler(CHAVE_ATUAL, null);
+    if (salvo && salvo.nome) {
+      ativarJogador(salvo.nome, salvo.avatar || AVATARES[0], salvo.turma || 'GERAL');
+      mostrarTela('tela-inicio');
+    }
+  };
+  $('btn-entrar-admin').onclick = function () { mostrarTela('tela-admin'); };
+  $('btn-admin-topo').onclick = function () { mostrarTela('tela-admin'); };
+
   var atualSalvo = ler(CHAVE_ATUAL, null);
   if (atualSalvo && atualSalvo.nome) {
     ativarJogador(atualSalvo.nome, atualSalvo.avatar || AVATARES[0], atualSalvo.turma || 'GERAL');
@@ -3779,6 +3931,12 @@
     aplicarConforto(!!confSalvo.liga);
     atualizarResumoPerfil();
     atualizarBadgesMissoes();
+  }
+  atualizarCardContinuar();
+  if (window.location.hash === '#admin') {
+    mostrarTela('tela-admin');
+  } else {
+    mostrarTela('tela-entrada');
   }
 
   $('btn-perfil').onclick = function () { abrirModalPerfil(null); };
@@ -3812,7 +3970,7 @@
 
   // Eventos do Admin
   $('btn-abrir-admin').onclick = function () { mostrarTela('tela-admin'); };
-  $('btn-voltar-admin').onclick = function () { mostrarTela('tela-inicio'); };
+  $('btn-voltar-admin').onclick = function () { mostrarTela(estado.nome ? 'tela-inicio' : 'tela-entrada'); };
   $('btn-login-google').onclick = function () {
     $('admin-login-erro').innerHTML = '';
     if (!auth) { $('admin-login-erro').innerHTML = 'Firebase indisponível no modo offline.'; return; }
