@@ -1506,6 +1506,65 @@
     margin-bottom: 12px;
   }
 
+
+  /* ===== TRANSIÇÕES SUAVES ENTRE MODOS E ANIMAÇÕES DA LIVECLASS ===== */
+  body, .cartao, .topbar, .tema, .btn-icon, .pill-nav, .hero-jogo, .entrada-hero,
+  .live-q-card, .admin-item, .loja-item, .rascunho-box, .menu-drawer, .ent-admin-card {
+    transition: background-color .32s ease, color .25s ease, border-color .28s ease, box-shadow .28s ease;
+  }
+  [data-conforto="on"] *, [data-conforto="on"] *::before, [data-conforto="on"] *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+  .live-player-chip {
+    animation: pop-chip .28s var(--mola);
+  }
+  @keyframes pop-chip {
+    from { opacity: 0; transform: scale(.78) translateY(6px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .rascunho-box:not([hidden]) {
+    animation: abrir-suave .22s var(--mov);
+  }
+  @keyframes abrir-suave {
+    from { opacity: 0; transform: translateY(-8px) scale(.98); }
+    to { opacity: 1; transform: none; }
+  }
+  .live-al-acoes-dir { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+
+  /* ===== TELA DE FIM DE MISSÃO RENOVADA ===== */
+  .fim-card-wrap { padding: 0; overflow: hidden; }
+  .fim-hero {
+    padding: 26px 24px 20px; text-align: center; color: #ffffff;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 55%, #0d9488 100%);
+    border-bottom: 4px solid rgba(0,0,0,.12);
+  }
+  .fim-hero.bom { background: linear-gradient(135deg, #1cb0f6 0%, #2563eb 100%); }
+  .fim-hero.tenta { background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%); }
+  [data-conforto="on"] .fim-hero { background: var(--superficie-3); color: var(--tinta-forte); border-bottom-color: var(--borda); }
+  .fim-tag-missao {
+    display: inline-block; padding: 4px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.22); font-size: 13px; font-weight: 900;
+    letter-spacing: .4px; margin-bottom: 12px; color: #ffffff;
+  }
+  [data-conforto="on"] .fim-tag-missao { background: var(--superficie-2); color: var(--suave); }
+  .fim-hero h1.titulo { color: #ffffff; text-shadow: 0 2px 0 rgba(0,0,0,.16); }
+  .fim-hero .mensagem { color: rgba(255,255,255,.94); margin: 6px auto 0; }
+  [data-conforto="on"] .fim-hero h1.titulo { color: var(--tinta-forte); text-shadow: none; }
+  [data-conforto="on"] .fim-hero .mensagem { color: var(--suave); }
+  .fim-corpo { padding: 20px 24px 24px; }
+  .stat.st-verde { border-color: var(--verde); background: var(--verde-fundo); }
+  .stat.st-verde b { color: var(--verde-texto); }
+  .stat.st-ouro { border-color: var(--amarelo); background: var(--amarelo-fundo); }
+  .stat.st-ouro b { color: var(--amarelo-texto); }
+  .stat.st-laranja { border-color: var(--laranja); background: var(--laranja-fundo); }
+  .stat.st-laranja b { color: var(--laranja-texto); }
+  .fim-acoes {
+    display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px;
+  }
+  .fim-acoes .btn { margin: 0; }
+
 </style>
 </head>
 <body>
@@ -2017,32 +2076,40 @@
 
   <!-- ===================== TELA 4: RESULTADO ===================== -->
   <div class="tela" id="tela-fim">
-    <div class="cartao cartao-mb centro">
-      <div class="fim-linha">
-        <div class="mascote" id="masc-fim" data-humor="festa"></div>
-        <div>
-          <h1 class="titulo" id="fim-titulo"></h1>
-          <div class="estrelas" id="fim-estrelas"></div>
-          <div class="mensagem" id="fim-mensagem"></div>
+    <div class="cartao cartao-mb centro fim-card-wrap">
+      <div class="fim-hero" id="fim-hero">
+        <div class="fim-tag-missao" id="fim-tag-missao">Missão concluída</div>
+        <div class="fim-linha">
+          <div class="mascote" id="masc-fim" data-humor="festa"></div>
+          <div>
+            <h1 class="titulo" id="fim-titulo"></h1>
+            <div class="estrelas" id="fim-estrelas"></div>
+            <div class="mensagem" id="fim-mensagem"></div>
+          </div>
         </div>
       </div>
-      <div class="stats">
-        <div class="stat"><b id="st-acertos"></b><span>Acertos</span></div>
-        <div class="stat"><b id="st-pontos"></b><span>Pontos XP</span></div>
-        <div class="stat"><b id="st-combo"></b><span>Sequência</span></div>
-      </div>
-      <div class="fim-nivel-box" id="fim-nivel-box">
-        <div class="fim-nivel-topo">
-          <span id="fim-nivel-lbl">Nível 1 · Aprendiz</span>
-          <span class="fim-nivel-up" id="fim-nivel-up" hidden>🎉 SUBIU DE NÍVEL!</span>
-          <span id="fim-nivel-xp" style="color:var(--suave);font-size:13px;">0 XP</span>
+      <div class="fim-corpo">
+        <div class="stats">
+          <div class="stat st-verde"><b id="st-acertos"></b><span id="st-acertos-lbl">Acertos</span></div>
+          <div class="stat st-ouro"><b id="st-pontos"></b><span>Pontos XP</span></div>
+          <div class="stat st-laranja"><b id="st-combo"></b><span>Sequência</span></div>
         </div>
-        <div class="rel-trilho"><div class="rel-fill" id="fim-nivel-fill" style="width:0%;background:linear-gradient(90deg,#ffc800,#58cc02);"></div></div>
+        <div class="fim-nivel-box" id="fim-nivel-box">
+          <div class="fim-nivel-topo">
+            <span id="fim-nivel-lbl">Nível 1 · Aprendiz</span>
+            <span class="fim-nivel-up" id="fim-nivel-up" hidden>🎉 SUBIU DE NÍVEL!</span>
+            <span id="fim-nivel-xp" style="color:var(--suave);font-size:13px;">0 XP</span>
+          </div>
+          <div class="rel-trilho"><div class="rel-fill" id="fim-nivel-fill" style="width:0%;background:linear-gradient(90deg,#ffc800,#58cc02);"></div></div>
+        </div>
+        <div id="fim-medalhas"></div>
+        <div class="fim-acoes">
+          <button class="btn" id="btn-de-novo">🔄 Jogar de novo</button>
+          <button class="btn azul" id="btn-outro-tema">🗺️ Outra missão</button>
+          <button class="btn laranja" id="btn-fim-loja">🛍️ Lojinha (<span id="fim-saldo-loja">0</span> ⭐)</button>
+          <button class="btn cinza" id="btn-fim-placar">🏆 Placar</button>
+        </div>
       </div>
-      <div id="fim-medalhas"></div>
-      <button class="btn" id="btn-de-novo">Jogar de novo</button>
-      <button class="btn azul" id="btn-outro-tema">Outra missão</button>
-      <button class="btn cinza" id="btn-trocar-aluno">Próximo aluno</button>
     </div>
     <div class="cartao revisao" id="fim-revisao"></div>
   </div>
@@ -2301,6 +2368,14 @@
         <button class="btn bloco" id="btn-criar-sala-live">🚀 Abrir Sala ao Vivo</button>
       </div>
 
+      <div class="cartao" id="live-host-salas-ativas" style="margin-top:16px;" hidden>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+          <h2 style="margin:0;font-size:18px;">📋 Suas salas abertas</h2>
+          <button class="btn erro pequeno" id="btn-encerrar-todas-salas" type="button" style="margin:0;">Encerrar todas</button>
+        </div>
+        <div class="admin-lista" id="live-host-salas-lista"></div>
+      </div>
+
       <!-- Etapa 2: Lobby (Aguardando alunos) -->
       <div id="live-host-lobby" hidden>
         <div class="live-pin-banner">
@@ -2342,6 +2417,7 @@
             <span class="pill" id="live-host-resp-count" style="font-size:16px;">0 / 0 responderam</span>
             <button class="btn laranja pequeno" id="btn-live-revelar" style="margin:0;">Revelar resposta</button>
             <button class="btn pequeno" id="btn-live-proxima" style="margin:0;" hidden>Próxima pergunta →</button>
+            <button class="btn erro pequeno" id="btn-live-encerrar-jogo" type="button" style="margin:0;">Encerrar</button>
           </div>
         </div>
 
@@ -2388,7 +2464,26 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           Sair da sala
         </button>
-        <button class="btn-enxergar" id="btn-live-enxergar" type="button" hidden>👁️ Não consigo enxergar a tela</button>
+        <div class="live-al-acoes-dir">
+          <button class="btn-enxergar" id="btn-live-rascunho" type="button" hidden>✏️ Lousa</button>
+          <button class="btn-enxergar" id="btn-live-enxergar" type="button" hidden>👁️ Não consigo enxergar a tela</button>
+        </div>
+      </div>
+
+      <!-- Lousinha de Rascunho dedicada da LiveClass -->
+      <div class="rascunho-box" id="live-painel-rascunho" hidden>
+        <div class="rascunho-topo">
+          <span class="rascunho-titulo">✏️ Lousinha de Rascunho</span>
+          <div class="rascunho-ferr">
+            <button class="r-cor sel" type="button" data-lrcor="#1e293b" style="background:#1e293b;" title="Preto"></button>
+            <button class="r-cor" type="button" data-lrcor="#1cb0f6" style="background:#1cb0f6;" title="Azul"></button>
+            <button class="r-cor" type="button" data-lrcor="#ea2b2b" style="background:#ea2b2b;" title="Vermelho"></button>
+            <button class="btn cinza pequeno" type="button" id="btn-lrasc-borracha" style="margin:0;padding:4px 10px;font-size:12.5px;">Borracha</button>
+            <button class="btn cinza pequeno" type="button" id="btn-lrasc-limpar" style="margin:0;padding:4px 10px;font-size:12.5px;">Limpar</button>
+            <button class="btn azul pequeno" type="button" id="btn-lrasc-fechar" style="margin:0;padding:4px 10px;font-size:12.5px;">Fechar</button>
+          </div>
+        </div>
+        <div class="rascunho-canvas-wrap"><canvas id="canvas-live-rascunho"></canvas></div>
       </div>
 
       <!-- Entrar na sala com código -->
@@ -3866,7 +3961,10 @@
   function somEquipar() { tocar([523, 659], 0.06, 'triangle', 0.12); }
   function somComprar() { tocar([988, 1319, 1568], 0.08, 'triangle', 0.18); }
   function somRascunhoLimpar() { somSlide(460, 240, 0.1, 0.06); }
-  function somAlunoEntrou() { tocar([659, 880], 0.065, 'sine', 0.1); }
+  function somAlunoEntrou() { tocar([659, 880], 0.065, 'sine', 0.11); }
+  function somAlunoSaiu() { somSlide(520, 310, 0.12, 0.08); }
+  function somSalaEncerrada() { tocar([440, 349, 294], 0.09, 'sine', 0.1); }
+  function somLousa(abriu) { somSlide(abriu ? 380 : 540, abriu ? 580 : 340, 0.09, 0.06); }
   function somLiveLargada() { tocar([440, 554, 659, 880], 0.08, 'triangle', 0.16); }
   function somLiveEnvio() { tocar([587, 784], 0.055, 'sine', 0.11); }
   function somLiveTique(urgente) { tocar([urgente ? 1175 : 880], 0.045, 'sine', urgente ? 0.12 : 0.08); }
@@ -4977,6 +5075,12 @@
     else if (pct >= 50) { titulo = 'Bom trabalho!'; msg = 'Boa, ' + nome + '! Treinando mais um pouco você vai longe!'; }
     else { titulo = 'Vamos de novo?'; msg = 'Não desista, ' + nome + '! Cada erro é uma chance de aprender.'; }
 
+    if ($('fim-hero')) $('fim-hero').className = 'fim-hero' + (estrelas >= 2 ? '' : estrelas === 1 ? ' bom' : ' tenta');
+    if ($('fim-tag-missao')) {
+      var mNome = rel ? 'Relâmpago' : inf ? 'Infinito' : 'Clássico';
+      $('fim-tag-missao').innerHTML = esc(temaPorId(estado.tema).nome) + ' · ' + estado.ano + 'º Ano · ' + NIVEIS[estado.nivel].nome + ' (' + mNome + ')';
+    }
+    if ($('st-acertos-lbl')) $('st-acertos-lbl').innerHTML = 'Acertos (' + pct + '%)';
     $('fim-titulo').innerHTML = titulo;
     var eh = '';
     for (var i = 0; i < 3; i++) eh += SVG_ESTRELA.replace('<svg ', '<svg class="' + (i < estrelas ? '' : 'apagada') + '" ');
@@ -5021,6 +5125,7 @@
     if ($('fim-nivel-lbl')) $('fim-nivel-lbl').innerHTML = 'Nível ' + nvDepois.num + ' · ' + nvDepois.nome;
     if ($('fim-nivel-xp')) $('fim-nivel-xp').innerHTML = fmt(pFim.pontosTotal) + ' XP' + (nvDepois.falta ? (' · faltam ' + fmt(nvDepois.falta) + ' p/ Nível ' + (nvDepois.num + 1)) : ' · Nível Máximo!');
     if ($('fim-nivel-up')) $('fim-nivel-up').hidden = !(nvDepois.num > nvAntes);
+    if ($('fim-saldo-loja')) $('fim-saldo-loja').innerHTML = fmt(saldoLojaAtual());
     if ($('fim-nivel-fill')) {
       $('fim-nivel-fill').style.width = '0%';
       setTimeout(function () { $('fim-nivel-fill').style.width = nvDepois.pct + '%'; }, 180);
@@ -6134,10 +6239,8 @@
   };
   $('btn-de-novo').onclick = novaRodada;
   $('btn-outro-tema').onclick = function () { mostrarTela('tela-inicio'); };
-  $('btn-trocar-aluno').onclick = function () {
-    estado.letraEnorme = false; estado.leituraAuto = false; aplicarConforto(false);
-    mostrarTela('tela-inicio'); abrirModalPerfil(null);
-  };
+  if ($('btn-fim-loja')) $('btn-fim-loja').onclick = function () { abrirLoja(false); };
+  if ($('btn-fim-placar')) $('btn-fim-placar').onclick = mostrarPlacar;
   $('modal-nao').onclick = fecharModal;
   $('modal-sim').onclick = function () { var f = acaoSim; fecharModal(); if (f) f(); };
   var CHAVE_TEMA_ESCURO = 'quizMat4_v2_tema';
@@ -6494,6 +6597,7 @@
   if ($('btn-rascunho')) $('btn-rascunho').onclick = function () {
     var box = $('painel-rascunho');
     box.hidden = !box.hidden;
+    somLousa(!box.hidden);
     if (!box.hidden) { iniciarRascunho(); redimensionarRascunho(); }
   };
   if ($('btn-rasc-fechar')) $('btn-rasc-fechar').onclick = function () { $('painel-rascunho').hidden = true; };
@@ -6529,7 +6633,85 @@
     xpCreditadoSala: '',
     ultimaPergVista: -1,
     ultimoQtdLobby: 0,
-    ultimoStatusAluno: ''
+    ultimoStatusAluno: '',
+    reveladoPergIdx: -1,
+    unsubSalasAtivas: null
+  };
+
+  // Lousinha de Rascunho dedicada da LiveClass
+  var lrasc = { cor: '#1e293b', borracha: false, desenhando: false, ini: false };
+  function redimensionarLiveRascunho() {
+    var cv = $('canvas-live-rascunho');
+    if (!cv || !cv.parentNode) return;
+    var r = cv.parentNode.getBoundingClientRect();
+    if (r.width > 0 && (cv.width !== Math.round(r.width) || cv.height !== Math.round(r.height))) {
+      cv.width = Math.round(r.width);
+      cv.height = Math.round(r.height);
+    }
+  }
+  function limparLiveRascunho() {
+    var cv = $('canvas-live-rascunho');
+    if (!cv) return;
+    var ctx = cv.getContext('2d');
+    if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+  }
+  function iniciarLiveRascunho() {
+    if (lrasc.ini) return;
+    var cv = $('canvas-live-rascunho');
+    if (!cv) return;
+    lrasc.ini = true;
+    var ctx = cv.getContext('2d');
+    function pt(ev) {
+      var rect = cv.getBoundingClientRect();
+      return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+    }
+    cv.onpointerdown = function (ev) {
+      redimensionarLiveRascunho();
+      lrasc.desenhando = true;
+      var p = pt(ev);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      if (cv.setPointerCapture) try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+    };
+    cv.onpointermove = function (ev) {
+      if (!lrasc.desenhando) return;
+      var p = pt(ev);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (lrasc.borracha) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineWidth = 18;
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = (document.documentElement.getAttribute('data-conforto') === 'on' || document.documentElement.getAttribute('data-tema') === 'escuro') && lrasc.cor === '#1e293b'
+          ? '#f8fafc' : lrasc.cor;
+        ctx.lineWidth = 3.5;
+      }
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    };
+    cv.onpointerup = cv.onpointercancel = function () { lrasc.desenhando = false; };
+  }
+  if ($('btn-live-rascunho')) $('btn-live-rascunho').onclick = function () {
+    var box = $('live-painel-rascunho');
+    box.hidden = !box.hidden;
+    somLousa(!box.hidden);
+    if (!box.hidden) { iniciarLiveRascunho(); redimensionarLiveRascunho(); }
+  };
+  if ($('btn-lrasc-fechar')) $('btn-lrasc-fechar').onclick = function () { $('live-painel-rascunho').hidden = true; somLousa(false); };
+  if ($('btn-lrasc-limpar')) $('btn-lrasc-limpar').onclick = function () { limparLiveRascunho(); somRascunhoLimpar(); };
+  if ($('btn-lrasc-borracha')) $('btn-lrasc-borracha').onclick = function () {
+    lrasc.borracha = !lrasc.borracha;
+    this.className = 'btn ' + (lrasc.borracha ? 'azul' : 'cinza') + ' pequeno';
+  };
+  if ($('live-painel-rascunho')) $('live-painel-rascunho').onclick = function (ev) {
+    var cor = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-lrcor');
+    if (!cor) return;
+    lrasc.cor = cor;
+    lrasc.borracha = false;
+    if ($('btn-lrasc-borracha')) $('btn-lrasc-borracha').className = 'btn cinza pequeno';
+    var bs = $('live-painel-rascunho').querySelectorAll('.r-cor');
+    for (var i = 0; i < bs.length; i++) bs[i].className = 'r-cor' + (bs[i].getAttribute('data-lrcor') === cor ? ' sel' : '');
   };
 
   function limparListenersLive() {
@@ -6549,16 +6731,76 @@
     sel.innerHTML = h;
   })();
 
+  function carregarSalasAtivasHost() {
+    if (live.unsubSalasAtivas) { try { live.unsubSalasAtivas(); } catch (e) {} live.unsubSalasAtivas = null; }
+    if (!db || !fbOnline || !usuarioAdmin) {
+      if ($('live-host-salas-ativas')) $('live-host-salas-ativas').hidden = true;
+      return;
+    }
+    live.unsubSalasAtivas = db.collection('salas').onSnapshot(function (snap) {
+      var lista = [];
+      snap.forEach(function (d) { var o = d.data() || {}; o._id = d.id; lista.push(o); });
+      lista.sort(function (a, b) { return (b.criadaEm || 0) - (a.criadaEm || 0); });
+      var box = $('live-host-salas-ativas'), ul = $('live-host-salas-lista');
+      if (!box || !ul) return;
+      if (!lista.length) { box.hidden = true; return; }
+      box.hidden = false;
+      var stNome = { lobby: 'No Lobby', pergunta: 'Em andamento', resultado: 'Mostrando resultado', podio: 'No Pódio' };
+      var h = '';
+      for (var i = 0; i < lista.length; i++) {
+        var sl = lista[i];
+        h += '<div class="admin-item"><div class="admin-item-info"><div><b>Sala ' + esc(sl._id) + '<span class="tag-turma">' + esc(stNome[sl.status] || sl.status) + '</span></b>' +
+          '<span>' + esc(temaPorId(sl.tema || 'misturado').nome) + ' · ' + ((sl.perguntas || []).length) + ' perguntas</span></div></div>' +
+          '<div class="admin-acoes">' +
+            '<button class="btn azul pequeno" type="button" data-sala-retomar="' + esc(sl._id) + '">▶ Abrir</button>' +
+            '<button class="btn erro pequeno" type="button" data-sala-fechar="' + esc(sl._id) + '">Encerrar</button>' +
+          '</div></div>';
+      }
+      ul.innerHTML = h;
+    }, function () {});
+  }
+
+  function retomarSalaLiveHost(cod) {
+    if (!db || !cod) return;
+    live.codigo = cod;
+    live.reveladoPergIdx = -1;
+    $('live-host-codigo').innerHTML = cod;
+    var base = window.location.origin + window.location.pathname;
+    var urlSala = base + '?sala=' + cod;
+    $('live-host-link').innerHTML = urlSala.replace(/^https?:\/\//, '');
+    if ($('live-host-qr')) $('live-host-qr').innerHTML = QR_EC_L(urlSala);
+    $('live-host-setup').hidden = true;
+    escutarSalaHost(cod);
+  }
+
+  function encerrarSalaLiveHost(cod, voltarParaSetup) {
+    var alvo = cod || live.codigo;
+    if (db && alvo) {
+      db.collection('salas').doc(alvo).delete().catch(function () {});
+    }
+    somSalaEncerrada();
+    if (alvo === live.codigo) {
+      limparListenersLive();
+      live.codigo = '';
+      live.salaData = null;
+      live.jogadores = [];
+      if (voltarParaSetup) abrirHostLive();
+      else mostrarTela('tela-admin');
+    }
+  }
+
   function abrirHostLive() {
     limparListenersLive();
     live.papel = 'host';
     live.codigo = '';
+    live.reveladoPergIdx = -1;
     $('live-host-setup').hidden = false;
     $('live-host-lobby').hidden = true;
     $('live-host-jogo').hidden = true;
     $('live-host-podio').hidden = true;
     $('live-host-erro').innerHTML = '';
     mostrarTela('tela-live-host');
+    carregarSalasAtivasHost();
   }
 
   function gerarCodigoSala() {
@@ -6633,7 +6875,7 @@
   function escutarSalaHost(cod) {
     limparListenersLive();
     live.unsubSala = db.collection('salas').doc(cod).onSnapshot(function (doc) {
-      if (!doc.exists) return;
+      if (!doc.exists) { limparListenersLive(); live.codigo = ''; abrirHostLive(); return; }
       live.salaData = doc.data() || {};
       renderTelaHost();
     });
@@ -6641,10 +6883,14 @@
       var arr = [];
       snap.forEach(function (d) {
         var o = d.data() || {};
+        if (o.saiu) return;
         o._id = d.id;
         arr.push(o);
       });
-      if (live.salaData && live.salaData.status === 'lobby' && arr.length > live.ultimoQtdLobby) somAlunoEntrou();
+      if (live.salaData && live.salaData.status === 'lobby') {
+        if (arr.length > live.ultimoQtdLobby) somAlunoEntrou();
+        else if (arr.length < live.ultimoQtdLobby) somAlunoSaiu();
+      }
       live.ultimoQtdLobby = arr.length;
       live.jogadores = arr;
       renderTelaHost();
@@ -6690,7 +6936,7 @@
       var responderam = 0;
       var contOp = [0, 0, 0, 0];
       for (var j = 0; j < jogs.length; j++) {
-        var r = jogs[j].respostas && jogs[j].respostas[idx];
+        var r = jogs[j].respostas && (jogs[j].respostas[String(idx)] || jogs[j].respostas[idx]);
         if (r !== undefined && r !== null) {
           responderam++;
           if (r.idx >= 0 && r.idx < 4) contOp[r.idx]++;
@@ -6713,10 +6959,11 @@
         $('btn-live-revelar').hidden = false;
         $('btn-live-proxima').hidden = true;
         $('live-host-res-box').hidden = true;
-        atualizarTimerHost(s);
-        if (jogs.length > 0 && responderam >= jogs.length) {
+        if (jogs.length > 0 && responderam >= jogs.length && live.reveladoPergIdx !== idx) {
           revelarRespostaLiveHost();
+          return;
         }
+        atualizarTimerHost(s);
       } else {
         if (live.timer) { clearInterval(live.timer); live.timer = null; }
         $('live-host-timer').innerHTML = '✓';
@@ -6849,8 +7096,14 @@
 
   function revelarRespostaLiveHost() {
     if (!db || !live.codigo || !live.salaData || live.salaData.status !== 'pergunta') return;
+    var idx = live.salaData.perguntaAtual || 0;
+    if (live.reveladoPergIdx === idx) return;
+    live.reveladoPergIdx = idx;
+    if (live.timer) { clearInterval(live.timer); live.timer = null; }
+    live.salaData.status = 'resultado';
     if (somLigado) somAcerto();
-    db.collection('salas').doc(live.codigo).update({ status: 'resultado' });
+    renderTelaHost();
+    db.collection('salas').doc(live.codigo).update({ status: 'resultado' }).catch(function () {});
   }
 
   function proximaPerguntaLiveHost() {
@@ -6859,6 +7112,7 @@
     if (prox >= (live.salaData.perguntas || []).length) {
       db.collection('salas').doc(live.codigo).update({ status: 'podio' });
     } else {
+      live.reveladoPergIdx = -1;
       somLiveLargada();
       db.collection('salas').doc(live.codigo).update({
         status: 'pergunta',
@@ -6878,6 +7132,8 @@
     $('live-aluno-entrar').hidden = false;
     $('live-aluno-ativo').hidden = true;
     $('btn-live-enxergar').hidden = true;
+    if ($('btn-live-rascunho')) $('btn-live-rascunho').hidden = true;
+    if ($('live-painel-rascunho')) $('live-painel-rascunho').hidden = true;
     $('live-aluno-erro').innerHTML = '';
     if (codOpcional) $('live-aluno-cod').value = codOpcional;
     if (estado.nome) {
@@ -6920,7 +7176,8 @@
 
       var refJog = db.collection('salas').doc(cod).collection('jogadores').doc(jid);
       refJog.get().then(function (jdoc) {
-        var initProm = jdoc.exists ? Promise.resolve() : refJog.set({
+        var initProm = jdoc.exists ? refJog.set({ saiu: false, avatar: estado.avatar || AVATARES[0], moldura: visualAtualPi().moldura || 'nenhuma' }, { merge: true }) : refJog.set({
+          saiu: false,
           nome: nome,
           avatar: estado.avatar || AVATARES[0],
           moldura: visualAtualPi().moldura || 'nenhuma',
@@ -6935,6 +7192,7 @@
           $('live-aluno-entrar').hidden = true;
           $('live-aluno-ativo').hidden = false;
           $('btn-live-enxergar').hidden = false;
+          if ($('btn-live-rascunho')) $('btn-live-rascunho').hidden = false;
           atualizarBotaoEnxergar();
           $('live-al-info').innerHTML = 'Sala ' + cod;
           $('live-al-espera-av').innerHTML = avatarBadgeHTML(estado.avatar, visualAtualPi().moldura, 'lg');
@@ -6952,7 +7210,9 @@
     limparListenersLive();
     live.unsubSala = db.collection('salas').doc(cod).onSnapshot(function (doc) {
       if (!doc.exists) {
-        sairDaSalaLive(false);
+        somSalaEncerrada();
+        mostrarToastDesfazer('O professor encerrou a sala ao vivo.');
+        sairDaSalaLive(false, true);
         return;
       }
       live.salaData = doc.data() || {};
@@ -6962,6 +7222,7 @@
       var arr = [];
       snap.forEach(function (d) {
         var o = d.data() || {};
+        if (o.saiu) return;
         o._id = d.id;
         arr.push(o);
       });
@@ -7013,6 +7274,7 @@
       }
       if (live.ultimaPergVista !== idx) {
         live.ultimaPergVista = idx;
+        limparLiveRascunho();
         if (mostrarTexto && estado.leituraAuto) falarTexto(paraFala(q));
       }
     } else if (s.status === 'resultado' && q) {
@@ -7093,25 +7355,43 @@
     var novoCombo = acertou ? ((eu ? (eu.combo || 0) : 0) + 1) : 0;
     if (acertou && novoCombo >= 3) ganhos += 100;
 
-    var upd = {};
-    upd['respostas.' + idx] = { idx: opIdx, acertou: acertou, ganhos: ganhos, em: new Date().getTime() };
-    upd.pontos = (eu ? (eu.pontos || 0) : 0) + ganhos;
-    upd.acertos = (eu ? (eu.acertos || 0) : 0) + (acertou ? 1 : 0);
-    upd.combo = novoCombo;
+    var respMap = {};
+    respMap[String(idx)] = { idx: opIdx, acertou: acertou, ganhos: ganhos, em: new Date().getTime() };
+    var payload = {
+      respostas: respMap,
+      pontos: (eu ? (eu.pontos || 0) : 0) + ganhos,
+      acertos: (eu ? (eu.acertos || 0) : 0) + (acertou ? 1 : 0),
+      combo: novoCombo,
+      saiu: false
+    };
 
     somLiveEnvio();
-    db.collection('salas').doc(live.codigo).collection('jogadores').doc(live.jogadorId).update(upd).catch(function () { /* ok */ });
+    db.collection('salas').doc(live.codigo).collection('jogadores').doc(live.jogadorId).set(payload, { merge: true }).catch(function () { /* ok */ });
   }
 
-  function sairDaSalaLive(irParaAdmin) {
+  function sairDaSalaLive(irParaAdmin, jaEncerrada) {
+    var codAntes = live.codigo, papelAntes = live.papel, jidAntes = live.jogadorId;
     limparListenersLive();
+    if (live.unsubSalasAtivas) { try { live.unsubSalasAtivas(); } catch (e) {} live.unsubSalasAtivas = null; }
+    if ($('live-painel-rascunho')) $('live-painel-rascunho').hidden = true;
     if (live.ativouConfortoPeloBotao) {
       live.ativouConfortoPeloBotao = false;
       aplicarConforto(false);
     }
+    if (!jaEncerrada && db && codAntes) {
+      if (papelAntes === 'host') {
+        db.collection('salas').doc(codAntes).delete().catch(function () {});
+        somSalaEncerrada();
+      } else if (papelAntes === 'aluno' && jidAntes) {
+        db.collection('salas').doc(codAntes).collection('jogadores').doc(jidAntes).set({ saiu: true }, { merge: true }).catch(function () {});
+        somAlunoSaiu();
+      }
+    }
     try { sessionStorage.removeItem('quizPi_liveSala'); } catch (e) {}
     live.papel = null;
     live.codigo = '';
+    live.salaData = null;
+    live.jogadores = [];
     if (irParaAdmin) mostrarTela('tela-admin');
     else mostrarTela(estado.nome ? 'tela-inicio' : 'tela-entrada');
   }
@@ -7125,16 +7405,31 @@
   if ($('btn-sair-live-host')) $('btn-sair-live-host').onclick = function () { sairDaSalaLive(true); };
   if ($('btn-criar-sala-live')) $('btn-criar-sala-live').onclick = criarSalaLiveHost;
   if ($('btn-iniciar-evento')) $('btn-iniciar-evento').onclick = iniciarEventoLiveHost;
-  if ($('btn-cancelar-sala')) $('btn-cancelar-sala').onclick = abrirHostLive;
+  if ($('btn-cancelar-sala')) $('btn-cancelar-sala').onclick = function () { encerrarSalaLiveHost(live.codigo, true); };
   if ($('btn-live-revelar')) $('btn-live-revelar').onclick = revelarRespostaLiveHost;
   if ($('btn-live-proxima')) $('btn-live-proxima').onclick = proximaPerguntaLiveHost;
-  if ($('btn-live-novo-evento')) $('btn-live-novo-evento').onclick = abrirHostLive;
+  if ($('btn-live-novo-evento')) $('btn-live-novo-evento').onclick = function () { encerrarSalaLiveHost(live.codigo, true); };
+  if ($('btn-live-encerrar-jogo')) $('btn-live-encerrar-jogo').onclick = function () { encerrarSalaLiveHost(live.codigo, true); };
   if ($('btn-live-encerrar-voltar')) $('btn-live-encerrar-voltar').onclick = function () { sairDaSalaLive(true); };
   if ($('btn-copiar-link-sala')) $('btn-copiar-link-sala').onclick = function () {
     var url = window.location.origin + window.location.pathname + '?sala=' + live.codigo;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () { mostrarToastDesfazer('Link da sala ' + live.codigo + ' copiado!'); }).catch(function () { mostrarToastDesfazer('Link: ' + url); });
     } else { mostrarToastDesfazer('Link: ' + url); }
+  };
+  if ($('live-host-salas-lista')) $('live-host-salas-lista').onclick = function (ev) {
+    var b = ev.target;
+    while (b && b !== $('live-host-salas-lista') && !b.getAttribute('data-sala-retomar') && !b.getAttribute('data-sala-fechar')) b = b.parentNode;
+    if (!b || b === $('live-host-salas-lista')) return;
+    if (b.getAttribute('data-sala-retomar')) retomarSalaLiveHost(b.getAttribute('data-sala-retomar'));
+    if (b.getAttribute('data-sala-fechar')) encerrarSalaLiveHost(b.getAttribute('data-sala-fechar'), false);
+  };
+  if ($('btn-encerrar-todas-salas')) $('btn-encerrar-todas-salas').onclick = function () {
+    if (!db || !usuarioAdmin) return;
+    db.collection('salas').get().then(function (snap) {
+      snap.forEach(function (d) { d.ref.delete().catch(function () {}); });
+      somSalaEncerrada();
+    });
   };
   if ($('live-host-lista-jog')) $('live-host-lista-jog').onclick = function (ev) {
     var id = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-kick-id');
