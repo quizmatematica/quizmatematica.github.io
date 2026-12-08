@@ -4353,7 +4353,20 @@
       db.collection('alunos').doc(aid).get().then(function (doc) {
         if (!doc.exists) return;
         var d = doc.data() || {};
-        if (d.excluido) return;
+        if (d.excluido) {
+          try { localStorage.removeItem(CHAVE_ATUAL); } catch (e) {}
+          if (estado.alunoId === aid || chaveNome(estado.nome) === chaveNome(nome)) {
+            estado.nome = '';
+            estado.pin = '';
+            estado.alunoId = '';
+            atualizarResumoPerfil();
+            atualizarBadgesMissoes();
+            if (typeof atualizarCardContinuar === 'function') atualizarCardContinuar();
+            if (typeof atualizarEstadoMenu === 'function') atualizarEstadoMenu();
+            if ($('tela-inicio') && $('tela-inicio').className.indexOf('ativa') !== -1) mostrarTela('tela-entrada');
+          }
+          return;
+        }
         var p = perfilDe(nome);
         if (d.ganhas && d.ganhas.length >= (p.ganhas || []).length) p.ganhas = d.ganhas;
         if (d.temas && d.temas.length >= (p.temas || []).length) p.temas = d.temas;
@@ -5776,6 +5789,12 @@
   function apagarOuRestaurarAluno(id, excluir) {
     var al = acharAlunoPorId(id);
     if (!al || !db) return;
+    if (excluir && (estado.alunoId === id || (al.nome && chaveNome(estado.nome) === chaveNome(al.nome) && (estado.turma || 'GERAL') === (al.turma || 'GERAL')))) {
+      try { localStorage.removeItem(CHAVE_ATUAL); } catch (e) {}
+      estado.nome = ''; estado.pin = ''; estado.alunoId = '';
+      atualizarResumoPerfil();
+      if (typeof atualizarCardContinuar === 'function') atualizarCardContinuar();
+    }
     db.collection('alunos').doc(id).set({ excluido: excluir }, { merge: true }).then(function () {
       registrarDesfazer((excluir ? 'Aluno "' + al.nome + '" apagado.' : 'Aluno "' + al.nome + '" restaurado.'), function () {
         return db.collection('alunos').doc(id).set({ excluido: !excluir }, { merge: true });
