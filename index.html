@@ -5316,13 +5316,15 @@
     b.hidden = !mostrar;
   }
   if ($('btn-voltar-painel-prof')) $('btn-voltar-painel-prof').onclick = function () {
-    fecharMotionPi(true);
+    fecharMotionPi(true, true);
     if (!usuarioAdmin) return;
     if (typeof live !== 'undefined' && live && live.papel === 'aluno' && typeof sairDaSalaLive === 'function') {
       sairDaSalaLive(true);
       return;
     }
-    if (typeof estado !== 'undefined' && estado && estado.timer) { clearInterval(estado.timer); estado.timer = null; }
+    if (typeof estado !== 'undefined' && estado) estado.jogando = false;
+    if (typeof pararTimers === 'function') pararTimers();
+    if (typeof calarVoz === 'function') calarVoz();
     mostrarTela('tela-admin');
   };
 
@@ -5336,10 +5338,10 @@
     motionPiTimers = [];
   }
 
-  function fecharMotionPi(imediato) {
+  function fecharMotionPi(imediato, cancelarCb) {
     limparMotionPiTimers();
     var ov = $('pi-motion-overlay');
-    var cb = motionPiCb;
+    var cb = cancelarCb ? null : motionPiCb;
     motionPiCb = null;
     if (!ov || ov.hidden) { if (cb) cb(); return; }
     if (imediato) {
@@ -5479,6 +5481,36 @@
   }
 
   function mostrarTela(id) {
+    // Limpeza automática de estado ao trocar de modo/tela (evita timers e listeners zumbis)
+    if (id !== 'tela-quiz') {
+      if (typeof estado !== 'undefined' && estado && (estado.jogando || estado.timer || estado.autoProxima)) {
+        estado.jogando = false;
+        if (typeof pararTimers === 'function') pararTimers();
+      }
+      if (typeof calarVoz === 'function') calarVoz();
+      fecharMotionPi(true, true);
+    }
+    if (typeof live !== 'undefined' && live && live.codigo) {
+      var manterAlunoNaLoja = (id === 'tela-loja' && live.papel === 'aluno' && live.salaData && live.salaData.status === 'lobby');
+      if (live.papel === 'aluno' && id !== 'tela-live-aluno' && !manterAlunoNaLoja) {
+        var codSair = live.codigo, jidSair = live.jogadorId;
+        if (typeof limparListenersLive === 'function') limparListenersLive();
+        if (db && codSair && jidSair) {
+          db.collection('salas').doc(codSair).collection('jogadores').doc(jidSair).set({ saiu: true }, { merge: true }).catch(function () {});
+        }
+        try { sessionStorage.removeItem('quizPi_liveSala'); } catch (e) {}
+        live.papel = null; live.codigo = ''; live.salaData = null; live.jogadores = [];
+        live.ultimoPtsAluno = 0; live.ultimaPergVista = -1; live.ultimaFaseAluno = '';
+        live.enviadoPergIdx = -1; live.entrouConfirmado = false;
+      } else if (live.papel === 'host' && id !== 'tela-live-host') {
+        if (typeof limparListenersLive === 'function') limparListenersLive();
+        if (live.unsubSalasAtivas) { try { live.unsubSalasAtivas(); } catch (e) {} live.unsubSalasAtivas = null; }
+        live.papel = null; live.codigo = ''; live.salaData = null; live.jogadores = [];
+      }
+    }
+    if (id !== 'tela-loja' && typeof lojaVoltarLive !== 'undefined') {
+      lojaVoltarLive = false;
+    }
     var telas = document.querySelectorAll('.tela');
     for (var i = 0; i < telas.length; i++) telas[i].className = 'tela';
     $(id).className = 'tela ativa';
@@ -7768,6 +7800,10 @@
       perguntar('As respostas desta rodada serão perdidas.', function () {
         estado.jogando = false; pararTimers(); calarVoz(); acao();
       });
+    } else if (typeof live !== 'undefined' && live && live.papel === 'aluno' && live.codigo && live.salaData && live.salaData.status !== 'lobby') {
+      perguntar('Você está participando de uma sala ao vivo. Deseja sair da sala?', function () {
+        acao();
+      });
     } else {
       acao();
     }
@@ -9264,6 +9300,7 @@
 
   function iniciarEventoLiveHost() {
     if (!db || !live.codigo) return;
+    if (live.salaData && live.salaData.status !== 'lobby') return;
     limparAnimacoesLive();
     live.placarAnimadoPergIdx = -1;
     live.podioAnimadoChave = '';
@@ -9590,7 +9627,7 @@
       if ($('modal-conforto')) $('modal-conforto').hidden = true;
       if ($('modal-edit-aluno')) $('modal-edit-aluno').hidden = true;
       if (typeof fecharMenu === 'function') fecharMenu();
-      fecharMotionPi(true);
+      fecharMotionPi(true, true);
       var telaLiveEl = $('tela-live-aluno');
       if (telaLiveEl && telaLiveEl.className.indexOf('ativa') === -1) {
         mostrarTela('tela-live-aluno');
@@ -9928,17 +9965,21 @@
   if ($('btn-live-proxima')) $('btn-live-proxima').onclick = proximaPerguntaLiveHost;
   if ($('btn-live-ver-placar')) $('btn-live-ver-placar').onclick = function () {
     var s = live.salaData;
-    if (s && (s.perguntaAtual || 0) + 1 >= (s.perguntas || []).length) {
+    if (!s || s.status !== 'resultado') return;
+    if ((s.perguntaAtual || 0) + 1 >= (s.perguntas || []).length) {
       proximaPerguntaLiveHost();
       return;
     }
+    var agora = new Date().getTime();
     live.mostrandoPlacarInter = true;
     live.placarAnimadoPergIdx = -1;
-    if (live.salaData) live.salaData.status = 'placar';
-    if (db && live.codigo) db.collection('salas').doc(live.codigo).update({ status: 'placar' }).catch(function () {});
+    live.salaData.status = 'placar';
+    live.salaData.atualizadoEm = agora;
+    atualizarSalaHostSeguro(live.codigo, { status: 'placar', atualizadoEm: agora });
     renderTelaHost();
   };
   if ($('btn-live-pular-placar')) $('btn-live-pular-placar').onclick = function () {
+    if (!live.salaData || live.salaData.status !== 'placar') return;
     live.mostrandoPlacarInter = false;
     proximaPerguntaLiveHost();
   };
