@@ -4443,6 +4443,611 @@
     });
   }
 
+  // ================= Motores Criativos por Tema (2º ao 5º Ano) =================
+  function faixaSomaPorAno(nv, ano) {
+    ano = ano || 4;
+    if (ano === 2) return nv === 1 ? [2, 12] : nv === 2 ? [5, 25] : [10, 45];
+    if (ano === 3) return nv === 1 ? [6, 30] : nv === 2 ? [15, 90] : [40, 250];
+    if (ano === 5) return nv === 1 ? [40, 250] : nv === 2 ? [150, 1200] : [500, 4500];
+    return nv === 1 ? [10, 45] : nv === 2 ? [30, 180] : [120, 950];
+  }
+
+  // --- ADIÇÃO CRIATIVA (100% pura adição) ---
+  function genAdicaoTresParcelas(nv, ano) {
+    ano = ano || 4;
+    var a, b, c;
+    if (ano === 2 && nv === 1) {
+      a = rand(2, 9); b = 10 - a; c = rand(2, 9); // soma amigável que forma 10
+    } else if (ano === 2) {
+      a = rand(3, 15); b = rand(2, 15); c = rand(2, 15);
+    } else if (ano === 3) {
+      a = nv === 1 ? rand(5, 20) : nv === 2 ? rand(10, 50) : rand(20, 120);
+      b = nv === 1 ? rand(5, 20) : nv === 2 ? rand(10, 50) : rand(20, 120);
+      c = nv === 1 ? rand(2, 15) : nv === 2 ? rand(10, 40) : rand(15, 90);
+    } else if (ano === 5) {
+      a = nv === 1 ? rand(20, 120) : nv === 2 ? rand(100, 600) : rand(300, 2000);
+      b = nv === 1 ? rand(20, 120) : nv === 2 ? rand(100, 600) : rand(300, 2000);
+      c = nv === 1 ? rand(10, 90) : nv === 2 ? rand(50, 400) : rand(200, 1500);
+    } else {
+      a = nv === 1 ? rand(5, 25) : nv === 2 ? rand(20, 120) : rand(80, 450);
+      b = nv === 1 ? rand(5, 25) : nv === 2 ? rand(20, 120) : rand(80, 450);
+      c = nv === 1 ? rand(3, 20) : nv === 2 ? rand(10, 90) : rand(50, 350);
+    }
+    var tot = a + b + c;
+    return numerica({
+      enunciado: 'Some os três números:',
+      destaque: fmt(a) + ' + ' + fmt(b) + ' + ' + fmt(c) + CONTA,
+      certo: tot, minimo: 1,
+      candidatos: [a + b, tot + 10, tot - 10, tot + 1, tot - 1, tot + 2],
+      explicacao: fmt(a) + ' + ' + fmt(b) + ' = ' + fmt(a + b) + ', e ' + fmt(a + b) + ' + ' + fmt(c) + ' = ' + fmt(tot) + '.'
+    });
+  }
+
+  function genAdicaoSequencia(nv, ano) {
+    ano = ano || 4;
+    var passo = ano === 2 ? (nv === 1 ? pick([2, 3, 5]) : nv === 2 ? pick([3, 4, 5, 10]) : pick([4, 6, 7, 10]))
+      : ano === 3 ? (nv === 1 ? pick([3, 5, 10]) : nv === 2 ? pick([6, 8, 12, 15]) : pick([15, 20, 25, 30]))
+      : ano === 5 ? (nv === 1 ? pick([15, 25, 40]) : nv === 2 ? pick([35, 75, 125]) : pick([150, 250, 350]))
+      : (nv === 1 ? pick([4, 5, 10]) : nv === 2 ? pick([12, 15, 20, 25]) : pick([35, 45, 75, 120]));
+    var ini = ano === 2 ? rand(2, 20) : ano === 3 ? rand(5, 60) : ano === 5 ? rand(50, 600) : rand(10, 150);
+    var n1 = ini, n2 = ini + passo, n3 = ini + passo * 2, n4 = ini + passo * 3, resp = ini + passo * 4;
+    return numerica({
+      enunciado: 'A sequência aumenta sempre o mesmo valor. Qual é o próximo número?',
+      destaque: fmt(n1) + ' → ' + fmt(n2) + ' → ' + fmt(n3) + ' → ' + fmt(n4) + ' → ' + LACUNA,
+      certo: resp, minimo: 1,
+      candidatos: [resp + passo, resp - 1, resp + 1, n4 + 1, resp + 10],
+      explicacao: 'A cada passo somamos +' + fmt(passo) + ': ' + fmt(n4) + ' + ' + fmt(passo) + ' = ' + fmt(resp) + '.'
+    });
+  }
+
+  function genAdicaoEquivalente(nv, ano) {
+    var r = faixaSomaPorAno(nv, ano);
+    var a = rand(r[0], r[1]), b = rand(r[0], r[1]), alvo = a + b;
+    var delta = rand(1, Math.max(2, Math.min(a - 1, Math.floor(r[1] / 3))));
+    var c1 = a - delta, c2 = b + delta;
+    if (c1 <= 0) { c1 = a + 1; c2 = Math.max(1, b - 1); }
+    var certa = fmt(c1) + ' + ' + fmt(c2);
+    var erradas = [], tent = 0;
+    while (erradas.length < 3 && tent < 80) {
+      tent++;
+      var off = pick([-10, -5, -2, -1, 1, 2, 5, 10]);
+      var x = Math.max(1, c1 + rand(-3, 3));
+      var y = alvo + off - x;
+      if (y < 1 || x + y === alvo || (x === a && y === b)) continue;
+      var s = fmt(x) + ' + ' + fmt(y);
+      if (s !== certa && erradas.indexOf(s) === -1) erradas.push(s);
+    }
+    while (erradas.length < 3) erradas.push(fmt(a + erradas.length + 1) + ' + ' + fmt(b));
+    return deTexto({
+      enunciado: 'Qual soma dá o <b>mesmo resultado</b> que:',
+      destaque: fmt(a) + ' + ' + fmt(b),
+      certa: certa, outras: erradas,
+      explicacao: fmt(a) + ' + ' + fmt(b) + ' = ' + fmt(alvo) + ', assim como ' + certa + ' = ' + fmt(alvo) + '.'
+    });
+  }
+
+  function genAdicaoMiniHistoria(nv, ano) {
+    var r = faixaSomaPorAno(nv, ano);
+    var a = rand(r[0], r[1]), b = rand(r[0], r[1]), tot = a + b;
+    var nome = pick(NOMES);
+    var cena = pick([
+      nome + ' fez ' + fmt(a) + ' pontos na 1ª fase e ' + fmt(b) + ' na 2ª fase. Quantos pontos fez ao todo?',
+      'O robô Pi leu ' + fmt(a) + ' páginas ontem e ' + fmt(b) + ' páginas hoje. Quantas páginas leu no total?',
+      'Na biblioteca chegaram ' + fmt(a) + ' livros de aventura e ' + fmt(b) + ' de ciências. Quantos livros chegaram ao todo?',
+      nome + ' juntou ' + fmt(a) + ' figurinhas na semana passada e ' + fmt(b) + ' nesta semana. Quantas juntou ao todo?'
+    ]);
+    return numerica({
+      enunciado: cena, certo: tot, minimo: 1,
+      candidatos: [Math.abs(a - b), tot + 10, tot - 10, tot + 1, tot - 1],
+      explicacao: 'Juntando tudo: ' + fmt(a) + ' + ' + fmt(b) + ' = ' + fmt(tot) + '.'
+    });
+  }
+
+  // --- SUBTRAÇÃO CRIATIVA (100% pura subtração) ---
+  function genSubtracaoRegressiva(nv, ano) {
+    ano = ano || 4;
+    var passo = ano === 2 ? (nv === 1 ? pick([2, 3, 5]) : pick([4, 5, 10]))
+      : ano === 3 ? (nv === 1 ? pick([5, 10]) : nv === 2 ? pick([8, 12, 15]) : pick([20, 25, 30]))
+      : ano === 5 ? (nv === 1 ? pick([25, 40, 50]) : nv === 2 ? pick([75, 120, 150]) : pick([250, 350, 500]))
+      : (nv === 1 ? pick([5, 10]) : nv === 2 ? pick([15, 20, 25]) : pick([40, 60, 120]));
+    var resp = rand(2, passo * 2);
+    var n4 = resp + passo, n3 = resp + passo * 2, n2 = resp + passo * 3, n1 = resp + passo * 4;
+    return numerica({
+      enunciado: 'A sequência diminui sempre o mesmo valor. Qual número vem depois?',
+      destaque: fmt(n1) + ' → ' + fmt(n2) + ' → ' + fmt(n3) + ' → ' + fmt(n4) + ' → ' + LACUNA,
+      certo: resp, minimo: 0,
+      candidatos: [n4 + passo, resp + 1, resp - 1, resp + 10, Math.max(0, resp - passo)],
+      explicacao: 'A cada passo tiramos ' + fmt(passo) + ': ' + fmt(n4) + ' − ' + fmt(passo) + ' = ' + fmt(resp) + '.'
+    });
+  }
+
+  function genSubtracaoDiferenca(nv, ano) {
+    var r = faixaSomaPorAno(nv, ano);
+    var b = rand(r[0], r[1]);
+    var diff = rand(Math.max(2, Math.floor(r[0] / 2)), r[1]);
+    var a = b + diff;
+    var modo = Math.random() < 0.5;
+    var enun = modo
+      ? 'Quanto falta para <b>' + fmt(b) + '</b> chegar em <b>' + fmt(a) + '</b>?'
+      : 'Qual é a <b>diferença</b> entre <b>' + fmt(a) + '</b> e <b>' + fmt(b) + '</b>?';
+    return numerica({
+      enunciado: enun, certo: diff, minimo: 1,
+      candidatos: [a + b, diff + 10, diff - 10, diff + 1, diff - 1],
+      explicacao: fmt(a) + ' − ' + fmt(b) + ' = ' + fmt(diff) + '.'
+    });
+  }
+
+  function genSubtracaoEquivalente(nv, ano) {
+    var r = faixaSomaPorAno(nv, ano);
+    var diff = rand(Math.max(3, r[0]), r[1]);
+    var b = rand(r[0], r[1]), a = b + diff;
+    var shift = rand(2, Math.max(3, Math.floor(r[1] / 3)));
+    var certa = fmt(a + shift) + ' − ' + fmt(b + shift);
+    var erradas = [], tent = 0;
+    while (erradas.length < 3 && tent < 80) {
+      tent++;
+      var off = pick([-10, -5, -2, -1, 1, 2, 5, 10]);
+      var y = Math.max(1, b + rand(1, 15));
+      var x = y + diff + off;
+      if (x <= y || x - y === diff || (x === a && y === b)) continue;
+      var s = fmt(x) + ' − ' + fmt(y);
+      if (s !== certa && erradas.indexOf(s) === -1) erradas.push(s);
+    }
+    while (erradas.length < 3) erradas.push(fmt(a + erradas.length + 2) + ' − ' + fmt(b));
+    return deTexto({
+      enunciado: 'Qual subtração dá o <b>mesmo resultado</b> que:',
+      destaque: fmt(a) + ' − ' + fmt(b),
+      certa: certa, outras: erradas,
+      explicacao: fmt(a) + ' − ' + fmt(b) + ' = ' + fmt(diff) + ', assim como ' + certa + ' = ' + fmt(diff) + '.'
+    });
+  }
+
+  function genSubtracaoMiniHistoria(nv, ano) {
+    var r = faixaSomaPorAno(nv, ano);
+    var b = rand(r[0], r[1]);
+    var sobra = rand(Math.max(2, Math.floor(r[0] / 2)), r[1]);
+    var a = b + sobra;
+    var nome = pick(NOMES);
+    var cena = pick([
+      'Um livro tem ' + fmt(a) + ' páginas. ' + nome + ' já leu ' + fmt(b) + '. Quantas páginas faltam?',
+      'O robô Pi tinha ' + fmt(a) + ' peças e usou ' + fmt(b) + ' na oficina. Quantas peças sobraram?',
+      nome + ' juntou ' + fmt(a) + ' estrelas no jogo e gastou ' + fmt(b) + ' na lojinha. Com quantas ficou?'
+    ]);
+    return numerica({
+      enunciado: cena, certo: sobra, minimo: 1,
+      candidatos: [a + b, sobra + 10, sobra - 10, sobra + 1, sobra - 1],
+      explicacao: fmt(a) + ' − ' + fmt(b) + ' = ' + fmt(sobra) + '.'
+    });
+  }
+
+  // --- MULTIPLICAÇÃO CRIATIVA (100% pura multiplicação) ---
+  function svgGradeBolinhas(linhas, cols, cor) {
+    var r = 10, gap = 28, pad = 18;
+    var W = pad * 2 + (cols - 1) * gap, H = pad * 2 + (linhas - 1) * gap;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + Math.min(300, W) + '" height="' + Math.min(180, H) + '">';
+    for (var y = 0; y < linhas; y++) {
+      for (var x = 0; x < cols; x++) {
+        s += '<circle cx="' + (pad + x * gap) + '" cy="' + (pad + y * gap) + '" r="' + r + '" fill="' + cor + '" stroke="#1e293b" stroke-width="2"/>';
+      }
+    }
+    return s + '</svg>';
+  }
+
+  function genMultGradeVisual(nv, ano) {
+    ano = ano || 4;
+    var maxL = ano === 2 ? (nv === 1 ? 3 : 4) : (nv === 1 ? 4 : 5);
+    var maxC = ano === 2 ? (nv === 1 ? 5 : 6) : (nv === 1 ? 6 : 8);
+    var l = rand(2, maxL), c = rand(2, maxC), tot = l * c;
+    var cor = pick(['#38bdf8', '#58cc02', '#ff9600', '#a855f7', '#ec4899']);
+    return numerica({
+      enunciado: 'São <b>' + l + ' fileiras</b> com <b>' + c + ' bolinhas</b> em cada. Quantas bolinhas há no total?',
+      visual: svgGradeBolinhas(l, c, cor),
+      falaExtra: l + ' fileiras com ' + c + ' bolinhas cada.',
+      certo: tot, minimo: 2,
+      candidatos: [l + c, tot + l, tot - l, tot + c, tot + 1],
+      explicacao: l + ' × ' + c + ' = ' + tot + ' bolinhas.'
+    });
+  }
+
+  function genMultSomaRepetida(nv, ano) {
+    ano = ano || 4;
+    if (ano <= 3 || nv === 1) {
+      var n = rand(2, ano === 2 ? 5 : 8), vezes = rand(2, ano === 2 ? 5 : 6);
+      var somaTxt = [];
+      for (var i = 0; i < vezes; i++) somaTxt.push(String(n));
+      var certa = vezes + ' × ' + n;
+      var outras = [vezes + ' + ' + n, (vezes + 1) + ' × ' + n, Math.max(1, vezes - 1) + ' × ' + n, (vezes + n) + ' × 1'];
+      if (n !== vezes) outras.push(n + ' × ' + (n + 1));
+      return deTexto({
+        enunciado: 'Qual multiplicação representa esta soma?',
+        destaque: somaTxt.join(' + '),
+        certa: certa, outras: outras,
+        explicacao: 'O número ' + n + ' aparece ' + vezes + ' vezes: ' + vezes + ' × ' + n + ' = ' + (vezes * n) + '.'
+      });
+    }
+    var fator = pick(ano === 5 ? [10, 100, 1000] : [10, 100]);
+    var base = nv === 2 ? rand(3, 45) : rand(12, 99);
+    var resp = base * fator;
+    return numerica({
+      enunciado: 'Cálculo rápido! Quanto é?',
+      destaque: fmt(base) + ' × ' + fmt(fator) + CONTA,
+      certo: resp, minimo: 10,
+      candidatos: [base * (fator / 10), base * fator * 10, base + fator, resp + fator, resp - fator],
+      explicacao: 'Multiplicar por ' + fmt(fator) + ' acrescenta zeros ao final: ' + fmt(base) + ' × ' + fmt(fator) + ' = ' + fmt(resp) + '.'
+    });
+  }
+
+  function genMultQualDa(nv, ano) {
+    ano = ano || 4;
+    var a = ano === 2 ? rand(2, nv === 1 ? 4 : 6) : ano === 3 ? rand(2, nv === 1 ? 5 : 9) : rand(3, 9);
+    var b = ano === 2 ? rand(2, 6) : rand(3, 9);
+    if (ano === 5 && nv >= 2) { a = rand(6, 12); b = rand(4, 9); }
+    var alvo = a * b, certa = a + ' × ' + b;
+    var erradas = [], tent = 0;
+    while (erradas.length < 3 && tent < 90) {
+      tent++;
+      var x = Math.max(2, a + rand(-2, 2)), y = Math.max(2, b + rand(-2, 2));
+      if (x * y === alvo) continue;
+      var s = x + ' × ' + y;
+      if (s !== certa && erradas.indexOf(s) === -1) erradas.push(s);
+    }
+    while (erradas.length < 3) erradas.push((a + erradas.length + 1) + ' × ' + b);
+    return deTexto({
+      enunciado: 'Qual multiplicação tem como resultado:',
+      destaque: fmt(alvo),
+      certa: certa, outras: erradas,
+      explicacao: certa + ' = ' + fmt(alvo) + '.'
+    });
+  }
+
+  function genMultDobroTriplo(nv, ano) {
+    ano = ano || 4;
+    var m = (ano === 2 && nv === 1) ? 2 : (nv === 3 ? pick([2, 3, 4]) : pick([2, 3]));
+    var nomeM = m === 2 ? 'dobro' : m === 3 ? 'triplo' : 'quádruplo';
+    var base = ano === 2 ? (nv === 1 ? rand(2, 10) : rand(4, 20))
+      : ano === 3 ? (nv === 1 ? rand(5, 25) : rand(10, 60))
+      : ano === 5 ? (nv === 1 ? rand(25, 120) : rand(60, 450))
+      : (nv === 1 ? rand(6, 30) : nv === 2 ? rand(15, 90) : rand(40, 250));
+    var resp = base * m;
+    return numerica({
+      enunciado: 'Quanto é o <b>' + nomeM + '</b> de <b>' + fmt(base) + '</b>?',
+      certo: resp, minimo: 2,
+      candidatos: [base + m, base * (m === 2 ? 3 : 2), resp + base, resp + 10, Math.max(1, resp - 2)],
+      explicacao: 'O ' + nomeM + ' é multiplicar por ' + m + ': ' + fmt(base) + ' × ' + m + ' = ' + fmt(resp) + '.'
+    });
+  }
+
+  // --- DIVISÃO CRIATIVA (100% pura divisão) ---
+  function genDivisaoQualDa(nv, ano) {
+    ano = ano || 4;
+    var d = ano === 2 ? rand(2, 4) : ano === 3 ? rand(2, 6) : rand(2, 9);
+    var q = ano === 2 ? rand(2, 6) : nv === 1 ? rand(2, 8) : rand(3, 12);
+    var alvo = q, certa = fmt(d * q) + ' ÷ ' + d;
+    var erradas = [], tent = 0;
+    while (erradas.length < 3 && tent < 90) {
+      tent++;
+      var d2 = rand(2, ano === 2 ? 5 : 9), q2 = Math.max(1, q + pick([-3, -2, -1, 1, 2, 3]));
+      if (q2 === alvo) continue;
+      var s = fmt(d2 * q2) + ' ÷ ' + d2;
+      if (s !== certa && erradas.indexOf(s) === -1) erradas.push(s);
+    }
+    while (erradas.length < 3) erradas.push(fmt(d * (q + erradas.length + 1)) + ' ÷ ' + d);
+    return deTexto({
+      enunciado: 'Qual divisão tem como resultado:',
+      destaque: fmt(alvo),
+      certa: certa, outras: erradas,
+      explicacao: certa + ' = ' + fmt(alvo) + ', porque ' + fmt(alvo) + ' × ' + d + ' = ' + fmt(d * q) + '.'
+    });
+  }
+
+  function genDivisaoPartes(nv, ano) {
+    ano = ano || 4;
+    var opts = (ano === 2 && nv === 1) ? [{ d: 2, txt: 'a metade' }]
+      : (ano <= 3 || nv === 1) ? [{ d: 2, txt: 'a metade' }, { d: 3, txt: 'a terça parte' }, { d: 4, txt: 'a quarta parte' }]
+      : [{ d: 2, txt: 'a metade' }, { d: 3, txt: 'a terça parte' }, { d: 4, txt: 'a quarta parte' }, { d: 5, txt: 'a quinta parte' }, { d: 10, txt: 'a décima parte' }];
+    var op = pick(opts);
+    var q = ano === 2 ? rand(2, 10) : ano === 3 ? rand(3, 15) : ano === 5 ? rand(10, 60) : rand(4, nv === 3 ? 35 : 18);
+    var total = q * op.d;
+    return numerica({
+      enunciado: 'Quanto é <b>' + op.txt + '</b> de <b>' + fmt(total) + '</b>?',
+      certo: q, minimo: 1,
+      candidatos: [q + 1, q - 1, q * 2, total - op.d, q + op.d],
+      explicacao: 'Para achar ' + op.txt + ', dividimos por ' + op.d + ': ' + fmt(total) + ' ÷ ' + op.d + ' = ' + fmt(q) + '.'
+    });
+  }
+
+  function genDivisaoRestoOuGrupos(nv, ano) {
+    ano = ano || 4;
+    // Divisão com resto somente para 4º ano Difícil e 5º ano Médio/Difícil
+    if ((ano === 4 && nv === 3) || (ano === 5 && nv >= 2)) {
+      var d = rand(3, 9), q = rand(3, 12), resto = rand(1, d - 1);
+      var total = d * q + resto;
+      return numerica({
+        enunciado: 'Ao dividir <b>' + fmt(total) + '</b> por <b>' + d + '</b>, quanto <b>sobra de resto</b>?',
+        certo: resto, minimo: 0,
+        candidatos: [0, resto + 1, Math.max(0, resto - 1), q, d - resto],
+        explicacao: d + ' × ' + q + ' = ' + fmt(d * q) + '. De ' + fmt(d * q) + ' para ' + fmt(total) + ' sobram ' + resto + '.'
+      });
+    }
+    var d2 = ano === 2 ? rand(2, 4) : rand(2, 7);
+    var q2 = ano === 2 ? rand(2, 6) : rand(3, 10);
+    var tot2 = d2 * q2;
+    var item = pick(['estrelas', 'bolinhas', 'figurinhas', 'balas']);
+    return numerica({
+      enunciado: 'Dividindo <b>' + tot2 + ' ' + item + '</b> igualmente em <b>' + d2 + ' potes</b>, quantas ficam em cada pote?',
+      certo: q2, minimo: 1,
+      candidatos: [q2 + 1, q2 - 1, tot2 - d2, q2 + d2, d2],
+      explicacao: tot2 + ' ÷ ' + d2 + ' = ' + q2 + ' em cada pote.'
+    });
+  }
+
+  // --- FRAÇÕES CRIATIVAS (100% puras frações) ---
+  function genFracaoNaoPintada(nv) {
+    var maxN = nv === 1 ? 6 : nv === 2 ? 8 : 12;
+    var n = rand(3, maxN), k = rand(1, n - 1);
+    while (k === n - k) k = rand(1, n - 1); // evita ambiguidade entre pintada e não pintada
+    var falta = n - k, pizza = n <= 8 && Math.random() < 0.5;
+    var certa = falta + '/' + n;
+    var cands = embaralhar([k + '/' + n, n + '/' + falta, falta + '/' + (n + 1), (falta + 1) + '/' + n, Math.max(1, falta - 1) + '/' + n]);
+    var ops = [certa];
+    function tenta(f) {
+      var p = f.split('/');
+      if (parseInt(p[0], 10) < 1 || parseInt(p[1], 10) < 1 || p[0] === p[1]) return;
+      if (ops.length >= 4 || ops.indexOf(f) !== -1) return;
+      for (var m = 0; m < ops.length; m++) if (equivalentes(f, ops[m])) return;
+      ops.push(f);
+    }
+    for (var i = 0; i < cands.length; i++) tenta(cands[i]);
+    var tent = 0;
+    while (ops.length < 4 && tent < 200) { tent++; tenta(rand(1, n) + '/' + rand(2, n + 2)); }
+    return {
+      enunciado: 'Que fração ' + (pizza ? 'da pizza' : 'da barra') + ' <b>NÃO</b> está pintada?',
+      destaque: '', visual: pizza ? svgPizza(n, k) : svgBarra(n, k),
+      opcoes: embaralhar(ops), certa: certa, fracao: true,
+      falaExtra: 'A figura tem ' + n + ' partes, ' + k + ' pintadas e ' + falta + ' sem pintar.',
+      explicacao: 'Das ' + n + ' partes, ' + falta + (falta === 1 ? ' está' : ' estão') + ' em branco: ' + certa + '.'
+    };
+  }
+
+  function genFracaoLeitura(nv) {
+    var dens = nv === 1 ? [2, 3, 4, 5] : nv === 2 ? [3, 4, 5, 6, 8] : [4, 5, 6, 7, 8, 9, 10];
+    var d = pick(dens), k = rand(1, d - 1);
+    var certa = nomeFracao(k, d);
+    var outras = [], tent = 0;
+    while (outras.length < 3 && tent < 80) {
+      tent++;
+      var d2 = pick(dens), k2 = rand(1, d2 - 1);
+      var nm = nomeFracao(k2, d2);
+      if (nm !== certa && outras.indexOf(nm) === -1) outras.push(nm);
+    }
+    return deTexto({
+      enunciado: 'Como se lê esta fração?',
+      destaque: fracHTML(k + '/' + d),
+      certa: certa, outras: outras,
+      explicacao: 'O número de cima é ' + k + ' e o de baixo é ' + d + ': lê-se "' + certa + '".'
+    });
+  }
+
+  function genFracaoSomaMesmoDen(nv) {
+    if (nv === 1) {
+      var d0 = pick([2, 3, 4, 5, 6, 8]);
+      return numerica({
+        enunciado: 'Quantas partes de ' + fracHTML('1/' + d0) + ' formam <b>1 inteiro</b>?',
+        visual: svgBarra(d0, d0),
+        certo: d0, minimo: 2,
+        candidatos: [d0 + 1, d0 - 1, d0 * 2, 1],
+        explicacao: 'Um inteiro dividido em ' + d0 + ' partes precisa de ' + d0 + ' partes de 1/' + d0 + '.'
+      });
+    }
+    var d = pick(nv === 2 ? [4, 5, 6, 8] : [6, 8, 10, 12]);
+    var a = rand(1, Math.floor(d / 2)), b = rand(1, d - a - 1);
+    if (b < 1) b = 1;
+    var s = a + b, certa = s + '/' + d;
+    var cands = embaralhar([s + '/' + (d * 2), (s + 1) + '/' + d, Math.max(1, s - 1) + '/' + d, (a * b) + '/' + d, s + '/' + (d + 1)]);
+    var ops = [certa];
+    function tenta(f) {
+      var p = f.split('/');
+      if (parseInt(p[0], 10) < 1 || parseInt(p[1], 10) < 1) return;
+      if (ops.length >= 4 || ops.indexOf(f) !== -1) return;
+      for (var m = 0; m < ops.length; m++) if (equivalentes(f, ops[m])) return;
+      ops.push(f);
+    }
+    for (var i = 0; i < cands.length; i++) tenta(cands[i]);
+    var tent = 0;
+    while (ops.length < 4 && tent < 150) { tent++; tenta(rand(1, d + 2) + '/' + rand(2, d + 2)); }
+    return {
+      enunciado: 'Quanto é a soma das frações?',
+      destaque: fracHTML(a + '/' + d) + ' + ' + fracHTML(b + '/' + d) + CONTA,
+      visual: '', opcoes: embaralhar(ops), certa: certa, fracao: true,
+      explicacao: 'Com o mesmo denominador, somamos os de cima: ' + a + ' + ' + b + ' = ' + s + ', mantendo o ' + d + ' embaixo (' + certa + ').'
+    };
+  }
+
+  // --- NÚMEROS CRIATIVOS (100% puro sistema numérico) ---
+  function genParImpar(nv) {
+    var querPar = Math.random() < 0.5;
+    var min = nv === 1 ? 10 : nv === 2 ? 100 : 1000;
+    var max = nv === 1 ? 99 : nv === 2 ? 999 : 9999;
+    var certo = rand(min, max);
+    if ((certo % 2 === 0) !== querPar) certo++;
+    var outras = [], tent = 0;
+    while (outras.length < 3 && tent < 80) {
+      tent++;
+      var v = rand(min, max);
+      if ((v % 2 === 0) === querPar) v++;
+      var sv = fmt(v);
+      if (sv !== fmt(certo) && outras.indexOf(sv) === -1) outras.push(sv);
+    }
+    return deTexto({
+      enunciado: 'Qual destes números é <b>' + (querPar ? 'PAR' : 'ÍMPAR') + '</b>?',
+      certa: fmt(certo), outras: outras,
+      explicacao: 'Números ' + (querPar ? 'pares terminam em 0, 2, 4, 6 ou 8' : 'ímpares terminam em 1, 3, 5, 7 ou 9') + '. Por isso é ' + fmt(certo) + '.'
+    });
+  }
+
+  function genEntreNumeros(nv) {
+    var passo = nv === 1 ? 20 : nv === 2 ? 100 : 500;
+    var a = rand(2, nv === 1 ? 5 : 12) * passo, b = a + passo;
+    var certo = rand(a + 2, b - 2);
+    var erradas = [
+      fmt(a - rand(2, Math.min(18, a - 1))),
+      fmt(b + rand(2, 18)),
+      fmt(b + passo + rand(1, 15)),
+      fmt(Math.max(1, a - passo - rand(1, 9)))
+    ];
+    return deTexto({
+      enunciado: 'Qual número fica <b>entre</b> ' + fmt(a) + ' e ' + fmt(b) + '?',
+      certa: fmt(certo), outras: erradas,
+      explicacao: fmt(certo) + ' é maior que ' + fmt(a) + ' e menor que ' + fmt(b) + '.'
+    });
+  }
+
+  var EXT_UNI = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'];
+  var EXT_DEZ1 = ['dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+  var EXT_DEZ = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+  var EXT_CEN = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
+  function numeroPorExtenso(n) {
+    if (n === 100) return 'cem';
+    var partes = [];
+    var mil = Math.floor(n / 1000), resto = n % 1000;
+    if (mil > 0) partes.push(mil === 1 ? 'mil' : EXT_UNI[mil] + ' mil');
+    if (resto === 100) { partes.push('cem'); return partes.join(' e '); }
+    var c = Math.floor(resto / 100), d = Math.floor((resto % 100) / 10), u = resto % 10;
+    if (c > 0) partes.push(EXT_CEN[c]);
+    if (d === 1) partes.push(EXT_DEZ1[u]);
+    else {
+      if (d > 1) partes.push(EXT_DEZ[d]);
+      if (u > 0) partes.push(EXT_UNI[u]);
+    }
+    return partes.join(' e ');
+  }
+
+  function genEscritaExtenso(nv) {
+    var n = nv === 1 ? rand(105, 899) : nv === 2 ? rand(1020, 4999) : rand(2050, 9899);
+    if (n % 100 === 0) n += rand(1, 9);
+    var txt = numeroPorExtenso(n);
+    txt = txt.charAt(0).toUpperCase() + txt.slice(1);
+    return numerica({
+      enunciado: 'Que número corresponde à leitura abaixo?',
+      destaque: '<span style="font-size:0.65em;line-height:1.25;display:inline-block;">' + txt + '</span>',
+      certo: n, minimo: 10,
+      candidatos: [n + 10, n - 10, n + 100, Math.max(10, n - 100), n + 1, n * 10],
+      explicacao: '"' + txt + '" escreve-se ' + fmt(n) + '.'
+    });
+  }
+
+  // --- GEOMETRIA CRIATIVA (100% pura geometria) ---
+  var SOLIDOS_GEO = [
+    { obj: 'um dado de jogo', r: 'Cubo', o: ['Esfera', 'Cone', 'Cilindro'], nv: 1 },
+    { obj: 'uma bola de futebol', r: 'Esfera', o: ['Cubo', 'Pirâmide', 'Cone'], nv: 1 },
+    { obj: 'uma lata de refrigerante', r: 'Cilindro', o: ['Cubo', 'Esfera', 'Pirâmide'], nv: 1 },
+    { obj: 'uma casquinha de sorvete', r: 'Cone', o: ['Cilindro', 'Cubo', 'Esfera'], nv: 1 },
+    { obj: 'uma caixa de sapatos', r: 'Paralelepípedo', o: ['Esfera', 'Cone', 'Pirâmide'], nv: 2 },
+    { obj: 'uma pirâmide do Egito', r: 'Pirâmide', o: ['Cilindro', 'Esfera', 'Cubo'], nv: 1 }
+  ];
+  function genSolidosGeometricos(nv) {
+    var pool = [];
+    for (var i = 0; i < SOLIDOS_GEO.length; i++) if (SOLIDOS_GEO[i].nv <= nv) pool.push(SOLIDOS_GEO[i]);
+    var s = pick(pool);
+    return deTexto({
+      enunciado: 'Qual sólido geométrico tem o formato parecido com <b>' + s.obj + '</b>?',
+      certa: s.r, outras: s.o,
+      explicacao: s.obj.charAt(0).toUpperCase() + s.obj.slice(1) + ' lembra a forma de um(a) ' + s.r.toLowerCase() + '.'
+    });
+  }
+
+  function genLadoDoQuadrado(nv) {
+    var lado = nv === 1 ? rand(2, 9) : nv === 2 ? rand(6, 20) : rand(12, 45);
+    var per = lado * 4;
+    return numerica({
+      enunciado: 'Um <b>quadrado</b> tem perímetro total de <b>' + per + ' cm</b>. Quanto mede cada lado?',
+      certo: lado, formatar: cm, minimo: 1,
+      candidatos: [per / 2, lado + 2, Math.max(1, lado - 2), per - 4, lado + 4],
+      explicacao: 'O quadrado tem 4 lados iguais: ' + per + ' ÷ 4 = ' + lado + ' cm.'
+    });
+  }
+
+  // --- MEDIDAS E HORAS CRIATIVAS (100% puras medidas/tempo) ---
+  function genCalendario(nv) {
+    var modo = rand(0, 2);
+    if (modo === 0) {
+      var sem = rand(2, nv === 1 ? 4 : nv === 2 ? 7 : 12), dias = sem * 7;
+      return numerica({
+        enunciado: 'Quantos dias há em <b>' + sem + ' semanas</b>?',
+        certo: dias, minimo: 7,
+        candidatos: [sem * 5, dias + 7, dias - 7, dias + 1, sem + 7],
+        explicacao: 'Cada semana tem 7 dias: ' + sem + ' × 7 = ' + dias + ' dias.'
+      });
+    }
+    if (modo === 1) {
+      var DIAS_SEM = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+      var hoje = rand(0, 6), av = rand(2, nv === 1 ? 4 : 6);
+      var dep = (hoje + av) % 7;
+      var outras = [];
+      for (var i = 0; i < DIAS_SEM.length; i++) if (i !== dep) outras.push(DIAS_SEM[i]);
+      return deTexto({
+        enunciado: 'Se hoje é <b>' + DIAS_SEM[hoje] + '</b>, que dia da semana será daqui a <b>' + av + ' dias</b>?',
+        certa: DIAS_SEM[dep], outras: outras,
+        explicacao: 'Contando ' + av + ' dias depois de ' + DIAS_SEM[hoje] + ', chegamos em ' + DIAS_SEM[dep] + '.'
+      });
+    }
+    var item = pick([
+      { q: 'Quantos meses tem <b>meio ano</b>?', r: 6, c: [4, 12, 3, 8], e: 'Um ano tem 12 meses, então meio ano tem 6 meses.' },
+      { q: 'Quantos meses tem <b>2 anos</b>?', r: 24, c: [12, 18, 20, 36], e: 'Cada ano tem 12 meses: 2 × 12 = 24 meses.' },
+      { q: 'Quantos dias tem uma <b>quinzena</b>?', r: 15, c: [7, 10, 14, 30], e: 'Uma quinzena corresponde a 15 dias.' },
+      { q: 'Quantas horas tem <b>1 dia inteiro</b>?', r: 24, c: [12, 30, 48, 60], e: 'Um dia completo tem 24 horas.' }
+    ]);
+    return numerica({ enunciado: item.q, certo: item.r, minimo: 1, candidatos: item.c, explicacao: item.e });
+  }
+
+  function genCompararMedidas(nv) {
+    var casos = [
+      { q: 'Qual destas medidas de comprimento é a <b>MAIOR</b>?', r: '1 metro', o: ['80 cm', '50 cm', '90 cm'], e: '1 metro vale 100 cm, que é maior que as outras opções.' },
+      { q: 'Qual destas medidas de tempo é a <b>MAIOR</b>?', r: '1 hora', o: ['45 minutos', '30 minutos', '50 minutos'], e: '1 hora tem 60 minutos, maior que 45, 30 ou 50 minutos.' },
+      { q: 'Qual destas medidas de peso é a <b>MAIOR</b>?', r: '1 quilo', o: ['750 gramas', '500 gramas', '900 gramas'], e: '1 quilo vale 1.000 gramas.' },
+      { q: 'Qual destas medidas de líquido é a <b>MAIOR</b>?', r: '1 litro', o: ['700 ml', '500 ml', '850 ml'], e: '1 litro vale 1.000 mililitros.' },
+      { q: 'Qual destas medidas de comprimento é a <b>MENOR</b>?', r: '40 cm', o: ['1 metro', '80 cm', '120 cm'], e: '1 metro é 100 cm; entre todas, a menor é 40 cm.' },
+      { q: 'Qual destas durações é a <b>MAIOR</b>?', r: '1h30', o: ['75 minutos', '60 minutos', '80 minutos'], e: '1h30 equivale a 90 minutos.' }
+    ];
+    var c = pick(nv === 1 ? casos.slice(0, 4) : casos);
+    return deTexto({ enunciado: c.q, certa: c.r, outras: c.o, explicacao: c.e });
+  }
+
+  // --- PROBLEMINHAS EXTRAS ---
+  PROBLEMAS.push(
+    function (nv) {
+      var n = doisNomes(), r = faixa(nv);
+      var a = rand(r[0], r[1]), dif = rand(Math.max(3, Math.floor(r[0] / 3)), Math.max(8, Math.floor(r[1] / 2)));
+      var t = a + dif;
+      return numerica({
+        enunciado: n[0] + ' tem ' + fmt(a) + ' figurinhas. ' + n[1] + ' tem ' + fmt(dif) + ' figurinhas a mais que ' + n[0] + '. Quantas figurinhas ' + n[1] + ' tem?',
+        certo: t, minimo: 1, candidatos: [Math.max(1, a - dif), t + 10, t - 10, t + 1, t - 1],
+        explicacao: fmt(a) + ' + ' + fmt(dif) + ' = ' + fmt(t) + ' figurinhas.'
+      });
+    },
+    function (nv) {
+      var nome = pick(NOMES);
+      var porSem = nv === 1 ? rand(2, 8) : nv === 2 ? rand(5, 20) : rand(15, 50);
+      var sems = nv === 1 ? rand(2, 5) : rand(3, 8);
+      var tot = porSem * sems;
+      return numerica({
+        enunciado: nome + ' economiza ' + reais(porSem) + ' por semana. Quanto vai juntar em ' + sems + ' semanas?',
+        certo: tot, formatar: reais, minimo: 1, candidatos: [porSem + sems, tot + porSem, Math.max(1, tot - porSem), tot + 10],
+        explicacao: sems + ' × ' + reais(porSem) + ' = ' + reais(tot) + '.'
+      });
+    },
+    function (nv) {
+      var tot = nv === 1 ? rand(30, 90) : nv === 2 ? rand(120, 450) : rand(400, 1500);
+      var faltam = rand(Math.floor(tot * 0.2), Math.floor(tot * 0.7));
+      var andou = tot - faltam;
+      return numerica({
+        enunciado: 'Uma viagem tem ' + fmt(tot) + ' km no total. Ainda faltam ' + fmt(faltam) + ' km para chegar. Quantos quilômetros já foram percorridos?',
+        certo: andou, minimo: 1, candidatos: [tot + faltam, andou + 10, andou - 10, andou + 1, faltam],
+        explicacao: fmt(tot) + ' − ' + fmt(faltam) + ' = ' + fmt(andou) + ' km.'
+      });
+    }
+  );
+
   // ================= Missões =================
   var TEMA_SVG = {
     adicao: '<svg class="ic-svg" viewBox="0 0 64 64" fill="none"><rect x="6" y="8" width="52" height="50" rx="16" fill="#46a302"/><rect x="6" y="4" width="52" height="50" rx="16" fill="#58cc02"/><rect x="14" y="10" width="20" height="5" rx="2.5" fill="#fff" opacity=".32"/><path d="M32 17v24M20 29h24" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg>',
@@ -4470,12 +5075,15 @@
     { id: 'misturado', nome: 'Tudo misturado', sub: 'Desafio completo', desc: 'Um pouco de cada assunto para testar tudo!', cor: '#475569', sombra: '#334155' }
   ];
   var GERADORES = {
-    adicao: [genAdicao], subtracao: [genSubtracao], multiplicacao: [genMultiplicacao], divisao: [genDivisao],
-    fracoes: [genFracaoFigura, genFracaoFigura, genFracaoQuantidade, genFracaoMaior],
+    adicao: [genAdicao, genAdicao, genAdicaoTresParcelas, genAdicaoSequencia, genAdicaoEquivalente, genAdicaoMiniHistoria],
+    subtracao: [genSubtracao, genSubtracao, genSubtracaoRegressiva, genSubtracaoDiferenca, genSubtracaoEquivalente, genSubtracaoMiniHistoria],
+    multiplicacao: [genMultiplicacao, genMultiplicacao, genMultGradeVisual, genMultSomaRepetida, genMultQualDa, genMultDobroTriplo],
+    divisao: [genDivisao, genDivisao, genDivisaoQualDa, genDivisaoPartes, genDivisaoRestoOuGrupos],
+    fracoes: [genFracaoFigura, genFracaoNaoPintada, genFracaoQuantidade, genFracaoMaior, genFracaoLeitura, genFracaoSomaMesmoDen],
     problemas: PROBLEMAS,
-    numeros: [genValorPosicional, genDecomposicao, genSucessor, genMaiorMenor, genArredondar],
-    geometria: [genNomeFigura, genLadosVertices, genPerimetro, genArea],
-    medidas: [genRelogio, genRelogio, genConversao, genUnidade, genDuracao]
+    numeros: [genValorPosicional, genDecomposicao, genSucessor, genMaiorMenor, genArredondar, genParImpar, genEntreNumeros, genEscritaExtenso],
+    geometria: [genNomeFigura, genLadosVertices, genPerimetro, genArea, genSolidosGeometricos, genLadoDoQuadrado],
+    medidas: [genRelogio, genRelogio, genConversao, genUnidade, genDuracao, genCalendario, genCompararMedidas]
   };
   var NIVEIS = [null, { nome: 'Fácil' }, { nome: 'Médio' }, { nome: 'Difícil' }];
   var QUANTIDADES = [5, 10];
