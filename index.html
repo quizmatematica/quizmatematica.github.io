@@ -1554,7 +1554,7 @@
 
 
   /* ===== TELA DE FIM DE MISSÃO RENOVADA ===== */
-  .fim-card-wrap { padding: 0; overflow: hidden; }
+  .cartao.fim-card-wrap { padding: 0 !important; overflow: hidden; }
   .fim-hero {
     padding: 26px 24px 20px; text-align: center; color: #ffffff;
     background: linear-gradient(135deg, #22c55e 0%, #16a34a 55%, #0d9488 100%);
@@ -1997,7 +1997,7 @@
   }
 
 
-  /* ===== PALCO DE MOTION DO PI (ESTILO DUOLINGO — LIMPO E FLUIDO) ===== */
+  /* ===== PALCO DE MOTION DO PI (FULLSCREEN ALTO IMPACTO ESTILO DUOLINGO) ===== */
   .tela.ativa { animation: tela-entrar .26s cubic-bezier(.22, 1, .36, 1); }
   @keyframes tela-entrar {
     from { opacity: 0; transform: translateY(10px); }
@@ -2006,121 +2006,220 @@
   [data-conforto="on"] .tela.ativa { animation: none; }
 
   .pi-motion-overlay {
-    position: fixed; inset: 0; z-index: 260;
-    display: flex; align-items: center; justify-content: center; padding: 24px;
-    color: #ffffff; text-align: center; cursor: pointer; user-select: none;
-    background: linear-gradient(145deg, #1cb0f6 0%, #2563eb 100%);
-    opacity: 0; transform: scale(1.03);
-    transition: opacity .32s ease, transform .38s cubic-bezier(.22, 1, .36, 1);
+    position: fixed; inset: 0; z-index: 280;
+    width: 100vw; height: 100dvh; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    color: #ffffff; text-align: center; cursor: pointer; user-select: none; -webkit-user-select: none;
+    background: radial-gradient(circle at 50% 38%, #38bdf8 0%, #1cb0f6 52%, #1d4ed8 100%);
+    opacity: 0; transform: scale(1.06);
+    transition: opacity .24s ease, transform .32s cubic-bezier(.22, 1, .36, 1);
     overflow: hidden;
   }
   .pi-motion-overlay.visivel { opacity: 1; transform: scale(1); }
-  .pi-motion-overlay.saindo { opacity: 0; transform: scale(.96); pointer-events: none; }
+  .pi-motion-overlay.saindo {
+    opacity: 0; transform: translateY(-100%);
+    transition: transform .36s cubic-bezier(.55, 0, .2, 1), opacity .28s ease;
+    pointer-events: none;
+  }
   .pi-motion-overlay[hidden] { display: none !important; }
 
-  /* Paletas de humor/situação */
-  .pi-motion-overlay.tema-classico { background: linear-gradient(145deg, #1cb0f6 0%, #2563eb 100%); }
-  .pi-motion-overlay.tema-relampago { background: linear-gradient(145deg, #ff9600 0%, #ea580c 100%); }
-  .pi-motion-overlay.tema-infinito { background: linear-gradient(145deg, #a855f7 0%, #6366f1 100%); }
-  .pi-motion-overlay.tema-ouro { background: linear-gradient(145deg, #58cc02 0%, #16a34a 55%, #eab308 135%); }
-  .pi-motion-overlay.tema-bom { background: linear-gradient(145deg, #22c55e 0%, #0ea5e9 100%); }
-  .pi-motion-overlay.tema-tenta { background: linear-gradient(145deg, #7c3aed 0%, #4f46e5 100%); }
-  .pi-motion-overlay.tema-raro { background: linear-gradient(145deg, #0284c7 0%, #2563eb 60%, #38bdf8 135%); }
-  .pi-motion-overlay.tema-epico { background: linear-gradient(145deg, #7e22ce 0%, #c026d3 65%, #ec4899 135%); }
-  .pi-motion-overlay.tema-lendario { background: linear-gradient(145deg, #d97706 0%, #f59e0b 50%, #fde047 135%); }
-  .pi-motion-overlay.tema-ofensiva { background: linear-gradient(145deg, #ea580c 0%, #f97316 55%, #facc15 135%); }
-  .fb-ganho-pill {
-    display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px;
-    background: var(--verde); color: #fff; font-size: 13px; font-weight: 900; vertical-align: middle;
+  /* Paletas vibrantes de alto impacto por situação */
+  .pi-motion-overlay.tema-classico { background: radial-gradient(circle at 50% 38%, #38bdf8 0%, #1cb0f6 50%, #1d4ed8 100%); }
+  .pi-motion-overlay.tema-relampago { background: radial-gradient(circle at 50% 38%, #fde047 0%, #ff9600 50%, #c2410c 100%); }
+  .pi-motion-overlay.tema-infinito { background: radial-gradient(circle at 50% 38%, #c084fc 0%, #7c3aed 52%, #4338ca 100%); }
+  .pi-motion-overlay.tema-ouro { background: radial-gradient(circle at 50% 38%, #89e219 0%, #58cc02 48%, #15803d 100%); }
+  .pi-motion-overlay.tema-bom { background: radial-gradient(circle at 50% 38%, #34d399 0%, #0ea5e9 55%, #0369a1 100%); }
+  .pi-motion-overlay.tema-tenta { background: radial-gradient(circle at 50% 38%, #a78bfa 0%, #7c3aed 54%, #4c1d95 100%); }
+  .pi-motion-overlay.tema-raro { background: radial-gradient(circle at 50% 38%, #38bdf8 0%, #2563eb 55%, #1e3a8a 100%); }
+  .pi-motion-overlay.tema-epico { background: radial-gradient(circle at 50% 38%, #e879f9 0%, #a855f7 52%, #581c87 100%); }
+  .pi-motion-overlay.tema-lendario { background: radial-gradient(circle at 50% 38%, #fef08a 0%, #f59e0b 50%, #b45309 100%); }
+  .pi-motion-overlay.tema-ofensiva { background: radial-gradient(circle at 50% 38%, #fde047 0%, #ff9600 46%, #dc2626 100%); }
+
+  /* Raios solares giratórios estilo Duolingo */
+  .pi-mo-raios {
+    position: absolute; top: 44%; left: 50%;
+    width: 190vmax; height: 190vmax;
+    margin-left: -95vmax; margin-top: -95vmax;
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, .15) 0deg 14deg,
+      rgba(255, 255, 255, 0) 14deg 30deg
+    );
+    pointer-events: none;
+    animation: mo-girar-raios 16s linear infinite;
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,.95) 0%, rgba(0,0,0,.35) 50%, rgba(0,0,0,0) 76%);
+    mask-image: radial-gradient(circle, rgba(0,0,0,.95) 0%, rgba(0,0,0,.35) 50%, rgba(0,0,0,0) 76%);
   }
-  .live-tempo-dica {
-    font-size: 12px; font-weight: 800; color: var(--suave); margin-top: 4px; line-height: 1.3;
+  @keyframes mo-girar-raios {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
   }
 
-  .pi-mo-anel {
-    position: absolute; border-radius: 50%; pointer-events: none;
-    border: 2px solid rgba(255, 255, 255, .2);
-    width: 260px; height: 260px;
-    animation: mo-pulso 2.2s ease-out infinite;
+  /* Onda de choque radial no impacto */
+  .pi-mo-onda {
+    position: absolute; top: 44%; left: 50%;
+    width: 120px; height: 120px; margin: -60px 0 0 -60px;
+    border-radius: 50%; border: 6px solid rgba(255, 255, 255, .7);
+    pointer-events: none; opacity: 0;
   }
-  .pi-mo-anel.a2 { width: 380px; height: 380px; animation-delay: .55s; border-color: rgba(255, 255, 255, .14); }
-  @keyframes mo-pulso {
-    0% { transform: scale(.72); opacity: .75; }
-    100% { transform: scale(1.45); opacity: 0; }
+  .pi-motion-overlay.visivel .pi-mo-onda {
+    animation: mo-onda-exp .75s cubic-bezier(.16, 1, .3, 1) .12s both;
+  }
+  @keyframes mo-onda-exp {
+    0% { transform: scale(.3); opacity: .95; border-width: 10px; }
+    100% { transform: scale(4.2); opacity: 0; border-width: 1px; }
+  }
+
+  /* Explosão de partículas geométricas ao redor do Pi */
+  .pi-mo-burst {
+    position: absolute; top: 44%; left: 50%; width: 0; height: 0; pointer-events: none; z-index: 1;
+  }
+  .pi-mo-part {
+    position: absolute; left: 0; top: 0;
+    width: var(--tam, 14px); height: var(--tam, 14px);
+    margin: calc(var(--tam, 14px) / -2) 0 0 calc(var(--tam, 14px) / -2);
+    background: var(--cor, #fff);
+    border-radius: var(--rad, 4px);
+    opacity: 0;
+    animation: mo-part-voo .82s cubic-bezier(.14, .92, .28, 1) var(--del, .14s) both;
+  }
+  .pi-mo-part.estrela {
+    clip-path: polygon(50% 0%, 63% 35%, 100% 38%, 72% 62%, 81% 100%, 50% 78%, 19% 100%, 28% 62%, 0% 38%, 37% 35%);
+    border-radius: 0;
+  }
+  .pi-mo-part.losango { transform: rotate(45deg); border-radius: 3px; }
+  @keyframes mo-part-voo {
+    0% { opacity: 0; transform: rotate(var(--ang, 0deg)) translateY(0) scale(.2); }
+    18% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(var(--ang, 0deg)) translateY(calc(var(--dist, 150px) * -1)) scale(1.05) rotate(120deg); }
   }
 
   .pi-mo-palco {
-    position: relative; z-index: 2; max-width: 480px; width: 100%;
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    position: relative; z-index: 3; max-width: 500px; width: 100%;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
   }
   .pi-mo-tag {
     display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(255, 255, 255, .2); backdrop-filter: blur(6px);
-    padding: 6px 16px; border-radius: 999px;
-    font-size: 13.5px; font-weight: 900; letter-spacing: .3px;
-    animation: mo-subir .38s cubic-bezier(.22, 1, .36, 1) both;
+    background: rgba(0, 0, 0, .18); border: 2px solid rgba(255, 255, 255, .3);
+    padding: 6px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase;
+    animation: mo-slam .42s cubic-bezier(.18, 1.2, .32, 1.08) .04s both;
+  }
+
+  /* Palco do Robô Pi com salto squash-and-stretch + sombra sincronizada */
+  .pi-mo-masc-wrap {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    margin: 4px 0 2px;
   }
   .pi-mo-masc {
-    width: 172px; height: 172px; margin: 4px 0;
-    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .24));
-    animation: mo-pipop .52s cubic-bezier(.18, .95, .32, 1.15) both;
+    width: clamp(180px, 44vw, 224px); height: clamp(180px, 44vw, 224px);
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .28));
+    transform-origin: 50% 88%;
+    animation: mo-pi-salto .88s cubic-bezier(.22, 1, .36, 1) .06s both;
   }
   .pi-mo-masc svg { width: 100%; height: 100%; }
-  @keyframes mo-pipop {
-    0% { opacity: 0; transform: scale(.55) translateY(34px); }
+  .pi-mo-sombra {
+    width: 118px; height: 20px; margin-top: -14px; border-radius: 50%;
+    background: rgba(0, 0, 0, .24);
+    animation: mo-sombra-salto .88s cubic-bezier(.22, 1, .36, 1) .06s both;
+  }
+  @keyframes mo-pi-salto {
+    0%   { opacity: 0; transform: translateY(70px) scale(.55, 1.32); }
+    28%  { opacity: 1; transform: translateY(-28px) scale(.92, 1.12) rotate(-6deg); }
+    52%  { transform: translateY(6px) scale(1.14, .86) rotate(4deg); }
+    74%  { transform: translateY(-10px) scale(.97, 1.04) rotate(-2deg); }
+    100% { opacity: 1; transform: translateY(0) scale(1, 1) rotate(0deg); }
+  }
+  @keyframes mo-sombra-salto {
+    0%   { opacity: 0; transform: scale(.35); }
+    28%  { opacity: .5; transform: scale(.65); }
+    52%  { opacity: 1; transform: scale(1.18); }
+    74%  { opacity: .75; transform: scale(.86); }
+    100% { opacity: .88; transform: scale(1); }
+  }
+
+  .pi-mo-tit {
+    font-family: var(--display); font-size: clamp(36px, 9vw, 56px); font-weight: 700;
+    line-height: 1.04; margin: 2px 0 0; letter-spacing: -.4px;
+    text-shadow: 0 5px 0 rgba(0, 0, 0, .22);
+    animation: mo-slam .48s cubic-bezier(.18, 1.25, .32, 1.08) .14s both;
+  }
+  @keyframes mo-slam {
+    0% { opacity: 0; transform: scale(.45) translateY(22px); }
+    72% { opacity: 1; transform: scale(1.07) translateY(-2px); }
     100% { opacity: 1; transform: scale(1) translateY(0); }
   }
-  .pi-mo-tit {
-    font-family: var(--display); font-size: clamp(30px, 6vw, 44px); font-weight: 700;
-    line-height: 1.08; margin: 0; text-shadow: 0 3px 0 rgba(0, 0, 0, .18);
-    animation: mo-subir .44s cubic-bezier(.22, 1, .36, 1) .1s both;
-  }
   .pi-mo-sub {
-    font-size: 17px; font-weight: 800; color: rgba(255, 255, 255, .94); margin: 0;
-    max-width: 380px; line-height: 1.35;
-    animation: mo-subir .44s cubic-bezier(.22, 1, .36, 1) .18s both;
+    font-size: clamp(16px, 4.2vw, 19px); font-weight: 800; color: rgba(255, 255, 255, .96);
+    margin: 2px 0 0; max-width: 390px; line-height: 1.32;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .14);
+    animation: mo-subir .4s cubic-bezier(.22, 1, .36, 1) .24s both;
   }
   @keyframes mo-subir {
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: none; }
   }
 
+  /* 3 Estrelas grandes estilo Duolingo com impacto 1 a 1 e anel de brilho */
   .pi-mo-estrelas {
-    display: flex; align-items: center; justify-content: center; gap: 12px;
-    margin: 6px 0 2px; min-height: 54px;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    margin: 8px 0 4px; min-height: 68px;
   }
   .pi-mo-estrelas[hidden] { display: none; }
-  .pi-mo-estrelas svg {
-    width: 52px; height: 52px;
-    opacity: .26; transform: scale(.75);
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .2));
-    transition: transform .48s cubic-bezier(.18, 1.25, .32, 1.12), opacity .3s ease;
+  .pi-mo-st-slot {
+    position: relative; width: 64px; height: 64px;
+    display: inline-flex; align-items: center; justify-content: center;
   }
-  .pi-mo-estrelas svg.acesa {
-    opacity: 1; transform: scale(1.12);
-    filter: drop-shadow(0 6px 16px rgba(255, 200, 0, .6));
+  .pi-mo-st-slot::after {
+    content: ''; position: absolute; inset: -6px; border-radius: 50%;
+    border: 4px solid #fef08a; opacity: 0; pointer-events: none;
   }
-  .pi-mo-estrelas svg.apagada { opacity: .28; transform: scale(.86); filter: grayscale(1); }
+  .pi-mo-st-slot.boom::after { animation: mo-st-ring .52s ease-out both; }
+  @keyframes mo-st-ring {
+    0% { transform: scale(.4); opacity: .95; }
+    100% { transform: scale(1.65); opacity: 0; }
+  }
+  .pi-mo-st-slot svg {
+    width: 62px; height: 62px; opacity: .22; transform: scale(.35) rotate(-32deg);
+    transition: transform .52s cubic-bezier(.16, 1.38, .32, 1.06), opacity .24s ease;
+  }
+  .pi-mo-st-slot.acesa svg {
+    opacity: 1; transform: scale(1.08) rotate(0deg);
+    filter: drop-shadow(0 8px 18px rgba(255, 200, 0, .75));
+  }
+  .pi-mo-st-slot.apagada svg { opacity: .26; transform: scale(.82) rotate(0deg); filter: grayscale(1); }
 
+  /* Cartão 3D com brilho varrendo (shimmer) para XP / Nível / Medalha / Ofensiva */
   .pi-mo-premio {
-    margin-top: 6px; padding: 10px 18px; border-radius: 18px;
-    background: rgba(255, 255, 255, .2); border: 2px solid rgba(255, 255, 255, .42);
-    backdrop-filter: blur(8px);
-    font-size: 15px; font-weight: 900; color: #ffffff;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, .18);
-    animation: mo-premio-pop .48s cubic-bezier(.18, 1.15, .32, 1.1) both;
+    position: relative; overflow: hidden;
+    margin-top: 8px; padding: 13px 24px; border-radius: 20px;
+    background: #ffffff; color: #1e293b;
+    border: 3px solid rgba(255, 255, 255, .95); border-bottom: 6px solid rgba(15, 23, 42, .22);
+    font-family: var(--display); font-size: clamp(18px, 4.8vw, 22px); font-weight: 700;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .24);
+    animation: mo-slam .46s cubic-bezier(.18, 1.25, .32, 1.08) both;
+  }
+  .pi-mo-premio::after {
+    content: ''; position: absolute; top: -40%; bottom: -40%; left: -60%; width: 45%;
+    background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.78) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-20deg);
+    animation: mo-shimmer 1.15s ease-in-out .25s both;
+  }
+  @keyframes mo-shimmer {
+    from { left: -60%; }
+    to { left: 135%; }
   }
   .pi-mo-premio[hidden] { display: none; }
-  @keyframes mo-premio-pop {
-    from { opacity: 0; transform: scale(.78) translateY(14px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-  }
+
   .pi-mo-dica {
-    margin-top: 12px; font-size: 12.5px; font-weight: 800;
-    color: rgba(255, 255, 255, .72); letter-spacing: .2px;
+    margin-top: 14px; font-size: 13px; font-weight: 900;
+    color: rgba(255, 255, 255, .82); letter-spacing: .3px;
+    animation: mo-subir .4s ease .55s both;
   }
 
-  /* Toast de sequência de acertos no quiz solo (estilo Duolingo) */
+  /* Toast de sequência de acertos no quiz solo */
   .pi-streak-toast {
     position: fixed; top: 18px; left: 50%; z-index: 220;
     transform: translateX(-50%) translateY(-24px) scale(.88);
@@ -2136,6 +2235,14 @@
   .pi-streak-toast.vis { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
   .pi-streak-toast[hidden] { display: none !important; }
 
+  .fb-ganho-pill {
+    display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px;
+    background: var(--verde); color: #fff; font-size: 13px; font-weight: 900; vertical-align: middle;
+  }
+  .live-tempo-dica {
+    font-size: 12px; font-weight: 800; color: var(--suave); margin-top: 4px; line-height: 1.3;
+  }
+
   /* Entrada escalonada limpa na tela de fim de missão */
   #tela-fim.fim-anim .stats .stat { animation: mo-subir .42s cubic-bezier(.22, 1, .36, 1) both; }
   #tela-fim.fim-anim .stats .stat:nth-child(1) { animation-delay: .06s; }
@@ -2146,6 +2253,50 @@
   [data-conforto="on"] #tela-fim.fim-anim .stats .stat,
   [data-conforto="on"] #tela-fim.fim-anim .fim-nivel-box,
   [data-conforto="on"] #tela-fim.fim-anim .fim-acoes { animation: none; }
+  /* ===== SINCRONIA TELÃO <-> CELULAR DO ALUNO NO LIVECLASS ===== */
+  .live-al-sync-topo {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .live-al-timer-pill {
+    font-family: var(--display); font-size: 15px; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px;
+    background: var(--azul-fundo); color: var(--azul-texto); border: 2px solid var(--azul);
+    font-variant-numeric: tabular-nums;
+  }
+  .live-al-timer-pill.urgente { background: #fee2e2; color: #b91c1c; border-color: #ef4444; }
+  [data-tema="escuro"] .live-al-timer-pill.urgente { background: #450a0a; color: #fca5a5; border-color: #ef4444; }
+  .live-al-timer-trilho {
+    height: 6px; border-radius: 999px; background: var(--borda); overflow: hidden; margin-bottom: 12px;
+  }
+  .live-al-timer-fill {
+    height: 100%; width: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--verde) 0%, var(--azul) 100%);
+    transition: width .35s linear, background .3s ease;
+  }
+  .live-al-timer-fill.urgente { background: #ef4444; }
+  .live-al-dica-telao {
+    text-align: center; font-size: 13.5px; font-weight: 900; color: var(--suave);
+    margin: 0 0 10px; padding: 6px 12px; border-radius: 12px;
+    background: var(--superficie-3); border: 1.5px solid var(--borda);
+  }
+  .live-al-escolha-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 14px; color: #fff; font-weight: 900; font-size: 16px;
+    margin: 8px 0 10px; box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  }
+  .live-al-rank-dest {
+    font-family: var(--display); font-size: 32px; font-weight: 700;
+    color: var(--tinta-forte); margin: 4px 0 6px;
+  }
+  .live-al-mov-pill {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 900; margin-bottom: 10px;
+  }
+  .live-al-mov-pill.up { background: var(--verde-fundo); color: var(--verde-texto); }
+  .live-al-mov-pill.down { background: rgba(239, 68, 68, .14); color: #dc2626; }
+  .live-al-mov-pill.same { background: var(--superficie-3); color: var(--suave); }
+  .live-al-mov-pill.lider { background: #fef3c7; color: #92400e; }
 </style>
 </head>
 <body>
@@ -2156,18 +2307,22 @@
 </button>
 <button class="btn-voltar-painel-prof" id="btn-voltar-painel-prof" type="button" hidden title="Voltar ao Painel do Professor">👨‍🏫 Voltar ao Painel</button>
 
-<!-- Palco de Motion do Pi (Início / Fim de Missão / Conquistas) -->
+<!-- Palco de Motion do Pi (Fullscreen Alto Impacto estilo Duolingo) -->
 <div class="pi-motion-overlay" id="pi-motion-overlay" hidden aria-live="polite">
-  <div class="pi-mo-anel"></div>
-  <div class="pi-mo-anel a2"></div>
+  <div class="pi-mo-raios"></div>
+  <div class="pi-mo-onda"></div>
+  <div class="pi-mo-burst" id="pi-mo-burst"></div>
   <div class="pi-mo-palco">
     <div class="pi-mo-tag" id="pi-mo-tag">🚀 Missão</div>
-    <div class="mascote pi-mo-masc" id="masc-motion" data-humor="feliz"></div>
+    <div class="pi-mo-masc-wrap">
+      <div class="mascote pi-mo-masc" id="masc-motion" data-humor="feliz"></div>
+      <div class="pi-mo-sombra"></div>
+    </div>
     <h2 class="pi-mo-tit" id="pi-mo-tit">Vamos lá!</h2>
     <p class="pi-mo-sub" id="pi-mo-sub"></p>
     <div class="pi-mo-estrelas" id="pi-mo-estrelas" hidden></div>
     <div class="pi-mo-premio" id="pi-mo-premio" hidden></div>
-    <div class="pi-mo-dica" id="pi-mo-dica">Toque em qualquer lugar para continuar</div>
+    <div class="pi-mo-dica" id="pi-mo-dica">Toque para continuar</div>
   </div>
 </div>
 <div class="pi-streak-toast" id="pi-streak-toast" hidden aria-live="polite"></div>
@@ -3118,7 +3273,10 @@
       <!-- Etapa 3: Pergunta & Resultado no Telão -->
       <div id="live-host-jogo" hidden>
         <div class="live-q-topo">
-          <span class="pill" id="live-host-num" style="font-size:17px;">Pergunta 1 / 10</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill" id="live-host-cod-jogo" style="font-size:15px;background:var(--azul-fundo);color:var(--azul-texto);border-color:var(--azul);">🔑 Sala ----</span>
+            <span class="pill" id="live-host-num" style="font-size:17px;">Pergunta 1 / 10</span>
+          </div>
           <div class="live-timer-pill" id="live-host-timer">30</div>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <span class="pill" id="live-host-resp-count" style="font-size:16px;">0 / 0 responderam</span>
@@ -3230,23 +3388,28 @@
         <button class="btn bloco" id="btn-entrar-sala-live">Entrar na sala</button>
       </div>
 
-      <!-- Aguardando / Jogando / Pódio -->
+      <!-- Aguardando / Jogando / Placar / Pódio (Sincronizado com o Telão) -->
       <div id="live-aluno-ativo" hidden>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+        <div class="live-al-sync-topo">
           <span class="pill" id="live-al-info">Sala 0000</span>
+          <span class="live-al-timer-pill" id="live-al-timer" hidden>30s</span>
           <span class="pill" id="live-al-pontos">0 pts</span>
+        </div>
+        <div class="live-al-timer-trilho" id="live-al-timer-trilho" hidden>
+          <div class="live-al-timer-fill" id="live-al-timer-fill"></div>
         </div>
 
         <!-- Lobby do aluno -->
-        <div class="cartao" id="live-al-espera" style="text-align:center;padding:32px 20px;">
+        <div class="cartao live-tela-anim" id="live-al-espera" style="text-align:center;padding:30px 20px;">
           <div style="font-size:48px;margin-bottom:8px;" id="live-al-espera-av">🦊</div>
           <h2 style="margin:0 0 6px;font-size:24px;" id="live-al-espera-tit">Você está na sala!</h2>
-          <p style="margin:0 0 14px;color:var(--suave);font-weight:800;">Olhe para o telão — o evento já vai começar!</p>
+          <p style="margin:0 0 14px;color:var(--suave);font-weight:800;">👀 Olhe para o telão — o professor vai iniciar a partida!</p>
           <button class="btn azul pequeno" id="btn-live-personalizar" type="button" style="margin:0;">🎨 Personalizar Bichinho e Pi</button>
         </div>
 
         <!-- Pergunta ativa do aluno -->
         <div id="live-al-perg-wrap" hidden>
+          <div class="live-al-dica-telao" id="live-al-dica-telao">👀 Olhe a pergunta no telão e toque na cor certa!</div>
           <!-- Bloco de pergunta local (aparece só se "Não consigo enxergar a tela" / Conforto Visual) -->
           <div class="live-q-card" id="live-al-q-local" style="padding:16px;margin-bottom:12px;" hidden>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -3260,23 +3423,40 @@
 
           <div class="kahoot-grade" id="live-al-opcoes"></div>
 
-          <div class="cartao" id="live-al-enviado" style="text-align:center;padding:28px 18px;" hidden>
-            <div style="font-size:42px;margin-bottom:6px;">✅</div>
+          <div class="cartao live-tela-anim" id="live-al-enviado" style="text-align:center;padding:24px 18px;" hidden>
+            <div style="font-size:38px;margin-bottom:4px;">✅</div>
             <h2 style="margin:0 0 4px;">Resposta enviada!</h2>
-            <p style="margin:0;color:var(--suave);font-weight:800;">Aguarde o resultado no telão...</p>
+            <div id="live-al-escolha-wrap"></div>
+            <p id="live-al-enviado-prog" style="margin:0;color:var(--suave);font-weight:800;font-size:14.5px;">Aguardando os colegas terminarem...</p>
           </div>
         </div>
 
         <!-- Resultado da pergunta para o aluno -->
-        <div class="cartao" id="live-al-resultado" style="text-align:center;padding:28px 18px;" hidden>
+        <div class="cartao live-tela-anim" id="live-al-resultado" style="text-align:center;padding:26px 18px;" hidden>
           <div style="font-size:48px;margin-bottom:6px;" id="live-al-res-ic">🎉</div>
           <h2 style="margin:0 0 6px;font-size:26px;" id="live-al-res-tit">Acertou!</h2>
           <p style="margin:0 0 8px;font-weight:800;font-size:16px;color:var(--suave);" id="live-al-res-sub"></p>
-          <div id="live-al-res-pos" style="font-weight:900;font-size:15px;color:var(--azul-texto);"></div>
+          <div id="live-al-res-pos" style="font-weight:900;font-size:15px;color:var(--azul-texto);margin-bottom:6px;"></div>
+          <div style="font-size:13px;font-weight:800;color:var(--suave);">👀 Olhe o telão — já vamos para o placar!</div>
         </div>
 
-        <!-- Pódio final do aluno -->
-        <div class="cartao" id="live-al-podio" style="text-align:center;padding:28px 18px;" hidden>
+        <!-- Placar intermediário sincronizado com o telão -->
+        <div class="cartao live-tela-anim" id="live-al-placar" style="text-align:center;padding:26px 18px;" hidden>
+          <div style="font-size:13.5px;font-weight:900;color:var(--suave);text-transform:uppercase;letter-spacing:.4px;">👀 Olhe o telão · Placar da Sala</div>
+          <div class="live-al-rank-dest" id="live-al-placar-pos">#1 de 10</div>
+          <div class="live-al-mov-pill same" id="live-al-placar-mov">Manteve a posição</div>
+          <div style="font-size:14.5px;font-weight:800;color:var(--suave);" id="live-al-placar-prox">Próxima pergunta em instantes...</div>
+        </div>
+
+        <!-- Suspense sincronizado enquanto o telão revela o pódio de baixo pra cima -->
+        <div class="cartao live-tela-anim" id="live-al-podio-espera" style="text-align:center;padding:32px 18px;" hidden>
+          <div style="font-size:52px;margin-bottom:8px;">🥁</div>
+          <h2 style="margin:0 0 6px;font-size:25px;">Olhe para o telão!</h2>
+          <p style="margin:0;font-weight:800;font-size:15.5px;color:var(--suave);">Revelando os classificados e o pódio final...</p>
+        </div>
+
+        <!-- Pódio final do aluno (revelado no instante exato em que o 1º lugar sobe no telão) -->
+        <div class="cartao live-tela-anim" id="live-al-podio" style="text-align:center;padding:28px 18px;" hidden>
           <div style="font-size:54px;margin-bottom:6px;" id="live-al-podio-ic">🏆</div>
           <h2 style="margin:0 0 6px;font-size:28px;" id="live-al-podio-tit">Evento concluído!</h2>
           <p style="margin:0 0 10px;font-weight:800;font-size:16px;color:var(--suave);" id="live-al-podio-sub"></p>
@@ -5179,22 +5359,41 @@
     if ($('pi-mo-sub')) $('pi-mo-sub').innerHTML = opts.subtitulo || '';
     if ($('pi-mo-dica')) $('pi-mo-dica').hidden = !opts.mostrarDica;
 
+    // Explosão radial de 14 partículas geométricas estilo Duolingo
+    var burstBox = $('pi-mo-burst');
+    if (burstBox) {
+      var coresP = ['#ffffff', '#fef08a', '#fde047', '#ffffff', '#bae6fd', '#fed7aa'];
+      var formasP = ['estrela', 'losango', ''];
+      var bh = '';
+      for (var bp = 0; bp < 14; bp++) {
+        var ang = Math.round(bp * (360 / 14) + ((bp % 2) * 9 - 4));
+        var dist = 128 + (bp % 3) * 44;
+        var tam = bp % 3 === 0 ? 18 : bp % 2 === 0 ? 13 : 10;
+        var rad = formasP[bp % 3] === '' ? '50%' : '3px';
+        bh += '<span class="pi-mo-part ' + formasP[bp % 3] + '" style="--ang:' + ang + 'deg;--dist:' + dist + 'px;--tam:' + tam + 'px;--cor:' + coresP[bp % coresP.length] + ';--rad:' + rad + ';--del:' + (0.1 + (bp % 4) * 0.04) + 's;"></span>';
+      }
+      burstBox.innerHTML = bh;
+    }
+
     var estBox = $('pi-mo-estrelas');
     if (estBox) {
       if (typeof opts.estrelas === 'number') {
         var eh = '';
-        for (var i = 0; i < 3; i++) eh += SVG_ESTRELA.replace('<svg ', '<svg data-st="' + i + '" ');
+        for (var i = 0; i < 3; i++) eh += '<span class="pi-mo-st-slot" data-st="' + i + '">' + SVG_ESTRELA + '</span>';
         estBox.innerHTML = eh;
         estBox.hidden = false;
-        var svgs = estBox.querySelectorAll('svg');
-        for (var s = 0; s < svgs.length; s++) {
-          (function (svgEl, idxS, ganha) {
+        var slots = estBox.querySelectorAll('.pi-mo-st-slot');
+        for (var s = 0; s < slots.length; s++) {
+          (function (slotEl, idxS, ganha) {
             var tidS = setTimeout(function () {
-              svgEl.classList.add(ganha ? 'acesa' : 'apagada');
-              if (ganha) tocar([523 + idxS * 140], 0.075, 'triangle', 0.13);
-            }, 340 + idxS * 240);
+              slotEl.classList.add(ganha ? 'acesa' : 'apagada');
+              if (ganha) {
+                slotEl.classList.add('boom');
+                tocar([587 + idxS * 145, 784 + idxS * 165], 0.075, 'triangle', 0.16);
+              }
+            }, 320 + idxS * 230);
             motionPiTimers.push(tidS);
-          })(svgs[s], s, s < opts.estrelas);
+          })(slots[s], s, s < opts.estrelas);
         }
       } else {
         estBox.hidden = true;
@@ -5207,11 +5406,13 @@
       if (opts.premioHTML) {
         premBox.innerHTML = opts.premioHTML;
         premBox.hidden = true;
+        var atrasoPrem = typeof opts.estrelas === 'number' ? 980 : 380;
         var tidP = setTimeout(function () {
           premBox.hidden = false;
           if (opts.somPremio === 'nivel') somSubirNivel();
           else if (opts.somPremio === 'medalha') somMedalha();
-        }, 1050);
+          else tocar([659, 880], 0.06, 'sine', 0.12);
+        }, atrasoPrem);
         motionPiTimers.push(tidP);
       } else {
         premBox.hidden = true;
@@ -5221,6 +5422,10 @@
 
     motionPiCb = opts.aoTerminar || null;
     ov.hidden = false;
+    ov.classList.remove('visivel', 'saindo');
+    // Força reinício limpo das animações do palco
+    var palcoEl = ov.querySelector('.pi-mo-palco');
+    if (palcoEl) { palcoEl.style.display = 'none'; void palcoEl.offsetWidth; palcoEl.style.display = ''; }
     void ov.offsetWidth;
     ov.classList.add('visivel');
     humor('masc-motion', opts.humor || 'feliz', opts.anim || 'pulando');
@@ -6972,6 +7177,10 @@
   var RAR_NOME = { comum: 'Comum', raro: 'Raro', epico: 'Épico', lendario: 'Lendário' };
 
   function abrirLoja(deLive) {
+    if (typeof live !== 'undefined' && live && live.papel === 'aluno' && live.codigo && live.salaData && live.salaData.status !== 'lobby') {
+      mostrarTela('tela-live-aluno');
+      return;
+    }
     lojaVoltarLive = (deLive === true) || (typeof live !== 'undefined' && live && live.papel === 'aluno' && !!live.codigo);
     lojaPreviaItem = null;
     if ($('btn-voltar-loja')) {
@@ -8366,7 +8575,7 @@
       return;
     }
 
-    if (s.status === 'pergunta' || s.status === 'resultado') {
+    if (s.status === 'pergunta' || s.status === 'resultado' || s.status === 'placar') {
       $('live-host-lobby').hidden = true;
       $('live-host-jogo').hidden = false;
       $('live-host-podio').hidden = true;
@@ -8374,6 +8583,7 @@
       var q = (s.perguntas || [])[idx];
       if (!q) return;
 
+      if ($('live-host-cod-jogo')) $('live-host-cod-jogo').innerHTML = '🔑 Sala ' + esc(live.codigo || s.codigo || '');
       $('live-host-num').innerHTML = 'Pergunta ' + (idx + 1) + ' / ' + s.perguntas.length;
       $('live-host-enunc').innerHTML = q.enunciado || '';
       $('live-host-dest').innerHTML = q.destaque || '';
@@ -8431,10 +8641,11 @@
         $('live-host-resp-trilho').hidden = true;
 
         var ehUltima = (idx + 1 >= s.perguntas.length);
-        $('live-host-res-box').hidden = live.mostrandoPlacarInter;
-        $('live-host-placar-box').hidden = !live.mostrandoPlacarInter;
+        var emPlacar = (s.status === 'placar') || !!live.mostrandoPlacarInter;
+        $('live-host-res-box').hidden = emPlacar;
+        $('live-host-placar-box').hidden = !emPlacar;
 
-        if (!live.mostrandoPlacarInter) {
+        if (!emPlacar) {
           $('live-host-expl').innerHTML = '✅ Resposta certa: <span style="color:var(--verde-texto);">' + mostrarValor(q, q.certa) + '</span>' + (q.explicacao ? ('<div style="font-size:15px;font-weight:700;color:var(--suave);margin-top:4px;">' + q.explicacao + '</div>') : '');
           if ($('btn-live-ver-placar')) $('btn-live-ver-placar').innerHTML = ehUltima ? '🏆 Revelar Pódio Final →' : '▶ Próxima pergunta →';
           var maxC = Math.max(1, contOp[0], contOp[1], contOp[2], contOp[3]);
@@ -8710,6 +8921,9 @@
       banner.className = 'podio-banner destaque-1';
       banner.textContent = campNome ? ('👑 Grande Campeão: ' + campNome + '!') : '🏆 Pódio Completo!';
     }
+    if (db && live.codigo && live.papel === 'host') {
+      db.collection('salas').doc(live.codigo).update({ podioRevelado: true }).catch(function () {});
+    }
   }
 
   function iniciarCerimoniaPodio(s, jogs) {
@@ -8863,6 +9077,9 @@
       }
       confetes();
       somRevelarPodio(1);
+      if (db && live.codigo && live.papel === 'host') {
+        db.collection('salas').doc(live.codigo).update({ podioRevelado: true }).catch(function () {});
+      }
     }, t);
     t += 1200;
 
@@ -8969,7 +9186,7 @@
     live.mostrandoPlacarInter = false;
     var prox = (live.salaData.perguntaAtual || 0) + 1;
     if (prox >= (live.salaData.perguntas || []).length) {
-      db.collection('salas').doc(live.codigo).update({ status: 'podio' });
+      db.collection('salas').doc(live.codigo).update({ status: 'podio', podioRevelado: false });
     } else {
       live.reveladoPergIdx = -1;
       somLiveLargada();
@@ -9029,15 +9246,24 @@
         $('live-aluno-erro').innerHTML = 'Sala ' + cod + ' não encontrada. Confira o código no telão.';
         return;
       }
+      var dadosSala = doc.data() || {};
+      if (dadosSala.status === 'podio') {
+        $('btn-entrar-sala-live').disabled = false;
+        $('live-aluno-erro').innerHTML = 'A sala ' + cod + ' já foi finalizada. Peça o código da próxima partida!';
+        return;
+      }
+      var entrouAtrasado = (dadosSala.status === 'pergunta' || dadosSala.status === 'resultado' || dadosSala.status === 'placar');
       live.codigo = cod;
       live.jogadorId = jid;
       live.ultimaPergVista = -1;
+      live.salaData = dadosSala;
       try { sessionStorage.setItem('quizPi_liveSala', cod); } catch (e) {}
 
       var refJog = db.collection('salas').doc(cod).collection('jogadores').doc(jid);
       refJog.get().then(function (jdoc) {
         var initProm = jdoc.exists ? refJog.set({ saiu: false, avatar: estado.avatar || AVATARES[0], moldura: visualAtualPi().moldura || 'nenhuma' }, { merge: true }) : refJog.set({
           saiu: false,
+          entrouAtrasado: entrouAtrasado,
           nome: nome,
           avatar: estado.avatar || AVATARES[0],
           moldura: visualAtualPi().moldura || 'nenhuma',
@@ -9057,6 +9283,9 @@
           $('live-al-info').innerHTML = 'Sala ' + cod;
           $('live-al-espera-av').innerHTML = avatarBadgeHTML(estado.avatar, visualAtualPi().moldura, 'lg');
           $('live-al-espera-tit').innerHTML = 'Você está na sala, ' + esc(primeiroNome(nome) || nome) + '!';
+          if (entrouAtrasado && !jdoc.exists) {
+            mostrarToastDesfazer('⏱️ Partida já em andamento! Você entrou a partir da pergunta ' + ((dadosSala.perguntaAtual || 0) + 1) + '.');
+          }
           escutarSalaAluno(cod);
         });
       });
@@ -9101,12 +9330,18 @@
     if (!s) return;
     if ($('live-host-salas-ativas')) $('live-host-salas-ativas').hidden = true;
 
-    // Se o professor iniciou/avançou a sala enquanto o aluno estava na Lojinha ou outra tela, puxa imediatamente!
+    // Assim que a partida começa (ou muda para resultado/pódio), fecha Lojinha, menu, modais e puxa o aluno imediatamente!
     if (s.status !== 'lobby') {
+      if ($('live-aluno-entrar')) $('live-aluno-entrar').hidden = true;
+      if ($('live-aluno-ativo')) $('live-aluno-ativo').hidden = false;
+      if ($('modal')) $('modal').hidden = true;
+      if ($('modal-perfil')) $('modal-perfil').hidden = true;
+      if ($('modal-conforto')) $('modal-conforto').hidden = true;
+      if ($('modal-edit-aluno')) $('modal-edit-aluno').hidden = true;
+      if (typeof fecharMenu === 'function') fecharMenu();
+      fecharMotionPi(true);
       var telaLiveEl = $('tela-live-aluno');
       if (telaLiveEl && telaLiveEl.className.indexOf('ativa') === -1) {
-        if (typeof fecharMenu === 'function') fecharMenu();
-        fecharMotionPi(true);
         mostrarTela('tela-live-aluno');
       }
     }
@@ -9125,20 +9360,48 @@
       $('live-al-pontos').textContent = fmt(live.ultimoPtsAluno) + ' pts';
     }
 
+    var idx = s.perguntaAtual || 0;
+    var totPergs = (s.perguntas || []).length;
+    var q = (s.perguntas || [])[idx];
+
+    // Cabeçalho sempre sincronizado com a fase atual do telão
+    if ($('live-al-info')) {
+      $('live-al-info').innerHTML = s.status === 'lobby' ? ('Sala ' + esc(live.codigo)) :
+        s.status === 'podio' ? ('Sala ' + esc(live.codigo) + ' · Pódio') :
+        ('Pergunta ' + (idx + 1) + ' / ' + totPergs);
+    }
+
+    var emPodioEspera = (s.status === 'podio' && s.podioRevelado === false);
+    var emPodioFinal = (s.status === 'podio' && s.podioRevelado !== false);
+
     $('live-al-espera').hidden = (s.status !== 'lobby');
     $('live-al-perg-wrap').hidden = (s.status !== 'pergunta');
     $('live-al-resultado').hidden = (s.status !== 'resultado');
-    $('live-al-podio').hidden = (s.status !== 'podio');
+    if ($('live-al-placar')) $('live-al-placar').hidden = (s.status !== 'placar');
+    if ($('live-al-podio-espera')) $('live-al-podio-espera').hidden = !emPodioEspera;
+    $('live-al-podio').hidden = !emPodioFinal;
 
-    var idx = s.perguntaAtual || 0;
-    var q = (s.perguntas || [])[idx];
+    // Timer sincronizado no celular do aluno durante a pergunta
+    if (s.status === 'pergunta' && q) {
+      atualizarTimerAlunoLive(s, q);
+    } else {
+      if (live.timer) { clearInterval(live.timer); live.timer = null; }
+      if ($('live-al-timer')) $('live-al-timer').hidden = true;
+      if ($('live-al-timer-trilho')) $('live-al-timer-trilho').hidden = true;
+    }
 
     if (s.status === 'pergunta' && q) {
       var jaResp = eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx]);
       var mostrarTexto = !!live.verPerguntaLocal;
+      if ($('live-al-dica-telao')) {
+        $('live-al-dica-telao').hidden = !!jaResp;
+        $('live-al-dica-telao').innerHTML = mostrarTexto
+          ? '📖 Leia a pergunta abaixo e toque na resposta!'
+          : '👀 Olhe a pergunta no telão e toque na cor certa!';
+      }
       $('live-al-q-local').hidden = !mostrarTexto || !!jaResp;
       if (mostrarTexto) {
-        $('live-al-q-num').innerHTML = 'Pergunta ' + (idx + 1) + ' / ' + s.perguntas.length;
+        $('live-al-q-num').innerHTML = 'Pergunta ' + (idx + 1) + ' / ' + totPergs;
         $('live-al-enunc').innerHTML = q.enunciado || '';
         $('live-al-dest').innerHTML = q.destaque || '';
         $('live-al-vis').innerHTML = q.visual || '';
@@ -9146,7 +9409,22 @@
       $('live-al-enviado').hidden = !jaResp;
       $('live-al-opcoes').hidden = !!jaResp;
 
-      if (!jaResp) {
+      if (jaResp) {
+        var opEsc = typeof jaResp.idx === 'number' ? jaResp.idx : -1;
+        if ($('live-al-escolha-wrap')) {
+          $('live-al-escolha-wrap').innerHTML = (opEsc >= 0 && opEsc < 4)
+            ? ('<div class="live-al-escolha-chip" style="background:' + KAHOOT_CORES[opEsc] + ';">' + KAHOOT_SIMB[opEsc] + ' Sua escolha</div>')
+            : '';
+        }
+        var respTurma = 0;
+        for (var jn = 0; jn < live.jogadores.length; jn++) {
+          var rj = live.jogadores[jn].respostas && (live.jogadores[jn].respostas[String(idx)] || live.jogadores[jn].respostas[idx]);
+          if (rj) respTurma++;
+        }
+        if ($('live-al-enviado-prog')) {
+          $('live-al-enviado-prog').innerHTML = respTurma + ' de ' + Math.max(1, live.jogadores.length) + ' alunos já responderam · Olhe o telão!';
+        }
+      } else {
         var oh = '';
         for (var o = 0; o < q.opcoes.length; o++) {
           oh += '<button class="k-btn k' + o + (mostrarTexto ? '' : ' so-simbolo') + '" type="button" data-live-op="' + o + '">' +
@@ -9185,7 +9463,32 @@
         live.ultimoStatusAluno = chaveRes;
         if (rp && rp.acertou) somAcerto(eu ? (eu.combo || 1) : 1); else somErro();
       }
-    } else if (s.status === 'podio') {
+    } else if (s.status === 'placar') {
+      // Calcula posição atual e variação do aluno em sincronia com o placar do telão
+      var jogsP = live.jogadores.slice();
+      var rankN = jogsP.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
+      var rankA = jogsP.slice().sort(function (a, b) {
+        var ra = a.respostas && (a.respostas[String(idx)] || a.respostas[idx]);
+        var rb = b.respostas && (b.respostas[String(idx)] || b.respostas[idx]);
+        var pa = Math.max(0, (a.pontos || 0) - ((ra && ra.ganhos) || 0));
+        var pb = Math.max(0, (b.pontos || 0) - ((rb && rb.ganhos) || 0));
+        return pb - pa;
+      });
+      var posN = 1, posA = 1;
+      for (var pn = 0; pn < rankN.length; pn++) if (rankN[pn]._id === live.jogadorId) { posN = pn + 1; break; }
+      for (var pa2 = 0; pa2 < rankA.length; pa2++) if (rankA[pa2]._id === live.jogadorId) { posA = pa2 + 1; break; }
+      var delta = idx > 0 ? (posA - posN) : 0;
+
+      if ($('live-al-placar-pos')) $('live-al-placar-pos').innerHTML = (posN === 1 ? '🥇 ' : posN === 2 ? '🥈 ' : posN === 3 ? '🥉 ' : '#') + posN + 'º de ' + Math.max(1, rankN.length);
+      var movEl = $('live-al-placar-mov');
+      if (movEl) {
+        if (posN === 1 && eu && (eu.pontos || 0) > 0) { movEl.className = 'live-al-mov-pill lider'; movEl.innerHTML = '👑 Você está na liderança!'; }
+        else if (delta > 0) { movEl.className = 'live-al-mov-pill up'; movEl.innerHTML = '▲ Subiu ' + delta + (delta === 1 ? ' posição!' : ' posições!'); }
+        else if (delta < 0) { movEl.className = 'live-al-mov-pill down'; movEl.innerHTML = '▼ Caiu ' + Math.abs(delta) + (Math.abs(delta) === 1 ? ' posição' : ' posições'); }
+        else { movEl.className = 'live-al-mov-pill same'; movEl.innerHTML = '• Manteve a posição'; }
+      }
+      if ($('live-al-placar-prox')) $('live-al-placar-prox').innerHTML = 'Pergunta ' + (idx + 2) + ' de ' + totPergs + ' em instantes...';
+    } else if (emPodioFinal) {
       var rankF = live.jogadores.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
       var posF = 1;
       for (var f = 0; f < rankF.length; f++) if (rankF[f]._id === live.jogadorId) { posF = f + 1; break; }
@@ -9195,7 +9498,7 @@
 
       $('live-al-podio-ic').innerHTML = posF === 1 ? '🥇' : posF === 2 ? '🥈' : posF === 3 ? '🥉' : '🎉';
       $('live-al-podio-tit').innerHTML = posF <= 3 ? (posF + 'º lugar no Pódio!') : ('Você ficou em ' + posF + 'º lugar!');
-      $('live-al-podio-sub').innerHTML = fmt(ptsF) + ' pontos · ' + acF + ' de ' + (s.perguntas || []).length + ' acertos';
+      $('live-al-podio-sub').innerHTML = fmt(ptsF) + ' pontos · ' + acF + ' de ' + totPergs + ' acertos';
 
       if (estado.nome) {
         $('live-al-xp-bonus').innerHTML = '⭐ +' + fmt(xpGanho) + ' XP adicionados à sua conta e à Lojinha do Pi!';
@@ -9210,9 +9513,42 @@
       } else {
         $('live-al-xp-bonus').innerHTML = '⭐ Crie seu perfil com PIN para acumular esse XP na Lojinha do Pi!';
       }
-      if (live.ultimoStatusAluno !== 'podio') { live.ultimoStatusAluno = 'podio'; somPodio(); }
+      if (live.ultimoStatusAluno !== 'podio') {
+        live.ultimoStatusAluno = 'podio';
+        somPodio();
+        if (!estado.conforto && !movimentoReduzido() && posF <= 3) confetes();
+      }
       try { sessionStorage.removeItem('quizPi_liveSala'); } catch (e) {}
     }
+  }
+
+  function atualizarTimerAlunoLive(s, q) {
+    if (live.timer) { clearInterval(live.timer); live.timer = null; }
+    var limSeg = tempoEfetivoPergunta(s, q);
+    var pill = $('live-al-timer'), trilho = $('live-al-timer-trilho'), fill = $('live-al-timer-fill');
+    if (!limSeg || limSeg <= 0) {
+      if (pill) { pill.hidden = false; pill.className = 'live-al-timer-pill'; pill.textContent = '∞'; }
+      if (trilho) trilho.hidden = true;
+      return;
+    }
+    if (pill) pill.hidden = false;
+    if (trilho) trilho.hidden = false;
+    function tickAl() {
+      var pass = Math.max(0, (new Date().getTime() - (s.inicioPerguntaEm || 0)) / 1000);
+      var rest = Math.max(0, Math.ceil(limSeg - pass));
+      var pct = Math.max(0, Math.min(100, ((limSeg - pass) / limSeg) * 100));
+      if (pill) {
+        pill.textContent = rest + 's';
+        pill.className = 'live-al-timer-pill' + (rest <= 5 ? ' urgente' : '');
+      }
+      if (fill) {
+        fill.style.width = pct + '%';
+        fill.className = 'live-al-timer-fill' + (rest <= 5 ? ' urgente' : '');
+      }
+      if (rest <= 0 && live.timer) { clearInterval(live.timer); live.timer = null; }
+    }
+    tickAl();
+    live.timer = setInterval(tickAl, 350);
   }
 
   function responderLiveAluno(opIdx) {
@@ -9304,6 +9640,8 @@
     }
     live.mostrandoPlacarInter = true;
     live.placarAnimadoPergIdx = -1;
+    if (live.salaData) live.salaData.status = 'placar';
+    if (db && live.codigo) db.collection('salas').doc(live.codigo).update({ status: 'placar' }).catch(function () {});
     renderTelaHost();
   };
   if ($('btn-live-pular-placar')) $('btn-live-pular-placar').onclick = function () {
