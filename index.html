@@ -2297,6 +2297,17 @@
   .live-al-mov-pill.down { background: rgba(239, 68, 68, .14); color: #dc2626; }
   .live-al-mov-pill.same { background: var(--superficie-3); color: var(--suave); }
   .live-al-mov-pill.lider { background: #fef3c7; color: #92400e; }
+  #live-al-resultado.res-certo { border-color: var(--verde); background: var(--verde-fundo); }
+  #live-al-resultado.res-certo h2 { color: var(--verde-texto); }
+  #live-al-resultado.res-erro { border-color: var(--vermelho); background: rgba(255, 75, 75, .09); }
+  #live-al-resultado.res-erro h2 { color: #dc2626; }
+  [data-tema="escuro"] #live-al-resultado.res-erro { background: rgba(239, 68, 68, .15); }
+  [data-tema="escuro"] #live-al-resultado.res-erro h2 { color: #fca5a5; }
+  #live-al-resultado.res-tempo { border-color: var(--laranja); background: var(--laranja-fundo); }
+  #live-al-resultado.res-tempo h2 { color: var(--laranja-texto); }
+  [data-conforto="on"] #live-al-resultado.res-certo,
+  [data-conforto="on"] #live-al-resultado.res-erro,
+  [data-conforto="on"] #live-al-resultado.res-tempo { background: var(--superficie); border-color: var(--borda-forte); }
 </style>
 </head>
 <body>
@@ -6073,7 +6084,7 @@
   }
 
   function tempoCongelado() { return estado.conforto && falando && estado.jogando; }
-  function modalAberto() { return !$('modal').hidden || !$('modal-perfil').hidden || !$('modal-conforto').hidden || !$('modal-edit-aluno').hidden; }
+  function modalAberto() { return !$('modal').hidden || !$('modal-perfil').hidden || !$('modal-conforto').hidden || !$('modal-edit-aluno').hidden || ($('modal-det-aluno') && !$('modal-det-aluno').hidden) || ($('pi-motion-overlay') && !$('pi-motion-overlay').hidden); }
 
   function mostrarGelo(liga) {
     estado.congelado = liga;
@@ -7903,6 +7914,12 @@
   };
 
   document.onkeydown = function (ev) {
+    if ($('pi-motion-overlay') && !$('pi-motion-overlay').hidden) {
+      if (ev.keyCode === 27 || ev.keyCode === 13 || ev.keyCode === 32) { ev.preventDefault(); fecharMotionPi(false); }
+      return;
+    }
+    var tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (!$('menu-drawer').hidden) { if (ev.keyCode === 27) fecharMenu(); return; }
     if (!$('modal-det-aluno').hidden) { if (ev.keyCode === 27) $('modal-det-aluno').hidden = true; return; }
     if (!$('modal-edit-aluno').hidden) { if (ev.keyCode === 27) $('modal-edit-aluno').hidden = true; return; }
@@ -8233,6 +8250,9 @@
     animTimers: [],
     rafIds: [],
     ultimoPtsAluno: 0,
+    enviadoPergIdx: -1,
+    entrouConfirmado: false,
+    ultimaFaseAluno: '',
     unsubSalasAtivas: null
   };
 
@@ -8532,7 +8552,7 @@
       if (!doc.exists) { limparListenersLive(); live.codigo = ''; abrirHostLive(); return; }
       live.salaData = doc.data() || {};
       renderTelaHost();
-    });
+    }, function () {});
     live.unsubJogadores = db.collection('salas').doc(cod).collection('jogadores').onSnapshot(function (snap) {
       var arr = [];
       snap.forEach(function (d) {
@@ -8548,7 +8568,7 @@
       live.ultimoQtdLobby = arr.length;
       live.jogadores = arr;
       renderTelaHost();
-    });
+    }, function () {});
   }
 
   function renderTelaHost() {
@@ -9154,30 +9174,52 @@
     live.timer = setInterval(tick, 400);
   }
 
+  function travarBotaoRevelarBreve() {
+    var b = $('btn-live-revelar');
+    if (!b) return;
+    b.disabled = true;
+    agendarLiveAnim(function () { if ($('btn-live-revelar')) $('btn-live-revelar').disabled = false; }, 1200);
+  }
+
   function iniciarEventoLiveHost() {
     if (!db || !live.codigo) return;
     limparAnimacoesLive();
     live.placarAnimadoPergIdx = -1;
     live.podioAnimadoChave = '';
     live.mostrandoPlacarInter = false;
+    live.reveladoPergIdx = -1;
+    var agora = new Date().getTime();
+    if (live.salaData) {
+      live.salaData.status = 'pergunta';
+      live.salaData.perguntaAtual = 0;
+      live.salaData.inicioPerguntaEm = agora;
+      live.salaData.reveladoManual = false;
+    }
+    travarBotaoRevelarBreve();
     somLiveLargada();
     db.collection('salas').doc(live.codigo).update({
       status: 'pergunta',
       perguntaAtual: 0,
-      inicioPerguntaEm: new Date().getTime()
-    });
+      inicioPerguntaEm: agora,
+      reveladoManual: false
+    }).catch(function () {});
   }
 
-  function revelarRespostaLiveHost() {
+  function revelarRespostaLiveHost(manual) {
     if (!db || !live.codigo || !live.salaData || live.salaData.status !== 'pergunta') return;
     var idx = live.salaData.perguntaAtual || 0;
     if (live.reveladoPergIdx === idx) return;
+    limparAnimacoesLive();
     live.reveladoPergIdx = idx;
     if (live.timer) { clearInterval(live.timer); live.timer = null; }
     live.salaData.status = 'resultado';
+    live.salaData.reveladoManual = !!manual;
     if (somLigado) somAcerto();
     renderTelaHost();
-    db.collection('salas').doc(live.codigo).update({ status: 'resultado' }).catch(function () {});
+    db.collection('salas').doc(live.codigo).update({
+      status: 'resultado',
+      reveladoManual: !!manual
+    }).catch(function () {});
   }
 
   function proximaPerguntaLiveHost() {
@@ -9186,15 +9228,24 @@
     live.mostrandoPlacarInter = false;
     var prox = (live.salaData.perguntaAtual || 0) + 1;
     if (prox >= (live.salaData.perguntas || []).length) {
-      db.collection('salas').doc(live.codigo).update({ status: 'podio', podioRevelado: false });
+      live.salaData.status = 'podio';
+      live.salaData.podioRevelado = false;
+      db.collection('salas').doc(live.codigo).update({ status: 'podio', podioRevelado: false }).catch(function () {});
     } else {
+      var agora = new Date().getTime();
       live.reveladoPergIdx = -1;
+      live.salaData.status = 'pergunta';
+      live.salaData.perguntaAtual = prox;
+      live.salaData.inicioPerguntaEm = agora;
+      live.salaData.reveladoManual = false;
+      travarBotaoRevelarBreve();
       somLiveLargada();
       db.collection('salas').doc(live.codigo).update({
         status: 'pergunta',
         perguntaAtual: prox,
-        inicioPerguntaEm: new Date().getTime()
-      });
+        inicioPerguntaEm: agora,
+        reveladoManual: false
+      }).catch(function () {});
     }
   }
 
@@ -9297,6 +9348,8 @@
 
   function escutarSalaAluno(cod) {
     limparListenersLive();
+    live.entrouConfirmado = false;
+    live.enviadoPergIdx = -1;
     live.unsubSala = db.collection('salas').doc(cod).onSnapshot(function (doc) {
       if (!doc.exists) {
         somSalaEncerrada();
@@ -9306,7 +9359,7 @@
       }
       live.salaData = doc.data() || {};
       renderTelaAlunoLive();
-    });
+    }, function () {});
     live.unsubJogadores = db.collection('salas').doc(cod).collection('jogadores').onSnapshot(function (snap) {
       var arr = [];
       snap.forEach(function (d) {
@@ -9316,8 +9369,17 @@
         arr.push(o);
       });
       live.jogadores = arr;
+      var euAgora = meuJogadorLive();
+      if (euAgora) {
+        live.entrouConfirmado = true;
+      } else if (live.entrouConfirmado && live.codigo === cod) {
+        somSalaEncerrada();
+        mostrarToastDesfazer('Você foi removido da sala pelo professor.');
+        sairDaSalaLive(false, true);
+        return;
+      }
       renderTelaAlunoLive();
-    });
+    }, function () {});
   }
 
   function meuJogadorLive() {
@@ -9381,6 +9443,17 @@
     if ($('live-al-podio-espera')) $('live-al-podio-espera').hidden = !emPodioEspera;
     $('live-al-podio').hidden = !emPodioFinal;
 
+    // Fecha a lousa automaticamente quando sai da pergunta (evita travar/tampar a tela no celular)
+    if (s.status !== 'pergunta') {
+      lrasc.desenhando = false;
+      if ($('live-painel-rascunho')) $('live-painel-rascunho').hidden = true;
+    }
+    var faseChave = s.status + '_' + idx + '_' + (emPodioFinal ? '1' : '0');
+    if (live.ultimaFaseAluno !== faseChave) {
+      live.ultimaFaseAluno = faseChave;
+      window.scrollTo(0, 0);
+    }
+
     // Timer sincronizado no celular do aluno durante a pergunta
     if (s.status === 'pergunta' && q) {
       atualizarTimerAlunoLive(s, q);
@@ -9391,7 +9464,8 @@
     }
 
     if (s.status === 'pergunta' && q) {
-      var jaResp = eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx]);
+      if (live.ultimaPergVista !== idx) live.enviadoPergIdx = -1;
+      var jaResp = (eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx])) || (live.enviadoPergIdx === idx ? { idx: -1 } : null);
       var mostrarTexto = !!live.verPerguntaLocal;
       if ($('live-al-dica-telao')) {
         $('live-al-dica-telao').hidden = !!jaResp;
@@ -9444,18 +9518,28 @@
       var pos = 1;
       for (var r = 0; r < rank.length; r++) if (rank[r]._id === live.jogadorId) { pos = r + 1; break; }
 
+      var resCard = $('live-al-resultado');
       if (!rp) {
-        $('live-al-res-ic').innerHTML = '⏰';
-        $('live-al-res-tit').innerHTML = 'Tempo esgotado!';
-        $('live-al-res-sub').innerHTML = 'A resposta certa era: <b>' + mostrarValor(q, q.certa) + '</b>';
+        if (resCard) resCard.className = 'cartao live-tela-anim res-tempo';
+        if (s.reveladoManual) {
+          $('live-al-res-ic').innerHTML = '⏭️';
+          $('live-al-res-tit').innerHTML = 'Rodada encerrada';
+          $('live-al-res-sub').innerHTML = 'O professor revelou a resposta. A certa era: <b>' + mostrarValor(q, q.certa) + '</b>';
+        } else {
+          $('live-al-res-ic').innerHTML = '⏰';
+          $('live-al-res-tit').innerHTML = 'Tempo esgotado!';
+          $('live-al-res-sub').innerHTML = 'Na próxima você consegue! A resposta certa era: <b>' + mostrarValor(q, q.certa) + '</b>';
+        }
       } else if (rp.acertou) {
-        $('live-al-res-ic').innerHTML = '🎉';
+        if (resCard) resCard.className = 'cartao live-tela-anim res-certo';
+        $('live-al-res-ic').innerHTML = '✅';
         $('live-al-res-tit').innerHTML = 'Acertou! +' + fmt(rp.ganhos || 0) + ' pts';
         $('live-al-res-sub').innerHTML = (eu && eu.combo >= 3) ? ('🔥 Sequência de ' + eu.combo + ' acertos seguidos!') : 'Mandou muito bem!';
       } else {
-        $('live-al-res-ic').innerHTML = '💪';
-        $('live-al-res-tit').innerHTML = 'Quase lá!';
-        $('live-al-res-sub').innerHTML = 'A resposta certa era: <b>' + mostrarValor(q, q.certa) + '</b>';
+        if (resCard) resCard.className = 'cartao live-tela-anim res-erro';
+        $('live-al-res-ic').innerHTML = '❌';
+        $('live-al-res-tit').innerHTML = 'Errou!';
+        $('live-al-res-sub').innerHTML = 'Não desanime, você vai mandar bem na próxima! A resposta certa era: <b>' + mostrarValor(q, q.certa) + '</b>';
       }
       $('live-al-res-pos').innerHTML = 'Você está em ' + pos + 'º lugar de ' + rank.length;
       var chaveRes = 'res_' + idx;
@@ -9558,7 +9642,16 @@
     var q = (s.perguntas || [])[idx];
     if (!q) return;
     var eu = meuJogadorLive();
+    if (live.enviadoPergIdx === idx) return;
     if (eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx])) return;
+    live.enviadoPergIdx = idx;
+    if ($('live-al-opcoes')) $('live-al-opcoes').hidden = true;
+    if ($('live-al-q-local')) $('live-al-q-local').hidden = true;
+    if ($('live-al-dica-telao')) $('live-al-dica-telao').hidden = true;
+    if ($('live-al-enviado')) $('live-al-enviado').hidden = false;
+    if ($('live-al-escolha-wrap') && opIdx >= 0 && opIdx < 4) {
+      $('live-al-escolha-wrap').innerHTML = '<div class="live-al-escolha-chip" style="background:' + KAHOOT_CORES[opIdx] + ';">' + KAHOOT_SIMB[opIdx] + ' Sua escolha</div>';
+    }
 
     var acertou = (q.opcoes[opIdx] === q.certa);
     var limResp = tempoEfetivoPergunta(s, q);
@@ -9585,6 +9678,8 @@
       saiu: false
     };
 
+    lrasc.desenhando = false;
+    if ($('live-painel-rascunho')) $('live-painel-rascunho').hidden = true;
     somLiveEnvio();
     db.collection('salas').doc(live.codigo).collection('jogadores').doc(live.jogadorId).set(payload, { merge: true }).catch(function () { /* ok */ });
   }
@@ -9615,6 +9710,9 @@
     live.ultimoPtsAluno = 0;
     live.ultimaPergVista = -1;
     live.ultimoStatusAluno = '';
+    live.ultimaFaseAluno = '';
+    live.enviadoPergIdx = -1;
+    live.entrouConfirmado = false;
     live.xpCreditadoSala = '';
     if (irParaAdmin) mostrarTela('tela-admin');
     else mostrarTela(estado.nome ? 'tela-inicio' : 'tela-entrada');
@@ -9630,7 +9728,7 @@
   if ($('btn-criar-sala-live')) $('btn-criar-sala-live').onclick = criarSalaLiveHost;
   if ($('btn-iniciar-evento')) $('btn-iniciar-evento').onclick = iniciarEventoLiveHost;
   if ($('btn-cancelar-sala')) $('btn-cancelar-sala').onclick = function () { encerrarSalaLiveHost(live.codigo, true); };
-  if ($('btn-live-revelar')) $('btn-live-revelar').onclick = revelarRespostaLiveHost;
+  if ($('btn-live-revelar')) $('btn-live-revelar').onclick = function () { revelarRespostaLiveHost(true); };
   if ($('btn-live-proxima')) $('btn-live-proxima').onclick = proximaPerguntaLiveHost;
   if ($('btn-live-ver-placar')) $('btn-live-ver-placar').onclick = function () {
     var s = live.salaData;
