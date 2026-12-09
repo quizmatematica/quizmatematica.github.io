@@ -1996,6 +1996,156 @@
     .live-top-row b { font-size: 16px !important; }
   }
 
+
+  /* ===== PALCO DE MOTION DO PI (ESTILO DUOLINGO — LIMPO E FLUIDO) ===== */
+  .tela.ativa { animation: tela-entrar .26s cubic-bezier(.22, 1, .36, 1); }
+  @keyframes tela-entrar {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  [data-conforto="on"] .tela.ativa { animation: none; }
+
+  .pi-motion-overlay {
+    position: fixed; inset: 0; z-index: 260;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+    color: #ffffff; text-align: center; cursor: pointer; user-select: none;
+    background: linear-gradient(145deg, #1cb0f6 0%, #2563eb 100%);
+    opacity: 0; transform: scale(1.03);
+    transition: opacity .32s ease, transform .38s cubic-bezier(.22, 1, .36, 1);
+    overflow: hidden;
+  }
+  .pi-motion-overlay.visivel { opacity: 1; transform: scale(1); }
+  .pi-motion-overlay.saindo { opacity: 0; transform: scale(.96); pointer-events: none; }
+  .pi-motion-overlay[hidden] { display: none !important; }
+
+  /* Paletas de humor/situação */
+  .pi-motion-overlay.tema-classico { background: linear-gradient(145deg, #1cb0f6 0%, #2563eb 100%); }
+  .pi-motion-overlay.tema-relampago { background: linear-gradient(145deg, #ff9600 0%, #ea580c 100%); }
+  .pi-motion-overlay.tema-infinito { background: linear-gradient(145deg, #a855f7 0%, #6366f1 100%); }
+  .pi-motion-overlay.tema-ouro { background: linear-gradient(145deg, #58cc02 0%, #16a34a 55%, #eab308 135%); }
+  .pi-motion-overlay.tema-bom { background: linear-gradient(145deg, #22c55e 0%, #0ea5e9 100%); }
+  .pi-motion-overlay.tema-tenta { background: linear-gradient(145deg, #7c3aed 0%, #4f46e5 100%); }
+  .pi-motion-overlay.tema-raro { background: linear-gradient(145deg, #0284c7 0%, #2563eb 60%, #38bdf8 135%); }
+  .pi-motion-overlay.tema-epico { background: linear-gradient(145deg, #7e22ce 0%, #c026d3 65%, #ec4899 135%); }
+  .pi-motion-overlay.tema-lendario { background: linear-gradient(145deg, #d97706 0%, #f59e0b 50%, #fde047 135%); }
+  .pi-motion-overlay.tema-ofensiva { background: linear-gradient(145deg, #ea580c 0%, #f97316 55%, #facc15 135%); }
+  .fb-ganho-pill {
+    display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px;
+    background: var(--verde); color: #fff; font-size: 13px; font-weight: 900; vertical-align: middle;
+  }
+  .live-tempo-dica {
+    font-size: 12px; font-weight: 800; color: var(--suave); margin-top: 4px; line-height: 1.3;
+  }
+
+  .pi-mo-anel {
+    position: absolute; border-radius: 50%; pointer-events: none;
+    border: 2px solid rgba(255, 255, 255, .2);
+    width: 260px; height: 260px;
+    animation: mo-pulso 2.2s ease-out infinite;
+  }
+  .pi-mo-anel.a2 { width: 380px; height: 380px; animation-delay: .55s; border-color: rgba(255, 255, 255, .14); }
+  @keyframes mo-pulso {
+    0% { transform: scale(.72); opacity: .75; }
+    100% { transform: scale(1.45); opacity: 0; }
+  }
+
+  .pi-mo-palco {
+    position: relative; z-index: 2; max-width: 480px; width: 100%;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .pi-mo-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255, 255, 255, .2); backdrop-filter: blur(6px);
+    padding: 6px 16px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 900; letter-spacing: .3px;
+    animation: mo-subir .38s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  .pi-mo-masc {
+    width: 172px; height: 172px; margin: 4px 0;
+    filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .24));
+    animation: mo-pipop .52s cubic-bezier(.18, .95, .32, 1.15) both;
+  }
+  .pi-mo-masc svg { width: 100%; height: 100%; }
+  @keyframes mo-pipop {
+    0% { opacity: 0; transform: scale(.55) translateY(34px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .pi-mo-tit {
+    font-family: var(--display); font-size: clamp(30px, 6vw, 44px); font-weight: 700;
+    line-height: 1.08; margin: 0; text-shadow: 0 3px 0 rgba(0, 0, 0, .18);
+    animation: mo-subir .44s cubic-bezier(.22, 1, .36, 1) .1s both;
+  }
+  .pi-mo-sub {
+    font-size: 17px; font-weight: 800; color: rgba(255, 255, 255, .94); margin: 0;
+    max-width: 380px; line-height: 1.35;
+    animation: mo-subir .44s cubic-bezier(.22, 1, .36, 1) .18s both;
+  }
+  @keyframes mo-subir {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .pi-mo-estrelas {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin: 6px 0 2px; min-height: 54px;
+  }
+  .pi-mo-estrelas[hidden] { display: none; }
+  .pi-mo-estrelas svg {
+    width: 52px; height: 52px;
+    opacity: .26; transform: scale(.75);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .2));
+    transition: transform .48s cubic-bezier(.18, 1.25, .32, 1.12), opacity .3s ease;
+  }
+  .pi-mo-estrelas svg.acesa {
+    opacity: 1; transform: scale(1.12);
+    filter: drop-shadow(0 6px 16px rgba(255, 200, 0, .6));
+  }
+  .pi-mo-estrelas svg.apagada { opacity: .28; transform: scale(.86); filter: grayscale(1); }
+
+  .pi-mo-premio {
+    margin-top: 6px; padding: 10px 18px; border-radius: 18px;
+    background: rgba(255, 255, 255, .2); border: 2px solid rgba(255, 255, 255, .42);
+    backdrop-filter: blur(8px);
+    font-size: 15px; font-weight: 900; color: #ffffff;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .18);
+    animation: mo-premio-pop .48s cubic-bezier(.18, 1.15, .32, 1.1) both;
+  }
+  .pi-mo-premio[hidden] { display: none; }
+  @keyframes mo-premio-pop {
+    from { opacity: 0; transform: scale(.78) translateY(14px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .pi-mo-dica {
+    margin-top: 12px; font-size: 12.5px; font-weight: 800;
+    color: rgba(255, 255, 255, .72); letter-spacing: .2px;
+  }
+
+  /* Toast de sequência de acertos no quiz solo (estilo Duolingo) */
+  .pi-streak-toast {
+    position: fixed; top: 18px; left: 50%; z-index: 220;
+    transform: translateX(-50%) translateY(-24px) scale(.88);
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 999px;
+    background: linear-gradient(135deg, #ff9600 0%, #f59e0b 100%);
+    color: #fff; font-family: var(--display); font-size: 17px; font-weight: 700;
+    border: 2px solid rgba(255, 255, 255, .4);
+    box-shadow: 0 10px 26px rgba(234, 88, 12, .36);
+    opacity: 0; pointer-events: none;
+    transition: opacity .26s ease, transform .38s cubic-bezier(.18, 1.15, .32, 1.1);
+  }
+  .pi-streak-toast.vis { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  .pi-streak-toast[hidden] { display: none !important; }
+
+  /* Entrada escalonada limpa na tela de fim de missão */
+  #tela-fim.fim-anim .stats .stat { animation: mo-subir .42s cubic-bezier(.22, 1, .36, 1) both; }
+  #tela-fim.fim-anim .stats .stat:nth-child(1) { animation-delay: .06s; }
+  #tela-fim.fim-anim .stats .stat:nth-child(2) { animation-delay: .14s; }
+  #tela-fim.fim-anim .stats .stat:nth-child(3) { animation-delay: .22s; }
+  #tela-fim.fim-anim .fim-nivel-box { animation: mo-subir .44s cubic-bezier(.22, 1, .36, 1) .28s both; }
+  #tela-fim.fim-anim .fim-acoes { animation: mo-subir .44s cubic-bezier(.22, 1, .36, 1) .38s both; }
+  [data-conforto="on"] #tela-fim.fim-anim .stats .stat,
+  [data-conforto="on"] #tela-fim.fim-anim .fim-nivel-box,
+  [data-conforto="on"] #tela-fim.fim-anim .fim-acoes { animation: none; }
 </style>
 </head>
 <body>
@@ -2005,6 +2155,22 @@
   <span></span><span></span><span></span>
 </button>
 <button class="btn-voltar-painel-prof" id="btn-voltar-painel-prof" type="button" hidden title="Voltar ao Painel do Professor">👨‍🏫 Voltar ao Painel</button>
+
+<!-- Palco de Motion do Pi (Início / Fim de Missão / Conquistas) -->
+<div class="pi-motion-overlay" id="pi-motion-overlay" hidden aria-live="polite">
+  <div class="pi-mo-anel"></div>
+  <div class="pi-mo-anel a2"></div>
+  <div class="pi-mo-palco">
+    <div class="pi-mo-tag" id="pi-mo-tag">🚀 Missão</div>
+    <div class="mascote pi-mo-masc" id="masc-motion" data-humor="feliz"></div>
+    <h2 class="pi-mo-tit" id="pi-mo-tit">Vamos lá!</h2>
+    <p class="pi-mo-sub" id="pi-mo-sub"></p>
+    <div class="pi-mo-estrelas" id="pi-mo-estrelas" hidden></div>
+    <div class="pi-mo-premio" id="pi-mo-premio" hidden></div>
+    <div class="pi-mo-dica" id="pi-mo-dica">Toque em qualquer lugar para continuar</div>
+  </div>
+</div>
+<div class="pi-streak-toast" id="pi-streak-toast" hidden aria-live="polite"></div>
 
 <!-- Menu Lateral Deslizante (Gaveta) -->
 <div class="menu-backdrop" id="menu-backdrop" hidden></div>
@@ -2888,12 +3054,14 @@
           <div class="campo-form">
             <label for="live-cfg-tempo">Tempo por pergunta</label>
             <select class="modal-input" id="live-cfg-tempo">
+              <option value="-1" selected>🤖 Automático (por série e nível)</option>
               <option value="15">15 segundos</option>
               <option value="20">20 segundos</option>
-              <option value="30" selected>30 segundos</option>
+              <option value="30">30 segundos</option>
               <option value="45">45 segundos</option>
               <option value="0">Sem limite (professor avança)</option>
             </select>
+            <div class="live-tempo-dica" id="live-tempo-auto-dica">Ajusta os segundos automaticamente para cada pergunta.</div>
           </div>
           <div class="campo-form">
             <label for="live-cfg-pontos">Pontuação</label>
@@ -4413,7 +4581,7 @@
   }
 
   function atualizarTodosMascotes() {
-    var ids = ['masc-entrada', 'masc-inicio', 'masc-prep', 'masc-quiz', 'masc-fim', 'masc-loja', 'masc-perfil'];
+    var ids = ['masc-entrada', 'masc-inicio', 'masc-prep', 'masc-quiz', 'masc-fim', 'masc-loja', 'masc-perfil', 'masc-motion'];
     var svg = mascoteSVG();
     for (var i = 0; i < ids.length; i++) {
       var el = $(ids[i]);
@@ -4951,6 +5119,7 @@
     b.hidden = !mostrar;
   }
   if ($('btn-voltar-painel-prof')) $('btn-voltar-painel-prof').onclick = function () {
+    fecharMotionPi(true);
     if (!usuarioAdmin) return;
     if (typeof live !== 'undefined' && live && live.papel === 'aluno' && typeof sairDaSalaLive === 'function') {
       sairDaSalaLive(true);
@@ -4959,6 +5128,133 @@
     if (typeof estado !== 'undefined' && estado && estado.timer) { clearInterval(estado.timer); estado.timer = null; }
     mostrarTela('tela-admin');
   };
+
+  // ===== CONTROLADOR DE MOTION DO PI (ESTILO DUOLINGO) =====
+  var motionPiTimers = [];
+  var motionPiCb = null;
+  var streakToastTimer = null;
+
+  function limparMotionPiTimers() {
+    for (var i = 0; i < motionPiTimers.length; i++) clearTimeout(motionPiTimers[i]);
+    motionPiTimers = [];
+  }
+
+  function fecharMotionPi(imediato) {
+    limparMotionPiTimers();
+    var ov = $('pi-motion-overlay');
+    var cb = motionPiCb;
+    motionPiCb = null;
+    if (!ov || ov.hidden) { if (cb) cb(); return; }
+    if (imediato) {
+      ov.classList.remove('visivel', 'saindo');
+      ov.hidden = true;
+      if (cb) cb();
+      return;
+    }
+    ov.classList.remove('visivel');
+    ov.classList.add('saindo');
+    var tid = setTimeout(function () {
+      ov.hidden = true;
+      ov.classList.remove('saindo');
+      if (cb) cb();
+    }, 280);
+    motionPiTimers.push(tid);
+  }
+
+  function abrirMotionPi(opts) {
+    if (estado.conforto || movimentoReduzido()) {
+      if (opts && opts.aoTerminar) opts.aoTerminar();
+      return;
+    }
+    limparMotionPiTimers();
+    var ov = $('pi-motion-overlay');
+    if (!ov) { if (opts && opts.aoTerminar) opts.aoTerminar(); return; }
+
+    var mEl = $('masc-motion');
+    if (mEl) mEl.innerHTML = mascoteSVG();
+
+    ov.className = 'pi-motion-overlay ' + (opts.tema || 'tema-classico');
+    if ($('pi-mo-tag')) $('pi-mo-tag').innerHTML = opts.tag || '';
+    if ($('pi-mo-tit')) $('pi-mo-tit').innerHTML = opts.titulo || '';
+    if ($('pi-mo-sub')) $('pi-mo-sub').innerHTML = opts.subtitulo || '';
+    if ($('pi-mo-dica')) $('pi-mo-dica').hidden = !opts.mostrarDica;
+
+    var estBox = $('pi-mo-estrelas');
+    if (estBox) {
+      if (typeof opts.estrelas === 'number') {
+        var eh = '';
+        for (var i = 0; i < 3; i++) eh += SVG_ESTRELA.replace('<svg ', '<svg data-st="' + i + '" ');
+        estBox.innerHTML = eh;
+        estBox.hidden = false;
+        var svgs = estBox.querySelectorAll('svg');
+        for (var s = 0; s < svgs.length; s++) {
+          (function (svgEl, idxS, ganha) {
+            var tidS = setTimeout(function () {
+              svgEl.classList.add(ganha ? 'acesa' : 'apagada');
+              if (ganha) tocar([523 + idxS * 140], 0.075, 'triangle', 0.13);
+            }, 340 + idxS * 240);
+            motionPiTimers.push(tidS);
+          })(svgs[s], s, s < opts.estrelas);
+        }
+      } else {
+        estBox.hidden = true;
+        estBox.innerHTML = '';
+      }
+    }
+
+    var premBox = $('pi-mo-premio');
+    if (premBox) {
+      if (opts.premioHTML) {
+        premBox.innerHTML = opts.premioHTML;
+        premBox.hidden = true;
+        var tidP = setTimeout(function () {
+          premBox.hidden = false;
+          if (opts.somPremio === 'nivel') somSubirNivel();
+          else if (opts.somPremio === 'medalha') somMedalha();
+        }, 1050);
+        motionPiTimers.push(tidP);
+      } else {
+        premBox.hidden = true;
+        premBox.innerHTML = '';
+      }
+    }
+
+    motionPiCb = opts.aoTerminar || null;
+    ov.hidden = false;
+    void ov.offsetWidth;
+    ov.classList.add('visivel');
+    humor('masc-motion', opts.humor || 'feliz', opts.anim || 'pulando');
+
+    if (opts.confetes) {
+      var tidC = setTimeout(confetes, 260);
+      motionPiTimers.push(tidC);
+    }
+
+    var dur = opts.duracao || 1300;
+    var tidEnd = setTimeout(function () { fecharMotionPi(false); }, dur);
+    motionPiTimers.push(tidEnd);
+  }
+
+  if ($('pi-motion-overlay')) $('pi-motion-overlay').onclick = function () { fecharMotionPi(false); };
+
+  function mostrarStreakToast(combo) {
+    if (estado.conforto || movimentoReduzido()) return;
+    var el = $('pi-streak-toast');
+    if (!el) return;
+    if (streakToastTimer) { clearTimeout(streakToastTimer); streakToastTimer = null; }
+    var frase = combo >= 10 ? ('⚡ ' + combo + ' seguidas! Lendário!') :
+      combo >= 8 ? ('🔥 ' + combo + ' seguidas! Incrível!') :
+      combo >= 5 ? ('🔥 ' + combo + ' seguidas! Imparável!') :
+      ('🔥 ' + combo + ' acertos seguidos!');
+    el.textContent = frase;
+    el.hidden = false;
+    void el.offsetWidth;
+    el.classList.add('vis');
+    streakToastTimer = setTimeout(function () {
+      el.classList.remove('vis');
+      streakToastTimer = setTimeout(function () { el.hidden = true; }, 280);
+    }, 1550);
+  }
 
   function mostrarTela(id) {
     var telas = document.querySelectorAll('.tela');
@@ -5077,7 +5373,8 @@
       $('saudacao-titulo').innerHTML = 'Oi, ' + esc(pNome) + '!';
       $('saudacao-sub').innerHTML = 'Turma ' + esc(nomeTurma(estado.turma)) + ' · Escolha uma missão e conquiste 3 estrelas!';
       $('prog-patente').innerHTML = 'Nível ' + nv.num + ' · ' + nv.nome;
-      $('prog-contagem').innerHTML = fmt(nv.xp) + ' XP · ' + nMed + '/' + MEDALHAS.length + ' 🎖️';
+      var diasOf = (p.ofensiva && p.ofensiva.dias) ? p.ofensiva.dias : 0;
+      $('prog-contagem').innerHTML = fmt(nv.xp) + ' XP · ' + nMed + '/' + MEDALHAS.length + ' 🎖️' + (diasOf >= 1 ? (' · 🔥 ' + diasOf + 'd') : '');
       $('prog-fill').style.width = nv.pct + '%';
       if ($('hero-saldo-loja')) $('hero-saldo-loja').innerHTML = fmt(saldoLojaAtual());
       atualizarStatusConexao(fbOnline, fbOnline ? 'Online' : 'Modo local');
@@ -5207,6 +5504,66 @@
     puxarPerfilDaNuvem(estado.nome, estado.turma);
     atualizarTodosMascotes();
     humor('masc-inicio', 'feliz', 'acenando');
+    verificarOfensivaDiaria(nome);
+  }
+
+  function dataHojeISO(offsetDias) {
+    var d = new Date();
+    if (offsetDias) d.setDate(d.getDate() + offsetDias);
+    var m = String(d.getMonth() + 1); if (m.length < 2) m = '0' + m;
+    var dia = String(d.getDate()); if (dia.length < 2) dia = '0' + dia;
+    return d.getFullYear() + '-' + m + '-' + dia;
+  }
+
+  function verificarOfensivaDiaria(nome) {
+    if (!nome || chaveNome(nome) === 'teste professor') return;
+    var p = perfilDe(nome);
+    var hoje = dataHojeISO(0);
+    var ontem = dataHojeISO(-1);
+    var of = p.ofensiva && typeof p.ofensiva === 'object' ? p.ofensiva : { dias: 0, ultimoDia: '', ultimoAvisoDia: '' };
+    var primeiroDoDia = (of.ultimoAvisoDia !== hoje);
+
+    if (of.ultimoDia === hoje) {
+      if (!of.dias) of.dias = 1;
+    } else if (of.ultimoDia === ontem) {
+      of.dias = (of.dias || 0) + 1;
+      of.ultimoDia = hoje;
+    } else {
+      of.dias = 1;
+      of.ultimoDia = hoje;
+    }
+    of.ultimoAvisoDia = hoje;
+    p.ofensiva = of;
+    salvarPerfil(nome, p);
+    atualizarResumoPerfil();
+
+    // Não interrompe se o aluno estiver entrando direto em uma sala LiveClass via link/código
+    var emSala = (typeof live !== 'undefined' && live && live.codigo) || /[?&]sala=\d{4}/.test(window.location.search || '');
+    if (!primeiroDoDia || emSala || estado.conforto || movimentoReduzido()) return;
+
+    var pNome = esc(primeiroNome(nome) || nome);
+    var dias = of.dias;
+    var titOf = dias === 1 ? ('Bem-vindo, ' + pNome + '!') : ('🔥 ' + dias + ' dias seguidos!');
+    var subOf = dias === 1
+      ? 'Sua ofensiva diária começou hoje! Volte amanhã para manter a chama acesa.'
+      : 'Incrível, ' + pNome + '! Você está praticando há ' + dias + ' dias sem parar!';
+
+    setTimeout(function () {
+      var telaAtiva = document.querySelector('.tela.ativa');
+      if (telaAtiva && (telaAtiva.id === 'tela-live-aluno' || telaAtiva.id === 'tela-live-host' || telaAtiva.id === 'tela-admin')) return;
+      abrirMotionPi({
+        tema: 'tema-ofensiva',
+        tag: '🔥 Ofensiva Diária',
+        titulo: titOf,
+        subtitulo: subOf,
+        premioHTML: dias >= 3 ? ('⚡ Sequência em chamas: ' + dias + ' dias!') : '✨ Continue treinando todos os dias!',
+        humor: dias >= 3 ? 'festa' : 'feliz',
+        anim: dias >= 3 ? 'festa' : 'acenando',
+        confetes: dias >= 3,
+        duracao: 2100,
+        mostrarDica: true
+      });
+    }, 320);
   }
 
   function marcarAvatarModal(containerId, selecionado) {
@@ -5470,20 +5827,44 @@
     $('btn-ouvir').hidden = !vozOk;
     $('barra').className = relampago() ? 'relogio' : '';
     mostrarTela('tela-quiz');
-
     mostrarGelo(false);
     if (relampago()) {
       estado.duracao = segundosRelampago() * 1000;
       estado.restante = estado.duracao;
-      estado.ultimoTique = new Date().getTime();
-      estado.ultimoSegundo = segundosRelampago();
-      estado.avisouGelo = false;
-      estado.timer = setInterval(tique, 100);
-      tique();
+      $('q-tempo').innerHTML = segundosRelampago() + 's';
+      $('barra').style.width = '100%';
     }
-    somComecar();
     renderPergunta();
-    fala(relampago() ? 'Valendo! Rápido!' : 'Vamos lá, ' + esc(primeiroNome(estado.nome) || estado.nome) + '!');
+    somComecar();
+
+    var pNome = esc(primeiroNome(estado.nome) || estado.nome);
+    var temaMo = relampago() ? 'tema-relampago' : infinito() ? 'tema-infinito' : 'tema-classico';
+    var tagMo = relampago() ? '⚡ Modo Relâmpago' : infinito() ? '♾️ Modo Infinito' : ('🚀 ' + esc(t.nome));
+    var subMo = relampago() ? ('Prepare-se, ' + pNome + '! Valendo contra o relógio!') :
+      infinito() ? ('Bora treinar sem parar, ' + pNome + '!') :
+      (estado.ano + 'º Ano · ' + NIVEIS[estado.nivel].nome + ' · ' + estado.total + ' perguntas');
+
+    abrirMotionPi({
+      tema: temaMo,
+      tag: tagMo,
+      titulo: relampago() ? 'Valendo!' : ('Bora lá, ' + pNome + '!'),
+      subtitulo: subMo,
+      humor: relampago() ? 'festa' : 'feliz',
+      anim: 'pulando',
+      duracao: 1150,
+      mostrarDica: false,
+      aoTerminar: function () {
+        if (!estado.jogando) return;
+        if (relampago() && !estado.timer) {
+          estado.ultimoTique = new Date().getTime();
+          estado.ultimoSegundo = segundosRelampago();
+          estado.avisouGelo = false;
+          estado.timer = setInterval(tique, 100);
+          tique();
+        }
+        fala(relampago() ? 'Valendo! Rápido!' : 'Vamos lá, ' + pNome + '!');
+      }
+    });
   }
 
   function tempoCongelado() { return estado.conforto && falando && estado.jogando; }
@@ -5631,14 +6012,17 @@
       if (estado.combo > estado.maxCombo) estado.maxCombo = estado.combo;
       var ganho = 10 + (estado.combo >= 5 ? 10 : estado.combo >= 3 ? 5 : 0);
       estado.pontos += ganho;
-      pontosFlutuando(ganho);
       barraFb.className = 'bom';
       $('fb-circulo').innerHTML = '✓';
-      fb.innerHTML = pick(ELOGIOS) + expl;
+      fb.innerHTML = pick(ELOGIOS) + '<span class="fb-ganho-pill">+' + ganho + ' XP</span>' + expl;
       bp.className = 'btn';
       somAcerto(estado.combo);
-      if (estado.combo >= 3) { humor('masc-quiz', 'festa', 'festa'); fala(estado.combo + ' seguidas!'); }
-      else { humor('masc-quiz', 'feliz', 'pulando'); fala(pick(FALAS_ACERTO)); }
+      if (estado.combo >= 3) {
+        humor('masc-quiz', 'festa', 'festa');
+        if (estado.combo === 3 || estado.combo === 5 || estado.combo === 8 || estado.combo === 10 || estado.combo === 15) mostrarStreakToast(estado.combo);
+      } else {
+        humor('masc-quiz', 'feliz', 'pulando');
+      }
       falaResultado = 'Acertou!';
     } else {
       estado.combo = 0;
@@ -5659,7 +6043,7 @@
     if (estado.conforto && estado.leituraAuto) falarTexto(falaResultado);
 
     if (relampago()) {
-      estado.autoProxima = setTimeout(proximaDepoisDaFala, acertou ? 650 : 1900);
+      estado.autoProxima = setTimeout(proximaDepoisDaFala, acertou ? 900 : 1900);
       return;
     }
     if (!semFim()) $('barra').style.width = ((estado.atual + 1) / estado.total * 100) + '%';
@@ -5752,20 +6136,18 @@
     // Atualiza XP total local, nível e estrelas do tema
     var pFim = perfilDe(estado.nome);
     var xpAntes = pFim.pontosTotal || 0;
-    var nvAntes = nivelDeXP(xpAntes).num;
+    var nvInfoAntes = nivelDeXP(xpAntes);
+    var nvAntes = nvInfoAntes.num;
     pFim.pontosTotal = xpAntes + (estado.pontos || 0);
     if (!pFim.estrelasTema) pFim.estrelasTema = {};
     if (estrelas > (pFim.estrelasTema[estado.tema] || 0)) pFim.estrelasTema[estado.tema] = estrelas;
     salvarPerfil(estado.nome, pFim);
     var nvDepois = nivelDeXP(pFim.pontosTotal);
+    var subiuNivel = nvDepois.num > nvAntes;
     if ($('fim-nivel-lbl')) $('fim-nivel-lbl').innerHTML = 'Nível ' + nvDepois.num + ' · ' + nvDepois.nome;
     if ($('fim-nivel-xp')) $('fim-nivel-xp').innerHTML = fmt(pFim.pontosTotal) + ' XP' + (nvDepois.falta ? (' · faltam ' + fmt(nvDepois.falta) + ' p/ Nível ' + (nvDepois.num + 1)) : ' · Nível Máximo!');
-    if ($('fim-nivel-up')) $('fim-nivel-up').hidden = !(nvDepois.num > nvAntes);
+    if ($('fim-nivel-up')) $('fim-nivel-up').hidden = !subiuNivel;
     if ($('fim-saldo-loja')) $('fim-saldo-loja').innerHTML = fmt(saldoLojaAtual());
-    if ($('fim-nivel-fill')) {
-      $('fim-nivel-fill').style.width = '0%';
-      setTimeout(function () { $('fim-nivel-fill').style.width = nvDepois.pct + '%'; }, 180);
-    }
 
     registrarResultado({
       turma: estado.turma || 'GERAL', nome: estado.nome, avatar: estado.avatar, modo: estado.modo,
@@ -5787,12 +6169,69 @@
     }
     $('fim-medalhas').innerHTML = mh;
 
-    mostrarTela('tela-fim');
+    function entrarTelaFimFinal() {
+      mostrarTela('tela-fim');
+      var tf = $('tela-fim');
+      if (tf) { tf.classList.remove('fim-anim'); void tf.offsetWidth; tf.classList.add('fim-anim'); }
+      $('st-pontos').setAttribute('data-n', 0);
+      $('st-pontos').innerHTML = '0';
+      contar($('st-pontos'), estado.pontos, 850);
+      if ($('fim-nivel-fill')) {
+        var pctIni = subiuNivel ? 0 : (nvInfoAntes.pct || 0);
+        $('fim-nivel-fill').style.transition = 'none';
+        $('fim-nivel-fill').style.width = pctIni + '%';
+        setTimeout(function () {
+          if (!$('fim-nivel-fill')) return;
+          $('fim-nivel-fill').style.transition = 'width .85s cubic-bezier(.22, 1, .36, 1)';
+          $('fim-nivel-fill').style.width = nvDepois.pct + '%';
+        }, 220);
+      }
+      humor('masc-fim', estrelas >= 2 ? 'festa' : estrelas === 1 ? 'feliz' : 'normal',
+        estrelas >= 2 ? 'festa' : estrelas === 1 ? 'pulando' : 'acenando');
+      if (estado.conforto && estado.leituraAuto) falarTexto(textoPuro(titulo) + '. ' + textoPuro(msg));
+    }
+
     somFim();
-    if (nvDepois.num > nvAntes) setTimeout(somSubirNivel, 550);
-    else if (novas.length) setTimeout(somMedalha, 650);
-    if (!estado.conforto && !movimentoReduzido() && (estrelas >= 2 || novas.length)) confetes();
-    if (estado.conforto && estado.leituraAuto) falarTexto(textoPuro(titulo) + '. ' + textoPuro(msg));
+    if (estado.conforto || movimentoReduzido()) {
+      entrarTelaFimFinal();
+      if (subiuNivel) setTimeout(somSubirNivel, 550);
+      else if (novas.length) setTimeout(somMedalha, 650);
+      return;
+    }
+
+    // Etapa 1: Palco de Motion do Resultado (cor dinâmica + Pi reagindo + estrelas 1 a 1 + medalha/nível)
+    var premioTxt = '';
+    var somPrem = '';
+    if (subiuNivel) {
+      premioTxt = '🎉 Subiu para o Nível ' + nvDepois.num + ' · ' + esc(nvDepois.nome) + '!';
+      somPrem = 'nivel';
+    } else if (novas.length) {
+      var md0 = medalhaPorId(novas[0]);
+      premioTxt = md0.ic + ' Nova medalha: ' + esc(md0.nome) + (novas.length > 1 ? (' (+' + (novas.length - 1) + ')') : '');
+      somPrem = 'medalha';
+    } else if (estado.pontos > 0) {
+      premioTxt = '⭐ +' + fmt(estado.pontos) + ' XP conquistados!';
+    }
+
+    var temaFim = estrelas >= 3 ? 'tema-ouro' : estrelas === 2 ? 'tema-bom' : estrelas === 1 ? 'tema-classico' : 'tema-tenta';
+    var humorFim = estrelas >= 2 ? 'festa' : estrelas === 1 ? 'feliz' : 'normal';
+    var animFim = estrelas >= 2 ? 'festa' : estrelas === 1 ? 'pulando' : 'acenando';
+
+    abrirMotionPi({
+      tema: temaFim,
+      tag: '✨ Missão concluída · ' + esc(temaPorId(estado.tema).nome),
+      titulo: titulo,
+      subtitulo: msg,
+      estrelas: estrelas,
+      premioHTML: premioTxt,
+      somPremio: somPrem,
+      humor: humorFim,
+      anim: animFim,
+      confetes: (estrelas >= 2 || novas.length > 0 || subiuNivel),
+      duracao: (subiuNivel || novas.length) ? 2950 : 2350,
+      mostrarDica: true,
+      aoTerminar: entrarTelaFimFinal
+    });
   }
 
   function confetes() {
@@ -5947,18 +6386,20 @@
     pilhaDesfazer.push({ rotulo: rotulo, desfazer: fnDesfazer });
     if (pilhaDesfazer.length > 20) pilhaDesfazer.shift();
     atualizarBotaoDesfazer();
-    mostrarToastDesfazer(rotulo);
+    mostrarToastDesfazer(rotulo, true);
   }
   function atualizarBotaoDesfazer() {
     var b = $('btn-desfazer-topo');
     $('qtd-desfazer').innerHTML = pilhaDesfazer.length;
     b.hidden = !usuarioAdmin || pilhaDesfazer.length === 0;
   }
-  function mostrarToastDesfazer(texto) {
+  function mostrarToastDesfazer(texto, comDesfazer) {
     $('toast-texto').innerHTML = texto;
+    var podeDesfazer = !!(comDesfazer && usuarioAdmin && pilhaDesfazer.length > 0);
+    if ($('btn-desfazer-toast')) $('btn-desfazer-toast').hidden = !podeDesfazer;
     $('toast-desfazer').hidden = false;
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { $('toast-desfazer').hidden = true; }, 7000);
+    toastTimer = setTimeout(function () { $('toast-desfazer').hidden = true; }, podeDesfazer ? 7000 : 4200);
   }
   function executarDesfazer() {
     if (!pilhaDesfazer.length) return;
@@ -6531,7 +6972,7 @@
   var RAR_NOME = { comum: 'Comum', raro: 'Raro', epico: 'Épico', lendario: 'Lendário' };
 
   function abrirLoja(deLive) {
-    lojaVoltarLive = (deLive === true);
+    lojaVoltarLive = (deLive === true) || (typeof live !== 'undefined' && live && live.papel === 'aluno' && !!live.codigo);
     lojaPreviaItem = null;
     if ($('btn-voltar-loja')) {
       $('btn-voltar-loja').innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> ' +
@@ -6656,6 +7097,27 @@
     atualizarResumoPerfil();
     renderLoja();
     humor('masc-loja', 'festa', 'festa');
+
+    // Mini-cena de desbloqueio ao comprar item Raro, Épico ou Lendário!
+    if (!tem && (it.rar === 'raro' || it.rar === 'epico' || it.rar === 'lendario')) {
+      var temaRar = it.rar === 'lendario' ? 'tema-lendario' : it.rar === 'epico' ? 'tema-epico' : 'tema-raro';
+      var lblRar = RAR_NOME[it.rar] || 'Especial';
+      var subItem = (it.cat === 'bichinho' || it.cat === 'moldura')
+        ? (it.ic + ' ' + esc(it.nome) + ' agora está equipado no seu perfil!')
+        : ('O Pi já vestiu ' + esc(it.nome) + ' para você!');
+      abrirMotionPi({
+        tema: temaRar,
+        tag: '🛍️ Novo item ' + lblRar + ' desbloqueado!',
+        titulo: it.ic + ' ' + esc(it.nome),
+        subtitulo: subItem,
+        premioHTML: '✨ Item ' + lblRar + ' adicionado à sua coleção!',
+        humor: 'festa',
+        anim: 'festa',
+        confetes: (it.rar === 'epico' || it.rar === 'lendario'),
+        duracao: 1950,
+        mostrarDica: true
+      });
+    }
   }
   if ($('btn-limpar-previa')) $('btn-limpar-previa').onclick = function () { lojaPreviaItem = null; renderLoja(); };
   if ($('btn-loja-surpresa')) $('btn-loja-surpresa').onclick = function () {
@@ -7803,7 +8265,7 @@
     var perguntas = [];
     for (var i = 0; i < qtd; i++) {
       var q = gerarPergunta(tema, nivel, anoLive);
-      perguntas.push({
+      var qObj = {
         enunciado: q.enunciado || '',
         destaque: q.destaque || '',
         visual: q.visual || '',
@@ -7811,7 +8273,9 @@
         certa: q.certa || '',
         explicacao: q.explicacao || '',
         fracao: !!q.fracao
-      });
+      };
+      if (tempoSeg === -1) qObj.tempoSeg = calcularTempoAutoPergunta(qObj, anoLive, nivel);
+      perguntas.push(qObj);
     }
 
     var cod = gerarCodigoSala();
@@ -7947,7 +8411,13 @@
         $('btn-live-revelar').hidden = false;
         $('btn-live-proxima').hidden = true;
         if (jogs.length > 0 && responderam >= jogs.length && live.reveladoPergIdx !== idx) {
-          revelarRespostaLiveHost();
+          live.reveladoPergIdx = idx;
+          agendarLiveAnim(function () {
+            if (live.salaData && live.salaData.status === 'pergunta' && (live.salaData.perguntaAtual || 0) === idx) {
+              live.reveladoPergIdx = -1;
+              revelarRespostaLiveHost();
+            }
+          }, 450);
           return;
         }
         atualizarTimerHost(s);
@@ -8404,16 +8874,54 @@
     }, t);
   }
 
+  function calcularTempoAutoPergunta(q, ano, nivel) {
+    var base = nivel === 1 ? 22 : nivel === 3 ? 40 : 30;
+    var ajAno = ano <= 2 ? 8 : ano === 3 ? 4 : ano >= 5 ? -2 : 0;
+    var txtEnunc = textoPuro((q && q.enunciado) || '');
+    var txtDest = textoPuro((q && q.destaque) || '');
+    var ajComp = 0;
+    if (txtEnunc.length > 110) ajComp += 10;
+    else if (txtEnunc.length > 68) ajComp += 6;
+    if ((q && q.visual) || (q && q.fracao)) ajComp += 4;
+    if (/[÷×]/.test(txtDest) || /\d{3,}/.test(txtDest)) ajComp += 4;
+    return Math.max(18, Math.min(65, Math.round(base + ajAno + ajComp)));
+  }
+
+  function tempoEfetivoPergunta(s, q) {
+    if (!s) return 0;
+    if (s.tempoSeg === -1) return (q && q.tempoSeg) ? q.tempoSeg : 30;
+    return s.tempoSeg || 0;
+  }
+
+  function atualizarDicaTempoAutoLive() {
+    var d = $('live-tempo-auto-dica');
+    if (!d || !$('live-cfg-tempo')) return;
+    var val = parseInt($('live-cfg-tempo').value, 10);
+    if (val !== -1) { d.hidden = true; return; }
+    var ano = $('live-cfg-ano') ? (parseInt($('live-cfg-ano').value, 10) || 4) : 4;
+    var niv = $('live-cfg-nivel') ? (parseInt($('live-cfg-nivel').value, 10) || 2) : 2;
+    var minS = calcularTempoAutoPergunta({ enunciado: 'Quanto é?', destaque: '2 + 2' }, ano, niv);
+    var maxS = calcularTempoAutoPergunta({ enunciado: 'Um problema contextualizado um pouco mais longo para a turma ler com bastante calma e resolver.', destaque: '124 × 3', visual: 'x' }, ano, niv);
+    d.hidden = false;
+    d.textContent = '🤖 Estimativa: ' + minS + 's a ' + maxS + 's por pergunta (' + ano + 'º Ano · ' + NIVEIS[niv].nome + ').';
+  }
+  if ($('live-cfg-tempo')) $('live-cfg-tempo').onchange = atualizarDicaTempoAutoLive;
+  if ($('live-cfg-ano')) $('live-cfg-ano').onchange = atualizarDicaTempoAutoLive;
+  if ($('live-cfg-nivel')) $('live-cfg-nivel').onchange = atualizarDicaTempoAutoLive;
+  atualizarDicaTempoAutoLive();
+
   function atualizarTimerHost(s) {
     if (live.timer) { clearInterval(live.timer); live.timer = null; }
-    if (!s.tempoSeg || s.tempoSeg <= 0) {
+    var qAtual = (s.perguntas || [])[s.perguntaAtual || 0];
+    var limSeg = tempoEfetivoPergunta(s, qAtual);
+    if (!limSeg || limSeg <= 0) {
       $('live-host-timer').innerHTML = '∞';
       $('live-host-timer').className = 'live-timer-pill';
       return;
     }
     function tick() {
       var pass = Math.floor((new Date().getTime() - (s.inicioPerguntaEm || 0)) / 1000);
-      var rest = Math.max(0, s.tempoSeg - pass);
+      var rest = Math.max(0, limSeg - pass);
       $('live-host-timer').innerHTML = rest + 's';
       $('live-host-timer').className = 'live-timer-pill' + (rest <= 5 ? ' urgente' : '');
       if (rest > 0 && rest <= 5 && live.ultimoSegTick !== rest) {
@@ -8592,14 +9100,30 @@
     var s = live.salaData;
     if (!s) return;
     if ($('live-host-salas-ativas')) $('live-host-salas-ativas').hidden = true;
+
+    // Se o professor iniciou/avançou a sala enquanto o aluno estava na Lojinha ou outra tela, puxa imediatamente!
+    if (s.status !== 'lobby') {
+      var telaLiveEl = $('tela-live-aluno');
+      if (telaLiveEl && telaLiveEl.className.indexOf('ativa') === -1) {
+        if (typeof fecharMenu === 'function') fecharMenu();
+        fecharMotionPi(true);
+        mostrarTela('tela-live-aluno');
+      }
+    }
+
     var eu = meuJogadorLive();
     var ptsAlNovo = eu ? (eu.pontos || 0) : 0;
-    if (ptsAlNovo > live.ultimoPtsAluno && live.ultimoPtsAluno >= 0) {
-      contarDeAte($('live-al-pontos'), live.ultimoPtsAluno, ptsAlNovo, 700, ' pts');
-    } else {
-      $('live-al-pontos').textContent = fmt(ptsAlNovo) + ' pts';
+    // Só atualiza/anima os pontos na revelação do resultado ou pódio (evita spoiler/duplo flash durante a pergunta)
+    if (s.status !== 'pergunta') {
+      if (ptsAlNovo > live.ultimoPtsAluno && live.ultimoPtsAluno >= 0) {
+        contarDeAte($('live-al-pontos'), live.ultimoPtsAluno, ptsAlNovo, 700, ' pts');
+      } else {
+        $('live-al-pontos').textContent = fmt(ptsAlNovo) + ' pts';
+      }
+      live.ultimoPtsAluno = ptsAlNovo;
+    } else if (live.ultimoPtsAluno === 0) {
+      $('live-al-pontos').textContent = fmt(live.ultimoPtsAluno) + ' pts';
     }
-    live.ultimoPtsAluno = ptsAlNovo;
 
     $('live-al-espera').hidden = (s.status !== 'lobby');
     $('live-al-perg-wrap').hidden = (s.status !== 'pergunta');
@@ -8610,7 +9134,7 @@
     var q = (s.perguntas || [])[idx];
 
     if (s.status === 'pergunta' && q) {
-      var jaResp = eu && eu.respostas && eu.respostas[idx];
+      var jaResp = eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx]);
       var mostrarTexto = !!live.verPerguntaLocal;
       $('live-al-q-local').hidden = !mostrarTexto || !!jaResp;
       if (mostrarTexto) {
@@ -8637,7 +9161,7 @@
         if (mostrarTexto && estado.leituraAuto) falarTexto(paraFala(q));
       }
     } else if (s.status === 'resultado' && q) {
-      var rp = eu && eu.respostas && eu.respostas[idx];
+      var rp = eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx]);
       var rank = live.jogadores.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
       var pos = 1;
       for (var r = 0; r < rank.length; r++) if (rank[r]._id === live.jogadorId) { pos = r + 1; break; }
@@ -8698,16 +9222,17 @@
     var q = (s.perguntas || [])[idx];
     if (!q) return;
     var eu = meuJogadorLive();
-    if (eu && eu.respostas && eu.respostas[idx]) return;
+    if (eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx])) return;
 
     var acertou = (q.opcoes[opIdx] === q.certa);
+    var limResp = tempoEfetivoPergunta(s, q);
     var ganhos = 0;
     if (acertou) {
-      if (s.modoPts === 'calmo' || !s.tempoSeg) {
+      if (s.modoPts === 'calmo' || !limResp) {
         ganhos = 500;
       } else {
         var pass = Math.max(0, (new Date().getTime() - (s.inicioPerguntaEm || 0)) / 1000);
-        var fator = Math.max(0, 1 - (pass / Math.max(1, s.tempoSeg)));
+        var fator = Math.max(0, 1 - (pass / Math.max(1, limResp)));
         ganhos = Math.round(500 + 500 * fator);
       }
     }
@@ -8751,6 +9276,10 @@
     live.codigo = '';
     live.salaData = null;
     live.jogadores = [];
+    live.ultimoPtsAluno = 0;
+    live.ultimaPergVista = -1;
+    live.ultimoStatusAluno = '';
+    live.xpCreditadoSala = '';
     if (irParaAdmin) mostrarTela('tela-admin');
     else mostrarTela(estado.nome ? 'tela-inicio' : 'tela-entrada');
   }
