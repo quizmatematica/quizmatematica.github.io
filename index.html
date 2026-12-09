@@ -2572,7 +2572,6 @@
         <div class="mascote" id="masc-entrada" data-humor="feliz"></div>
         <div>
           <h1>Aventura do Pi</h1>
-          <p>Desafios de Matemática com o robô Pi</p>
           <span class="entrada-status"><span class="status-dot" id="status-dot-ent"></span><span id="status-txt-ent">Conectando...</span></span>
         </div>
       </div>
@@ -2596,9 +2595,8 @@
 
       <!-- Painel Aluno -->
       <div class="cartao ent-card" id="ent-painel-aluno">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-          <h2 class="ent-sec-titulo" style="margin:0;">🎒 Acesso do Aluno</h2>
-          <div class="seg dois azul-cheio" id="abas-entrada" style="max-width:290px;flex:1;">
+        <div style="margin-bottom:14px;">
+          <div class="seg dois azul-cheio" id="abas-entrada" style="max-width:340px;margin:0 auto;">
             <div class="seg-thumb" id="thumb-entrada"></div>
             <button class="seg-btn sel" type="button" data-modo-ent="novo">Primeiro acesso</button>
             <button class="seg-btn" type="button" data-modo-ent="entrar">Já tenho conta</button>
@@ -2619,7 +2617,7 @@
               <input class="modal-input" id="ent-pin" type="password" inputmode="numeric" maxlength="4" placeholder="Ex.: 1234" autocomplete="off" style="letter-spacing:4px;text-align:center;">
             </div>
           </div>
-          <div id="ent-dica-pin" style="font-size:12px;font-weight:700;color:var(--suave);margin-top:-4px;">Crie 4 números fáceis de lembrar. Acentos e maiúsculas não fazem diferença.</div>
+          <div id="ent-dica-pin" style="font-size:12px;font-weight:700;color:var(--suave);margin-top:-4px;">4 números fáceis de lembrar</div>
         </div>
         <div id="ent-avatares-wrap">
           <p style="font-size:13px;font-weight:800;color:var(--suave);margin:0 0 8px;">Escolha seu avatar</p>
@@ -2633,7 +2631,7 @@
       <div class="cartao ent-card" id="ent-painel-prof" style="text-align:center;" hidden>
         <div style="font-size:46px;line-height:1;margin-bottom:8px;">👨‍🏫</div>
         <h2 class="ent-sec-titulo" style="justify-content:center;font-size:22px;margin-bottom:6px;">Acesso do Professor</h2>
-        <p style="margin:0 0 18px;color:var(--suave);font-weight:700;font-size:14.5px;">Entre com sua conta Google autorizada para gerenciar turmas, alunos, relatórios e abrir eventos ao vivo (LiveClass).</p>
+        <p style="margin:0 0 16px;color:var(--suave);font-weight:700;font-size:14px;">Gerencie turmas, relatórios e salas ao vivo com sua conta Google.</p>
         <div id="ent-prof-deslogado">
           <button class="btn azul bloco" id="btn-entrar-admin" type="button">Entrar com Google (Professor)</button>
         </div>
@@ -2649,10 +2647,10 @@
 
       <div class="ent-admin-card" style="margin-bottom:14px;border-color:var(--roxo);background:var(--roxo-fundo);">
         <div class="ent-admin-info">
-          <h2 style="color:var(--roxo-texto);">🎮 Entrar em Sala ao Vivo</h2>
-          <p>O professor abriu um evento no datashow ou TV? Digite o código da sala!</p>
+          <h2 style="color:var(--roxo-texto);">🎮 Sala ao Vivo</h2>
+          <p>Tem um código no telão?</p>
         </div>
-        <button class="btn roxo pequeno" id="btn-abrir-live-entrada" style="margin:0;white-space:nowrap;">Entrar com código</button>
+        <button class="btn roxo pequeno" id="btn-abrir-live-entrada" style="margin:0;white-space:nowrap;">Entrar</button>
       </div>
     </div>
   </div>
@@ -3364,7 +3362,7 @@
         </button>
         <div class="live-al-acoes-dir">
           <button class="btn-enxergar" id="btn-live-rascunho" type="button" hidden>✏️ Lousa</button>
-          <button class="btn-enxergar" id="btn-live-enxergar" type="button" hidden>👁️ Não consigo enxergar a tela</button>
+          <button class="btn-enxergar" id="btn-live-enxergar" type="button" hidden>👁️ Ver pergunta</button>
         </div>
       </div>
 
@@ -3389,11 +3387,11 @@
 
       <!-- Entrar na sala com código -->
       <div class="cartao" id="live-aluno-entrar" style="text-align:center;">
-        <h1 class="titulo" style="font-size:28px;margin-bottom:6px;">🎮 Entrar em Sala ao Vivo</h1>
-        <p class="subtitulo" style="margin-bottom:16px;">Digite o código de 4 números que aparece no telão do professor.</p>
-        <div style="max-width:340px;margin:0 auto 14px;display:flex;flex-direction:column;gap:10px;">
-          <input class="modal-input" id="live-aluno-cod" type="text" inputmode="numeric" maxlength="4" placeholder="Código (ex.: 4829)" autocomplete="off" style="font-size:26px;letter-spacing:8px;text-align:center;font-weight:900;">
-          <input class="modal-input" id="live-aluno-nome" type="text" maxlength="28" placeholder="Seu nome (se não estiver logado)" autocomplete="off">
+        <h1 class="titulo" style="font-size:26px;margin-bottom:4px;">🎮 Sala ao Vivo</h1>
+        <p class="subtitulo" style="margin-bottom:14px;">Digite o código do telão</p>
+        <div style="max-width:320px;margin:0 auto 14px;display:flex;flex-direction:column;gap:10px;">
+          <input class="modal-input" id="live-aluno-cod" type="text" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" style="font-size:28px;letter-spacing:10px;text-align:center;font-weight:900;">
+          <input class="modal-input" id="live-aluno-nome" type="text" maxlength="28" placeholder="Seu nome" autocomplete="off">
         </div>
         <div class="modal-erro" id="live-aluno-erro" style="margin-bottom:10px;"></div>
         <button class="btn bloco" id="btn-entrar-sala-live">Entrar na sala</button>
@@ -3411,19 +3409,19 @@
         </div>
 
         <!-- Lobby do aluno -->
-        <div class="cartao live-tela-anim" id="live-al-espera" style="text-align:center;padding:30px 20px;">
+        <div class="cartao live-tela-anim" id="live-al-espera" style="text-align:center;padding:28px 20px;">
           <div style="font-size:48px;margin-bottom:8px;" id="live-al-espera-av">🦊</div>
-          <h2 style="margin:0 0 6px;font-size:24px;" id="live-al-espera-tit">Você está na sala!</h2>
-          <p style="margin:0 0 14px;color:var(--suave);font-weight:800;">👀 Olhe para o telão — o professor vai iniciar a partida!</p>
+          <h2 style="margin:0 0 6px;font-size:23px;" id="live-al-espera-tit">Você está na sala!</h2>
+          <p style="margin:0 0 16px;color:var(--suave);font-weight:800;font-size:14.5px;">Aguardando o professor iniciar...</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;">
-            <button class="btn azul pequeno" id="btn-live-personalizar" type="button" style="margin:0;">🎨 Personalizar Bichinho e Pi</button>
-            <button class="btn cinza pequeno" id="btn-live-sincronizar" type="button" style="margin:0;">🔄 Atualizar sala</button>
+            <button class="btn azul pequeno" id="btn-live-personalizar" type="button" style="margin:0;">🎨 Personalizar</button>
+            <button class="btn cinza pequeno" id="btn-live-sincronizar" type="button" style="margin:0;">🔄 Atualizar</button>
           </div>
         </div>
 
         <!-- Pergunta ativa do aluno -->
         <div id="live-al-perg-wrap" hidden>
-          <div class="live-al-dica-telao" id="live-al-dica-telao">👀 Olhe a pergunta no telão e toque na cor certa!</div>
+          <div class="live-al-dica-telao" id="live-al-dica-telao">Olhe o telão e toque na cor</div>
           <!-- Bloco de pergunta local (aparece só se "Não consigo enxergar a tela" / Conforto Visual) -->
           <div class="live-q-card" id="live-al-q-local" style="padding:16px;margin-bottom:12px;" hidden>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -3438,35 +3436,34 @@
           <div class="kahoot-grade" id="live-al-opcoes"></div>
 
           <div class="cartao live-tela-anim" id="live-al-enviado" style="text-align:center;padding:24px 18px;" hidden>
-            <div style="font-size:38px;margin-bottom:4px;">✅</div>
-            <h2 style="margin:0 0 4px;">Resposta enviada!</h2>
+            <div style="font-size:36px;margin-bottom:4px;">✅</div>
+            <h2 style="margin:0 0 6px;font-size:22px;">Enviado!</h2>
             <div id="live-al-escolha-wrap"></div>
-            <p id="live-al-enviado-prog" style="margin:0;color:var(--suave);font-weight:800;font-size:14.5px;">Aguardando os colegas terminarem...</p>
+            <p id="live-al-enviado-prog" style="margin:4px 0 0;color:var(--suave);font-weight:800;font-size:14px;">Aguardando a turma...</p>
           </div>
         </div>
 
         <!-- Resultado da pergunta para o aluno -->
         <div class="cartao live-tela-anim" id="live-al-resultado" style="text-align:center;padding:26px 18px;" hidden>
-          <div style="font-size:48px;margin-bottom:6px;" id="live-al-res-ic">🎉</div>
+          <div style="font-size:48px;margin-bottom:6px;" id="live-al-res-ic">✅</div>
           <h2 style="margin:0 0 6px;font-size:26px;" id="live-al-res-tit">Acertou!</h2>
-          <p style="margin:0 0 8px;font-weight:800;font-size:16px;color:var(--suave);" id="live-al-res-sub"></p>
-          <div id="live-al-res-pos" style="font-weight:900;font-size:15px;color:var(--azul-texto);margin-bottom:6px;"></div>
-          <div style="font-size:13px;font-weight:800;color:var(--suave);">👀 Olhe o telão — já vamos para o placar!</div>
+          <p style="margin:0 0 10px;font-weight:800;font-size:15.5px;color:var(--suave);" id="live-al-res-sub"></p>
+          <div id="live-al-res-pos" style="font-weight:900;font-size:15px;color:var(--azul-texto);"></div>
         </div>
 
         <!-- Placar intermediário sincronizado com o telão -->
         <div class="cartao live-tela-anim" id="live-al-placar" style="text-align:center;padding:26px 18px;" hidden>
-          <div style="font-size:13.5px;font-weight:900;color:var(--suave);text-transform:uppercase;letter-spacing:.4px;">👀 Olhe o telão · Placar da Sala</div>
+          <div style="font-size:13px;font-weight:900;color:var(--suave);text-transform:uppercase;letter-spacing:.4px;">Placar da Sala</div>
           <div class="live-al-rank-dest" id="live-al-placar-pos">#1 de 10</div>
           <div class="live-al-mov-pill same" id="live-al-placar-mov">Manteve a posição</div>
-          <div style="font-size:14.5px;font-weight:800;color:var(--suave);" id="live-al-placar-prox">Próxima pergunta em instantes...</div>
+          <div style="font-size:14px;font-weight:800;color:var(--suave);" id="live-al-placar-prox">Próxima em instantes...</div>
         </div>
 
         <!-- Suspense sincronizado enquanto o telão revela o pódio de baixo pra cima -->
-        <div class="cartao live-tela-anim" id="live-al-podio-espera" style="text-align:center;padding:32px 18px;" hidden>
-          <div style="font-size:52px;margin-bottom:8px;">🥁</div>
-          <h2 style="margin:0 0 6px;font-size:25px;">Olhe para o telão!</h2>
-          <p style="margin:0;font-weight:800;font-size:15.5px;color:var(--suave);">Revelando os classificados e o pódio final...</p>
+        <div class="cartao live-tela-anim" id="live-al-podio-espera" style="text-align:center;padding:30px 18px;" hidden>
+          <div style="font-size:50px;margin-bottom:8px;">🥁</div>
+          <h2 style="margin:0 0 4px;font-size:24px;">Olhe para o telão!</h2>
+          <p style="margin:0;font-weight:800;font-size:14.5px;color:var(--suave);">Revelando o pódio...</p>
         </div>
 
         <!-- Pódio final do aluno (revelado no instante exato em que o 1º lugar sobe no telão) -->
@@ -6268,7 +6265,7 @@
       estado.pontos += ganho;
       barraFb.className = 'bom';
       $('fb-circulo').innerHTML = '✓';
-      fb.innerHTML = pick(ELOGIOS) + '<span class="fb-ganho-pill">+' + ganho + ' XP</span>' + expl;
+      fb.innerHTML = pick(ELOGIOS) + expl;
       bp.className = 'btn';
       somAcerto(estado.combo);
       if (estado.combo >= 3) {
@@ -6283,7 +6280,7 @@
       estado.erros.push({ q: q, resp: escolhida });
       barraFb.className = 'ruim';
       $('fb-circulo').innerHTML = '✗';
-      fb.innerHTML = pick(ANIMO) + ' Resposta certa: ' + mostrarValor(q, q.certa) + expl;
+      fb.innerHTML = 'Resposta certa: ' + mostrarValor(q, q.certa) + expl;
       bp.className = 'btn erro';
       somErro();
       humor('masc-quiz', 'triste', 'balancando');
@@ -7465,8 +7462,8 @@
     $('ent-avatares-wrap').hidden = (modo !== 'novo');
     $('btn-entrar-aluno').innerHTML = modo === 'novo' ? 'Criar perfil e jogar' : 'Entrar e jogar';
     $('ent-dica-pin').innerHTML = modo === 'novo'
-      ? 'Crie 4 números fáceis de lembrar. Acentos e maiúsculas não fazem diferença.'
-      : 'Digite seu nome e o PIN de 4 números que você criou (acentos não fazem diferença).';
+      ? '4 números fáceis de lembrar'
+      : 'Digite seu nome e o PIN de 4 números';
     $('ent-erro').innerHTML = '';
   }
   if ($('abas-entrada')) $('abas-entrada').onclick = function (ev) {
@@ -9407,7 +9404,7 @@
     var b = $('btn-live-enxergar');
     if (!b) return;
     b.className = 'btn-enxergar' + (live.verPerguntaLocal ? ' ativo' : '');
-    b.innerHTML = live.verPerguntaLocal ? '👁️ Modo legível ativo (voltar ao telão)' : '👁️ Não consigo enxergar a tela';
+    b.innerHTML = live.verPerguntaLocal ? '👁️ Voltar ao telão' : '👁️ Ver pergunta';
   }
 
   function entrarSalaLiveAluno() {
@@ -9520,7 +9517,7 @@
     var ref = db.collection('salas').doc(cod);
     ref.get({ source: 'server' }).catch(function () { return ref.get(); }).then(function (doc) {
       live.sincronizando = false;
-      if (manual && btn) { btn.disabled = false; btn.textContent = '🔄 Atualizar sala'; }
+      if (manual && btn) { btn.disabled = false; btn.textContent = '🔄 Atualizar'; }
       if (live.papel !== 'aluno' || live.codigo !== cod) return;
       if (!doc.exists) {
         somSalaEncerrada();
@@ -9538,7 +9535,7 @@
       }
     }).catch(function () {
       live.sincronizando = false;
-      if (manual && btn) { btn.disabled = false; btn.textContent = '🔄 Atualizar sala'; }
+      if (manual && btn) { btn.disabled = false; btn.textContent = '🔄 Atualizar'; }
       if (manual) mostrarToastDesfazer('⚠️ Sem resposta agora. Verifique o Wi-Fi e tente de novo.');
     });
   }
@@ -9696,8 +9693,8 @@
       if ($('live-al-dica-telao')) {
         $('live-al-dica-telao').hidden = !!jaResp;
         $('live-al-dica-telao').innerHTML = mostrarTexto
-          ? '📖 Leia a pergunta abaixo e toque na resposta!'
-          : '👀 Olhe a pergunta no telão e toque na cor certa!';
+          ? 'Toque na resposta certa'
+          : 'Olhe o telão e toque na cor';
       }
       $('live-al-q-local').hidden = !mostrarTexto || !!jaResp;
       if (mostrarTexto) {
@@ -9722,7 +9719,7 @@
           if (rj) respTurma++;
         }
         if ($('live-al-enviado-prog')) {
-          $('live-al-enviado-prog').innerHTML = respTurma + ' de ' + Math.max(1, live.jogadores.length) + ' alunos já responderam · Olhe o telão!';
+          $('live-al-enviado-prog').innerHTML = respTurma + '/' + Math.max(1, live.jogadores.length) + ' responderam';
         }
       } else {
         var oh = '';
@@ -9745,29 +9742,38 @@
       for (var r = 0; r < rank.length; r++) if (rank[r]._id === live.jogadorId) { pos = r + 1; break; }
 
       var resCard = $('live-al-resultado');
+      var subResEl = $('live-al-res-sub');
       if (!rp) {
         if (resCard) resCard.className = 'cartao live-tela-anim res-tempo';
         if (s.reveladoManual) {
           $('live-al-res-ic').innerHTML = '⏭️';
           $('live-al-res-tit').innerHTML = 'Rodada encerrada';
-          $('live-al-res-sub').innerHTML = 'O professor revelou a resposta. A certa era: <b>' + mostrarValor(q, q.certa) + '</b>';
+          subResEl.innerHTML = 'Certa: <b>' + mostrarValor(q, q.certa) + '</b>';
         } else {
           $('live-al-res-ic').innerHTML = '⏰';
           $('live-al-res-tit').innerHTML = 'Tempo esgotado!';
-          $('live-al-res-sub').innerHTML = 'Na próxima você consegue! A resposta certa era: <b>' + mostrarValor(q, q.certa) + '</b>';
+          subResEl.innerHTML = 'Certa: <b>' + mostrarValor(q, q.certa) + '</b>';
         }
+        subResEl.hidden = false;
       } else if (rp.acertou) {
         if (resCard) resCard.className = 'cartao live-tela-anim res-certo';
         $('live-al-res-ic').innerHTML = '✅';
-        $('live-al-res-tit').innerHTML = 'Acertou! +' + fmt(rp.ganhos || 0) + ' pts';
-        $('live-al-res-sub').innerHTML = (eu && eu.combo >= 3) ? ('🔥 Sequência de ' + eu.combo + ' acertos seguidos!') : 'Mandou muito bem!';
+        $('live-al-res-tit').innerHTML = 'Acertou!';
+        if (eu && eu.combo >= 3) {
+          subResEl.innerHTML = '🔥 ' + eu.combo + ' seguidas!';
+          subResEl.hidden = false;
+        } else {
+          subResEl.innerHTML = '';
+          subResEl.hidden = true;
+        }
       } else {
         if (resCard) resCard.className = 'cartao live-tela-anim res-erro';
         $('live-al-res-ic').innerHTML = '❌';
         $('live-al-res-tit').innerHTML = 'Errou!';
-        $('live-al-res-sub').innerHTML = 'Não desanime, você vai mandar bem na próxima! A resposta certa era: <b>' + mostrarValor(q, q.certa) + '</b>';
+        subResEl.innerHTML = 'Certa: <b>' + mostrarValor(q, q.certa) + '</b> · Você consegue na próxima!';
+        subResEl.hidden = false;
       }
-      $('live-al-res-pos').innerHTML = 'Você está em ' + pos + 'º lugar de ' + rank.length;
+      $('live-al-res-pos').innerHTML = '#' + pos + ' de ' + rank.length;
       var chaveRes = 'res_' + idx;
       if (live.ultimoStatusAluno !== chaveRes) {
         live.ultimoStatusAluno = chaveRes;
@@ -9792,12 +9798,12 @@
       if ($('live-al-placar-pos')) $('live-al-placar-pos').innerHTML = (posN === 1 ? '🥇 ' : posN === 2 ? '🥈 ' : posN === 3 ? '🥉 ' : '#') + posN + 'º de ' + Math.max(1, rankN.length);
       var movEl = $('live-al-placar-mov');
       if (movEl) {
-        if (posN === 1 && eu && (eu.pontos || 0) > 0) { movEl.className = 'live-al-mov-pill lider'; movEl.innerHTML = '👑 Você está na liderança!'; }
-        else if (delta > 0) { movEl.className = 'live-al-mov-pill up'; movEl.innerHTML = '▲ Subiu ' + delta + (delta === 1 ? ' posição!' : ' posições!'); }
-        else if (delta < 0) { movEl.className = 'live-al-mov-pill down'; movEl.innerHTML = '▼ Caiu ' + Math.abs(delta) + (Math.abs(delta) === 1 ? ' posição' : ' posições'); }
+        if (posN === 1 && eu && (eu.pontos || 0) > 0) { movEl.className = 'live-al-mov-pill lider'; movEl.innerHTML = '👑 Liderança!'; }
+        else if (delta > 0) { movEl.className = 'live-al-mov-pill up'; movEl.innerHTML = '▲ +' + delta + (delta === 1 ? ' posição' : ' posições'); }
+        else if (delta < 0) { movEl.className = 'live-al-mov-pill down'; movEl.innerHTML = '▼ -' + Math.abs(delta) + (Math.abs(delta) === 1 ? ' posição' : ' posições'); }
         else { movEl.className = 'live-al-mov-pill same'; movEl.innerHTML = '• Manteve a posição'; }
       }
-      if ($('live-al-placar-prox')) $('live-al-placar-prox').innerHTML = 'Pergunta ' + (idx + 2) + ' de ' + totPergs + ' em instantes...';
+      if ($('live-al-placar-prox')) $('live-al-placar-prox').innerHTML = 'Pergunta ' + (idx + 2) + '/' + totPergs + ' em instantes...';
     } else if (emPodioFinal) {
       var rankF = live.jogadores.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
       var posF = 1;
@@ -9808,10 +9814,10 @@
 
       $('live-al-podio-ic').innerHTML = posF === 1 ? '🥇' : posF === 2 ? '🥈' : posF === 3 ? '🥉' : '🎉';
       $('live-al-podio-tit').innerHTML = posF <= 3 ? (posF + 'º lugar no Pódio!') : ('Você ficou em ' + posF + 'º lugar!');
-      $('live-al-podio-sub').innerHTML = fmt(ptsF) + ' pontos · ' + acF + ' de ' + totPergs + ' acertos';
+      $('live-al-podio-sub').innerHTML = fmt(ptsF) + ' pts · ' + acF + '/' + totPergs + ' acertos';
 
       if (estado.nome) {
-        $('live-al-xp-bonus').innerHTML = '⭐ +' + fmt(xpGanho) + ' XP adicionados à sua conta e à Lojinha do Pi!';
+        $('live-al-xp-bonus').innerHTML = '⭐ +' + fmt(xpGanho) + ' XP na conta';
         if (live.xpCreditadoSala !== live.codigo) {
           live.xpCreditadoSala = live.codigo;
           var pLive = perfilDe(estado.nome);
