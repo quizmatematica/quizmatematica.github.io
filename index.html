@@ -1340,6 +1340,26 @@
     position: fixed; top: 14px; left: 14px; z-index: 95;
     box-shadow: 0 4px 14px var(--sombra);
   }
+  .btn-voltar-painel-prof {
+    position: fixed; bottom: 16px; right: 16px; z-index: 94;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 16px; border-radius: 999px; cursor: pointer;
+    background: var(--roxo); color: #fff;
+    border: 2px solid rgba(255, 255, 255, .28); border-bottom-width: 4px;
+    font-family: inherit; font-size: 14px; font-weight: 900;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .24);
+    transition: transform .15s var(--mov), box-shadow .15s, filter .15s;
+  }
+  .btn-voltar-painel-prof:hover { transform: translateY(-2px); filter: brightness(1.06); }
+  .btn-voltar-painel-prof:active { transform: translateY(1px); }
+  .btn-voltar-painel-prof[hidden] { display: none !important; }
+  [data-conforto="on"] .btn-voltar-painel-prof {
+    background: var(--tinta-forte); color: var(--superficie);
+    border-color: var(--borda-forte); box-shadow: none; transition: none;
+  }
+  @media (max-width: 600px) {
+    .btn-voltar-painel-prof { bottom: 12px; right: 12px; padding: 9px 13px; font-size: 13px; }
+  }
   /* Evita qualquer sobreposição do botão ☰ nas telas secundárias */
   .app { padding-top: 16px; }
   .prep-topo, .admin-topo, .live-host-bar, .live-acess-bar, .quiz-header {
@@ -1645,47 +1665,217 @@
   }
 
 
-  /* ===== LIVECLASS TELA CHEIA: RESULTADO -> PLACAR ANIMADO -> PÓDIO SEQUENCIAL ===== */
+  /* ===== LIVECLASS TELA CHEIA: RESULTADO -> PLACAR ANIMADO FLIP -> PÓDIO DEBAIXO PRA CIMA ===== */
   .live-tela-anim { animation: entrar-palco .36s var(--mov); }
   @keyframes entrar-palco {
     from { opacity: 0; transform: translateY(16px) scale(.98); }
     to { opacity: 1; transform: none; }
   }
+  .live-placar-sub {
+    text-align: center; font-size: 14px; font-weight: 800; color: var(--suave);
+    margin: -6px 0 14px; min-height: 20px; transition: color .25s ease;
+  }
   .live-top-row {
+    position: relative;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     background: var(--superficie-3); border: 2px solid var(--borda); border-bottom-width: 4px;
     border-radius: 18px; padding: 12px 16px;
-    animation: deslizar-rank .42s var(--mola) backwards;
+    will-change: transform;
+    transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
+    animation: entrar-row-placar .34s var(--mov) backwards;
+  }
+  @keyframes entrar-row-placar {
+    from { opacity: 0; transform: translateY(14px) scale(.97); }
+    to { opacity: 1; transform: none; }
+  }
+  .live-top-row.flip-ativo {
+    transition: transform .72s cubic-bezier(.22, 1, .36, 1), background .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .live-top-row.subiu {
+    border-color: var(--verde);
+    box-shadow: 0 8px 22px rgba(34, 197, 94, .22);
+    z-index: 4;
+  }
+  .live-top-row.caiu {
+    border-color: rgba(245, 158, 11, .55);
+    z-index: 1;
   }
   .live-top-row.lider {
     background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
     border-color: #f59e0b;
+    box-shadow: 0 10px 26px rgba(245, 158, 11, .22);
+    z-index: 5;
   }
-  [data-tema="escuro"] .live-top-row.lider { background: linear-gradient(135deg, #3b2d0a 0%, #4d380c 100%); border-color: #f59e0b; }
+  .live-top-row.novo-lider {
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, .28), 0 14px 32px rgba(245, 158, 11, .32);
+  }
+  [data-tema="escuro"] .live-top-row.lider {
+    background: linear-gradient(135deg, #3b2d0a 0%, #4d380c 100%);
+    border-color: #f59e0b;
+  }
+  [data-conforto="on"] .live-top-row,
+  [data-conforto="on"] .live-top-row.flip-ativo { animation: none; transition: none; box-shadow: none; }
   [data-conforto="on"] .live-top-row.lider { background: var(--superficie-3); border-color: var(--foco); }
-  @keyframes deslizar-rank {
-    from { opacity: 0; transform: translateX(-28px) scale(.96); }
-    to { opacity: 1; transform: none; }
+
+  .live-pos-col {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-width: 42px; gap: 2px; flex-shrink: 0;
+  }
+  .live-pos-num { font-size: 22px; font-weight: 900; line-height: 1; color: var(--tinta-forte); }
+  .live-mov-badge {
+    display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+    font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+    line-height: 1.1; opacity: 0; transform: scale(.7);
+    transition: opacity .3s ease, transform .38s var(--mola);
+  }
+  .live-mov-badge.vis { opacity: 1; transform: scale(1); }
+  .live-mov-badge.up { background: rgba(34, 197, 94, .18); color: #15803d; }
+  .live-mov-badge.down { background: rgba(239, 68, 68, .14); color: #dc2626; }
+  .live-mov-badge.same { background: var(--borda); color: var(--suave); }
+  [data-tema="escuro"] .live-mov-badge.up { background: rgba(34, 197, 94, .22); color: #4ade80; }
+  [data-tema="escuro"] .live-mov-badge.down { background: rgba(248, 113, 113, .2); color: #fca5a5; }
+
+  .live-novo-lider-tag {
+    display: inline-block; background: #f59e0b; color: #fff;
+    font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+    margin-left: 6px; vertical-align: middle;
+    animation: pop-ganho .4s var(--mola) both;
   }
   .live-delta-pts {
     display: inline-block; background: var(--verde-fundo); color: var(--verde-texto);
     font-size: 12.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-left: 6px;
+    opacity: 0; transform: translateY(6px) scale(.82);
+    transition: opacity .28s ease, transform .38s var(--mola);
   }
-  /* Pódio final com revelação dramática: 3º -> 2º -> 1º */
-  .podio-degrau { animation: subir-podio .55s var(--mola) backwards; }
-  .podio-degrau.p3 { animation-delay: .15s; }
-  .podio-degrau.p2 { animation-delay: .55s; }
-  .podio-degrau.p1 { animation-delay: 1.0s; }
-  @keyframes subir-podio {
-    from { opacity: 0; transform: translateY(48px) scale(.86); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+  .live-delta-pts.vis { opacity: 1; transform: none; }
+  @keyframes pop-ganho {
+    0% { opacity: 0; transform: scale(.6) translateY(6px); }
+    70% { opacity: 1; transform: scale(1.08) translateY(-1px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
   }
-  .podio-degrau.p1 { transform: translateY(-10px); }
-  @keyframes subir-podio-1 {
-    from { opacity: 0; transform: translateY(56px) scale(.82); }
-    to { opacity: 1; transform: translateY(-10px) scale(1); }
+  .live-pts-col {
+    display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0;
   }
-  .podio-degrau.p1 { animation-name: subir-podio-1; }
+  .live-pts-num {
+    font-family: var(--display); font-size: 24px; font-weight: 700;
+    color: var(--azul-texto); font-variant-numeric: tabular-nums; line-height: 1.1;
+    transition: color .25s ease, transform .25s ease;
+  }
+  .live-pts-num.subindo { color: var(--verde-texto); transform: scale(1.07); }
+
+  .live-auto-wrap {
+    max-width: 520px; margin: 18px auto 0; display: flex; flex-direction: column; gap: 8px;
+  }
+  .live-auto-topo {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 13px; font-weight: 800; color: var(--suave);
+  }
+  .live-auto-trilho {
+    height: 7px; border-radius: 999px; background: var(--borda); overflow: hidden;
+  }
+  .live-auto-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--azul) 0%, var(--verde) 100%);
+  }
+  .btn-pular-discreto {
+    background: transparent; border: 1.5px solid var(--borda-forte); color: var(--suave);
+    font-family: inherit; font-size: 12.5px; font-weight: 800;
+    padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .btn-pular-discreto:hover { border-color: var(--azul); color: var(--azul-texto); background: var(--superficie-3); }
+
+  /* ===== PÓDIO FINAL CINEMATOGRÁFICO (REVELAÇÃO DEBAIXO PRA CIMA: 4º+ -> 3º -> 2º -> 1º) ===== */
+  .podio-cerimonia-topo {
+    display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    margin: 6px 0 14px;
+  }
+  .podio-banner {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 8px 20px; border-radius: 999px;
+    background: var(--superficie-3); border: 2px solid var(--borda-forte);
+    font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--tinta-forte);
+    transition: background .35s ease, border-color .35s ease, color .35s ease, transform .35s var(--mola);
+  }
+  .podio-banner.destaque-3 { background: #fff7ed; border-color: #ea580c; color: #9a3412; }
+  .podio-banner.destaque-2 { background: #f1f5f9; border-color: #64748b; color: #334155; }
+  .podio-banner.destaque-1 {
+    background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+    border-color: #d97706; color: #78350f; transform: scale(1.06);
+    box-shadow: 0 8px 24px rgba(245, 158, 11, .35);
+  }
+  [data-tema="escuro"] .podio-banner.destaque-3 { background: #431407; border-color: #fb923c; color: #fed7aa; }
+  [data-tema="escuro"] .podio-banner.destaque-2 { background: #1e293b; border-color: #94a3b8; color: #e2e8f0; }
+  [data-tema="escuro"] .podio-banner.destaque-1 { background: linear-gradient(135deg, #78350f 0%, #92400e 100%); border-color: #fbbf24; color: #fef3c7; }
+
+  .podio-degrau {
+    transition: opacity .62s ease, transform .75s cubic-bezier(.18, .92, .32, 1.12), box-shadow .5s ease;
+    will-change: transform, opacity;
+  }
+  .podio-degrau.oculto {
+    opacity: 0; transform: translateY(58px) scale(.82); pointer-events: none;
+  }
+  .podio-degrau.revelado { opacity: 1; transform: translateY(0) scale(1); }
+  .podio-degrau.p1.revelado {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 18px 42px rgba(245, 158, 11, .32), 0 0 0 3px rgba(251, 191, 36, .35);
+  }
+  .podio-degrau.p2.revelado { box-shadow: 0 12px 28px rgba(100, 116, 139, .2); }
+  .podio-degrau.p3.revelado { box-shadow: 0 12px 26px rgba(234, 88, 12, .18); }
+  .podio-degrau.p1 .podio-med { display: inline-block; }
+  .podio-degrau.p1.revelado .podio-med { animation: pulsar-coroa 1.4s ease-in-out 2; }
+  @keyframes pulsar-coroa {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    40% { transform: scale(1.22) rotate(-6deg); }
+    70% { transform: scale(1.15) rotate(6deg); }
+  }
+  [data-tema="escuro"] .podio-degrau.p1 { background: linear-gradient(180deg, #452c07 0%, #6b440a 100%); border-color: #fbbf24; }
+  [data-tema="escuro"] .podio-degrau.p2 { background: linear-gradient(180deg, #1e293b 0%, #334155 100%); border-color: #94a3b8; }
+  [data-tema="escuro"] .podio-degrau.p3 { background: linear-gradient(180deg, #3b1909 0%, #5c260d 100%); border-color: #fb923c; }
+  [data-tema="escuro"] .podio-degrau .podio-nome { color: #f8fafc; }
+  [data-tema="escuro"] .podio-degrau .podio-pts { color: #cbd5e1; }
+  [data-conforto="on"] .podio-degrau,
+  [data-conforto="on"] .podio-degrau.p1.revelado {
+    transition: none; animation: none; box-shadow: none; transform: none;
+  }
+
+  .podio-classif-tit {
+    font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--tinta-forte);
+    margin: 0 0 10px; text-align: center;
+  }
+  .podio-classif-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+  }
+  .podio-classif-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--superficie-3); border: 2px solid var(--borda); border-bottom-width: 4px;
+    border-radius: 16px; padding: 10px 14px;
+    transition: opacity .45s ease, transform .5s var(--mola);
+  }
+  .podio-classif-card.oculto { opacity: 0; transform: translateY(20px) scale(.94); }
+  .podio-classif-card.revelado { opacity: 1; transform: none; }
+  .podio-classif-pos {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 34px; height: 30px; border-radius: 10px;
+    background: var(--superficie); border: 1.5px solid var(--borda-forte);
+    font-weight: 900; font-size: 14px; color: var(--tinta-forte); flex-shrink: 0;
+  }
+  .podio-classif-pts {
+    font-family: var(--display); font-size: 16px; font-weight: 700;
+    color: var(--azul-texto); font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .podio-sec-oculto { opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .5s ease, transform .5s var(--mov); }
+  .podio-sec-revelado { opacity: 1; transform: none; pointer-events: auto; }
+  [data-conforto="on"] .podio-classif-card,
+  [data-conforto="on"] .podio-sec-oculto { transition: none; transform: none; }
+
+  @media (max-width: 600px) {
+    .live-top-row { padding: 10px 12px; gap: 8px; }
+    .live-pts-num { font-size: 19px; }
+    .podio-banner { font-size: 15px; padding: 7px 14px; }
+    .podio-classif-grid { grid-template-columns: 1fr; }
+  }
 
   /* ===== LOUSINHA REDIMENSIONÁVEL (PRESERVA DESENHO, SEM CONFLITOS) ===== */
   .rascunho-canvas-wrap {
@@ -1814,6 +2004,7 @@
 <button class="btn-hamb" id="btn-menu-flutuante" type="button" title="Abrir menu" aria-label="Abrir menu" aria-expanded="false">
   <span></span><span></span><span></span>
 </button>
+<button class="btn-voltar-painel-prof" id="btn-voltar-painel-prof" type="button" hidden title="Voltar ao Painel do Professor">👨‍🏫 Voltar ao Painel</button>
 
 <!-- Menu Lateral Deslizante (Gaveta) -->
 <div class="menu-backdrop" id="menu-backdrop" hidden></div>
@@ -2786,29 +2977,38 @@
           <div id="live-host-expl" style="font-size:22px;font-weight:900;color:var(--tinta-forte);margin-bottom:12px;text-align:center;"></div>
           <div class="live-barras" id="live-host-barras" style="height:190px;"></div>
           <div style="text-align:center;margin-top:16px;">
-            <button class="btn" id="btn-live-ver-placar" type="button" style="min-width:240px;">🏆 Ver Placar da Sala →</button>
+            <button class="btn" id="btn-live-ver-placar" type="button" style="min-width:240px;">▶ Próxima pergunta →</button>
           </div>
         </div>
 
-        <!-- Vista C: Placar Intermediário (Top 5 Animado em Tela Cheia) -->
+        <!-- Vista C: Placar Intermediário (Animação Automática até a Próxima Pergunta) -->
         <div class="cartao live-tela-anim" id="live-host-placar-box" hidden>
-          <h2 style="margin:0 0 14px;font-size:28px;text-align:center;font-family:var(--display);">🏆 Placar da Sala</h2>
+          <h2 style="margin:0 0 8px;font-size:28px;text-align:center;font-family:var(--display);">🏆 Placar da Sala</h2>
+          <div class="live-placar-sub" id="live-placar-sub">Calculando pontuações da rodada...</div>
           <div class="admin-lista" id="live-host-top5" style="max-width:680px;margin:0 auto;"></div>
-          <div style="text-align:center;margin-top:18px;">
-            <button class="btn" id="btn-live-proxima-placar" type="button" style="min-width:240px;">Próxima pergunta →</button>
+          <div class="live-auto-wrap" id="live-auto-wrap">
+            <div class="live-auto-topo">
+              <span id="live-auto-txt">Próxima pergunta em instantes...</span>
+              <button class="btn-pular-discreto" id="btn-live-pular-placar" type="button">Pular ⏭</button>
+            </div>
+            <div class="live-auto-trilho"><div class="live-auto-fill" id="live-auto-fill"></div></div>
           </div>
         </div>
       </div>
 
-      <!-- Etapa 4: Pódio Final no Telão -->
+      <!-- Etapa 4: Pódio Final no Telão (Revelação Debaixo pra Cima) -->
       <div id="live-host-podio" hidden>
         <div class="cartao" style="text-align:center;">
           <h1 class="titulo" style="font-size:34px;margin-bottom:4px;">🏆 Pódio do Evento!</h1>
-          <p class="subtitulo" style="margin-bottom:14px;">Parabéns a todos que participaram — o XP já foi liberado para a Lojinha!</p>
+          <p class="subtitulo" style="margin-bottom:10px;">Parabéns a todos que participaram — o XP já foi liberado para a Lojinha!</p>
+          <div class="podio-cerimonia-topo">
+            <div class="podio-banner" id="live-podio-banner">✨ Preparando revelação...</div>
+            <button class="btn-pular-discreto" id="btn-live-pular-podio" type="button" hidden>Mostrar tudo ⏭</button>
+          </div>
           <div class="podio-palco" id="live-host-podio-palco"></div>
-          <div id="live-host-ranking-geral" style="text-align:left;max-width:560px;margin:16px auto;"></div>
-          <div id="live-host-resumo-prof" style="text-align:left;max-width:620px;margin:18px auto 0;padding-top:16px;border-top:2px solid var(--borda);"></div>
-          <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <div id="live-host-ranking-geral" style="text-align:left;max-width:640px;margin:18px auto 0;"></div>
+          <div id="live-host-resumo-prof" class="podio-sec-oculto" style="text-align:left;max-width:640px;margin:20px auto 0;padding-top:16px;border-top:2px solid var(--borda);"></div>
+          <div id="live-host-podio-acoes" class="podio-sec-oculto" style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
             <button class="btn azul" id="btn-live-novo-evento">Novo Evento</button>
             <button class="btn cinza" id="btn-live-encerrar-voltar">Voltar ao Painel</button>
           </div>
@@ -2983,6 +3183,7 @@
         if ($('ent-prof-email-lbl')) $('ent-prof-email-lbl').innerHTML = 'Conectado: ' + esc(user.email);
         atualizarBotaoDesfazer();
         if (typeof atualizarEstadoMenu === 'function') atualizarEstadoMenu();
+        if (typeof atualizarBotaoVoltarPainelProf === 'function') atualizarBotaoVoltarPainelProf();
         if ($('tela-admin').className.indexOf('ativa') !== -1) carregarDadosAdmin();
       }
       function limparSessaoProfessor(msgErro) {
@@ -2998,6 +3199,7 @@
         if ($('ent-prof-deslogado')) $('ent-prof-deslogado').hidden = false;
         if ($('ent-prof-logado')) $('ent-prof-logado').hidden = true;
         if (typeof atualizarEstadoMenu === 'function') atualizarEstadoMenu();
+        if (typeof atualizarBotaoVoltarPainelProf === 'function') atualizarBotaoVoltarPainelProf();
       }
 
       auth.onAuthStateChanged(function (user) {
@@ -4362,6 +4564,13 @@
   function somLiveEnvio() { tocar([587, 784], 0.055, 'sine', 0.11); }
   function somLiveTique(urgente) { tocar([urgente ? 1175 : 880], 0.045, 'sine', urgente ? 0.12 : 0.08); }
   function somPodio() { tocar([523, 659, 784, 659, 1047], 0.13, 'triangle', 0.22); }
+  function somPlacarSubir() { tocar([523, 659, 784], 0.065, 'sine', 0.12); }
+  function somRevelarPodio(pos) {
+    if (pos === 1) { somPodio(); return; }
+    if (pos === 2) { tocar([523, 659, 784, 988], 0.09, 'triangle', 0.17); return; }
+    if (pos === 3) { tocar([440, 554, 659], 0.09, 'triangle', 0.15); return; }
+    tocar([392, 494, 587], 0.075, 'sine', 0.11);
+  }
   function somClique(grave) {
     var c = audio();
     if (!c) return;
@@ -4730,12 +4939,34 @@
   var FALAS_ACERTO = ['Uhuul!', 'Boa!!', 'Arrasou!', 'Sabia que ia acertar!', 'Isso mesmo!'];
   var FALAS_ERRO = ['Veja a dica abaixo!', 'Errar faz parte!', 'Na próxima você acerta!', 'Vamos aprender juntos.'];
 
+  function atualizarBotaoVoltarPainelProf(telaId) {
+    var b = $('btn-voltar-painel-prof');
+    if (!b) return;
+    var ativaId = telaId;
+    if (!ativaId) {
+      var at = document.querySelector('.tela.ativa');
+      ativaId = at ? at.id : '';
+    }
+    var mostrar = !!(usuarioAdmin && ativaId && ativaId !== 'tela-admin' && ativaId !== 'tela-live-host');
+    b.hidden = !mostrar;
+  }
+  if ($('btn-voltar-painel-prof')) $('btn-voltar-painel-prof').onclick = function () {
+    if (!usuarioAdmin) return;
+    if (typeof live !== 'undefined' && live && live.papel === 'aluno' && typeof sairDaSalaLive === 'function') {
+      sairDaSalaLive(true);
+      return;
+    }
+    if (typeof estado !== 'undefined' && estado && estado.timer) { clearInterval(estado.timer); estado.timer = null; }
+    mostrarTela('tela-admin');
+  };
+
   function mostrarTela(id) {
     var telas = document.querySelectorAll('.tela');
     for (var i = 0; i < telas.length; i++) telas[i].className = 'tela';
     $(id).className = 'tela ativa';
     $('canto-fixo').hidden = true;
     if ($('btn-menu-flutuante')) $('btn-menu-flutuante').hidden = (id === 'tela-inicio');
+    atualizarBotaoVoltarPainelProf(id);
     window.scrollTo(0, 0);
     moverOlhar();
     if (id === 'tela-entrada') {
@@ -7326,6 +7557,11 @@
     ultimoStatusAluno: '',
     reveladoPergIdx: -1,
     mostrandoPlacarInter: false,
+    placarAnimadoPergIdx: -1,
+    podioAnimadoChave: '',
+    animTimers: [],
+    rafIds: [],
+    ultimoPtsAluno: 0,
     unsubSalasAtivas: null
   };
 
@@ -7406,7 +7642,52 @@
     for (var i = 0; i < bs.length; i++) bs[i].className = 'r-cor' + (bs[i].getAttribute('data-lrcor') === cor ? ' sel' : '');
   };
 
+  function agendarLiveAnim(fn, ms) {
+    var id = setTimeout(function () {
+      var i = live.animTimers.indexOf(id);
+      if (i >= 0) live.animTimers.splice(i, 1);
+      fn();
+    }, ms);
+    live.animTimers.push(id);
+    return id;
+  }
+
+  function limparAnimacoesLive() {
+    for (var i = 0; i < live.animTimers.length; i++) clearTimeout(live.animTimers[i]);
+    live.animTimers = [];
+    for (var r = 0; r < live.rafIds.length; r++) cancelAnimationFrame(live.rafIds[r]);
+    live.rafIds = [];
+  }
+
+  function contarDeAte(el, de, ate, ms, sufixo) {
+    if (!el) return;
+    var suf = sufixo || '';
+    if (estado.conforto || movimentoReduzido() || de === ate) {
+      el.textContent = fmt(ate) + suf;
+      return;
+    }
+    var ini = performance.now();
+    var dur = Math.max(200, ms || 800);
+    el.classList.add('subindo');
+    function passo(agora) {
+      var t = Math.min(1, (agora - ini) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      var atual = Math.round(de + (ate - de) * eased);
+      el.textContent = fmt(atual) + suf;
+      if (t < 1) {
+        var rid = requestAnimationFrame(passo);
+        live.rafIds.push(rid);
+      } else {
+        el.textContent = fmt(ate) + suf;
+        el.classList.remove('subindo');
+      }
+    }
+    var rid0 = requestAnimationFrame(passo);
+    live.rafIds.push(rid0);
+  }
+
   function limparListenersLive() {
+    limparAnimacoesLive();
     if (live.timer) { clearInterval(live.timer); live.timer = null; }
     if (live.unsubSala) { try { live.unsubSala(); } catch (e) {} live.unsubSala = null; }
     if (live.unsubJogadores) { try { live.unsubJogadores(); } catch (e) {} live.unsubJogadores = null; }
@@ -7456,6 +7737,9 @@
     if (!db || !cod) return;
     live.codigo = cod;
     live.reveladoPergIdx = -1;
+    live.placarAnimadoPergIdx = -1;
+    live.podioAnimadoChave = '';
+    live.mostrandoPlacarInter = false;
     $('live-host-codigo').innerHTML = cod;
     var base = window.location.origin + window.location.pathname;
     var urlSala = base + '?sala=' + cod;
@@ -7487,6 +7771,9 @@
     live.papel = 'host';
     live.codigo = '';
     live.reveladoPergIdx = -1;
+    live.placarAnimadoPergIdx = -1;
+    live.podioAnimadoChave = '';
+    live.mostrandoPlacarInter = false;
     $('live-host-setup').hidden = false;
     $('live-host-lobby').hidden = true;
     $('live-host-jogo').hidden = true;
@@ -7652,6 +7939,7 @@
 
       if (s.status === 'pergunta') {
         live.mostrandoPlacarInter = false;
+        live.placarAnimadoPergIdx = -1;
         $('live-host-vista-pergunta').hidden = false;
         $('live-host-resp-trilho').hidden = false;
         $('live-host-res-box').hidden = true;
@@ -7678,7 +7966,7 @@
 
         if (!live.mostrandoPlacarInter) {
           $('live-host-expl').innerHTML = '✅ Resposta certa: <span style="color:var(--verde-texto);">' + mostrarValor(q, q.certa) + '</span>' + (q.explicacao ? ('<div style="font-size:15px;font-weight:700;color:var(--suave);margin-top:4px;">' + q.explicacao + '</div>') : '');
-          if ($('btn-live-ver-placar')) $('btn-live-ver-placar').innerHTML = ehUltima ? '🏆 Revelar Pódio Final →' : '🏆 Ver Placar da Sala →';
+          if ($('btn-live-ver-placar')) $('btn-live-ver-placar').innerHTML = ehUltima ? '🏆 Revelar Pódio Final →' : '▶ Próxima pergunta →';
           var maxC = Math.max(1, contOp[0], contOp[1], contOp[2], contOp[3]);
           var bh = '';
           for (var b = 0; b < 4; b++) {
@@ -7689,23 +7977,9 @@
               '<div class="live-b-simb">' + KAHOOT_SIMB[b] + '</div></div>';
           }
           $('live-host-barras').innerHTML = bh;
-        } else {
-          if ($('btn-live-proxima-placar')) $('btn-live-proxima-placar').innerHTML = ehUltima ? '🏆 Revelar Pódio Final →' : 'Próxima pergunta →';
-          var top = jogs.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); }).slice(0, 5);
-          var medTop = ['🥇', '🥈', '🥉'];
-          var th = '';
-          for (var t = 0; t < top.length; t++) {
-            var rUlt = top[t].respostas && (top[t].respostas[String(idx)] || top[t].respostas[idx]);
-            var ganhoRod = (rUlt && rUlt.ganhos) ? ('<span class="live-delta-pts">+' + fmt(rUlt.ganhos) + '</span>') : '';
-            var posLbl = t < 3 ? medTop[t] : ('#' + (t + 1));
-            th += '<div class="live-top-row' + (t === 0 ? ' lider' : '') + '" style="animation-delay:' + (t * 95) + 'ms;">' +
-              '<div class="admin-item-info"><span style="font-size:24px;font-weight:900;min-width:34px;text-align:center;">' + posLbl + '</span>' +
-              avatarBadgeHTML(top[t].avatar, top[t].moldura, '') +
-              '<div><b style="font-size:19px;">' + esc(primeiroNome(top[t].nome) || top[t].nome) + ganhoRod + '</b>' +
-              '<span>' + (top[t].acertos || 0) + ' acertos' + ((top[t].combo || 0) >= 3 ? (' · 🔥 ' + top[t].combo + 'x') : '') + '</span></div></div>' +
-              '<div style="font-family:var(--display);font-size:24px;font-weight:700;color:var(--azul-texto);">' + fmt(top[t].pontos || 0) + ' pts</div></div>';
-          }
-          $('live-host-top5').innerHTML = th || '<div class="vazio">Nenhum ponto registrado ainda.</div>';
+        } else if (live.placarAnimadoPergIdx !== idx) {
+          live.placarAnimadoPergIdx = idx;
+          iniciarAnimacaoPlacarInter(s, jogs, idx);
         }
       }
       return;
@@ -7717,59 +7991,417 @@
       $('live-host-jogo').hidden = true;
       $('live-host-podio').hidden = false;
 
-      var rank = jogs.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
-      var ordem = [1, 0, 2]; // 2º, 1º, 3º no palco
-      var med = ['🥇', '🥈', '🥉'], ph = '';
-      for (var p = 0; p < ordem.length; p++) {
-        var rIdx = ordem[p], jr = rank[rIdx];
-        if (!jr) continue;
-        ph += '<div class="podio-degrau p' + (rIdx + 1) + '">' +
-          '<div class="podio-med">' + med[rIdx] + '</div>' +
-          '<div class="podio-av">' + avatarBadgeHTML(jr.avatar, jr.moldura, 'lg') + '</div>' +
-          '<div class="podio-nome">' + esc(primeiroNome(jr.nome) || jr.nome) + '</div>' +
-          '<div class="podio-pts">' + fmt(jr.pontos || 0) + ' pts · ' + (jr.acertos || 0) + '/' + s.perguntas.length + '</div>' +
+      var chavePodio = (live.codigo || '') + '_' + jogs.length;
+      if (live.podioAnimadoChave !== chavePodio) {
+        live.podioAnimadoChave = chavePodio;
+        iniciarCerimoniaPodio(s, jogs);
+      }
+    }
+  }
+
+  function iniciarAnimacaoPlacarInter(s, jogs, idx) {
+    limparAnimacoesLive();
+    var box = $('live-host-top5');
+    var sub = $('live-placar-sub');
+    var fill = $('live-auto-fill');
+    var autoTxt = $('live-auto-txt');
+    if (!box) return;
+
+    var itens = [];
+    for (var i = 0; i < jogs.length; i++) {
+      var jg = jogs[i];
+      var rUlt = jg.respostas && (jg.respostas[String(idx)] || jg.respostas[idx]);
+      var ganho = (rUlt && rUlt.ganhos) ? rUlt.ganhos : 0;
+      var newPts = jg.pontos || 0;
+      var prevPts = Math.max(0, newPts - ganho);
+      itens.push({
+        id: jg._id,
+        nome: primeiroNome(jg.nome) || jg.nome,
+        avatar: jg.avatar,
+        moldura: jg.moldura,
+        acertos: jg.acertos || 0,
+        combo: jg.combo || 0,
+        prevPts: prevPts,
+        newPts: newPts,
+        ganho: ganho
+      });
+    }
+
+    if (!itens.length) {
+      box.innerHTML = '<div class="vazio">Nenhum ponto registrado ainda.</div>';
+      if (sub) sub.textContent = 'Seguindo para a próxima pergunta...';
+      agendarLiveAnim(function () {
+        live.mostrandoPlacarInter = false;
+        proximaPerguntaLiveHost();
+      }, 1500);
+      return;
+    }
+
+    // Ranking anterior (antes desta rodada) e ranking novo
+    var prevOrd = itens.slice().sort(function (a, b) {
+      if (b.prevPts !== a.prevPts) return b.prevPts - a.prevPts;
+      return (a.nome || '').localeCompare(b.nome || '');
+    });
+    for (var p = 0; p < prevOrd.length; p++) prevOrd[p].prevPos = p + 1;
+    var liderAntesId = (idx > 0 && prevOrd[0] && prevOrd[0].prevPts > 0) ? prevOrd[0].id : '';
+
+    var newOrd = itens.slice().sort(function (a, b) {
+      if (b.newPts !== a.newPts) return b.newPts - a.newPts;
+      return a.prevPos - b.prevPos;
+    });
+    for (var n = 0; n < newOrd.length; n++) {
+      newOrd[n].newPos = n + 1;
+      newOrd[n].deltaPos = idx > 0 ? (newOrd[n].prevPos - newOrd[n].newPos) : 0;
+      newOrd[n].ehNovoLider = (n === 0 && liderAntesId && newOrd[n].id !== liderAntesId && newOrd[n].newPts > 0);
+    }
+
+    var topVis = newOrd.slice(0, 6);
+    var medTop = ['🥇', '🥈', '🥉'];
+    var semAnim = !!(estado.conforto || movimentoReduzido());
+    var durTotal = semAnim ? 2600 : 4100;
+
+    // Barra de progresso automática até a próxima pergunta
+    if (autoTxt) autoTxt.textContent = 'Pergunta ' + (idx + 2) + ' de ' + s.perguntas.length + ' em instantes...';
+    if (fill) {
+      fill.style.transition = 'none';
+      fill.style.width = '0%';
+      void fill.offsetWidth;
+      fill.style.transition = 'width ' + durTotal + 'ms linear';
+      fill.style.width = '100%';
+    }
+
+    function montarCardHTML(it, usarNovo, idxDelay) {
+      var pos = usarNovo ? it.newPos : it.prevPos;
+      var pts = usarNovo ? it.newPts : it.prevPts;
+      var posLbl = pos <= 3 ? medTop[pos - 1] : ('#' + pos);
+      var movCls = it.deltaPos > 0 ? 'up' : it.deltaPos < 0 ? 'down' : 'same';
+      var movTxt = it.deltaPos > 0 ? ('▲ +' + it.deltaPos) : it.deltaPos < 0 ? ('▼ ' + it.deltaPos) : '•';
+      var mostrarMov = idx > 0;
+      var clsRow = 'live-top-row' + (pos === 1 && pts > 0 ? ' lider' : '');
+      if (usarNovo && it.deltaPos > 0) clsRow += ' subiu';
+      else if (usarNovo && it.deltaPos < 0) clsRow += ' caiu';
+      if (usarNovo && it.ehNovoLider) clsRow += ' novo-lider';
+      return '<div class="' + clsRow + '" data-pid="' + esc(it.id) + '" style="animation-delay:' + (idxDelay * 55) + 'ms;">' +
+        '<div class="admin-item-info">' +
+          '<div class="live-pos-col">' +
+            '<span class="live-pos-num">' + posLbl + '</span>' +
+            (mostrarMov ? ('<span class="live-mov-badge ' + movCls + (usarNovo ? ' vis' : '') + '">' + movTxt + '</span>') : '') +
+          '</div>' +
+          avatarBadgeHTML(it.avatar, it.moldura, '') +
+          '<div>' +
+            '<b style="font-size:19px;">' + esc(it.nome) +
+              (it.ganho > 0 ? ('<span class="live-delta-pts' + (usarNovo ? ' vis' : '') + '">+' + fmt(it.ganho) + '</span>') : '') +
+              (usarNovo && it.ehNovoLider ? '<span class="live-novo-lider-tag">👑 Novo líder!</span>' : '') +
+            '</b>' +
+            '<span>' + it.acertos + ' acerto' + (it.acertos === 1 ? '' : 's') + (it.combo >= 3 ? (' · 🔥 ' + it.combo + 'x') : '') + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="live-pts-col">' +
+          '<div class="live-pts-num" data-pts-id="' + esc(it.id) + '">' + fmt(pts) + ' pts</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    if (semAnim) {
+      if (sub) sub.textContent = 'Placar atualizado!';
+      var hS = '';
+      for (var k = 0; k < topVis.length; k++) hS += montarCardHTML(topVis[k], true, 0);
+      box.innerHTML = hS;
+      agendarLiveAnim(function () {
+        live.mostrandoPlacarInter = false;
+        proximaPerguntaLiveHost();
+      }, durTotal);
+      return;
+    }
+
+    // Fase 1: Entra na ordem anterior com os pontos anteriores
+    var ordemInicial = idx > 0
+      ? topVis.slice().sort(function (a, b) { return a.prevPos - b.prevPos; })
+      : topVis.slice();
+    if (sub) sub.textContent = 'Somando pontos da rodada...';
+    var hIni = '';
+    for (var m = 0; m < ordemInicial.length; m++) hIni += montarCardHTML(ordemInicial[m], false, m);
+    box.innerHTML = hIni;
+
+    // Fase 2: Mostra +ganhos e conta os pontos gradualmente (prevPts -> newPts)
+    agendarLiveAnim(function () {
+      var algumGanhou = false;
+      var deltas = box.querySelectorAll('.live-delta-pts');
+      for (var d = 0; d < deltas.length; d++) deltas[d].classList.add('vis');
+      for (var c = 0; c < topVis.length; c++) {
+        var it = topVis[c];
+        if (it.ganho > 0) algumGanhou = true;
+        var elPts = box.querySelector('[data-pts-id="' + it.id + '"]');
+        contarDeAte(elPts, it.prevPts, it.newPts, 920, ' pts');
+      }
+      if (algumGanhou) somPlacarSubir();
+    }, 380);
+
+    // Fase 3: FLIP — desliza cada aluno suavemente para a nova posição, destacando quem subiu/caiu
+    agendarLiveAnim(function () {
+      var mapaRectAntes = {};
+      var mapaEl = {};
+      var rowsAntes = box.querySelectorAll('.live-top-row');
+      for (var r = 0; r < rowsAntes.length; r++) {
+        var pid = rowsAntes[r].getAttribute('data-pid');
+        mapaRectAntes[pid] = rowsAntes[r].getBoundingClientRect();
+        mapaEl[pid] = rowsAntes[r];
+      }
+
+      var houveTroca = false;
+      var liderMudou = false;
+      for (var u = 0; u < topVis.length; u++) {
+        var itU = topVis[u];
+        var elRow = mapaEl[itU.id];
+        if (!elRow) continue;
+        if (itU.deltaPos !== 0) houveTroca = true;
+        if (itU.ehNovoLider) liderMudou = true;
+
+        // Atualiza número da posição, badges de subida/descida e destaque de líder
+        var posNumEl = elRow.querySelector('.live-pos-num');
+        if (posNumEl) posNumEl.textContent = itU.newPos <= 3 ? medTop[itU.newPos - 1] : ('#' + itU.newPos);
+        var movEl = elRow.querySelector('.live-mov-badge');
+        if (movEl) movEl.classList.add('vis');
+        elRow.classList.toggle('lider', itU.newPos === 1 && itU.newPts > 0);
+        elRow.classList.toggle('subiu', itU.deltaPos > 0);
+        elRow.classList.toggle('caiu', itU.deltaPos < 0);
+        elRow.classList.toggle('novo-lider', !!itU.ehNovoLider);
+        if (itU.ehNovoLider && !elRow.querySelector('.live-novo-lider-tag')) {
+          var bNome = elRow.querySelector('.admin-item-info > div > b');
+          if (bNome) bNome.insertAdjacentHTML('beforeend', '<span class="live-novo-lider-tag">👑 Novo líder!</span>');
+        }
+        box.appendChild(elRow); // Reordena no DOM para a nova classificação
+      }
+
+      // Aplica inversão (Invert) e depois solta suavemente (Play)
+      for (var f = 0; f < topVis.length; f++) {
+        var elF = mapaEl[topVis[f].id];
+        var rAntes = mapaRectAntes[topVis[f].id];
+        if (!elF || !rAntes) continue;
+        var rDepois = elF.getBoundingClientRect();
+        var dy = rAntes.top - rDepois.top;
+        if (Math.abs(dy) > 1) {
+          elF.classList.remove('flip-ativo');
+          elF.style.transform = 'translateY(' + dy + 'px)';
+        }
+      }
+      void box.offsetHeight;
+      for (var g = 0; g < topVis.length; g++) {
+        var elG = mapaEl[topVis[g].id];
+        if (!elG) continue;
+        elG.classList.add('flip-ativo');
+        elG.style.transform = '';
+      }
+
+      if (sub) {
+        sub.textContent = liderMudou ? '👑 Temos um novo líder no topo!' :
+          houveTroca ? '⚡ Houve ultrapassagem no placar!' :
+          '🏆 Classificação atualizada!';
+      }
+      if (houveTroca || liderMudou) somMedalha();
+    }, 1520);
+
+    // Fase 4: Avança automaticamente para a próxima pergunta ao terminar as animações
+    agendarLiveAnim(function () {
+      live.mostrandoPlacarInter = false;
+      proximaPerguntaLiveHost();
+    }, durTotal);
+  }
+
+  function revelarTodoPodioAgora() {
+    limparAnimacoesLive();
+    var palco = $('live-host-podio-palco');
+    var rankGeral = $('live-host-ranking-geral');
+    var resumo = $('live-host-resumo-prof');
+    var acoes = $('live-host-podio-acoes');
+    var banner = $('live-podio-banner');
+    if ($('btn-live-pular-podio')) $('btn-live-pular-podio').hidden = true;
+
+    if (palco) {
+      var degs = palco.querySelectorAll('.podio-degrau');
+      for (var i = 0; i < degs.length; i++) {
+        degs[i].classList.remove('oculto');
+        degs[i].classList.add('revelado');
+        var ptsEl = degs[i].querySelector('[data-podio-pts]');
+        if (ptsEl) ptsEl.textContent = fmt(parseInt(ptsEl.getAttribute('data-podio-pts'), 10) || 0) + ' pts';
+      }
+    }
+    if (rankGeral) {
+      var cards = rankGeral.querySelectorAll('.podio-classif-card');
+      for (var c = 0; c < cards.length; c++) {
+        cards[c].classList.remove('oculto');
+        cards[c].classList.add('revelado');
+      }
+    }
+    if (resumo) resumo.className = 'podio-sec-revelado';
+    if (acoes) acoes.className = 'podio-sec-revelado';
+    if (banner) {
+      var campNome = banner.getAttribute('data-campeao') || '';
+      banner.className = 'podio-banner destaque-1';
+      banner.textContent = campNome ? ('👑 Grande Campeão: ' + campNome + '!') : '🏆 Pódio Completo!';
+    }
+  }
+
+  function iniciarCerimoniaPodio(s, jogs) {
+    limparAnimacoesLive();
+    var rank = jogs.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
+    var semAnim = !!(estado.conforto || movimentoReduzido());
+    var banner = $('live-podio-banner');
+    var btnPular = $('btn-live-pular-podio');
+    var resumoEl = $('live-host-resumo-prof');
+    var acoesEl = $('live-host-podio-acoes');
+
+    // Monta os 3 degraus (2º, 1º, 3º visualmente) inicialmente ocultos
+    var ordem = [1, 0, 2];
+    var med = ['🥇', '🥈', '🥉'], ph = '';
+    for (var p = 0; p < ordem.length; p++) {
+      var rIdx = ordem[p], jr = rank[rIdx];
+      if (!jr) continue;
+      var posN = rIdx + 1;
+      ph += '<div class="podio-degrau p' + posN + (semAnim ? ' revelado' : ' oculto') + '" data-podio-pos="' + posN + '">' +
+        '<div class="podio-med">' + med[rIdx] + '</div>' +
+        '<div class="podio-av">' + avatarBadgeHTML(jr.avatar, jr.moldura, 'lg') + '</div>' +
+        '<div class="podio-nome">' + esc(primeiroNome(jr.nome) || jr.nome) + '</div>' +
+        '<div class="podio-pts"><span data-podio-pts="' + (jr.pontos || 0) + '">' + (semAnim ? (fmt(jr.pontos || 0) + ' pts') : '0 pts') + '</span> · ' + (jr.acertos || 0) + '/' + s.perguntas.length + '</div>' +
+      '</div>';
+    }
+    $('live-host-podio-palco').innerHTML = ph || '<div class="vazio">Nenhum jogador concluiu o evento.</div>';
+
+    // Monta classificados (4º lugar para baixo) em cards elegantes
+    var rh = '';
+    if (rank.length > 3) {
+      rh += '<h3 class="podio-classif-tit">🌟 Classificados da Turma</h3><div class="podio-classif-grid">';
+      for (var k = 3; k < rank.length; k++) {
+        rh += '<div class="podio-classif-card' + (semAnim ? ' revelado' : ' oculto') + '" data-classif-idx="' + k + '">' +
+          '<div class="admin-item-info">' +
+            '<span class="podio-classif-pos">' + (k + 1) + 'º</span>' +
+            avatarBadgeHTML(rank[k].avatar, rank[k].moldura, 'sm') +
+            '<div><b>' + esc(primeiroNome(rank[k].nome) || rank[k].nome) + '</b><span>' + (rank[k].acertos || 0) + '/' + s.perguntas.length + ' acertos</span></div>' +
+          '</div>' +
+          '<div class="podio-classif-pts">' + fmt(rank[k].pontos || 0) + ' pts</div>' +
         '</div>';
       }
-      $('live-host-podio-palco').innerHTML = ph || '<div class="vazio">Nenhum jogador concluiu o evento.</div>';
-
-      var rh = '';
-      if (rank.length > 3) {
-        rh += '<h3 style="margin:0 0 8px;">Demais colocações</h3><div class="admin-lista">';
-        for (var k = 3; k < rank.length; k++) {
-          rh += '<div class="admin-item"><div class="admin-item-info"><span style="font-weight:900;min-width:28px;">#' + (k + 1) + '</span>' + avatarBadgeHTML(rank[k].avatar, rank[k].moldura, '') +
-            '<b>' + esc(rank[k].nome) + '</b></div><b>' + fmt(rank[k].pontos || 0) + ' pts</b></div>';
-        }
-        rh += '</div>';
-      }
-      $('live-host-ranking-geral').innerHTML = rh;
-
-      // Resumo pedagógico rápido para o professor
-      var dif = [];
-      for (var qi = 0; qi < s.perguntas.length; qi++) {
-        var ac = 0, tot = 0;
-        for (var ji = 0; ji < jogs.length; ji++) {
-          var rp = jogs[ji].respostas && jogs[ji].respostas[qi];
-          if (rp) { tot++; if (rp.acertou) ac++; }
-        }
-        if (tot > 0) dif.push({ num: qi + 1, q: s.perguntas[qi], pct: Math.round(ac / tot * 100), ac: ac, tot: tot });
-      }
-      dif.sort(function (a, b) { return a.pct - b.pct; });
-      var rpHtml = '<h3 style="margin:0 0 8px;">📊 Perguntas para revisar com a turma</h3>';
-      if (!dif.length) {
-        rpHtml += '<div class="vazio">Sem respostas registradas.</div>';
-      } else {
-        rpHtml += '<div class="rel-barra-wrap">';
-        for (var di = 0; di < Math.min(5, dif.length); di++) {
-          var dItem = dif[di], clsB = dItem.pct >= 80 ? '' : dItem.pct >= 60 ? ' medio' : ' baixo';
-          rpHtml += '<div class="rel-item"><div class="rel-topo"><span>P' + dItem.num + ': ' + esc(textoPuro(dItem.q.enunciado || dItem.q.destaque).slice(0, 46)) + '</span><span>' + dItem.pct + '% (' + dItem.ac + '/' + dItem.tot + ')</span></div>' +
-            '<div class="rel-trilho"><div class="rel-fill' + clsB + '" style="width:' + dItem.pct + '%"></div></div></div>';
-        }
-        rpHtml += '</div>';
-      }
-      $('live-host-resumo-prof').innerHTML = rpHtml;
-      if (!estado.conforto && !movimentoReduzido()) confetes();
-      somPodio();
+      rh += '</div>';
     }
+    $('live-host-ranking-geral').innerHTML = rh;
+
+    // Resumo pedagógico rápido para o professor
+    var dif = [];
+    for (var qi = 0; qi < s.perguntas.length; qi++) {
+      var ac = 0, tot = 0;
+      for (var ji = 0; ji < jogs.length; ji++) {
+        var rp = jogs[ji].respostas && (jogs[ji].respostas[String(qi)] || jogs[ji].respostas[qi]);
+        if (rp) { tot++; if (rp.acertou) ac++; }
+      }
+      if (tot > 0) dif.push({ num: qi + 1, q: s.perguntas[qi], pct: Math.round(ac / tot * 100), ac: ac, tot: tot });
+    }
+    dif.sort(function (a, b) { return a.pct - b.pct; });
+    var rpHtml = '<h3 style="margin:0 0 8px;">📊 Perguntas para revisar com a turma</h3>';
+    if (!dif.length) {
+      rpHtml += '<div class="vazio">Sem respostas registradas.</div>';
+    } else {
+      rpHtml += '<div class="rel-barra-wrap">';
+      for (var di = 0; di < Math.min(5, dif.length); di++) {
+        var dItem = dif[di], clsB = dItem.pct >= 80 ? '' : dItem.pct >= 60 ? ' medio' : ' baixo';
+        rpHtml += '<div class="rel-item"><div class="rel-topo"><span>P' + dItem.num + ': ' + esc(textoPuro(dItem.q.enunciado || dItem.q.destaque).slice(0, 46)) + '</span><span>' + dItem.pct + '% (' + dItem.ac + '/' + dItem.tot + ')</span></div>' +
+          '<div class="rel-trilho"><div class="rel-fill' + clsB + '" style="width:' + dItem.pct + '%"></div></div></div>';
+      }
+      rpHtml += '</div>';
+    }
+    resumoEl.innerHTML = rpHtml;
+
+    var campNome = rank[0] ? (primeiroNome(rank[0].nome) || rank[0].nome) : '';
+    if (banner) banner.setAttribute('data-campeao', campNome);
+
+    if (semAnim || !rank.length) {
+      revelarTodoPodioAgora();
+      somPodio();
+      return;
+    }
+
+    resumoEl.className = 'podio-sec-oculto';
+    acoesEl.className = 'podio-sec-oculto';
+    if (btnPular) btnPular.hidden = false;
+
+    var t = 250;
+
+    // Etapa 1: Revela todos de 4º lugar para baixo (de baixo pra cima!)
+    if (rank.length > 3) {
+      agendarLiveAnim(function () {
+        if (banner) { banner.className = 'podio-banner'; banner.textContent = '🌟 Revelando os classificados...'; }
+        somRevelarPodio(4);
+        var cards = $('live-host-ranking-geral').querySelectorAll('.podio-classif-card');
+        var totalC = cards.length;
+        for (var ci = totalC - 1; ci >= 0; ci--) {
+          (function (card, atraso) {
+            agendarLiveAnim(function () {
+              card.classList.remove('oculto');
+              card.classList.add('revelado');
+            }, atraso);
+          })(cards[ci], (totalC - 1 - ci) * 140);
+        }
+      }, t);
+      t += Math.min(2200, 900 + (rank.length - 3) * 160);
+    }
+
+    // Etapa 2: Revela o 3º lugar (Bronze)
+    if (rank.length >= 3) {
+      agendarLiveAnim(function () {
+        var nome3 = primeiroNome(rank[2].nome) || rank[2].nome;
+        if (banner) { banner.className = 'podio-banner destaque-3'; banner.textContent = '🥉 3º Lugar — ' + nome3 + '!'; }
+        var d3 = $('live-host-podio-palco').querySelector('[data-podio-pos="3"]');
+        if (d3) {
+          d3.classList.remove('oculto');
+          d3.classList.add('revelado');
+          contarDeAte(d3.querySelector('[data-podio-pts]'), 0, rank[2].pontos || 0, 850, ' pts');
+        }
+        somRevelarPodio(3);
+      }, t);
+      t += 1550;
+    }
+
+    // Etapa 3: Revela o 2º lugar (Prata)
+    if (rank.length >= 2) {
+      agendarLiveAnim(function () {
+        var nome2 = primeiroNome(rank[1].nome) || rank[1].nome;
+        if (banner) { banner.className = 'podio-banner destaque-2'; banner.textContent = '🥈 2º Lugar — ' + nome2 + '!'; }
+        var d2 = $('live-host-podio-palco').querySelector('[data-podio-pos="2"]');
+        if (d2) {
+          d2.classList.remove('oculto');
+          d2.classList.add('revelado');
+          contarDeAte(d2.querySelector('[data-podio-pts]'), 0, rank[1].pontos || 0, 900, ' pts');
+        }
+        somRevelarPodio(2);
+      }, t);
+      t += 1650;
+    }
+
+    // Etapa 4: Suspense + Grande Campeão (1º lugar Ouro)
+    agendarLiveAnim(function () {
+      if (banner) { banner.className = 'podio-banner'; banner.textContent = '🥁 E o 1º lugar vai para...'; }
+      somLiveTique(false);
+    }, t);
+    t += 780;
+
+    agendarLiveAnim(function () {
+      if (banner) { banner.className = 'podio-banner destaque-1'; banner.textContent = '👑 1º Lugar — ' + campNome + '!'; }
+      var d1 = $('live-host-podio-palco').querySelector('[data-podio-pos="1"]');
+      if (d1) {
+        d1.classList.remove('oculto');
+        d1.classList.add('revelado');
+        contarDeAte(d1.querySelector('[data-podio-pts]'), 0, rank[0].pontos || 0, 1050, ' pts');
+      }
+      confetes();
+      somRevelarPodio(1);
+    }, t);
+    t += 1200;
+
+    // Etapa 5: Revela resumo pedagógico e botões finais
+    agendarLiveAnim(function () {
+      resumoEl.className = 'podio-sec-revelado';
+      acoesEl.className = 'podio-sec-revelado';
+      if (btnPular) btnPular.hidden = true;
+    }, t);
   }
 
   function atualizarTimerHost(s) {
@@ -7799,6 +8431,10 @@
 
   function iniciarEventoLiveHost() {
     if (!db || !live.codigo) return;
+    limparAnimacoesLive();
+    live.placarAnimadoPergIdx = -1;
+    live.podioAnimadoChave = '';
+    live.mostrandoPlacarInter = false;
     somLiveLargada();
     db.collection('salas').doc(live.codigo).update({
       status: 'pergunta',
@@ -7821,6 +8457,8 @@
 
   function proximaPerguntaLiveHost() {
     if (!db || !live.codigo || !live.salaData) return;
+    limparAnimacoesLive();
+    live.mostrandoPlacarInter = false;
     var prox = (live.salaData.perguntaAtual || 0) + 1;
     if (prox >= (live.salaData.perguntas || []).length) {
       db.collection('salas').doc(live.codigo).update({ status: 'podio' });
@@ -7840,6 +8478,7 @@
     limparListenersLive();
     live.papel = 'aluno';
     live.codigo = '';
+    live.ultimoPtsAluno = 0;
     live.verPerguntaLocal = !!estado.conforto;
     live.ativouConfortoPeloBotao = false;
     $('live-aluno-entrar').hidden = false;
@@ -7954,7 +8593,13 @@
     if (!s) return;
     if ($('live-host-salas-ativas')) $('live-host-salas-ativas').hidden = true;
     var eu = meuJogadorLive();
-    $('live-al-pontos').innerHTML = fmt(eu ? (eu.pontos || 0) : 0) + ' pts';
+    var ptsAlNovo = eu ? (eu.pontos || 0) : 0;
+    if (ptsAlNovo > live.ultimoPtsAluno && live.ultimoPtsAluno >= 0) {
+      contarDeAte($('live-al-pontos'), live.ultimoPtsAluno, ptsAlNovo, 700, ' pts');
+    } else {
+      $('live-al-pontos').textContent = fmt(ptsAlNovo) + ' pts';
+    }
+    live.ultimoPtsAluno = ptsAlNovo;
 
     $('live-al-espera').hidden = (s.status !== 'lobby');
     $('live-al-perg-wrap').hidden = (s.status !== 'pergunta');
@@ -8129,13 +8774,14 @@
       return;
     }
     live.mostrandoPlacarInter = true;
-    somMedalha();
+    live.placarAnimadoPergIdx = -1;
     renderTelaHost();
   };
-  if ($('btn-live-proxima-placar')) $('btn-live-proxima-placar').onclick = function () {
+  if ($('btn-live-pular-placar')) $('btn-live-pular-placar').onclick = function () {
     live.mostrandoPlacarInter = false;
     proximaPerguntaLiveHost();
   };
+  if ($('btn-live-pular-podio')) $('btn-live-pular-podio').onclick = revelarTodoPodioAgora;
   if ($('btn-live-novo-evento')) $('btn-live-novo-evento').onclick = function () { encerrarSalaLiveHost(live.codigo, true); };
   if ($('btn-live-encerrar-jogo')) $('btn-live-encerrar-jogo').onclick = function () { encerrarSalaLiveHost(live.codigo, true); };
   if ($('btn-live-encerrar-voltar')) $('btn-live-encerrar-voltar').onclick = function () { sairDaSalaLive(true); };
