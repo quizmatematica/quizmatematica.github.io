@@ -1414,6 +1414,8 @@
   @media (max-width: 600px) {
     .btn-voltar-painel-prof { bottom: 12px; right: 12px; padding: 9px 13px; font-size: 13px; }
   }
+  body:has(#barra-feedback:not([hidden])) .btn-voltar-painel-prof,
+  body.fb-visivel .btn-voltar-painel-prof { opacity: 0; pointer-events: none; }
   /* Evita qualquer sobreposição do botão ☰ nas telas secundárias */
   .app { padding-top: 16px; }
   .prep-topo, .admin-topo, .live-host-bar, .live-acess-bar, .quiz-header {
@@ -4721,9 +4723,23 @@
       var n = rand(2, ano === 2 ? 5 : 8), vezes = rand(2, ano === 2 ? 5 : 6);
       var somaTxt = [];
       for (var i = 0; i < vezes; i++) somaTxt.push(String(n));
+      var prod = vezes * n;
       var certa = vezes + ' × ' + n;
-      var outras = [vezes + ' + ' + n, (vezes + 1) + ' × ' + n, Math.max(1, vezes - 1) + ' × ' + n, (vezes + n) + ' × 1'];
-      if (n !== vezes) outras.push(n + ' × ' + (n + 1));
+      var candsMult = [
+        { txt: vezes + ' + ' + n, val: vezes + n },
+        { txt: (vezes + 1) + ' × ' + n, val: (vezes + 1) * n },
+        { txt: (vezes - 1) + ' × ' + n, val: (vezes - 1) * n },
+        { txt: vezes + ' × ' + (n + 1), val: vezes * (n + 1) },
+        { txt: vezes + ' × ' + (n - 1), val: vezes * (n - 1) },
+        { txt: (vezes + 2) + ' × ' + n, val: (vezes + 2) * n }
+      ];
+      var outras = [];
+      for (var cm = 0; cm < candsMult.length; cm++) {
+        var it = candsMult[cm];
+        if (it.val > 0 && it.val !== prod && it.txt !== certa && it.txt !== (n + ' × ' + vezes) && outras.indexOf(it.txt) === -1) {
+          outras.push(it.txt);
+        }
+      }
       return deTexto({
         enunciado: 'Qual multiplicação representa esta soma?',
         destaque: somaTxt.join(' + '),
@@ -6152,6 +6168,7 @@
     // Limpeza automática de estado ao trocar de modo/tela (evita timers, modais e listeners zumbis)
     if ($('modal') && !$('modal').hidden) $('modal').hidden = true;
     if (id !== 'tela-quiz') {
+      document.body.classList.remove('fb-visivel');
       if (typeof estado !== 'undefined' && estado && (estado.jogando || estado.timer || estado.autoProxima)) {
         estado.jogando = false;
         if (typeof pararTimers === 'function') pararTimers();
@@ -6891,6 +6908,7 @@
     $('opcoes').innerHTML = html;
 
     $('barra-feedback').hidden = true;
+    document.body.classList.remove('fb-visivel');
     $('barra-feedback').className = '';
     $('feedback').innerHTML = '';
 
@@ -6986,6 +7004,7 @@
     }
     atualizarTopo();
     barraFb.hidden = false;
+    document.body.classList.add('fb-visivel');
     bp.hidden = relampago();
     bp.innerHTML = (!semFim() && estado.atual === estado.total - 1) ? 'Ver resultado' : 'Continuar';
     if (estado.conforto && estado.leituraAuto) falarTexto(falaResultado);
