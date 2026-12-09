@@ -821,6 +821,7 @@
     animation: subir-barra .25s var(--mov);
   }
   [data-conforto="on"] #toast-desfazer { background: #3a352f; color: #f6f0e6; border: 2px solid var(--borda); }
+  [data-tema="escuro"] #toast-desfazer { background: #1e293b; color: #f8fafc; border: 2px solid #475569; }
   #toast-desfazer span { font-weight: 800; font-size: 15px; }
   #toast-desfazer button {
     font-family: var(--display); font-weight: 700; font-size: 14px; text-transform: uppercase;
@@ -1219,6 +1220,59 @@
   }
   .live-lobby-grade {
     display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; min-height: 80px; margin: 16px 0;
+  }
+  .live-eq-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin: 16px 0; width: 100%;
+  }
+  .live-eq-col {
+    background: var(--superficie-2); border: 2px solid var(--borda);
+    border-top: 6px solid var(--eq-cor, var(--azul)); border-radius: 18px;
+    padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 10px;
+    min-height: 120px; text-align: left;
+  }
+  .live-eq-col-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--borda);
+  }
+  .live-eq-col-tit {
+    font-family: var(--display); font-size: 18px; font-weight: 900;
+    color: var(--tinta-forte); display: flex; align-items: center; gap: 6px;
+  }
+  .live-eq-col-qtd {
+    font-size: 12.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+    background: var(--eq-fundo, var(--azul-fundo)); color: var(--eq-texto, var(--azul-texto));
+  }
+  .live-eq-col-lista { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+  .live-eq-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px;
+    border-radius: 999px; font-weight: 900; font-size: 13.5px;
+    border: 2px solid var(--eq-cor, var(--azul));
+    background: var(--eq-fundo, var(--azul-fundo)); color: var(--eq-texto, var(--azul-texto));
+  }
+  .live-eq-pill.lg { font-size: 16px; padding: 6px 16px; }
+  .live-eq-pill[hidden] { display: none !important; }
+  .live-eq-dot {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    vertical-align: middle; margin-right: 5px;
+  }
+  .live-player-chip .btn-swap-eq {
+    background: none; border: none; color: var(--azul-texto); font-weight: 900;
+    font-size: 14px; cursor: pointer; padding: 0 3px; line-height: 1; opacity: .75;
+  }
+  .live-player-chip .btn-swap-eq:hover { opacity: 1; transform: scale(1.15); }
+  .live-eq-emblema {
+    width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    background: var(--eq-fundo, var(--azul-fundo)); border: 2px solid var(--eq-cor, var(--azul));
+  }
+  .live-eq-av-strip {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+    margin-top: 6px; font-size: 18px; line-height: 1;
+  }
+  [data-tema="escuro"] .live-eq-col-qtd,
+  [data-tema="escuro"] .live-eq-pill {
+    background: rgba(255,255,255,.1); color: #f8fafc;
   }
   .live-player-chip {
     display: inline-flex; align-items: center; gap: 8px; background: var(--superficie-3);
@@ -2012,8 +2066,8 @@
     padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
     color: #ffffff; text-align: center; cursor: pointer; user-select: none; -webkit-user-select: none;
     background: radial-gradient(circle at 50% 38%, #38bdf8 0%, #1cb0f6 52%, #1d4ed8 100%);
-    opacity: 0; transform: scale(1.06);
-    transition: opacity .24s ease, transform .32s cubic-bezier(.22, 1, .36, 1);
+    opacity: 0; transform: scale(1.03);
+    transition: opacity .11s ease-out, transform .22s cubic-bezier(.22, 1, .36, 1);
     overflow: hidden;
   }
   .pi-motion-overlay.visivel { opacity: 1; transform: scale(1); }
@@ -3234,6 +3288,15 @@
               <option value="calmo">Só por acerto (sem pressa)</option>
             </select>
           </div>
+          <div class="campo-form">
+            <label for="live-cfg-equipes">Modo de Jogo</label>
+            <select class="modal-input" id="live-cfg-equipes">
+              <option value="0" selected>👤 Individual (cada aluno por si)</option>
+              <option value="2">🤝 2 Equipes (Azul × Laranja)</option>
+              <option value="3">🤝 3 Equipes (Azul, Laranja, Verde)</option>
+              <option value="4">🤝 4 Equipes (Azul, Laranja, Verde, Roxo)</option>
+            </select>
+          </div>
         </div>
         <div class="modal-erro" id="live-host-erro" style="margin-bottom:10px;"></div>
         <button class="btn bloco" id="btn-criar-sala-live">🚀 Abrir Sala ao Vivo</button>
@@ -3269,6 +3332,7 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
             <h2 style="margin:0;font-size:20px;" id="live-host-qtd-jog">0 alunos na sala</h2>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn roxo pequeno" id="btn-live-embaralhar-eq" type="button" style="margin:0;" hidden>🔀 Embaralhar equipes</button>
               <button class="btn" id="btn-iniciar-evento" style="margin:0;">▶ Começar Evento!</button>
               <button class="btn cinza pequeno" id="btn-cancelar-sala" style="margin:0;">Cancelar sala</button>
             </div>
@@ -3318,7 +3382,7 @@
 
         <!-- Vista C: Placar Intermediário (Animação Automática até a Próxima Pergunta) -->
         <div class="cartao live-tela-anim" id="live-host-placar-box" hidden>
-          <h2 style="margin:0 0 8px;font-size:28px;text-align:center;font-family:var(--display);">🏆 Placar da Sala</h2>
+          <h2 id="live-host-placar-tit" style="margin:0 0 8px;font-size:28px;text-align:center;font-family:var(--display);">🏆 Placar da Sala</h2>
           <div class="live-placar-sub" id="live-placar-sub">Calculando pontuações da rodada...</div>
           <div class="admin-lista" id="live-host-top5" style="max-width:680px;margin:0 auto;"></div>
           <div class="live-auto-wrap" id="live-auto-wrap">
@@ -3334,7 +3398,7 @@
       <!-- Etapa 4: Pódio Final no Telão (Revelação Debaixo pra Cima) -->
       <div id="live-host-podio" hidden>
         <div class="cartao" style="text-align:center;">
-          <h1 class="titulo" style="font-size:34px;margin-bottom:4px;">🏆 Pódio do Evento!</h1>
+          <h1 id="live-host-podio-tit" class="titulo" style="font-size:34px;margin-bottom:4px;">🏆 Pódio do Evento!</h1>
           <p class="subtitulo" style="margin-bottom:10px;">Parabéns a todos que participaram — o XP já foi liberado para a Lojinha!</p>
           <div class="podio-cerimonia-topo">
             <div class="podio-banner" id="live-podio-banner">✨ Preparando revelação...</div>
@@ -3401,6 +3465,7 @@
       <div id="live-aluno-ativo" hidden>
         <div class="live-al-sync-topo">
           <span class="pill" id="live-al-info">Sala 0000</span>
+          <span class="live-eq-pill" id="live-al-equipe-pill" hidden></span>
           <span class="live-al-timer-pill" id="live-al-timer" hidden>30s</span>
           <span class="pill" id="live-al-pontos">0 pts</span>
         </div>
@@ -3411,6 +3476,7 @@
         <!-- Lobby do aluno -->
         <div class="cartao live-tela-anim" id="live-al-espera" style="text-align:center;padding:28px 20px;">
           <div style="font-size:48px;margin-bottom:8px;" id="live-al-espera-av">🦊</div>
+          <div id="live-al-espera-eq" style="margin:0 0 10px;" hidden></div>
           <h2 style="margin:0 0 6px;font-size:23px;" id="live-al-espera-tit">Você está na sala!</h2>
           <p style="margin:0 0 16px;color:var(--suave);font-weight:800;font-size:14.5px;">Aguardando o professor iniciar...</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;">
@@ -3453,7 +3519,7 @@
 
         <!-- Placar intermediário sincronizado com o telão -->
         <div class="cartao live-tela-anim" id="live-al-placar" style="text-align:center;padding:26px 18px;" hidden>
-          <div style="font-size:13px;font-weight:900;color:var(--suave);text-transform:uppercase;letter-spacing:.4px;">Placar da Sala</div>
+          <div id="live-al-placar-tit" style="font-size:13px;font-weight:900;color:var(--suave);text-transform:uppercase;letter-spacing:.4px;">Placar da Sala</div>
           <div class="live-al-rank-dest" id="live-al-placar-pos">#1 de 10</div>
           <div class="live-al-mov-pill same" id="live-al-placar-mov">Manteve a posição</div>
           <div style="font-size:14px;font-weight:800;color:var(--suave);" id="live-al-placar-prox">Próxima em instantes...</div>
@@ -6047,9 +6113,6 @@
     motionPiCb = opts.aoTerminar || null;
     ov.hidden = false;
     ov.classList.remove('visivel', 'saindo');
-    // Força reinício limpo das animações do palco
-    var palcoEl = ov.querySelector('.pi-mo-palco');
-    if (palcoEl) { palcoEl.style.display = 'none'; void palcoEl.offsetWidth; palcoEl.style.display = ''; }
     void ov.offsetWidth;
     ov.classList.add('visivel');
     humor('masc-motion', opts.humor || 'feliz', opts.anim || 'pulando');
@@ -6086,7 +6149,8 @@
   }
 
   function mostrarTela(id) {
-    // Limpeza automática de estado ao trocar de modo/tela (evita timers e listeners zumbis)
+    // Limpeza automática de estado ao trocar de modo/tela (evita timers, modais e listeners zumbis)
+    if ($('modal') && !$('modal').hidden) $('modal').hidden = true;
     if (id !== 'tela-quiz') {
       if (typeof estado !== 'undefined' && estado && (estado.jogando || estado.timer || estado.autoProxima)) {
         estado.jogando = false;
@@ -6132,6 +6196,22 @@
       atualizarResumoPerfil();
       atualizarBadgesMissoes();
       setTimeout(function () { humor('masc-inicio', 'feliz', 'acenando'); }, 250);
+      if (typeof estado !== 'undefined' && estado && estado.ofensivaPendente && !estado.conforto && !movimentoReduzido()) {
+        var ofPend = estado.ofensivaPendente;
+        estado.ofensivaPendente = null;
+        abrirMotionPi({
+          tema: 'tema-ofensiva',
+          tag: '🔥 Ofensiva Diária',
+          titulo: '🔥 ' + ofPend.dias + ' dias seguidos!',
+          subtitulo: 'Incrível, ' + ofPend.pNome + '! Você está praticando há ' + ofPend.dias + ' dias sem parar!',
+          premioHTML: ofPend.dias >= 3 ? ('⚡ Sequência em chamas: ' + ofPend.dias + ' dias!') : '✨ Continue treinando todos os dias!',
+          humor: ofPend.dias >= 3 ? 'festa' : 'feliz',
+          anim: ofPend.dias >= 3 ? 'festa' : 'acenando',
+          confetes: ofPend.dias >= 3,
+          duracao: 1850,
+          mostrarDica: true
+        });
+      }
     }
     if (id === 'tela-preparar') {
       atualizarTelaPreparar();
@@ -6402,27 +6482,13 @@
 
     var pNome = esc(primeiroNome(nome) || nome);
     var dias = of.dias;
-    var titOf = dias === 1 ? ('Bem-vindo, ' + pNome + '!') : ('🔥 ' + dias + ' dias seguidos!');
-    var subOf = dias === 1
-      ? 'Sua ofensiva diária começou hoje! Volte amanhã para manter a chama acesa.'
-      : 'Incrível, ' + pNome + '! Você está praticando há ' + dias + ' dias sem parar!';
-
-    setTimeout(function () {
-      var telaAtiva = document.querySelector('.tela.ativa');
-      if (telaAtiva && (telaAtiva.id === 'tela-live-aluno' || telaAtiva.id === 'tela-live-host' || telaAtiva.id === 'tela-admin')) return;
-      abrirMotionPi({
-        tema: 'tema-ofensiva',
-        tag: '🔥 Ofensiva Diária',
-        titulo: titOf,
-        subtitulo: subOf,
-        premioHTML: dias >= 3 ? ('⚡ Sequência em chamas: ' + dias + ' dias!') : '✨ Continue treinando todos os dias!',
-        humor: dias >= 3 ? 'festa' : 'feliz',
-        anim: dias >= 3 ? 'festa' : 'acenando',
-        confetes: dias >= 3,
-        duracao: 2100,
-        mostrarDica: true
-      });
-    }, 320);
+    // Dia 1: entrada limpa e instantânea sem popup atrasado (evita sensação de lag ao entrar)
+    if (dias <= 1) return;
+    // Dia 2+: agenda para tocar imediatamente no exato instante da entrada em tela-inicio
+    estado.ofensivaPendente = {
+      dias: dias,
+      pNome: pNome
+    };
   }
 
   function marcarAvatarModal(containerId, selecionado) {
@@ -6685,7 +6751,6 @@
     if ($('btn-encerrar-infinito')) $('btn-encerrar-infinito').hidden = !infinito();
     $('btn-ouvir').hidden = !vozOk;
     $('barra').className = relampago() ? 'relogio' : '';
-    mostrarTela('tela-quiz');
     mostrarGelo(false);
     if (relampago()) {
       estado.duracao = segundosRelampago() * 1000;
@@ -6693,7 +6758,6 @@
       $('q-tempo').innerHTML = segundosRelampago() + 's';
       $('barra').style.width = '100%';
     }
-    renderPergunta();
     somComecar();
 
     var pNome = esc(primeiroNome(estado.nome) || estado.nome);
@@ -6703,6 +6767,27 @@
       infinito() ? ('Bora treinar sem parar, ' + pNome + '!') :
       (estado.ano + 'º Ano · ' + NIVEIS[estado.nivel].nome + ' · ' + estado.total + ' perguntas');
 
+    function prepararTelaQuizPorBaixo() {
+      if (!estado.jogando) return;
+      if ($('tela-quiz').className.indexOf('ativa') === -1) {
+        mostrarTela('tela-quiz');
+        renderPergunta();
+      }
+    }
+
+    if (estado.conforto || movimentoReduzido()) {
+      prepararTelaQuizPorBaixo();
+      if (relampago() && !estado.timer) {
+        estado.ultimoTique = new Date().getTime();
+        estado.ultimoSegundo = segundosRelampago();
+        estado.avisouGelo = false;
+        estado.timer = setInterval(tique, 100);
+        tique();
+      }
+      fala(relampago() ? 'Valendo! Rápido!' : 'Vamos lá, ' + pNome + '!');
+      return;
+    }
+
     abrirMotionPi({
       tema: temaMo,
       tag: tagMo,
@@ -6710,10 +6795,11 @@
       subtitulo: subMo,
       humor: relampago() ? 'festa' : 'feliz',
       anim: 'pulando',
-      duracao: 1150,
+      duracao: 1050,
       mostrarDica: false,
       aoTerminar: function () {
         if (!estado.jogando) return;
+        prepararTelaQuizPorBaixo();
         if (relampago() && !estado.timer) {
           estado.ultimoTique = new Date().getTime();
           estado.ultimoSegundo = segundosRelampago();
@@ -6724,6 +6810,9 @@
         fala(relampago() ? 'Valendo! Rápido!' : 'Vamos lá, ' + pNome + '!');
       }
     });
+    // Prepara a pergunta silenciosamente por trás da cortina já fechada (sem piscar antes da animação)
+    var tidPrepQuiz = setTimeout(prepararTelaQuizPorBaixo, 130);
+    motionPiTimers.push(tidPrepQuiz);
   }
 
   function tempoCongelado() { return estado.conforto && falando && estado.jogando; }
@@ -8878,6 +8967,71 @@
   // ================= FASE 2: MODO EVENTO AO VIVO (ESTILO KAHOOT) =================
   var KAHOOT_SIMB = ['▲', '◆', '●', '■'];
   var KAHOOT_CORES = ['#e21b3c', '#1368ce', '#d89e00', '#26890c'];
+  var EQUIPES_LIVE = [
+    { id: 'azul', nome: 'Time Azul', ic: '🔵', cor: '#1cb0f6', fundo: '#e0f2fe', texto: '#0369a1' },
+    { id: 'laranja', nome: 'Time Laranja', ic: '🟠', cor: '#f97316', fundo: '#ffedd5', texto: '#c2410c' },
+    { id: 'verde', nome: 'Time Verde', ic: '🟢', cor: '#22c55e', fundo: '#dcfce7', texto: '#15803d' },
+    { id: 'roxo', nome: 'Time Roxo', ic: '🟣', cor: '#a855f7', fundo: '#f3e8ff', texto: '#7e22ce' }
+  ];
+  function equipesAtivasSala(s) {
+    var q = (s && s.qtdEquipes >= 2) ? Math.min(4, parseInt(s.qtdEquipes, 10)) : 0;
+    return q >= 2 ? EQUIPES_LIVE.slice(0, q) : [];
+  }
+  function equipePorId(id) {
+    for (var i = 0; i < EQUIPES_LIVE.length; i++) if (EQUIPES_LIVE[i].id === id) return EQUIPES_LIVE[i];
+    return EQUIPES_LIVE[0];
+  }
+  function badgeEquipeHTML(eqId, grande) {
+    var eq = equipePorId(eqId);
+    return '<span class="live-eq-pill' + (grande ? ' lg' : '') + '" style="--eq-cor:' + eq.cor + ';--eq-fundo:' + eq.fundo + ';--eq-texto:' + eq.texto + ';">' + eq.ic + ' ' + esc(eq.nome) + '</span>';
+  }
+  function escolherEquipeMenor(qtdEquipes, jogs) {
+    var eqs = EQUIPES_LIVE.slice(0, Math.min(4, Math.max(2, qtdEquipes || 2)));
+    var cont = {};
+    for (var i = 0; i < eqs.length; i++) cont[eqs[i].id] = 0;
+    for (var j = 0; j < (jogs || []).length; j++) {
+      var eqId = jogs[j].equipe;
+      if (eqId && typeof cont[eqId] === 'number') cont[eqId]++;
+    }
+    var min = 99999, cand = [];
+    for (var k = 0; k < eqs.length; k++) {
+      var c = cont[eqs[k].id];
+      if (c < min) { min = c; cand = [eqs[k].id]; }
+      else if (c === min) cand.push(eqs[k].id);
+    }
+    return pick(cand);
+  }
+  function calcularRankingEquipes(s, jogs, idxRodada) {
+    var eqs = equipesAtivasSala(s);
+    if (!eqs.length) return [];
+    var mapa = {};
+    for (var i = 0; i < eqs.length; i++) {
+      mapa[eqs[i].id] = { id: eqs[i].id, eq: eqs[i], membros: [], somaPrev: 0, somaNew: 0, acertos: 0 };
+    }
+    for (var j = 0; j < (jogs || []).length; j++) {
+      var jg = jogs[j];
+      var eqId = (jg.equipe && mapa[jg.equipe]) ? jg.equipe : eqs[j % eqs.length].id;
+      var g = mapa[eqId];
+      var rUlt = (typeof idxRodada === 'number' && jg.respostas) ? (jg.respostas[String(idxRodada)] || jg.respostas[idxRodada]) : null;
+      var ganho = (rUlt && rUlt.ganhos) ? rUlt.ganhos : 0;
+      var pNew = jg.pontos || 0;
+      var pPrev = Math.max(0, pNew - ganho);
+      g.membros.push(jg);
+      g.somaNew += pNew;
+      g.somaPrev += pPrev;
+      g.acertos += (jg.acertos || 0);
+    }
+    var res = [];
+    for (var k = 0; k < eqs.length; k++) {
+      var it = mapa[eqs[k].id];
+      var qtdM = it.membros.length;
+      it.prevPts = qtdM ? Math.round(it.somaPrev / qtdM) : 0;
+      it.newPts = qtdM ? Math.round(it.somaNew / qtdM) : 0;
+      it.ganho = Math.max(0, it.newPts - it.prevPts);
+      res.push(it);
+    }
+    return res;
+  }
   var live = {
     papel: null, // 'host' | 'aluno'
     codigo: '',
@@ -8893,6 +9047,11 @@
     ultimaPergVista: -1,
     ultimoQtdLobby: 0,
     ultimoStatusAluno: '',
+    opcoesRenderChave: '',
+    hostPergRenderChave: '',
+    timerPergChave: '',
+    localInicioPergEm: 0,
+    enviadoRespObj: null,
     reveladoPergIdx: -1,
     mostrandoPlacarInter: false,
     placarAnimadoPergIdx: -1,
@@ -8901,6 +9060,7 @@
     rafIds: [],
     ultimoPtsAluno: 0,
     enviadoPergIdx: -1,
+    enviadoOpIdx: -1,
     entrouConfirmado: false,
     ultimaFaseAluno: '',
     syncPoll: null,
@@ -9063,7 +9223,7 @@
       if (!box || !ul) return;
       if (!lista.length || !$('live-host-setup') || $('live-host-setup').hidden) { box.hidden = true; return; }
       box.hidden = false;
-      var stNome = { lobby: 'No Lobby', pergunta: 'Em andamento', resultado: 'Mostrando resultado', podio: 'No Pódio' };
+      var stNome = { lobby: 'No Lobby', pergunta: 'Em andamento', resultado: 'Mostrando resultado', placar: 'Mostrando placar', podio: 'No Pódio' };
       var h = '';
       for (var i = 0; i < lista.length; i++) {
         var sl = lista[i];
@@ -9080,6 +9240,7 @@
 
   function retomarSalaLiveHost(cod) {
     if (!db || !cod) return;
+    live.papel = 'host';
     live.codigo = cod;
     live.reveladoPergIdx = -1;
     live.placarAnimadoPergIdx = -1;
@@ -9144,6 +9305,7 @@
     var tempoSeg = parseInt($('live-cfg-tempo').value, 10);
     if (isNaN(tempoSeg)) tempoSeg = 30;
     var modoPts = $('live-cfg-pontos').value || 'velocidade';
+    var qtdEquipes = $('live-cfg-equipes') ? (parseInt($('live-cfg-equipes').value, 10) || 0) : 0;
 
     var perguntas = [];
     for (var i = 0; i < qtd; i++) {
@@ -9172,6 +9334,7 @@
       nivel: nivel,
       tempoSeg: tempoSeg,
       modoPts: modoPts,
+      qtdEquipes: qtdEquipes,
       perguntaAtual: 0,
       inicioPerguntaEm: 0,
       perguntas: perguntas,
@@ -9206,7 +9369,7 @@
       for (var i = 0; i < arr.length; i++) {
         var a = arr[i], b = live.jogadores[i];
         if (!b || a._id !== b._id || (a.pontos || 0) !== (b.pontos || 0) ||
-            a.avatar !== b.avatar || a.moldura !== b.moldura ||
+            a.avatar !== b.avatar || a.moldura !== b.moldura || a.equipe !== b.equipe ||
             Object.keys(a.respostas || {}).length !== Object.keys(b.respostas || {}).length) {
           mudou = true;
           break;
@@ -9247,9 +9410,13 @@
 
   function escutarSalaHost(cod) {
     limparListenersLive();
+    live.hostPergRenderChave = '';
     live.unsubSala = db.collection('salas').doc(cod).onSnapshot(function (doc) {
       if (!doc.exists) { limparListenersLive(); live.codigo = ''; abrirHostLive(); return; }
-      live.salaData = doc.data() || {};
+      var novo = doc.data() || {};
+      var atual = live.salaData;
+      if (atual && atual.codigo === novo.codigo && (atual.atualizadoEm || 0) > (novo.atualizadoEm || 0)) return;
+      live.salaData = novo;
       renderTelaHost();
     }, function () {});
     live.unsubJogadores = db.collection('salas').doc(cod).collection('jogadores').onSnapshot(function (snap) {
@@ -9285,16 +9452,51 @@
       $('live-host-lobby').hidden = false;
       $('live-host-jogo').hidden = true;
       $('live-host-podio').hidden = true;
-      $('live-host-qtd-jog').innerHTML = jogs.length + ' aluno' + (jogs.length === 1 ? '' : 's') + ' na sala';
-      if (!jogs.length) {
-        $('live-host-lista-jog').innerHTML = '<div class="vazio">Aguardando os alunos entrarem com o código acima...</div>';
-      } else {
-        var h = '';
+      var eqsLobby = equipesAtivasSala(s);
+      if ($('btn-live-embaralhar-eq')) $('btn-live-embaralhar-eq').hidden = !(eqsLobby.length >= 2 && jogs.length >= 2);
+      $('live-host-qtd-jog').innerHTML = jogs.length + ' aluno' + (jogs.length === 1 ? '' : 's') + ' na sala' + (eqsLobby.length >= 2 ? (' · ' + eqsLobby.length + ' equipes') : '');
+      var boxLista = $('live-host-lista-jog');
+      if (eqsLobby.length >= 2) {
+        boxLista.className = 'live-eq-grid';
+        var grupos = {};
+        for (var e = 0; e < eqsLobby.length; e++) grupos[eqsLobby[e].id] = [];
         for (var i = 0; i < jogs.length; i++) {
-          h += '<span class="live-player-chip">' + avatarBadgeHTML(jogs[i].avatar, jogs[i].moldura, 'sm') + ' ' + esc(primeiroNome(jogs[i].nome) || jogs[i].nome) +
-            '<button type="button" data-kick-id="' + esc(jogs[i]._id) + '" title="Remover da sala">×</button></span>';
+          var eid = (jogs[i].equipe && grupos[jogs[i].equipe]) ? jogs[i].equipe : eqsLobby[i % eqsLobby.length].id;
+          grupos[eid].push(jogs[i]);
         }
-        $('live-host-lista-jog').innerHTML = h;
+        var he = '';
+        for (var g = 0; g < eqsLobby.length; g++) {
+          var eq = eqsLobby[g], mems = grupos[eq.id];
+          he += '<div class="live-eq-col" style="--eq-cor:' + eq.cor + ';--eq-fundo:' + eq.fundo + ';--eq-texto:' + eq.texto + ';">' +
+            '<div class="live-eq-col-hdr">' +
+              '<span class="live-eq-col-tit">' + eq.ic + ' ' + esc(eq.nome) + '</span>' +
+              '<span class="live-eq-col-qtd">' + mems.length + '</span>' +
+            '</div>' +
+            '<div class="live-eq-col-lista">';
+          if (!mems.length) {
+            he += '<div class="vazio" style="font-size:13px;padding:12px 4px;">Aguardando alunos...</div>';
+          } else {
+            for (var m = 0; m < mems.length; m++) {
+              he += '<span class="live-player-chip">' + avatarBadgeHTML(mems[m].avatar, mems[m].moldura, 'sm') + ' ' + esc(primeiroNome(mems[m].nome) || mems[m].nome) +
+                '<button class="btn-swap-eq" type="button" data-swap-eq="' + esc(mems[m]._id) + '" title="Trocar de equipe">⇄</button>' +
+                '<button type="button" data-kick-id="' + esc(mems[m]._id) + '" title="Remover da sala">×</button></span>';
+            }
+          }
+          he += '</div></div>';
+        }
+        boxLista.innerHTML = he;
+      } else {
+        boxLista.className = 'live-lobby-grade';
+        if (!jogs.length) {
+          boxLista.innerHTML = '<div class="vazio">Aguardando os alunos entrarem com o código acima...</div>';
+        } else {
+          var h = '';
+          for (var i2 = 0; i2 < jogs.length; i2++) {
+            h += '<span class="live-player-chip">' + avatarBadgeHTML(jogs[i2].avatar, jogs[i2].moldura, 'sm') + ' ' + esc(primeiroNome(jogs[i2].nome) || jogs[i2].nome) +
+              '<button type="button" data-kick-id="' + esc(jogs[i2]._id) + '" title="Remover da sala">×</button></span>';
+          }
+          boxLista.innerHTML = h;
+        }
       }
       return;
     }
@@ -9307,11 +9509,25 @@
       var q = (s.perguntas || [])[idx];
       if (!q) return;
 
-      if ($('live-host-cod-jogo')) $('live-host-cod-jogo').innerHTML = '🔑 Sala ' + esc(live.codigo || s.codigo || '');
-      $('live-host-num').innerHTML = 'Pergunta ' + (idx + 1) + ' / ' + s.perguntas.length;
-      $('live-host-enunc').innerHTML = q.enunciado || '';
-      $('live-host-dest').innerHTML = q.destaque || '';
-      $('live-host-vis').innerHTML = q.visual || '';
+      var hostPergChave = s.status + '_' + idx + '_' + (s.inicioPerguntaEm || 0);
+      var mudouVistaHost = (live.hostPergRenderChave !== hostPergChave);
+      if (mudouVistaHost) {
+        live.hostPergRenderChave = hostPergChave;
+        if ($('live-host-cod-jogo')) $('live-host-cod-jogo').innerHTML = '🔑 Sala ' + esc(live.codigo || s.codigo || '');
+        $('live-host-num').innerHTML = 'Pergunta ' + (idx + 1) + ' / ' + s.perguntas.length;
+        $('live-host-enunc').innerHTML = q.enunciado || '';
+        $('live-host-dest').innerHTML = q.destaque || '';
+        $('live-host-vis').innerHTML = q.visual || '';
+        var oh = '';
+        for (var o = 0; o < q.opcoes.length; o++) {
+          var certa = (q.opcoes[o] === q.certa);
+          var cls = 'k-btn k' + o;
+          if (s.status === 'resultado') cls += certa ? ' correta' : ' apagada';
+          oh += '<div class="' + cls + '" style="cursor:default;"><span class="k-simbolo">' + KAHOOT_SIMB[o] + '</span>' +
+            '<span class="k-txt">' + mostrarValor(q, q.opcoes[o]) + '</span></div>';
+        }
+        $('live-host-opcoes').innerHTML = oh;
+      }
 
       var responderam = 0;
       var contOp = [0, 0, 0, 0];
@@ -9324,16 +9540,6 @@
       }
       $('live-host-resp-count').innerHTML = responderam + ' / ' + jogs.length + ' responderam';
       if ($('live-host-resp-fill')) $('live-host-resp-fill').style.width = (jogs.length ? Math.round(responderam / jogs.length * 100) : 0) + '%';
-
-      var oh = '';
-      for (var o = 0; o < q.opcoes.length; o++) {
-        var certa = (q.opcoes[o] === q.certa);
-        var cls = 'k-btn k' + o;
-        if (s.status === 'resultado') cls += certa ? ' correta' : ' apagada';
-        oh += '<div class="' + cls + '" style="cursor:default;"><span class="k-simbolo">' + KAHOOT_SIMB[o] + '</span>' +
-          '<span class="k-txt">' + mostrarValor(q, q.opcoes[o]) + '</span></div>';
-      }
-      $('live-host-opcoes').innerHTML = oh;
 
       if (s.status === 'pergunta') {
         live.mostrandoPlacarInter = false;
@@ -9354,7 +9560,7 @@
           }, 450);
           return;
         }
-        atualizarTimerHost(s);
+        if (mudouVistaHost || !live.timer) atualizarTimerHost(s);
       } else {
         if (live.timer) { clearInterval(live.timer); live.timer = null; }
         $('live-host-timer').innerHTML = '✓';
@@ -9412,24 +9618,46 @@
     var autoTxt = $('live-auto-txt');
     if (!box) return;
 
+    var eqsPlacar = equipesAtivasSala(s);
+    var emEquipes = eqsPlacar.length >= 2;
+    if ($('live-host-placar-tit')) $('live-host-placar-tit').innerHTML = emEquipes ? '🤝 Placar das Equipes' : '🏆 Placar da Sala';
+
     var itens = [];
-    for (var i = 0; i < jogs.length; i++) {
-      var jg = jogs[i];
-      var rUlt = jg.respostas && (jg.respostas[String(idx)] || jg.respostas[idx]);
-      var ganho = (rUlt && rUlt.ganhos) ? rUlt.ganhos : 0;
-      var newPts = jg.pontos || 0;
-      var prevPts = Math.max(0, newPts - ganho);
-      itens.push({
-        id: jg._id,
-        nome: primeiroNome(jg.nome) || jg.nome,
-        avatar: jg.avatar,
-        moldura: jg.moldura,
-        acertos: jg.acertos || 0,
-        combo: jg.combo || 0,
-        prevPts: prevPts,
-        newPts: newPts,
-        ganho: ganho
-      });
+    if (emEquipes) {
+      var rankEq = calcularRankingEquipes(s, jogs, idx);
+      for (var ei = 0; ei < rankEq.length; ei++) {
+        var ge = rankEq[ei];
+        itens.push({
+          id: ge.id,
+          nome: ge.eq.nome,
+          eqObj: ge.eq,
+          membrosQtd: ge.membros.length,
+          acertos: ge.acertos,
+          combo: 0,
+          prevPts: ge.prevPts,
+          newPts: ge.newPts,
+          ganho: ge.ganho
+        });
+      }
+    } else {
+      for (var i = 0; i < jogs.length; i++) {
+        var jg = jogs[i];
+        var rUlt = jg.respostas && (jg.respostas[String(idx)] || jg.respostas[idx]);
+        var ganho = (rUlt && rUlt.ganhos) ? rUlt.ganhos : 0;
+        var newPts = jg.pontos || 0;
+        var prevPts = Math.max(0, newPts - ganho);
+        itens.push({
+          id: jg._id,
+          nome: primeiroNome(jg.nome) || jg.nome,
+          avatar: jg.avatar,
+          moldura: jg.moldura,
+          acertos: jg.acertos || 0,
+          combo: jg.combo || 0,
+          prevPts: prevPts,
+          newPts: newPts,
+          ganho: ganho
+        });
+      }
     }
 
     if (!itens.length) {
@@ -9492,13 +9720,17 @@
             '<span class="live-pos-num">' + posLbl + '</span>' +
             (mostrarMov ? ('<span class="live-mov-badge ' + movCls + (usarNovo ? ' vis' : '') + '">' + movTxt + '</span>') : '') +
           '</div>' +
-          avatarBadgeHTML(it.avatar, it.moldura, '') +
+          (it.eqObj
+            ? ('<div class="live-eq-emblema" style="--eq-cor:' + it.eqObj.cor + ';--eq-fundo:' + it.eqObj.fundo + ';">' + it.eqObj.ic + '</div>')
+            : avatarBadgeHTML(it.avatar, it.moldura, '')) +
           '<div>' +
             '<b style="font-size:19px;">' + esc(it.nome) +
               (it.ganho > 0 ? ('<span class="live-delta-pts' + (usarNovo ? ' vis' : '') + '">+' + fmt(it.ganho) + '</span>') : '') +
               (usarNovo && it.ehNovoLider ? '<span class="live-novo-lider-tag">👑 Novo líder!</span>' : '') +
             '</b>' +
-            '<span>' + it.acertos + ' acerto' + (it.acertos === 1 ? '' : 's') + (it.combo >= 3 ? (' · 🔥 ' + it.combo + 'x') : '') + '</span>' +
+            '<span>' + (it.eqObj
+              ? (it.membrosQtd + ' aluno' + (it.membrosQtd === 1 ? '' : 's') + ' · ' + it.acertos + ' acerto' + (it.acertos === 1 ? '' : 's'))
+              : (it.acertos + ' acerto' + (it.acertos === 1 ? '' : 's') + (it.combo >= 3 ? (' · 🔥 ' + it.combo + 'x') : ''))) + '</span>' +
           '</div>' +
         '</div>' +
         '<div class="live-pts-col">' +
@@ -9646,13 +9878,23 @@
       banner.textContent = campNome ? ('👑 Grande Campeão: ' + campNome + '!') : '🏆 Pódio Completo!';
     }
     if (db && live.codigo && live.papel === 'host') {
-      db.collection('salas').doc(live.codigo).update({ podioRevelado: true }).catch(function () {});
+      atualizarSalaHostSeguro(live.codigo, { podioRevelado: true });
     }
   }
 
   function iniciarCerimoniaPodio(s, jogs) {
     limparAnimacoesLive();
-    var rank = jogs.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
+    var eqsPodio = equipesAtivasSala(s);
+    var emEquipes = eqsPodio.length >= 2;
+    if ($('live-host-podio-tit')) $('live-host-podio-tit').innerHTML = emEquipes ? '🏆 Pódio das Equipes!' : '🏆 Pódio do Evento!';
+
+    var rankIndiv = jogs.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
+    var rank = emEquipes
+      ? calcularRankingEquipes(s, jogs).sort(function (a, b) { return (b.newPts || 0) - (a.newPts || 0); }).map(function (ge) {
+          return { nome: ge.eq.nome, eqObj: ge.eq, membros: ge.membros, pontos: ge.newPts, acertos: ge.acertos };
+        })
+      : rankIndiv;
+
     var semAnim = !!(estado.conforto || movimentoReduzido());
     var banner = $('live-podio-banner');
     var btnPular = $('btn-live-pular-podio');
@@ -9666,18 +9908,44 @@
       var rIdx = ordem[p], jr = rank[rIdx];
       if (!jr) continue;
       var posN = rIdx + 1;
-      ph += '<div class="podio-degrau p' + posN + (semAnim ? ' revelado' : ' oculto') + '" data-podio-pos="' + posN + '">' +
-        '<div class="podio-med">' + med[rIdx] + '</div>' +
-        '<div class="podio-av">' + avatarBadgeHTML(jr.avatar, jr.moldura, 'lg') + '</div>' +
-        '<div class="podio-nome">' + esc(primeiroNome(jr.nome) || jr.nome) + '</div>' +
-        '<div class="podio-pts"><span data-podio-pts="' + (jr.pontos || 0) + '">' + (semAnim ? (fmt(jr.pontos || 0) + ' pts') : '0 pts') + '</span> · ' + (jr.acertos || 0) + '/' + s.perguntas.length + '</div>' +
-      '</div>';
+      if (emEquipes && jr.eqObj) {
+        var avsHtml = '';
+        for (var mi = 0; mi < Math.min(8, jr.membros.length); mi++) avsHtml += '<span>' + (jr.membros[mi].avatar || '🦊') + '</span>';
+        ph += '<div class="podio-degrau p' + posN + (semAnim ? ' revelado' : ' oculto') + '" data-podio-pos="' + posN + '" style="border-top:5px solid ' + jr.eqObj.cor + ';">' +
+          '<div class="podio-med">' + med[rIdx] + '</div>' +
+          '<div class="podio-av" style="font-size:44px;">' + jr.eqObj.ic + '</div>' +
+          '<div class="podio-nome">' + esc(jr.nome) + '</div>' +
+          '<div class="podio-pts"><span data-podio-pts="' + (jr.pontos || 0) + '">' + (semAnim ? (fmt(jr.pontos || 0) + ' pts') : '0 pts') + '</span> · ' + jr.membros.length + ' aluno' + (jr.membros.length === 1 ? '' : 's') + '</div>' +
+          (avsHtml ? ('<div class="live-eq-av-strip">' + avsHtml + '</div>') : '') +
+        '</div>';
+      } else {
+        ph += '<div class="podio-degrau p' + posN + (semAnim ? ' revelado' : ' oculto') + '" data-podio-pos="' + posN + '">' +
+          '<div class="podio-med">' + med[rIdx] + '</div>' +
+          '<div class="podio-av">' + avatarBadgeHTML(jr.avatar, jr.moldura, 'lg') + '</div>' +
+          '<div class="podio-nome">' + esc(primeiroNome(jr.nome) || jr.nome) + '</div>' +
+          '<div class="podio-pts"><span data-podio-pts="' + (jr.pontos || 0) + '">' + (semAnim ? (fmt(jr.pontos || 0) + ' pts') : '0 pts') + '</span> · ' + (jr.acertos || 0) + '/' + s.perguntas.length + '</div>' +
+        '</div>';
+      }
     }
     $('live-host-podio-palco').innerHTML = ph || '<div class="vazio">Nenhum jogador concluiu o evento.</div>';
 
-    // Monta classificados (4º lugar para baixo) em cards elegantes
+    // Monta classificados (4º lugar para baixo no individual, ou Destaques Individuais no modo Equipes)
     var rh = '';
-    if (rank.length > 3) {
+    if (emEquipes && rankIndiv.length) {
+      rh += '<h3 class="podio-classif-tit">🌟 Destaques Individuais da Turma</h3><div class="podio-classif-grid">';
+      for (var ki = 0; ki < Math.min(8, rankIndiv.length); ki++) {
+        var eqM = equipePorId(rankIndiv[ki].equipe);
+        rh += '<div class="podio-classif-card' + (semAnim ? ' revelado' : ' oculto') + '" data-classif-idx="' + ki + '">' +
+          '<div class="admin-item-info">' +
+            '<span class="podio-classif-pos">' + (ki + 1) + 'º</span>' +
+            avatarBadgeHTML(rankIndiv[ki].avatar, rankIndiv[ki].moldura, 'sm') +
+            '<div><b><span class="live-eq-dot" style="background:' + eqM.cor + ';"></span>' + esc(primeiroNome(rankIndiv[ki].nome) || rankIndiv[ki].nome) + '</b><span>' + (rankIndiv[ki].acertos || 0) + '/' + s.perguntas.length + ' acertos</span></div>' +
+          '</div>' +
+          '<div class="podio-classif-pts">' + fmt(rankIndiv[ki].pontos || 0) + ' pts</div>' +
+        '</div>';
+      }
+      rh += '</div>';
+    } else if (rank.length > 3) {
       rh += '<h3 class="podio-classif-tit">🌟 Classificados da Turma</h3><div class="podio-classif-grid">';
       for (var k = 3; k < rank.length; k++) {
         rh += '<div class="podio-classif-card' + (semAnim ? ' revelado' : ' oculto') + '" data-classif-idx="' + k + '">' +
@@ -9718,10 +9986,10 @@
     }
     resumoEl.innerHTML = rpHtml;
 
-    var campNome = rank[0] ? (primeiroNome(rank[0].nome) || rank[0].nome) : '';
+    var campNome = rank[0] ? (emEquipes ? rank[0].nome : (primeiroNome(rank[0].nome) || rank[0].nome)) : '';
     if (banner) banner.setAttribute('data-campeao', campNome);
 
-    if (semAnim || !rank.length) {
+    if (semAnim || !rank.length || !jogs.length) {
       revelarTodoPodioAgora();
       somPodio();
       return;
@@ -9733,8 +10001,9 @@
 
     var t = 250;
 
-    // Etapa 1: Revela todos de 4º lugar para baixo (de baixo pra cima!)
-    if (rank.length > 3) {
+    // Etapa 1: Revela todos de 4º lugar para baixo (ou destaques individuais em modo Equipes)
+    var temClassifCards = emEquipes ? (rankIndiv.length > 0) : (rank.length > 3);
+    if (temClassifCards) {
       agendarLiveAnim(function () {
         if (banner) { banner.className = 'podio-banner'; banner.textContent = '🌟 Revelando os classificados...'; }
         somRevelarPodio(4);
@@ -9749,13 +10018,14 @@
           })(cards[ci], (totalC - 1 - ci) * 140);
         }
       }, t);
-      t += Math.min(2200, 900 + (rank.length - 3) * 160);
+      var qtdCardsC = emEquipes ? Math.min(8, rankIndiv.length) : Math.max(0, rank.length - 3);
+      t += Math.min(2200, 900 + qtdCardsC * 160);
     }
 
     // Etapa 2: Revela o 3º lugar (Bronze)
     if (rank.length >= 3) {
       agendarLiveAnim(function () {
-        var nome3 = primeiroNome(rank[2].nome) || rank[2].nome;
+        var nome3 = emEquipes ? rank[2].nome : (primeiroNome(rank[2].nome) || rank[2].nome);
         if (banner) { banner.className = 'podio-banner destaque-3'; banner.textContent = '🥉 3º Lugar — ' + nome3 + '!'; }
         var d3 = $('live-host-podio-palco').querySelector('[data-podio-pos="3"]');
         if (d3) {
@@ -9771,7 +10041,7 @@
     // Etapa 3: Revela o 2º lugar (Prata)
     if (rank.length >= 2) {
       agendarLiveAnim(function () {
-        var nome2 = primeiroNome(rank[1].nome) || rank[1].nome;
+        var nome2 = emEquipes ? rank[1].nome : (primeiroNome(rank[1].nome) || rank[1].nome);
         if (banner) { banner.className = 'podio-banner destaque-2'; banner.textContent = '🥈 2º Lugar — ' + nome2 + '!'; }
         var d2 = $('live-host-podio-palco').querySelector('[data-podio-pos="2"]');
         if (d2) {
@@ -9802,7 +10072,7 @@
       confetes();
       somRevelarPodio(1);
       if (db && live.codigo && live.papel === 'host') {
-        db.collection('salas').doc(live.codigo).update({ podioRevelado: true }).catch(function () {});
+        atualizarSalaHostSeguro(live.codigo, { podioRevelado: true });
       }
     }, t);
     t += 1200;
@@ -9953,6 +10223,7 @@
 
   function proximaPerguntaLiveHost() {
     if (!db || !live.codigo || !live.salaData) return;
+    if (live.salaData.status !== 'resultado' && live.salaData.status !== 'placar') return;
     limparAnimacoesLive();
     live.mostrandoPlacarInter = false;
     var prox = (live.salaData.perguntaAtual || 0) + 1;
@@ -9994,6 +10265,8 @@
     $('live-aluno-entrar').hidden = false;
     $('live-aluno-ativo').hidden = true;
     $('btn-live-enxergar').hidden = true;
+    if ($('live-al-equipe-pill')) $('live-al-equipe-pill').hidden = true;
+    if ($('live-al-espera-eq')) $('live-al-espera-eq').hidden = true;
     if ($('btn-live-rascunho')) $('btn-live-rascunho').hidden = true;
     if ($('live-painel-rascunho')) $('live-painel-rascunho').hidden = true;
     $('live-aluno-erro').innerHTML = '';
@@ -10023,6 +10296,7 @@
     if (nome.length < 2) { $('live-aluno-erro').innerHTML = 'Digite seu nome para entrar.'; return; }
     $('live-aluno-erro').innerHTML = '';
     var btnEntLive = $('btn-entrar-sala-live');
+    if (btnEntLive.disabled) return;
     btnEntLive.disabled = true;
     btnEntLive.dataset.txtOrig = btnEntLive.dataset.txtOrig || btnEntLive.textContent;
     btnEntLive.textContent = 'Conectando à sala...';
@@ -10051,13 +10325,36 @@
       live.jogadorId = jid;
       live.ultimaPergVista = -1;
       live.salaData = dadosSala;
-      try { sessionStorage.setItem('quizPi_liveSala', cod); } catch (e) {}
+      try { sessionStorage.setItem('quizPi_liveSala', cod); sessionStorage.setItem('quizPi_liveNome', nome); } catch (e) {}
 
       var refJog = refSala.collection('jogadores').doc(jid);
-      refJog.get().then(function (jdoc) {
-        var initProm = jdoc.exists ? refJog.set({ saiu: false, avatar: estado.avatar || AVATARES[0], moldura: visualAtualPi().moldura || 'nenhuma' }, { merge: true }) : refJog.set({
+      var eqsSala = equipesAtivasSala(dadosSala);
+      var promJogsAtuais = eqsSala.length >= 2
+        ? refSala.collection('jogadores').get().then(function (snapJ) {
+            var listJ = [];
+            snapJ.forEach(function (d) { var o = d.data() || {}; if (!o.saiu) listJ.push(o); });
+            return listJ;
+          }).catch(function () { return []; })
+        : Promise.resolve([]);
+
+      Promise.all([refJog.get(), promJogsAtuais]).then(function (resArr) {
+        var jdoc = resArr[0], jogsAtuais = resArr[1] || [];
+        var eqEscolhida = '';
+        if (eqsSala.length >= 2) {
+          var eqExist = jdoc.exists ? ((jdoc.data() || {}).equipe || '') : '';
+          var valida = false;
+          for (var ei = 0; ei < eqsSala.length; ei++) if (eqsSala[ei].id === eqExist) valida = true;
+          eqEscolhida = valida ? eqExist : escolherEquipeMenor(dadosSala.qtdEquipes, jogsAtuais);
+        }
+        var initProm = jdoc.exists ? refJog.set({
+          saiu: false,
+          equipe: eqEscolhida,
+          avatar: estado.avatar || AVATARES[0],
+          moldura: visualAtualPi().moldura || 'nenhuma'
+        }, { merge: true }) : refJog.set({
           saiu: false,
           entrouAtrasado: entrouAtrasado,
+          equipe: eqEscolhida,
           nome: nome,
           avatar: estado.avatar || AVATARES[0],
           moldura: visualAtualPi().moldura || 'nenhuma',
@@ -10109,9 +10406,9 @@
   function aplicarEstadoSalaAluno(novo, deCache) {
     if (!novo) return;
     var atual = live.salaData;
-    // Impede que um snapshot antigo do cache local volte o aluno da partida para o lobby
-    if (deCache && atual && atual.status && atual.status !== 'lobby' && novo.status === 'lobby') return;
-    if (deCache && atual && (atual.atualizadoEm || 0) > (novo.atualizadoEm || 0)) return;
+    // Impede que um snapshot atrasado (cache ou rede fora de ordem) volte a fase do aluno para trás
+    if (atual && atual.status && atual.status !== 'lobby' && novo.status === 'lobby' && (atual.atualizadoEm || 0) >= (novo.atualizadoEm || 0)) return;
+    if (atual && (atual.atualizadoEm || 0) > (novo.atualizadoEm || 0)) return;
     live.salaData = novo;
     renderTelaAlunoLive();
   }
@@ -10152,6 +10449,11 @@
     limparListenersLive();
     live.entrouConfirmado = false;
     live.enviadoPergIdx = -1;
+    live.enviadoOpIdx = -1;
+    live.enviadoRespObj = null;
+    live.opcoesRenderChave = '';
+    live.timerPergChave = '';
+    live.localInicioPergEm = 0;
     live.unsubSala = db.collection('salas').doc(cod).onSnapshot(function (doc) {
       if (!doc.exists) {
         somSalaEncerrada();
@@ -10263,6 +10565,30 @@
         s.status === 'podio' ? ('Sala ' + esc(live.codigo) + ' · Pódio') :
         ('Pergunta ' + (idx + 1) + ' / ' + totPergs);
     }
+    var eqsAl = equipesAtivasSala(s);
+    var emEqAl = eqsAl.length >= 2;
+    var minhaEqId = (emEqAl && eu && eu.equipe) ? eu.equipe : '';
+    var eqPillTopo = $('live-al-equipe-pill');
+    if (eqPillTopo) {
+      if (minhaEqId && s.status !== 'lobby') {
+        var eqObjT = equipePorId(minhaEqId);
+        eqPillTopo.hidden = false;
+        eqPillTopo.style.setProperty('--eq-cor', eqObjT.cor);
+        eqPillTopo.style.setProperty('--eq-fundo', eqObjT.fundo);
+        eqPillTopo.style.setProperty('--eq-texto', eqObjT.texto);
+        eqPillTopo.innerHTML = eqObjT.ic + ' ' + esc(eqObjT.nome);
+      } else {
+        eqPillTopo.hidden = true;
+      }
+    }
+    if ($('live-al-espera-eq')) {
+      if (minhaEqId) {
+        $('live-al-espera-eq').hidden = false;
+        $('live-al-espera-eq').innerHTML = badgeEquipeHTML(minhaEqId, true);
+      } else {
+        $('live-al-espera-eq').hidden = true;
+      }
+    }
 
     var emPodioEspera = (s.status === 'podio' && s.podioRevelado === false);
     var emPodioFinal = (s.status === 'podio' && s.podioRevelado !== false);
@@ -10285,18 +10611,37 @@
       window.scrollTo(0, 0);
     }
 
-    // Timer sincronizado no celular do aluno durante a pergunta
+    // Timer sincronizado no celular do aluno durante a pergunta (inicia só 1x por pergunta e compensa relógio dessincronizado)
     if (s.status === 'pergunta' && q) {
-      atualizarTimerAlunoLive(s, q);
+      var timerChave = idx + '_' + (s.inicioPerguntaEm || 0);
+      if (live.timerPergChave !== timerChave || !live.timer) {
+        live.timerPergChave = timerChave;
+        var limT = tempoEfetivoPergunta(s, q);
+        var agoraT = new Date().getTime();
+        var srvIni = s.inicioPerguntaEm || 0;
+        var diffT = agoraT - srvIni;
+        if (!srvIni || diffT < -2000 || (limT > 0 && diffT > Math.max(0, limT - 2) * 1000)) {
+          live.localInicioPergEm = agoraT;
+        } else {
+          live.localInicioPergEm = srvIni;
+        }
+        atualizarTimerAlunoLive(s, q);
+      }
     } else {
+      live.timerPergChave = '';
       if (live.timer) { clearInterval(live.timer); live.timer = null; }
       if ($('live-al-timer')) $('live-al-timer').hidden = true;
       if ($('live-al-timer-trilho')) $('live-al-timer-trilho').hidden = true;
     }
 
     if (s.status === 'pergunta' && q) {
-      if (live.ultimaPergVista !== idx) live.enviadoPergIdx = -1;
-      var jaResp = (eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx])) || (live.enviadoPergIdx === idx ? { idx: -1 } : null);
+      if (live.ultimaPergVista !== idx) {
+        live.enviadoPergIdx = -1;
+        live.enviadoOpIdx = -1;
+        live.enviadoRespObj = null;
+        live.opcoesRenderChave = '';
+      }
+      var jaResp = (eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx])) || (live.enviadoPergIdx === idx ? { idx: live.enviadoOpIdx } : null);
       var mostrarTexto = !!live.verPerguntaLocal;
       if ($('live-al-dica-telao')) {
         $('live-al-dica-telao').hidden = !!jaResp;
@@ -10305,14 +10650,26 @@
           : 'Olhe o telão e toque na cor';
       }
       $('live-al-q-local').hidden = !mostrarTexto || !!jaResp;
-      if (mostrarTexto) {
-        $('live-al-q-num').innerHTML = 'Pergunta ' + (idx + 1) + ' / ' + totPergs;
-        $('live-al-enunc').innerHTML = q.enunciado || '';
-        $('live-al-dest').innerHTML = q.destaque || '';
-        $('live-al-vis').innerHTML = q.visual || '';
-      }
       $('live-al-enviado').hidden = !jaResp;
       $('live-al-opcoes').hidden = !!jaResp;
+
+      var opChave = idx + '_' + (mostrarTexto ? '1' : '0') + '_' + (s.inicioPerguntaEm || 0);
+      if (live.opcoesRenderChave !== opChave) {
+        live.opcoesRenderChave = opChave;
+        if (mostrarTexto) {
+          $('live-al-q-num').innerHTML = 'Pergunta ' + (idx + 1) + ' / ' + totPergs;
+          $('live-al-enunc').innerHTML = q.enunciado || '';
+          $('live-al-dest').innerHTML = q.destaque || '';
+          $('live-al-vis').innerHTML = q.visual || '';
+        }
+        var oh = '';
+        for (var o = 0; o < q.opcoes.length; o++) {
+          oh += '<button class="k-btn k' + o + (mostrarTexto ? '' : ' so-simbolo') + '" type="button" data-live-op="' + o + '">' +
+            '<span class="k-simbolo">' + KAHOOT_SIMB[o] + '</span>' +
+            '<span class="k-txt">' + mostrarValor(q, q.opcoes[o]) + '</span></button>';
+        }
+        $('live-al-opcoes').innerHTML = oh;
+      }
 
       if (jaResp) {
         var opEsc = typeof jaResp.idx === 'number' ? jaResp.idx : -1;
@@ -10329,14 +10686,6 @@
         if ($('live-al-enviado-prog')) {
           $('live-al-enviado-prog').innerHTML = respTurma + '/' + Math.max(1, live.jogadores.length) + ' responderam';
         }
-      } else {
-        var oh = '';
-        for (var o = 0; o < q.opcoes.length; o++) {
-          oh += '<button class="k-btn k' + o + (mostrarTexto ? '' : ' so-simbolo') + '" type="button" data-live-op="' + o + '">' +
-            '<span class="k-simbolo">' + KAHOOT_SIMB[o] + '</span>' +
-            '<span class="k-txt">' + mostrarValor(q, q.opcoes[o]) + '</span></button>';
-        }
-        $('live-al-opcoes').innerHTML = oh;
       }
       if (live.ultimaPergVista !== idx) {
         live.ultimaPergVista = idx;
@@ -10344,7 +10693,7 @@
         if (mostrarTexto && estado.leituraAuto) falarTexto(paraFala(q));
       }
     } else if (s.status === 'resultado' && q) {
-      var rp = eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx]);
+      var rp = (eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx])) || (live.enviadoPergIdx === idx ? live.enviadoRespObj : null);
       var rank = live.jogadores.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
       var pos = 1;
       for (var r = 0; r < rank.length; r++) if (rank[r]._id === live.jogadorId) { pos = r + 1; break; }
@@ -10388,25 +10737,43 @@
         if (rp && rp.acertou) somAcerto(eu ? (eu.combo || 1) : 1); else somErro();
       }
     } else if (s.status === 'placar') {
-      // Calcula posição atual e variação do aluno em sincronia com o placar do telão
-      var jogsP = live.jogadores.slice();
-      var rankN = jogsP.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
-      var rankA = jogsP.slice().sort(function (a, b) {
-        var ra = a.respostas && (a.respostas[String(idx)] || a.respostas[idx]);
-        var rb = b.respostas && (b.respostas[String(idx)] || b.respostas[idx]);
-        var pa = Math.max(0, (a.pontos || 0) - ((ra && ra.ganhos) || 0));
-        var pb = Math.max(0, (b.pontos || 0) - ((rb && rb.ganhos) || 0));
-        return pb - pa;
-      });
-      var posN = 1, posA = 1;
-      for (var pn = 0; pn < rankN.length; pn++) if (rankN[pn]._id === live.jogadorId) { posN = pn + 1; break; }
-      for (var pa2 = 0; pa2 < rankA.length; pa2++) if (rankA[pa2]._id === live.jogadorId) { posA = pa2 + 1; break; }
+      // Calcula posição atual e variação (da equipe no Modo Equipes, ou individual)
+      var posN = 1, posA = 1, totalComp = 1, liderPts = eu ? (eu.pontos || 0) : 0;
+      if (emEqAl && minhaEqId) {
+        var rEq = calcularRankingEquipes(s, live.jogadores, idx);
+        var eqOrdN = rEq.slice().sort(function (a, b) { return b.newPts - a.newPts; });
+        var eqOrdA = rEq.slice().sort(function (a, b) { return b.prevPts - a.prevPts; });
+        totalComp = Math.max(1, eqOrdN.length);
+        for (var en = 0; en < eqOrdN.length; en++) if (eqOrdN[en].id === minhaEqId) { posN = en + 1; liderPts = eqOrdN[en].newPts || 0; break; }
+        for (var ea = 0; ea < eqOrdA.length; ea++) if (eqOrdA[ea].id === minhaEqId) { posA = ea + 1; break; }
+      } else {
+        var jogsP = live.jogadores.slice();
+        var rankN = jogsP.slice().sort(function (a, b) { return (b.pontos || 0) - (a.pontos || 0); });
+        var rankA = jogsP.slice().sort(function (a, b) {
+          var ra = a.respostas && (a.respostas[String(idx)] || a.respostas[idx]);
+          var rb = b.respostas && (b.respostas[String(idx)] || b.respostas[idx]);
+          var pa = Math.max(0, (a.pontos || 0) - ((ra && ra.ganhos) || 0));
+          var pb = Math.max(0, (b.pontos || 0) - ((rb && rb.ganhos) || 0));
+          return pb - pa;
+        });
+        totalComp = Math.max(1, rankN.length);
+        for (var pn = 0; pn < rankN.length; pn++) if (rankN[pn]._id === live.jogadorId) { posN = pn + 1; break; }
+        for (var pa2 = 0; pa2 < rankA.length; pa2++) if (rankA[pa2]._id === live.jogadorId) { posA = pa2 + 1; break; }
+      }
       var delta = idx > 0 ? (posA - posN) : 0;
 
-      if ($('live-al-placar-pos')) $('live-al-placar-pos').innerHTML = (posN === 1 ? '🥇 ' : posN === 2 ? '🥈 ' : posN === 3 ? '🥉 ' : '#') + posN + 'º de ' + Math.max(1, rankN.length);
+      if ($('live-al-placar-tit')) {
+        if (emEqAl && minhaEqId) {
+          var eqPl = equipePorId(minhaEqId);
+          $('live-al-placar-tit').innerHTML = eqPl.ic + ' ' + esc(eqPl.nome) + ' · Placar das Equipes';
+        } else {
+          $('live-al-placar-tit').innerHTML = 'Placar da Sala';
+        }
+      }
+      if ($('live-al-placar-pos')) $('live-al-placar-pos').innerHTML = (posN === 1 ? '🥇 ' : posN === 2 ? '🥈 ' : posN === 3 ? '🥉 ' : '#') + posN + 'º de ' + totalComp;
       var movEl = $('live-al-placar-mov');
       if (movEl) {
-        if (posN === 1 && eu && (eu.pontos || 0) > 0) { movEl.className = 'live-al-mov-pill lider'; movEl.innerHTML = '👑 Liderança!'; }
+        if (posN === 1 && liderPts > 0) { movEl.className = 'live-al-mov-pill lider'; movEl.innerHTML = '👑 Liderança!'; }
         else if (delta > 0) { movEl.className = 'live-al-mov-pill up'; movEl.innerHTML = '▲ +' + delta + (delta === 1 ? ' posição' : ' posições'); }
         else if (delta < 0) { movEl.className = 'live-al-mov-pill down'; movEl.innerHTML = '▼ -' + Math.abs(delta) + (Math.abs(delta) === 1 ? ' posição' : ' posições'); }
         else { movEl.className = 'live-al-mov-pill same'; movEl.innerHTML = '• Manteve a posição'; }
@@ -10420,9 +10787,20 @@
       var acF = eu ? (eu.acertos || 0) : 0;
       var xpGanho = Math.max(30, Math.round(ptsF / 10) + (posF === 1 ? 60 : posF === 2 ? 40 : posF === 3 ? 25 : 0));
 
-      $('live-al-podio-ic').innerHTML = posF === 1 ? '🥇' : posF === 2 ? '🥈' : posF === 3 ? '🥉' : '🎉';
-      $('live-al-podio-tit').innerHTML = posF <= 3 ? (posF + 'º lugar no Pódio!') : ('Você ficou em ' + posF + 'º lugar!');
-      $('live-al-podio-sub').innerHTML = fmt(ptsF) + ' pts · ' + acF + '/' + totPergs + ' acertos';
+      var posEqF = 99;
+      if (emEqAl && minhaEqId) {
+        var rEqF = calcularRankingEquipes(s, live.jogadores).sort(function (a, b) { return b.newPts - a.newPts; });
+        posEqF = 1;
+        for (var ef = 0; ef < rEqF.length; ef++) if (rEqF[ef].id === minhaEqId) { posEqF = ef + 1; break; }
+        var eqF = equipePorId(minhaEqId);
+        $('live-al-podio-ic').innerHTML = posEqF === 1 ? '🥇' : posEqF === 2 ? '🥈' : posEqF === 3 ? '🥉' : '🎉';
+        $('live-al-podio-tit').innerHTML = posEqF === 1 ? (eqF.ic + ' ' + esc(eqF.nome) + ' Campeão!') : (eqF.ic + ' ' + esc(eqF.nome) + ' · ' + posEqF + 'º lugar!');
+        $('live-al-podio-sub').innerHTML = 'Você: ' + fmt(ptsF) + ' pts · ' + acF + '/' + totPergs + ' acertos';
+      } else {
+        $('live-al-podio-ic').innerHTML = posF === 1 ? '🥇' : posF === 2 ? '🥈' : posF === 3 ? '🥉' : '🎉';
+        $('live-al-podio-tit').innerHTML = posF <= 3 ? (posF + 'º lugar no Pódio!') : ('Você ficou em ' + posF + 'º lugar!');
+        $('live-al-podio-sub').innerHTML = fmt(ptsF) + ' pts · ' + acF + '/' + totPergs + ' acertos';
+      }
 
       if (estado.nome) {
         $('live-al-xp-bonus').innerHTML = '⭐ +' + fmt(xpGanho) + ' XP na conta';
@@ -10440,9 +10818,10 @@
       if (live.ultimoStatusAluno !== 'podio') {
         live.ultimoStatusAluno = 'podio';
         somPodio();
-        if (!estado.conforto && !movimentoReduzido() && posF <= 3) confetes();
+        var celebPodio = (emEqAl && minhaEqId) ? (posEqF === 1) : (posF <= 3);
+        if (!estado.conforto && !movimentoReduzido() && celebPodio) confetes();
       }
-      try { sessionStorage.removeItem('quizPi_liveSala'); } catch (e) {}
+      try { sessionStorage.removeItem('quizPi_liveSala'); sessionStorage.removeItem('quizPi_liveNome'); } catch (e) {}
     }
   }
 
@@ -10458,7 +10837,8 @@
     if (pill) pill.hidden = false;
     if (trilho) trilho.hidden = false;
     function tickAl() {
-      var pass = Math.max(0, (new Date().getTime() - (s.inicioPerguntaEm || 0)) / 1000);
+      var iniRef = live.localInicioPergEm || s.inicioPerguntaEm || new Date().getTime();
+      var pass = Math.max(0, (new Date().getTime() - iniRef) / 1000);
       var rest = Math.max(0, Math.ceil(limSeg - pass));
       var pct = Math.max(0, Math.min(100, ((limSeg - pass) / limSeg) * 100));
       if (pill) {
@@ -10492,6 +10872,7 @@
     if (live.enviadoPergIdx === idx) return;
     if (eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx])) return;
     live.enviadoPergIdx = idx;
+    live.enviadoOpIdx = opIdx;
     if ($('live-al-opcoes')) $('live-al-opcoes').hidden = true;
     if ($('live-al-q-local')) $('live-al-q-local').hidden = true;
     if ($('live-al-dica-telao')) $('live-al-dica-telao').hidden = true;
@@ -10507,7 +10888,8 @@
       if (s.modoPts === 'calmo' || !limResp) {
         ganhos = 500;
       } else {
-        var pass = Math.max(0, (new Date().getTime() - (s.inicioPerguntaEm || 0)) / 1000);
+        var iniResp = live.localInicioPergEm || s.inicioPerguntaEm || new Date().getTime();
+        var pass = Math.max(0, (new Date().getTime() - iniResp) / 1000);
         var fator = Math.max(0, 1 - (pass / Math.max(1, limResp)));
         ganhos = Math.round(500 + 500 * fator);
       }
@@ -10515,11 +10897,14 @@
     var novoCombo = acertou ? ((eu ? (eu.combo || 0) : 0) + 1) : 0;
     if (acertou && novoCombo >= 3) ganhos += 100;
 
+    var respObj = { idx: opIdx, acertou: acertou, ganhos: ganhos, em: new Date().getTime() };
+    live.enviadoRespObj = respObj;
     var respMap = {};
-    respMap[String(idx)] = { idx: opIdx, acertou: acertou, ganhos: ganhos, em: new Date().getTime() };
+    respMap[String(idx)] = respObj;
+    var ptsBase = Math.max(eu ? (eu.pontos || 0) : 0, live.ultimoPtsAluno || 0);
     var payload = {
       respostas: respMap,
-      pontos: (eu ? (eu.pontos || 0) : 0) + ganhos,
+      pontos: ptsBase + ganhos,
       acertos: (eu ? (eu.acertos || 0) : 0) + (acertou ? 1 : 0),
       combo: novoCombo,
       saiu: false
@@ -10528,7 +10913,18 @@
     lrasc.desenhando = false;
     if ($('live-painel-rascunho')) $('live-painel-rascunho').hidden = true;
     somLiveEnvio();
-    db.collection('salas').doc(live.codigo).collection('jogadores').doc(live.jogadorId).set(payload, { merge: true }).catch(function () { /* ok */ });
+    var codEnv = live.codigo, jidEnv = live.jogadorId;
+    function enviarRespSeguro(tent) {
+      db.collection('salas').doc(codEnv).collection('jogadores').doc(jidEnv).set(payload, { merge: true }).catch(function () {
+        if (live.codigo !== codEnv || live.papel !== 'aluno') return;
+        if (tent < 3) {
+          setTimeout(function () { enviarRespSeguro(tent + 1); }, 700 * (tent + 1));
+        } else {
+          mostrarToastDesfazer('⚠️ Sinal fraco ao enviar resposta. Verifique o Wi-Fi.');
+        }
+      });
+    }
+    enviarRespSeguro(0);
   }
 
   function sairDaSalaLive(irParaAdmin, jaEncerrada) {
@@ -10549,7 +10945,7 @@
         somAlunoSaiu();
       }
     }
-    try { sessionStorage.removeItem('quizPi_liveSala'); } catch (e) {}
+    try { sessionStorage.removeItem('quizPi_liveSala'); sessionStorage.removeItem('quizPi_liveNome'); } catch (e) {}
     live.papel = null;
     live.codigo = '';
     live.salaData = null;
@@ -10559,6 +10955,12 @@
     live.ultimoStatusAluno = '';
     live.ultimaFaseAluno = '';
     live.enviadoPergIdx = -1;
+    live.enviadoOpIdx = -1;
+    live.enviadoRespObj = null;
+    live.opcoesRenderChave = '';
+    live.hostPergRenderChave = '';
+    live.timerPergChave = '';
+    live.localInicioPergEm = 0;
     live.entrouConfirmado = false;
     live.xpCreditadoSala = '';
     if (irParaAdmin) mostrarTela('tela-admin');
@@ -10622,8 +11024,46 @@
     });
   };
   if ($('live-host-lista-jog')) $('live-host-lista-jog').onclick = function (ev) {
-    var id = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-kick-id');
-    if (id && db && live.codigo) db.collection('salas').doc(live.codigo).collection('jogadores').doc(id).delete();
+    var kickId = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-kick-id');
+    if (kickId && db && live.codigo) {
+      db.collection('salas').doc(live.codigo).collection('jogadores').doc(kickId).delete();
+      return;
+    }
+    var swapId = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-swap-eq');
+    if (swapId && db && live.codigo && live.salaData) {
+      var eqsS = equipesAtivasSala(live.salaData);
+      if (eqsS.length < 2) return;
+      var atualEq = '';
+      for (var i = 0; i < live.jogadores.length; i++) if (live.jogadores[i]._id === swapId) { atualEq = live.jogadores[i].equipe || ''; break; }
+      var idxEq = 0;
+      for (var k = 0; k < eqsS.length; k++) if (eqsS[k].id === atualEq) { idxEq = k; break; }
+      var proxEq = eqsS[(idxEq + 1) % eqsS.length].id;
+      for (var j2 = 0; j2 < live.jogadores.length; j2++) {
+        if (live.jogadores[j2]._id === swapId) { live.jogadores[j2].equipe = proxEq; break; }
+      }
+      renderTelaHost();
+      db.collection('salas').doc(live.codigo).collection('jogadores').doc(swapId).set({ equipe: proxEq }, { merge: true }).catch(function () {});
+    }
+  };
+  if ($('btn-live-embaralhar-eq')) $('btn-live-embaralhar-eq').onclick = function () {
+    var bSh = $('btn-live-embaralhar-eq');
+    if (!db || !live.codigo || !live.salaData || !live.jogadores.length || (bSh && bSh.disabled)) return;
+    var eqsS = equipesAtivasSala(live.salaData);
+    if (eqsS.length < 2) return;
+    if (bSh) bSh.disabled = true;
+    var emb = embaralhar(live.jogadores.slice());
+    var batch = db.batch();
+    for (var i = 0; i < emb.length; i++) {
+      var ref = db.collection('salas').doc(live.codigo).collection('jogadores').doc(emb[i]._id);
+      batch.set(ref, { equipe: eqsS[i % eqsS.length].id }, { merge: true });
+    }
+    batch.commit().then(function () {
+      if (bSh) bSh.disabled = false;
+      somClique(false);
+      mostrarToastDesfazer('🔀 Equipes reembaralhadas!');
+    }).catch(function () {
+      if (bSh) bSh.disabled = false;
+    });
   };
 
   if ($('btn-abrir-live-entrada')) $('btn-abrir-live-entrada').onclick = function () { abrirEntradaLiveAluno(''); };
@@ -10644,7 +11084,7 @@
         aplicarConforto(true);
       }
     } else {
-      if (live.ativouConfortoPeloBotao || estado.conforto) {
+      if (live.ativouConfortoPeloBotao) {
         live.ativouConfortoPeloBotao = false;
         aplicarConforto(false);
       }
@@ -10657,15 +11097,29 @@
     if (q) falarTexto(paraFala(q));
   };
 
-  // Suporte a ?sala=CODIGO na URL para entrar direto no evento
+  // Suporte a ?sala=CODIGO na URL para entrar direto no evento e reconexão segura após recarregar a página
   (function () {
     var mSala = /[?&]sala=([0-9]{4})/.exec(window.location.search || '');
     if (mSala) { abrirEntradaLiveAluno(mSala[1]); return; }
-    var salaSalva = '';
-    try { salaSalva = sessionStorage.getItem('quizPi_liveSala') || ''; } catch (e) {}
-    if (/^[0-9]{4}$/.test(salaSalva) && estado.nome) {
+    var salaSalva = '', nomeSalvo = '';
+    try {
+      salaSalva = sessionStorage.getItem('quizPi_liveSala') || '';
+      nomeSalvo = sessionStorage.getItem('quizPi_liveNome') || '';
+    } catch (e) {}
+    if (/^[0-9]{4}$/.test(salaSalva) && (estado.nome || nomeSalvo.length >= 2)) {
       abrirEntradaLiveAluno(salaSalva);
-      setTimeout(function () { if (db && fbOnline) entrarSalaLiveAluno(); }, 450);
+      if (!estado.nome && nomeSalvo && $('live-aluno-nome')) $('live-aluno-nome').value = nomeSalvo;
+      var tentRec = 0;
+      function tentarReconectarSala() {
+        if (live.codigo || ($('live-aluno-ativo') && !$('live-aluno-ativo').hidden)) return;
+        if (db && fbOnline) {
+          entrarSalaLiveAluno();
+        } else if (tentRec < 8) {
+          tentRec++;
+          setTimeout(tentarReconectarSala, 400);
+        }
+      }
+      setTimeout(tentarReconectarSala, 400);
     }
   })();
 
