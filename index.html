@@ -3415,7 +3415,10 @@
           <div style="font-size:48px;margin-bottom:8px;" id="live-al-espera-av">🦊</div>
           <h2 style="margin:0 0 6px;font-size:24px;" id="live-al-espera-tit">Você está na sala!</h2>
           <p style="margin:0 0 14px;color:var(--suave);font-weight:800;">👀 Olhe para o telão — o professor vai iniciar a partida!</p>
-          <button class="btn azul pequeno" id="btn-live-personalizar" type="button" style="margin:0;">🎨 Personalizar Bichinho e Pi</button>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;">
+            <button class="btn azul pequeno" id="btn-live-personalizar" type="button" style="margin:0;">🎨 Personalizar Bichinho e Pi</button>
+            <button class="btn cinza pequeno" id="btn-live-sincronizar" type="button" style="margin:0;">🔄 Atualizar sala</button>
+          </div>
         </div>
 
         <!-- Pergunta ativa do aluno -->
@@ -7365,6 +7368,9 @@
   if ($('btn-hero-loja')) $('btn-hero-loja').onclick = abrirLoja;
   if ($('btn-voltar-loja')) $('btn-voltar-loja').onclick = function () { mostrarTela(lojaVoltarLive ? 'tela-live-aluno' : 'tela-inicio'); };
   if ($('btn-live-personalizar')) $('btn-live-personalizar').onclick = function () { abrirLoja(true); };
+  if ($('btn-live-sincronizar')) $('btn-live-sincronizar').onclick = function () {
+    if (live.papel === 'aluno' && live.codigo) sincronizarSalaAlunoAgora(live.codigo, true);
+  };
   if ($('btn-desafio-rapido')) $('btn-desafio-rapido').onclick = function () {
     var p = estado.nome ? perfilDe(estado.nome) : {};
     var estMap = p.estrelasTema || {}, cand = [];
@@ -8253,6 +8259,8 @@
     enviadoPergIdx: -1,
     entrouConfirmado: false,
     ultimaFaseAluno: '',
+    syncPoll: null,
+    sincronizando: false,
     unsubSalasAtivas: null
   };
 
@@ -8380,6 +8388,8 @@
   function limparListenersLive() {
     limparAnimacoesLive();
     if (live.timer) { clearInterval(live.timer); live.timer = null; }
+    if (live.syncPoll) { clearInterval(live.syncPoll); live.syncPoll = null; }
+    live.sincronizando = false;
     if (live.unsubSala) { try { live.unsubSala(); } catch (e) {} live.unsubSala = null; }
     if (live.unsubJogadores) { try { live.unsubJogadores(); } catch (e) {} live.unsubJogadores = null; }
   }
@@ -9181,6 +9191,24 @@
     agendarLiveAnim(function () { if ($('btn-live-revelar')) $('btn-live-revelar').disabled = false; }, 1200);
   }
 
+  function atualizarSalaHostSeguro(cod, payload, tentativa) {
+    if (!db || !cod) return;
+    var n = tentativa || 0;
+    var dados = {};
+    for (var k in payload) if (Object.prototype.hasOwnProperty.call(payload, k)) dados[k] = payload[k];
+    if (!dados.atualizadoEm) dados.atualizadoEm = new Date().getTime();
+    db.collection('salas').doc(cod).update(dados).catch(function () {
+      if (live.codigo !== cod || live.papel !== 'host') return;
+      if (n < 3) {
+        setTimeout(function () {
+          if (live.codigo === cod && live.papel === 'host') atualizarSalaHostSeguro(cod, dados, n + 1);
+        }, 800 * (n + 1));
+      } else {
+        mostrarToastDesfazer('⚠️ Conexão instável ao atualizar a sala. Verifique a internet.');
+      }
+    });
+  }
+
   function iniciarEventoLiveHost() {
     if (!db || !live.codigo) return;
     limparAnimacoesLive();
@@ -9194,15 +9222,18 @@
       live.salaData.perguntaAtual = 0;
       live.salaData.inicioPerguntaEm = agora;
       live.salaData.reveladoManual = false;
+      live.salaData.atualizadoEm = agora;
     }
     travarBotaoRevelarBreve();
     somLiveLargada();
-    db.collection('salas').doc(live.codigo).update({
+    renderTelaHost();
+    atualizarSalaHostSeguro(live.codigo, {
       status: 'pergunta',
       perguntaAtual: 0,
       inicioPerguntaEm: agora,
-      reveladoManual: false
-    }).catch(function () {});
+      reveladoManual: false,
+      atualizadoEm: agora
+    });
   }
 
   function revelarRespostaLiveHost(manual) {
@@ -9212,14 +9243,17 @@
     limparAnimacoesLive();
     live.reveladoPergIdx = idx;
     if (live.timer) { clearInterval(live.timer); live.timer = null; }
+    var agora = new Date().getTime();
     live.salaData.status = 'resultado';
     live.salaData.reveladoManual = !!manual;
+    live.salaData.atualizadoEm = agora;
     if (somLigado) somAcerto();
     renderTelaHost();
-    db.collection('salas').doc(live.codigo).update({
+    atualizarSalaHostSeguro(live.codigo, {
       status: 'resultado',
-      reveladoManual: !!manual
-    }).catch(function () {});
+      reveladoManual: !!manual,
+      atualizadoEm: agora
+    });
   }
 
   function proximaPerguntaLiveHost() {
@@ -9227,25 +9261,30 @@
     limparAnimacoesLive();
     live.mostrandoPlacarInter = false;
     var prox = (live.salaData.perguntaAtual || 0) + 1;
+    var agora = new Date().getTime();
     if (prox >= (live.salaData.perguntas || []).length) {
       live.salaData.status = 'podio';
       live.salaData.podioRevelado = false;
-      db.collection('salas').doc(live.codigo).update({ status: 'podio', podioRevelado: false }).catch(function () {});
+      live.salaData.atualizadoEm = agora;
+      renderTelaHost();
+      atualizarSalaHostSeguro(live.codigo, { status: 'podio', podioRevelado: false, atualizadoEm: agora });
     } else {
-      var agora = new Date().getTime();
       live.reveladoPergIdx = -1;
       live.salaData.status = 'pergunta';
       live.salaData.perguntaAtual = prox;
       live.salaData.inicioPerguntaEm = agora;
       live.salaData.reveladoManual = false;
+      live.salaData.atualizadoEm = agora;
       travarBotaoRevelarBreve();
       somLiveLargada();
-      db.collection('salas').doc(live.codigo).update({
+      renderTelaHost();
+      atualizarSalaHostSeguro(live.codigo, {
         status: 'pergunta',
         perguntaAtual: prox,
         inicioPerguntaEm: agora,
-        reveladoManual: false
-      }).catch(function () {});
+        reveladoManual: false,
+        atualizadoEm: agora
+      });
     }
   }
 
@@ -9291,7 +9330,9 @@
     $('btn-entrar-sala-live').disabled = true;
 
     var jid = estado.alunoId || ('visit_' + chaveNome(nome).replace(/[^a-z0-9]/g, '_'));
-    db.collection('salas').doc(cod).get().then(function (doc) {
+    var refSala = db.collection('salas').doc(cod);
+    var buscarSala = refSala.get({ source: 'server' }).catch(function () { return refSala.get(); });
+    buscarSala.then(function (doc) {
       if (!doc.exists) {
         $('btn-entrar-sala-live').disabled = false;
         $('live-aluno-erro').innerHTML = 'Sala ' + cod + ' não encontrada. Confira o código no telão.';
@@ -9310,7 +9351,7 @@
       live.salaData = dadosSala;
       try { sessionStorage.setItem('quizPi_liveSala', cod); } catch (e) {}
 
-      var refJog = db.collection('salas').doc(cod).collection('jogadores').doc(jid);
+      var refJog = refSala.collection('jogadores').doc(jid);
       refJog.get().then(function (jdoc) {
         var initProm = jdoc.exists ? refJog.set({ saiu: false, avatar: estado.avatar || AVATARES[0], moldura: visualAtualPi().moldura || 'nenhuma' }, { merge: true }) : refJog.set({
           saiu: false,
@@ -9337,12 +9378,71 @@
           if (entrouAtrasado && !jdoc.exists) {
             mostrarToastDesfazer('⏱️ Partida já em andamento! Você entrou a partir da pergunta ' + ((dadosSala.perguntaAtual || 0) + 1) + '.');
           }
+          renderTelaAlunoLive();
           escutarSalaAluno(cod);
+        }).catch(function () {
+          $('btn-entrar-sala-live').disabled = false;
+          $('live-aluno-erro').innerHTML = 'Não foi possível entrar na sala agora. Tente novamente.';
         });
+      }).catch(function () {
+        $('btn-entrar-sala-live').disabled = false;
+        $('live-aluno-erro').innerHTML = 'Não foi possível conectar à sala agora.';
       });
     }).catch(function () {
       $('btn-entrar-sala-live').disabled = false;
       $('live-aluno-erro').innerHTML = 'Não foi possível conectar à sala agora.';
+    });
+  }
+
+  function salaMudouParaAluno(atual, novo) {
+    if (!atual) return true;
+    return atual.status !== novo.status ||
+      (atual.perguntaAtual || 0) !== (novo.perguntaAtual || 0) ||
+      Boolean(atual.podioRevelado) !== Boolean(novo.podioRevelado) ||
+      (atual.inicioPerguntaEm || 0) !== (novo.inicioPerguntaEm || 0) ||
+      Boolean(atual.reveladoManual) !== Boolean(novo.reveladoManual) ||
+      (atual.atualizadoEm || 0) !== (novo.atualizadoEm || 0);
+  }
+
+  function aplicarEstadoSalaAluno(novo, deCache) {
+    if (!novo) return;
+    var atual = live.salaData;
+    // Impede que um snapshot antigo do cache local volte o aluno da partida para o lobby
+    if (deCache && atual && atual.status && atual.status !== 'lobby' && novo.status === 'lobby') return;
+    if (deCache && atual && (atual.atualizadoEm || 0) > (novo.atualizadoEm || 0)) return;
+    live.salaData = novo;
+    renderTelaAlunoLive();
+  }
+
+  function sincronizarSalaAlunoAgora(cod, manual) {
+    if (!db || !cod || live.papel !== 'aluno' || live.codigo !== cod) return;
+    if (live.sincronizando && !manual) return;
+    live.sincronizando = true;
+    var btn = $('btn-live-sincronizar');
+    if (manual && btn) { btn.disabled = true; btn.textContent = '🔄 Verificando...'; }
+    var ref = db.collection('salas').doc(cod);
+    ref.get({ source: 'server' }).catch(function () { return ref.get(); }).then(function (doc) {
+      live.sincronizando = false;
+      if (manual && btn) { btn.disabled = false; btn.textContent = '🔄 Atualizar sala'; }
+      if (live.papel !== 'aluno' || live.codigo !== cod) return;
+      if (!doc.exists) {
+        somSalaEncerrada();
+        mostrarToastDesfazer('O professor encerrou a sala ao vivo.');
+        sairDaSalaLive(false, true);
+        return;
+      }
+      var novo = doc.data() || {};
+      var mudou = salaMudouParaAluno(live.salaData, novo);
+      if (mudou || manual) {
+        aplicarEstadoSalaAluno(novo, false);
+        if (manual && !mudou && novo.status === 'lobby') {
+          mostrarToastDesfazer('✅ Conectado! Aguardando o professor iniciar.');
+        }
+      }
+    }).catch(function () {
+      live.sincronizando = false;
+      if (manual && btn) { btn.disabled = false; btn.textContent = '🔄 Atualizar sala'; }
+      if (manual) mostrarToastDesfazer('⚠️ Sem resposta agora. Verifique o Wi-Fi e tente de novo.');
     });
   }
 
@@ -9357,9 +9457,11 @@
         sairDaSalaLive(false, true);
         return;
       }
-      live.salaData = doc.data() || {};
-      renderTelaAlunoLive();
-    }, function () {});
+      var deCache = !!(doc.metadata && doc.metadata.fromCache);
+      aplicarEstadoSalaAluno(doc.data() || {}, deCache);
+    }, function () {
+      sincronizarSalaAlunoAgora(cod, false);
+    });
     live.unsubJogadores = db.collection('salas').doc(cod).collection('jogadores').onSnapshot(function (snap) {
       var arr = [];
       snap.forEach(function (d) {
@@ -9380,7 +9482,34 @@
       }
       renderTelaAlunoLive();
     }, function () {});
+
+    // Verificação automática de segurança a cada 2,2s: impede que qualquer celular fique preso na espera
+    // caso o navegador pause ou perca um push do WebSocket no Wi-Fi da escola.
+    live.syncPoll = setInterval(function () {
+      if (live.papel !== 'aluno' || live.codigo !== cod) return;
+      var s = live.salaData;
+      var precisaChecar = !s || s.status === 'lobby' || s.status === 'resultado' || s.status === 'placar' ||
+        (s.status === 'podio' && s.podioRevelado === false);
+      if (!precisaChecar && s.status === 'pergunta') {
+        var idx = s.perguntaAtual || 0;
+        var eu = meuJogadorLive();
+        var jaResp = (eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx])) || live.enviadoPergIdx === idx;
+        if (jaResp || !live.timer) precisaChecar = true;
+      }
+      if (precisaChecar) sincronizarSalaAlunoAgora(cod, false);
+    }, 2200);
   }
+
+  // Ressincroniza imediatamente quando o aluno volta para a aba, acorda o celular ou recupera o Wi-Fi
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && live.papel === 'aluno' && live.codigo) sincronizarSalaAlunoAgora(live.codigo, false);
+  });
+  window.addEventListener('focus', function () {
+    if (live.papel === 'aluno' && live.codigo) sincronizarSalaAlunoAgora(live.codigo, false);
+  });
+  window.addEventListener('online', function () {
+    if (live.papel === 'aluno' && live.codigo) sincronizarSalaAlunoAgora(live.codigo, false);
+  });
 
   function meuJogadorLive() {
     for (var i = 0; i < live.jogadores.length; i++) if (live.jogadores[i]._id === live.jogadorId) return live.jogadores[i];
@@ -9629,7 +9758,14 @@
         fill.style.width = pct + '%';
         fill.className = 'live-al-timer-fill' + (rest <= 5 ? ' urgente' : '');
       }
-      if (rest <= 0 && live.timer) { clearInterval(live.timer); live.timer = null; }
+      if (rest <= 0 && live.timer) {
+        clearInterval(live.timer);
+        live.timer = null;
+        if (live.papel === 'aluno' && live.codigo) {
+          var codFim = live.codigo;
+          setTimeout(function () { sincronizarSalaAlunoAgora(codFim, false); }, 900);
+        }
+      }
     }
     tickAl();
     live.timer = setInterval(tickAl, 350);
