@@ -2065,9 +2065,16 @@
         <button class="btn pequeno" id="btn-entrar-continuar" style="margin:0;">Continuar jogando</button>
       </div>
 
-      <div class="cartao ent-card">
+      <div class="seg dois azul-cheio" id="abas-papel-entrada" style="max-width:420px;margin:0 auto 14px;">
+        <div class="seg-thumb" id="thumb-papel-entrada"></div>
+        <button class="seg-btn sel" type="button" data-papel="aluno">🎒 Sou Aluno</button>
+        <button class="seg-btn" type="button" data-papel="professor">👨‍🏫 Sou Professor</button>
+      </div>
+
+      <!-- Painel Aluno -->
+      <div class="cartao ent-card" id="ent-painel-aluno">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-          <h2 class="ent-sec-titulo" style="margin:0;">🎒 Sou Aluno</h2>
+          <h2 class="ent-sec-titulo" style="margin:0;">🎒 Acesso do Aluno</h2>
           <div class="seg dois azul-cheio" id="abas-entrada" style="max-width:290px;flex:1;">
             <div class="seg-thumb" id="thumb-entrada"></div>
             <button class="seg-btn sel" type="button" data-modo-ent="novo">Primeiro acesso</button>
@@ -2099,20 +2106,30 @@
         <button class="btn bloco" id="btn-entrar-aluno">Criar perfil e jogar</button>
       </div>
 
+      <!-- Painel Professor / Admin -->
+      <div class="cartao ent-card" id="ent-painel-prof" style="text-align:center;" hidden>
+        <div style="font-size:46px;line-height:1;margin-bottom:8px;">👨‍🏫</div>
+        <h2 class="ent-sec-titulo" style="justify-content:center;font-size:22px;margin-bottom:6px;">Acesso do Professor</h2>
+        <p style="margin:0 0 18px;color:var(--suave);font-weight:700;font-size:14.5px;">Entre com sua conta Google autorizada para gerenciar turmas, alunos, relatórios e abrir eventos ao vivo (LiveClass).</p>
+        <div id="ent-prof-deslogado">
+          <button class="btn azul bloco" id="btn-entrar-admin" type="button">Entrar com Google (Professor)</button>
+        </div>
+        <div id="ent-prof-logado" hidden>
+          <div style="font-weight:900;color:var(--verde-texto);background:var(--verde-fundo);border:2px solid var(--verde);border-radius:14px;padding:10px 14px;margin-bottom:12px;" id="ent-prof-email-lbl">Conectado como Professor</div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn azul" id="btn-ir-painel-prof" type="button" style="margin:0;">Abrir Painel do Professor</button>
+            <button class="btn cinza" id="btn-sair-prof-entrada" type="button" style="margin:0;">Sair da conta</button>
+          </div>
+        </div>
+        <div class="modal-erro" id="ent-prof-erro" style="margin-top:10px;"></div>
+      </div>
+
       <div class="ent-admin-card" style="margin-bottom:14px;border-color:var(--roxo);background:var(--roxo-fundo);">
         <div class="ent-admin-info">
           <h2 style="color:var(--roxo-texto);">🎮 Entrar em Sala ao Vivo</h2>
           <p>O professor abriu um evento no datashow ou TV? Digite o código da sala!</p>
         </div>
         <button class="btn roxo pequeno" id="btn-abrir-live-entrada" style="margin:0;white-space:nowrap;">Entrar com código</button>
-      </div>
-
-      <div class="ent-admin-card">
-        <div class="ent-admin-info">
-          <h2>🔐 Painel do Professor (Admin)</h2>
-          <p>Entre com sua conta Google para criar turmas, editar alunos e ver relatórios.</p>
-        </div>
-        <button class="btn azul pequeno" id="btn-entrar-admin" style="margin:0;white-space:nowrap;">Entrar como Admin</button>
       </div>
     </div>
   </div>
@@ -2591,6 +2608,17 @@
           </div>
           <div class="modal-erro" id="turma-erro"></div>
           <div class="admin-lista" id="admin-lista-turmas"></div>
+          <div class="rel-bloco" id="admin-bloco-profs" hidden>
+            <h3 style="margin:0 0 4px;font-size:17px;">👩‍🏫 Professores autorizados</h3>
+            <p class="rel-bloco-sub">Adicione o e-mail Google da professora (ou outros professores) para liberar acesso ao Painel e à LiveClass.</p>
+            <div class="admin-form-linha">
+              <input class="modal-input" id="novo-prof-email" type="email" maxlength="80" placeholder="E-mail Google (ex.: professora@gmail.com)">
+              <input class="modal-input" id="novo-prof-nome" type="text" maxlength="32" placeholder="Nome (ex.: Profa. Maria)" style="max-width:210px;">
+              <button class="btn azul pequeno" id="btn-add-prof" type="button" style="margin:0;">Autorizar</button>
+            </div>
+            <div class="modal-erro" id="prof-erro"></div>
+            <div class="admin-lista" id="admin-lista-profs"></div>
+          </div>
         </div>
 
         <!-- Aba 3: Relatório -->
@@ -2942,26 +2970,55 @@
         atualizarStatusConexao(false, 'Modo local');
       });
 
-      auth.onAuthStateChanged(function (user) {
-        if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL) {
-          usuarioAdmin = user;
-          if ($('admin-email-info')) $('admin-email-info').innerHTML = 'Conectado como ' + esc(user.email);
-          $('admin-login-box').hidden = true;
-          $('admin-painel').hidden = false;
-          $('btn-sair-admin').hidden = false;
-          atualizarBotaoDesfazer();
-          if ($('tela-admin').className.indexOf('ativa') !== -1) carregarDadosAdmin();
-        } else {
-          if (user && user.email) {
-            $('admin-login-erro').innerHTML = 'O e-mail ' + esc(user.email) + ' não tem permissão de administrador.';
-            try { auth.signOut(); } catch (e) { /* ok */ }
-          }
-          usuarioAdmin = null;
-          $('admin-login-box').hidden = false;
-          $('admin-painel').hidden = true;
-          $('btn-sair-admin').hidden = true;
-          $('btn-desfazer-topo').hidden = true;
+      function ativarSessaoProfessor(user, ehAdminPrincipal) {
+        usuarioAdmin = user;
+        usuarioAdmin._ehPrincipal = !!ehAdminPrincipal;
+        if ($('admin-email-info')) $('admin-email-info').innerHTML = (ehAdminPrincipal ? 'Admin Principal · ' : 'Professor · ') + esc(user.email);
+        $('admin-login-box').hidden = true;
+        $('admin-painel').hidden = false;
+        $('btn-sair-admin').hidden = false;
+        if ($('admin-bloco-profs')) $('admin-bloco-profs').hidden = !ehAdminPrincipal;
+        if ($('ent-prof-deslogado')) $('ent-prof-deslogado').hidden = true;
+        if ($('ent-prof-logado')) $('ent-prof-logado').hidden = false;
+        if ($('ent-prof-email-lbl')) $('ent-prof-email-lbl').innerHTML = 'Conectado: ' + esc(user.email);
+        atualizarBotaoDesfazer();
+        if (typeof atualizarEstadoMenu === 'function') atualizarEstadoMenu();
+        if ($('tela-admin').className.indexOf('ativa') !== -1) carregarDadosAdmin();
+      }
+      function limparSessaoProfessor(msgErro) {
+        if (msgErro) {
+          if ($('admin-login-erro')) $('admin-login-erro').innerHTML = msgErro;
+          if ($('ent-prof-erro')) $('ent-prof-erro').innerHTML = msgErro;
         }
+        usuarioAdmin = null;
+        $('admin-login-box').hidden = false;
+        $('admin-painel').hidden = true;
+        $('btn-sair-admin').hidden = true;
+        $('btn-desfazer-topo').hidden = true;
+        if ($('ent-prof-deslogado')) $('ent-prof-deslogado').hidden = false;
+        if ($('ent-prof-logado')) $('ent-prof-logado').hidden = true;
+        if (typeof atualizarEstadoMenu === 'function') atualizarEstadoMenu();
+      }
+
+      auth.onAuthStateChanged(function (user) {
+        if (!user || !user.email) { limparSessaoProfessor(''); return; }
+        var em = user.email.toLowerCase();
+        if (em === ADMIN_EMAIL) {
+          ativarSessaoProfessor(user, true);
+          return;
+        }
+        // Verifica se o e-mail está na lista de professores autorizados no Firestore
+        db.collection('professores').doc(em).get().then(function (doc) {
+          if (doc.exists && !(doc.data() || {}).removido) {
+            ativarSessaoProfessor(user, false);
+          } else {
+            try { auth.signOut(); } catch (e) {}
+            limparSessaoProfessor('O e-mail ' + esc(user.email) + ' ainda não foi autorizado como professor.');
+          }
+        }).catch(function () {
+          try { auth.signOut(); } catch (e) {}
+          limparSessaoProfessor('Não foi possível verificar a permissão de ' + esc(user.email) + '.');
+        });
       });
     } catch (e) {
       fbOnline = false;
@@ -4934,7 +4991,7 @@
     $('sel-turma-perfil').value = estado.turma || (turmasCache[0] ? turmasCache[0].codigo : 'GERAL');
     var salvos = listarPerfisSalvos();
     var wrap = $('perfis-salvos-wrap');
-    if (salvos.length) {
+    if (usuarioAdmin && salvos.length) {
       var h = '';
       for (var i = 0; i < salvos.length; i++) {
         var s = salvos[i], ativo = estado.nome && chaveNome(s.nome) === chaveNome(estado.nome);
@@ -5694,7 +5751,7 @@
     $('admin-aba-turmas').hidden = (aba !== 'turmas');
     $('admin-aba-relatorio').hidden = (aba !== 'relatorio');
     if (aba === 'alunos') renderAdminAlunos();
-    if (aba === 'turmas') renderAdminTurmas();
+    if (aba === 'turmas') { renderAdminTurmas(); carregarProfessoresAdmin(); }
     if (aba === 'relatorio') renderAdminRelatorio();
   }
 
@@ -5800,7 +5857,7 @@
     Promise.all([p1, p2]).then(function () {
       atualizarKPIsAdmin();
       if (abaAdmin === 'alunos') renderAdminAlunos();
-      if (abaAdmin === 'turmas') renderAdminTurmas();
+      if (abaAdmin === 'turmas') { renderAdminTurmas(); carregarProfessoresAdmin(); }
       if (abaAdmin === 'relatorio') renderAdminRelatorio();
     });
   }
@@ -5998,6 +6055,37 @@
         '</div></div>';
     }
     box.innerHTML = h;
+  }
+
+  function carregarProfessoresAdmin() {
+    if (!db || !usuarioAdmin || !usuarioAdmin._ehPrincipal || !$('admin-lista-profs')) return;
+    db.collection('professores').get().then(function (snap) {
+      var arr = [];
+      snap.forEach(function (d) { var o = d.data() || {}; if (!o.removido) { o._id = d.id; arr.push(o); } });
+      var box = $('admin-lista-profs');
+      if (!arr.length) {
+        box.innerHTML = '<div class="vazio" style="padding:12px;">Nenhum outro professor autorizado ainda.</div>';
+        return;
+      }
+      var h = '';
+      for (var i = 0; i < arr.length; i++) {
+        h += '<div class="admin-item"><div class="admin-item-info"><div><b>' + esc(arr[i].nome || arr[i]._id) + '</b><span>' + esc(arr[i]._id) + '</span></div></div>' +
+          '<div class="admin-acoes"><button class="btn erro pequeno" type="button" data-rem-prof="' + esc(arr[i]._id) + '">Remover</button></div></div>';
+      }
+      box.innerHTML = h;
+    }).catch(function () {});
+  }
+  function adicionarProfessorAdmin() {
+    if (!db || !usuarioAdmin || !usuarioAdmin._ehPrincipal) return;
+    var em = ($('novo-prof-email').value || '').toLowerCase().replace(/^\s+|\s+$/g, '');
+    var nm = ($('novo-prof-nome').value || '').replace(/^\s+|\s+$/g, '');
+    if (!em || em.indexOf('@') === -1) { $('prof-erro').innerHTML = 'Digite um e-mail Google válido.'; return; }
+    $('prof-erro').innerHTML = '';
+    db.collection('professores').doc(em).set({ email: em, nome: nm || em, removido: false, criadoEm: new Date().getTime() }).then(function () {
+      $('novo-prof-email').value = ''; $('novo-prof-nome').value = '';
+      carregarProfessoresAdmin();
+      mostrarToastDesfazer('Professor(a) ' + (nm || em) + ' autorizado(a)!');
+    });
   }
 
   function criarNovaTurma() {
@@ -6481,7 +6569,46 @@
       mostrarTela('tela-inicio');
     }
   };
-  $('btn-entrar-admin').onclick = function () { mostrarTela('tela-admin'); };
+  function trocarPapelEntrada(papel) {
+    var bs = $('abas-papel-entrada').getElementsByTagName('button');
+    for (var i = 0; i < bs.length; i++) bs[i].className = 'seg-btn' + (bs[i].getAttribute('data-papel') === papel ? ' sel' : '');
+    $('thumb-papel-entrada').style.transform = 'translateX(' + (papel === 'aluno' ? 0 : 100) + '%)';
+    $('ent-painel-aluno').hidden = (papel !== 'aluno');
+    $('ent-painel-prof').hidden = (papel !== 'professor');
+    if ($('ent-prof-erro')) $('ent-prof-erro').innerHTML = '';
+  }
+  if ($('abas-papel-entrada')) $('abas-papel-entrada').onclick = function (ev) {
+    var b = acharBotao(ev.target, 'seg-btn');
+    if (b && b.getAttribute('data-papel')) trocarPapelEntrada(b.getAttribute('data-papel'));
+  };
+  function iniciarLoginGoogleProfessor() {
+    if ($('admin-login-erro')) $('admin-login-erro').innerHTML = '';
+    if ($('ent-prof-erro')) $('ent-prof-erro').innerHTML = '';
+    if (!auth) {
+      var m = 'Firebase indisponível no modo offline.';
+      if ($('admin-login-erro')) $('admin-login-erro').innerHTML = m;
+      if ($('ent-prof-erro')) $('ent-prof-erro').innerHTML = m;
+      return;
+    }
+    var provider = new window.firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider).then(function () {
+      mostrarTela('tela-admin');
+    }).catch(function (err) {
+      var msg = 'Não foi possível entrar (' + esc(err && err.code ? err.code : 'erro') + ').';
+      if ($('admin-login-erro')) $('admin-login-erro').innerHTML = msg;
+      if ($('ent-prof-erro')) $('ent-prof-erro').innerHTML = msg;
+    });
+  }
+  $('btn-entrar-admin').onclick = iniciarLoginGoogleProfessor;
+  if ($('btn-ir-painel-prof')) $('btn-ir-painel-prof').onclick = function () { mostrarTela('tela-admin'); };
+  if ($('btn-sair-prof-entrada')) $('btn-sair-prof-entrada').onclick = function () { if (auth) auth.signOut(); };
+  if ($('btn-add-prof')) $('btn-add-prof').onclick = adicionarProfessorAdmin;
+  if ($('admin-lista-profs')) $('admin-lista-profs').onclick = function (ev) {
+    var em = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-rem-prof');
+    if (em && db && usuarioAdmin && usuarioAdmin._ehPrincipal) {
+      db.collection('professores').doc(em).delete().then(carregarProfessoresAdmin);
+    }
+  };
 
   var atualSalvo = ler(CHAVE_ATUAL, null);
   if (atualSalvo && atualSalvo.nome) {
@@ -6500,7 +6627,7 @@
     mostrarTela('tela-entrada');
   }
 
-  $('btn-perfil').onclick = function () { abrirModalPerfil(null); };
+  $('btn-perfil').onclick = function () { if (estado.nome) abrirPerfilAluno(); else mostrarTela('tela-entrada'); };
   $('btn-salvar-perfil').onclick = confirmarNovoPerfil;
   $('btn-fechar-perfil').onclick = fecharModalPerfil;
   $('nome').onkeydown = function (ev) { if (ev.keyCode === 13) confirmarNovoPerfil(); };
@@ -6672,10 +6799,15 @@
       $('menu-nome').innerHTML = esc(primeiroNome(estado.nome) || estado.nome);
       $('menu-sub').innerHTML = 'Turma ' + esc(estado.turma || 'GERAL') + ' · Nível ' + nv.num + ' · Ver perfil';
       $('menu-saldo-loja').innerHTML = '⭐ ' + fmt(saldoLojaAtual());
+    } else if (usuarioAdmin) {
+      $('menu-av').innerHTML = '👨‍🏫';
+      $('menu-nome').innerHTML = 'Professor(a)';
+      $('menu-sub').innerHTML = esc(usuarioAdmin.email || 'Painel Admin');
+      $('menu-saldo-loja').innerHTML = '⭐ 0';
     } else {
       $('menu-av').innerHTML = '👤';
       $('menu-nome').innerHTML = 'Visitante';
-      $('menu-sub').innerHTML = 'Toque em Trocar para entrar';
+      $('menu-sub').innerHTML = 'Toque para entrar';
       $('menu-saldo-loja').innerHTML = '⭐ 0';
     }
     if ($('menu-st-escuro')) {
