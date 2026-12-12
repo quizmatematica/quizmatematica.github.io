@@ -57,6 +57,20 @@
     </div>
   </div>
 
+  <!-- CAIXA DE RECADOS DO ALUNO (HISTÓRICO COMPLETO NO CANTO SUPERIOR DIREITO) -->
+  <div class="modal-fundo" id="modal-caixa-recados-aluno" hidden role="dialog" aria-modal="true" aria-label="Meus recados do professor" style="z-index:1680;">
+    <div class="modal-caixa" style="max-width:460px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <h3 style="margin:0;">💬 Recados do Professor</h3>
+        <button class="btn cinza pequeno" id="btn-fechar-caixa-rec" type="button" style="margin:0;padding:6px 11px;">✕</button>
+      </div>
+      <div class="rec-inbox-lista" id="rec-inbox-lista">
+        <div class="vazio">Nenhum recado do professor ainda.</div>
+      </div>
+      <button class="btn" id="btn-ok-caixa-rec" type="button" style="width:100%;">Fechar</button>
+    </div>
+  </div>
+
   <!-- TELA DE CARREGAMENTO CLEAN ESTILO DUOLINGO (MINIGAME) -->
   <div class="mg-loader" id="mg-loader" hidden role="status" aria-live="polite" aria-label="Carregando Corrida do Pi">
     <div class="mg-loader-box">
@@ -498,6 +512,7 @@
   }
   .seg.dois { grid-template-columns: 1fr 1fr; }
   .seg.tres { grid-template-columns: 1fr 1fr 1fr; }
+  .seg.quatro { grid-template-columns: repeat(4, 1fr); }
   .seg-thumb {
     position: absolute; top: 4px; left: 4px; bottom: 4px;
     border-radius: 12px; background: var(--superficie);
@@ -507,6 +522,7 @@
   }
   .seg.dois .seg-thumb { width: calc((100% - 8px) / 2); }
   .seg.tres .seg-thumb { width: calc((100% - 8px) / 3); }
+  .seg.quatro .seg-thumb { width: calc((100% - 8px) / 4); }
   .seg.laranja .seg-thumb { border-color: var(--laranja); box-shadow: 0 3px 0 var(--laranja); background: var(--superficie); }
   .seg.azul-cheio .seg-thumb { background: var(--azul); border-color: var(--azul); box-shadow: 0 3px 0 var(--azul-sombra); }
 
@@ -914,23 +930,174 @@
   .admin-linha-meta .badge-recado-st { margin-left: 0; font-size: 11px; padding: 1px 7px; }
   .admin-acoes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
   .admin-act-btn {
-    border: 1.5px solid var(--borda); background: var(--superficie-2); color: var(--tinta-forte);
-    border-radius: 11px; padding: 7px 11px; height: 34px;
-    font-family: inherit; font-size: 12.5px; font-weight: 800;
+    border: 2px solid var(--borda-forte); border-bottom-width: 4px;
+    background: var(--superficie); color: var(--tinta-forte);
+    border-radius: 12px; padding: 0 12px; height: 36px;
+    font-family: inherit; font-size: 12.5px; font-weight: 900;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    transition: background-color .14s ease, border-color .14s ease, color .14s ease, transform .08s ease;
+    transition: transform .08s ease, background-color .14s ease, border-color .14s ease, color .14s ease;
   }
-  .admin-act-btn:hover { background: var(--superficie); border-color: var(--borda-forte); }
-  .admin-act-btn:active { transform: translateY(1px); }
+  .admin-act-btn:hover { background: var(--superficie-2); }
+  .admin-act-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
   .admin-act-btn.recado {
-    background: var(--azul-fundo); border-color: rgba(28, 176, 246, .4); color: var(--azul-texto);
+    background: var(--azul); border-color: var(--azul-sombra); color: #fff;
   }
-  .admin-act-btn.recado:hover { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .admin-act-btn.recado:hover { filter: brightness(1.06); background: var(--azul); }
   .admin-act-btn.perigo {
-    width: 34px; padding: 0; color: var(--suave); background: transparent;
+    width: 36px; padding: 0; color: var(--suave);
+    background: var(--superficie-2); border-color: var(--borda);
   }
   .admin-act-btn.perigo:hover {
     background: var(--erro-fundo); border-color: var(--erro); color: var(--erro-texto);
+  }
+
+  /* Botão de Recados no canto superior direito do aluno */
+  .btn-recados-topo { position: relative; font-size: 19px; }
+  .rec-badge-topo {
+    position: absolute; top: -5px; right: -5px;
+    min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+    background: #ef4444; color: #fff; border: 2px solid var(--superficie);
+    font-size: 11px; font-weight: 900; line-height: 15px; text-align: center;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, .45);
+  }
+  .rec-badge-topo[hidden] { display: none !important; }
+
+  /* Caixa de Recados do Aluno */
+  .rec-inbox-lista {
+    display: flex; flex-direction: column; gap: 10px;
+    max-height: 55vh; overflow-y: auto; margin: 12px 0 14px; text-align: left;
+  }
+  .rec-inbox-card {
+    background: var(--superficie-2); border: 2px solid var(--borda);
+    border-radius: 16px; padding: 12px 14px;
+  }
+  .rec-inbox-card.novo {
+    border-color: var(--azul); background: var(--azul-fundo);
+  }
+  .rec-inbox-card-topo {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 5px; font-size: 12px; font-weight: 900; color: var(--suave);
+  }
+  .rec-inbox-card-txt {
+    font-size: 14.5px; font-weight: 800; color: var(--tinta-forte);
+    line-height: 1.45; white-space: pre-wrap; word-break: break-word;
+  }
+  .rec-tag-novo {
+    background: var(--azul); color: #fff; font-size: 10.5px; font-weight: 900;
+    padding: 2px 7px; border-radius: 999px; text-transform: uppercase;
+  }
+
+  /* Ecossistema de Recados no Painel do Professor (2 colunas estilo WhatsApp clean) */
+  .rec-wa-wrap {
+    display: grid; grid-template-columns: 310px 1fr; gap: 14px;
+    min-height: 500px; max-height: 620px;
+  }
+  .rec-wa-col {
+    background: var(--superficie-3); border: 2px solid var(--borda);
+    border-radius: 20px; display: flex; flex-direction: column; overflow: hidden;
+    min-height: 0;
+  }
+  .rec-wa-lista-topo {
+    padding: 12px; border-bottom: 1.5px solid var(--borda);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .rec-wa-filtros { display: flex; gap: 6px; }
+  .rec-wa-fbtn {
+    flex: 1; border: 1.5px solid var(--borda); background: var(--superficie-2);
+    color: var(--suave); border-radius: 999px; padding: 5px 8px;
+    font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer;
+  }
+  .rec-wa-fbtn.ativo {
+    background: var(--azul); border-color: var(--azul); color: #fff;
+  }
+  .rec-wa-lista {
+    flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .rec-wa-row {
+    display: flex; align-items: center; gap: 10px; padding: 9px 10px;
+    border-radius: 14px; cursor: pointer; border: 1.5px solid transparent;
+    background: transparent; text-align: left; width: 100%; font-family: inherit;
+    transition: background-color .13s ease, border-color .13s ease;
+  }
+  .rec-wa-row:hover { background: var(--superficie-2); }
+  .rec-wa-row.ativo {
+    background: var(--azul-fundo); border-color: var(--azul);
+  }
+  .rec-wa-row-av {
+    position: relative; width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+    background: var(--superficie-2); border: 1.5px solid var(--borda);
+    display: flex; align-items: center; justify-content: center; font-size: 21px;
+  }
+  .rec-wa-row-body { flex: 1; min-width: 0; }
+  .rec-wa-row-l1 {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .rec-wa-row-nome {
+    font-size: 13.5px; font-weight: 900; color: var(--tinta-forte);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rec-wa-row-hora {
+    font-size: 11px; font-weight: 800; color: var(--suave); flex-shrink: 0;
+  }
+  .rec-wa-row-l2 {
+    display: flex; align-items: center; gap: 5px; margin-top: 2px;
+    font-size: 12px; font-weight: 700; color: var(--suave);
+  }
+  .rec-wa-prev {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1;
+  }
+  .rec-tick { font-weight: 900; font-size: 12px; flex-shrink: 0; }
+  .rec-tick.lido { color: #38bdf8; }
+  .rec-tick.enviado { color: var(--suave); }
+
+  .rec-wa-hdr {
+    padding: 12px 16px; border-bottom: 1.5px solid var(--borda);
+    background: var(--superficie-2);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .rec-wa-hdr-esq { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .rec-wa-hdr-tit { font-size: 15.5px; font-weight: 900; color: var(--tinta-forte); }
+  .rec-wa-hdr-sub { font-size: 12px; font-weight: 800; color: var(--suave); }
+  .rec-wa-feed {
+    flex: 1; overflow-y: auto; padding: 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .rec-wa-bolha {
+    align-self: flex-end; max-width: 82%;
+    background: linear-gradient(135deg, rgba(28, 176, 246, .16), rgba(59, 130, 246, .14));
+    border: 1.5px solid rgba(28, 176, 246, .42);
+    border-radius: 18px 18px 4px 18px; padding: 10px 13px;
+    position: relative;
+  }
+  .rec-wa-bolha-txt {
+    font-size: 14px; font-weight: 800; color: var(--tinta-forte);
+    line-height: 1.45; white-space: pre-wrap; word-break: break-word;
+  }
+  .rec-wa-bolha-rod {
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+    margin-top: 6px; font-size: 11px; font-weight: 800; color: var(--suave);
+  }
+  .rec-wa-del {
+    border: none; background: transparent; color: var(--suave);
+    font-size: 12px; font-weight: 900; cursor: pointer; padding: 0 4px;
+  }
+  .rec-wa-del:hover { color: var(--erro-texto); }
+  .rec-wa-comp {
+    padding: 10px 14px 12px; border-top: 1.5px solid var(--borda);
+    background: var(--superficie-2);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .rec-wa-comp-linha { display: flex; gap: 8px; align-items: flex-end; }
+  .rec-wa-input {
+    flex: 1; min-height: 44px; max-height: 96px; resize: none;
+    border: 2px solid var(--borda); border-radius: 14px; padding: 10px 12px;
+    background: var(--superficie); color: var(--tinta-forte);
+    font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.35;
+  }
+  .rec-wa-input:focus { outline: none; border-color: var(--azul); }
+  @media (max-width: 820px) {
+    .rec-wa-wrap { grid-template-columns: 1fr; max-height: none; }
+    .rec-wa-col { min-height: 320px; max-height: 440px; }
   }
   .admin-item-av { font-size: 30px; line-height: 1; flex-shrink: 0; }
 
@@ -3301,6 +3468,99 @@
     background: linear-gradient(135deg, rgba(28, 176, 246, .14), rgba(168, 85, 247, .14), rgba(34, 197, 94, .12));
     box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
   }
+
+/* === BLINDAGEM & CONFIABILIDADE (SYNC PILL, PRIVACIDADE, PAGINAÇÃO, REDUCED MOTION) === */
+#sync-pill {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 2px solid var(--borda);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  cursor: default;
+  max-width: calc(100vw - 32px);
+}
+#sync-pill[hidden] { display: none !important; }
+#sync-pill.ok { border-color: var(--verde); color: var(--verde-texto); background: var(--verde-fundo); }
+#sync-pill.warn { border-color: var(--amarelo); color: var(--texto); cursor: pointer; }
+#sync-pill.err { border-color: var(--erro); color: var(--erro); cursor: pointer; }
+#sync-pill .sync-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--verde);
+}
+#sync-pill.warn .sync-dot { background: var(--amarelo); }
+#sync-pill.err .sync-dot { background: var(--erro); }
+
+.ent-priv-bar {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1.5px solid var(--borda);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--suave);
+}
+.ent-priv-link {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  color: var(--azul-texto);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ent-priv-link:hover { opacity: 0.85; }
+
+.rel-pag-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--superficie-2);
+  border: 2px solid var(--borda);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--suave);
+}
+.rel-pag-bar[hidden] { display: none !important; }
+
+.priv-lista {
+  margin: 10px 0 16px;
+  padding-left: 18px;
+  color: var(--texto);
+  font-size: 13.5px;
+  line-height: 1.55;
+  font-weight: 700;
+}
+.priv-lista li { margin-bottom: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -3415,6 +3675,40 @@
 <div id="toast-desfazer" hidden>
   <span id="toast-texto">Alteração salva.</span>
   <button id="btn-desfazer-toast">Desfazer</button>
+</div>
+
+<!-- Indicador de sincronização na nuvem -->
+<div id="sync-pill" hidden role="status" aria-live="polite" title="Status de salvamento">
+  <span class="sync-dot"></span>
+  <span id="sync-pill-txt">Salvo na nuvem</span>
+</div>
+
+<!-- Modal: Privacidade e Dados -->
+<div class="modal-fundo" id="modal-privacidade" hidden>
+  <div class="modal-caixa" style="max-width:460px;text-align:left;">
+    <h2 style="margin:0 0 6px;font-size:20px;">🔒 Privacidade e Dados</h2>
+    <p style="margin:0 0 8px;font-size:13.5px;color:var(--suave);font-weight:700;">O Aventura do Pi foi feito para uso escolar seguro e transparente:</p>
+    <ul class="priv-lista">
+      <li><b>Use primeiro nome ou apelido:</b> não é necessário informar nome completo, CPF, telefone ou endereço.</li>
+      <li><b>O que é salvo:</b> apenas o nome/apelido escolhido, turma, avatar, XP, medalhas, itens da Lojinha e desempenho nas rodadas.</li>
+      <li><b>Ranking público:</b> exibe somente o primeiro nome/apelido, turma, avatar e XP — nunca o PIN ou recados.</li>
+      <li><b>Controle da escola:</b> professores autorizados podem editar ou <b>excluir definitivamente</b> qualquer perfil na Lixeira do Painel a pedido do aluno ou responsável.</li>
+    </ul>
+    <button class="btn bloco" id="btn-fechar-privacidade" type="button">Entendi</button>
+  </div>
+</div>
+
+<!-- Modal: Confirmar exclusão definitiva da Lixeira -->
+<div class="modal-fundo" id="modal-confirmar-exclusao" hidden>
+  <div class="modal-caixa" style="max-width:420px;text-align:center;">
+    <div style="font-size:40px;line-height:1;margin-bottom:8px;">⚠️</div>
+    <h2 style="margin:0 0 8px;font-size:20px;">Apagar definitivamente?</h2>
+    <p id="conf-excl-msg" style="margin:0 0 16px;font-size:14px;color:var(--suave);font-weight:700;line-height:1.45;"></p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn cinza" id="btn-cancelar-excl-def" type="button" style="margin:0;">Cancelar</button>
+      <button class="btn erro" id="btn-confirmar-excl-def" type="button" style="margin:0;">Sim, apagar de vez</button>
+    </div>
+  </div>
 </div>
 
 <!-- Modal: Acessibilidade (Conforto visual e voz) -->
@@ -3610,8 +3904,8 @@
           </div>
           <div class="ent-nome-pin-grid">
             <div>
-              <label for="ent-nome" style="display:block;font-size:13px;font-weight:800;color:var(--suave);margin-bottom:5px;">Nome e sobrenome</label>
-              <input class="modal-input" id="ent-nome" type="text" maxlength="32" placeholder="Ex.: João Silva" autocomplete="off">
+              <label for="ent-nome" style="display:block;font-size:13px;font-weight:800;color:var(--suave);margin-bottom:5px;">Nome ou apelido</label>
+              <input class="modal-input" id="ent-nome" type="text" maxlength="32" placeholder="Ex.: João S. (ou apelido)" autocomplete="off">
             </div>
             <div>
               <label for="ent-pin" style="display:block;font-size:13px;font-weight:800;color:var(--suave);margin-bottom:5px;">PIN (4 números)</label>
@@ -3626,6 +3920,10 @@
         </div>
         <div class="modal-erro" id="ent-erro" style="margin-bottom:8px;"></div>
         <button class="btn bloco" id="btn-entrar-aluno">Criar perfil e jogar</button>
+        <div class="ent-priv-bar">
+          <span>Dica: pode usar só o primeiro nome ou apelido.</span>
+          <button class="ent-priv-link" id="btn-abrir-privacidade" type="button">🔒 Privacidade e dados</button>
+        </div>
       </div>
 
       <!-- Painel Professor / Admin -->
@@ -3690,6 +3988,7 @@
           <span id="perfil-nome-topo">Escolher aluno</span>
           <span class="trocar-lbl" id="perfil-turma-topo">Trocar</span>
         </button>
+        <button class="btn-icon btn-recados-topo" id="btn-recados-topo" type="button" title="Recados do Professor" aria-label="Recados do Professor">💬<span class="rec-badge-topo" id="badge-recados-topo" hidden>0</span></button>
         <button class="btn-icon" id="btn-som" title="Desligar som e voz"></button>
       </div>
     </div>
@@ -4117,11 +4416,12 @@
       </div>
 
       <div class="cartao cartao-mb">
-        <div class="abas-wrap" style="max-width:480px;margin-bottom:18px;">
-          <div class="seg tres azul-cheio" id="abas-admin">
+        <div class="abas-wrap" style="max-width:560px;margin-bottom:18px;">
+          <div class="seg quatro azul-cheio" id="abas-admin">
             <div class="seg-thumb" id="thumb-admin"></div>
             <button class="seg-btn sel" data-aba="alunos">Alunos</button>
             <button class="seg-btn" data-aba="turmas">Turmas</button>
+            <button class="seg-btn" data-aba="recados">💬 Recados</button>
             <button class="seg-btn" data-aba="relatorio">Relatório</button>
           </div>
         </div>
@@ -4141,8 +4441,8 @@
             <button class="chip" id="btn-toggle-lixeira">Lixeira</button>
           </div>
           <div class="admin-online-bar" id="admin-online-bar">
-            <span class="admin-online-pill"><span class="admin-online-dot"></span><span id="admin-online-cont">0 online agora</span></span>
-            <button class="btn azul pequeno" id="btn-admin-recado-turma" type="button" style="margin:0;">💬 Mandar recado</button>
+            <span class="admin-online-pill"><span class="admin-online-dot"></span><span id="admin-online-cont">Nenhum aluno online agora</span></span>
+            <span style="font-size:12px;font-weight:800;color:var(--suave);">Presença atualizada automaticamente</span>
           </div>
           <div class="admin-lista" id="admin-lista-alunos"></div>
         </div>
@@ -4170,11 +4470,64 @@
           </div>
         </div>
 
+        <!-- Aba 3: Recados (estilo WhatsApp em 2 colunas) -->
+        <div id="admin-aba-recados" hidden>
+          <div class="rec-wa-wrap">
+            <div class="rec-wa-col">
+              <div class="rec-wa-lista-topo">
+                <button class="btn azul pequeno" id="btn-wa-broadcast" type="button" style="width:100%;margin:0;">📢 Enviar para Turma / Todos</button>
+                <input class="admin-busca" id="rec-wa-busca" type="text" placeholder="Buscar aluno..." style="margin:0;width:100%;">
+                <div class="rec-wa-filtros" id="rec-wa-filtros">
+                  <button class="rec-wa-fbtn ativo" type="button" data-rf="todos">Todos</button>
+                  <button class="rec-wa-fbtn" type="button" data-rf="com">Com recado</button>
+                  <button class="rec-wa-fbtn" type="button" data-rf="online">Online</button>
+                </div>
+              </div>
+              <div class="rec-wa-lista" id="rec-wa-lista"></div>
+            </div>
+
+            <div class="rec-wa-col">
+              <div class="rec-wa-hdr" id="rec-wa-hdr">
+                <div class="rec-wa-hdr-esq">
+                  <div class="rec-wa-row-av" id="rec-wa-hdr-av">💬</div>
+                  <div>
+                    <div class="rec-wa-hdr-tit" id="rec-wa-hdr-tit">Selecione um aluno</div>
+                    <div class="rec-wa-hdr-sub" id="rec-wa-hdr-sub">Escolha na coluna ao lado ou clique em Enviar para Turma / Todos</div>
+                  </div>
+                </div>
+                <select class="select-limpo" id="rec-wa-turma-dest" hidden style="min-width:150px;"></select>
+              </div>
+
+              <div class="rec-wa-feed" id="rec-wa-feed">
+                <div class="vazio" style="margin:auto;">Escolha um aluno à esquerda para ver o histórico de recados e enviar mensagens.</div>
+              </div>
+
+              <div class="rec-wa-comp" id="rec-wa-comp">
+                <div id="rec-wa-aviso-todos" hidden style="background:var(--amarelo-fundo);color:var(--amarelo-texto);border:1.5px solid var(--amarelo);border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:800;"></div>
+                <div class="recado-chips" id="rec-wa-chips" style="margin:0;">
+                  <button class="recado-chip" type="button" data-msg="👏 Parabéns pelo esforço hoje! Continue assim!">👏 Parabéns</button>
+                  <button class="recado-chip" type="button" data-msg="📚 Hoje vamos treinar a missão de Multiplicação!">📚 Multiplicação</button>
+                  <button class="recado-chip" type="button" data-msg="⏰ Falta 5 minutinhos! Termine sua rodada e guarde o tablet.">⏰ Finalizar</button>
+                  <button class="recado-chip" type="button" data-msg="⭐ Você está evoluindo muito bem! Tente ganhar 3 estrelas hoje!">⭐ Motivação</button>
+                </div>
+                <div class="rec-wa-comp-linha">
+                  <textarea class="rec-wa-input" id="rec-wa-input" maxlength="240" placeholder="Escreva um recado..."></textarea>
+                  <button class="btn" id="btn-wa-enviar" type="button" style="margin:0;padding:11px 18px;">Enviar ➤</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Aba 3: Relatório -->
         <div id="admin-aba-relatorio" hidden>
           <div class="admin-bar">
             <select class="select-limpo" id="rel-filtro-turma"></select>
             <span style="font-weight:800;color:var(--suave);font-size:14px;" id="rel-resumo"></span>
+          </div>
+          <div class="rel-pag-bar" id="rel-paginacao-bar" hidden>
+            <span id="rel-paginacao-txt">Mostrando as 500 rodadas mais recentes.</span>
+            <button class="btn cinza pequeno" id="btn-rel-carregar-mais" type="button" style="margin:0;">Carregar mais rodadas (+500)</button>
           </div>
 
           <h2 class="rel-bloco-titulo">📊 Desempenho por assunto</h2>
@@ -6403,10 +6756,26 @@
       moldura: v.moldura || 'nenhuma'
     };
   }
+  var AVATARES_PERMITIDOS = (function () {
+    var mapa = {};
+    for (var i = 0; i < AVATARES.length; i++) mapa[AVATARES[i]] = 1;
+    for (var j = 0; j < LOJA_ITENS.length; j++) if (LOJA_ITENS[j].cat === 'bichinho') mapa[LOJA_ITENS[j].val] = 1;
+    return mapa;
+  })();
+  var MOLDURAS_PERMITIDAS = { nenhuma: 1, gelo: 1, fogo: 1, galaxia: 1, arco: 1, ouro: 1 };
+  function avatarSeguro(av) {
+    var v = String(av || '');
+    return AVATARES_PERMITIDOS[v] ? v : AVATARES[0];
+  }
+  function molduraSegura(m) {
+    var v = String(m || 'nenhuma');
+    return MOLDURAS_PERMITIDAS[v] ? v : 'nenhuma';
+  }
   function avatarBadgeHTML(avatar, moldura, tam) {
-    var mCls = (moldura && moldura !== 'nenhuma') ? (' m-' + moldura) : '';
-    var tCls = tam ? (' ' + tam) : '';
-    return '<span class="av-moldura' + mCls + tCls + '">' + (avatar || '🦊') + '</span>';
+    var mSeg = molduraSegura(moldura);
+    var mCls = mSeg !== 'nenhuma' ? (' m-' + mSeg) : '';
+    var tCls = (tam === 'sm' || tam === 'lg') ? (' ' + tam) : '';
+    return '<span class="av-moldura' + mCls + tCls + '">' + avatarSeguro(avatar) + '</span>';
   }
   function saldoLojaAtual() {
     if (!estado.nome) return 0;
@@ -6849,55 +7218,168 @@
     for (var i = 0; i < lista.length; i++) (lista[i].modo === 'relampago' ? rl : cl).push(lista[i]);
     gravar(CHAVE_PLACAR, ordenarPlacar(cl, 'classico').slice(0, 30).concat(ordenarPlacar(rl, 'relampago').slice(0, 30)));
 
-    // 2. Sincroniza com o Firestore
+    // 2. Sincroniza com o Firestore (com aviso visível + fila offline)
+    var aid = estado.alunoId || alunoDocId(r.turma, r.nome, estado.pin);
+    var payloadPartida = {
+      turma: r.turma || 'GERAL',
+      alunoId: aid,
+      nome: r.nome,
+      avatar: avatarSeguro(r.avatar),
+      modo: r.modo,
+      tema: r.tema,
+      nivel: r.nivel,
+      acertos: r.acertos,
+      total: r.total,
+      pontos: r.pontos,
+      quando: r.quando,
+      excluido: false
+    };
     if (db && fbOnline) {
-      var aid = estado.alunoId || alunoDocId(r.turma, r.nome, estado.pin);
       try {
-        db.collection('partidas').add({
-          turma: r.turma || 'GERAL',
-          alunoId: aid,
-          nome: r.nome,
-          avatar: r.avatar,
-          modo: r.modo,
-          tema: r.tema,
-          nivel: r.nivel,
-          acertos: r.acertos,
-          total: r.total,
-          pontos: r.pontos,
-          quando: r.quando,
-          excluido: false
-        }).catch(function () { /* ignora offline */ });
-      } catch (e) { /* ok */ }
+        db.collection('partidas').add(payloadPartida).then(function () {
+          mostrarSyncPill('ok', 'Pontuação salva na nuvem ✓');
+        }).catch(function () {
+          enfileirarSync({ tipo: 'partida', dados: payloadPartida });
+        });
+      } catch (e) {
+        enfileirarSync({ tipo: 'partida', dados: payloadPartida });
+      }
+    } else {
+      enfileirarSync({ tipo: 'partida', dados: payloadPartida });
     }
   }
 
-  function sincronizarAlunoNuvem(nome, turma, perfil, pontosExtras) {
-    if (!db || !fbOnline || !nome) return;
-    var aid = estado.alunoId || alunoDocId(turma, nome, perfil.pin || estado.pin);
+  var CHAVE_FILA_SYNC = 'quizPi_filaSync_v1';
+  var syncPillTimer = null, processandoFilaSync = false;
+
+  function mostrarSyncPill(tipo, texto) {
+    var el = $('sync-pill'), tx = $('sync-pill-txt');
+    if (!el || !tx) return;
+    if (syncPillTimer) { clearTimeout(syncPillTimer); syncPillTimer = null; }
+    el.className = tipo || 'ok';
+    tx.textContent = texto || 'Salvo na nuvem ✓';
+    el.hidden = false;
+    if (tipo === 'ok') {
+      syncPillTimer = setTimeout(function () { el.hidden = true; }, 2800);
+    }
+  }
+
+  function lerFilaSync() {
     try {
-      var ref = db.collection('alunos').doc(aid);
-      var dados = {
-        turma: turma || 'GERAL',
-        nome: nome,
-        chave: chaveNome(nome),
-        avatar: perfil.avatar || estado.avatar || AVATARES[0],
-        ganhas: perfil.ganhas || [],
-        temas: perfil.temas || [],
-        conforto: !!perfil.conforto,
-        letraEnorme: !!perfil.letraEnorme,
-        leituraAuto: !!perfil.leituraAuto,
-        piVisual: perfil.piVisual || { cor: 'azul', chapeu: 'nenhum', oculos: 'nenhum', extra: 'nenhum' },
-        lojaItens: perfil.lojaItens || ['cor_azul', 'ch_nenhum', 'oc_nenhum', 'ex_nenhum'],
-        gastoLoja: perfil.gastoLoja || 0,
-        estrelasTema: perfil.estrelasTema || {},
+      var raw = localStorage.getItem(CHAVE_FILA_SYNC);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function gravarFilaSync(arr) {
+    try { localStorage.setItem(CHAVE_FILA_SYNC, JSON.stringify((arr || []).slice(-40))); } catch (e) {}
+  }
+
+  function enfileirarSync(item) {
+    var fila = lerFilaSync();
+    fila.push(item);
+    gravarFilaSync(fila);
+    var n = fila.length;
+    mostrarSyncPill('warn', 'Sem internet — salvo no aparelho (' + n + ' pendente' + (n > 1 ? 's' : '') + ')');
+  }
+
+  function sincronizarRankingPublico(aid, info, pontosExtras) {
+    if (!db || !fbOnline || !aid || !info) return;
+    try {
+      var pub = {
+        nome: primeiroNome(info.nome) || 'Aluno',
+        turma: info.turma || 'GERAL',
+        avatar: avatarSeguro(info.avatar),
+        moldura: molduraSegura((info.piVisual && info.piVisual.moldura) || info.moldura),
+        ganhasCount: Array.isArray(info.ganhas) ? info.ganhas.length : Number(info.ganhasCount || 0),
+        excluido: !!info.excluido,
         atualizadoEm: new Date().getTime()
       };
+      if (pontosExtras) {
+        pub.pontosTotal = window.firebase.firestore.FieldValue.increment(pontosExtras);
+      } else if (typeof info.pontosTotal === 'number') {
+        pub.pontosTotal = info.pontosTotal;
+      }
+      db.collection('ranking').doc(aid).set(pub, { merge: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function processarFilaSync() {
+    if (processandoFilaSync || !db || !fbOnline) return;
+    var fila = lerFilaSync();
+    if (!fila.length) return;
+    processandoFilaSync = true;
+    var restantes = [];
+    var chain = Promise.resolve();
+    fila.forEach(function (item) {
+      chain = chain.then(function () {
+        if (item.tipo === 'partida' && item.dados) {
+          return db.collection('partidas').add(item.dados).catch(function () { restantes.push(item); });
+        }
+        if (item.tipo === 'aluno' && item.aid && item.dados) {
+          var payload = {};
+          for (var k in item.dados) if (Object.prototype.hasOwnProperty.call(item.dados, k)) payload[k] = item.dados[k];
+          if (item.pontosExtras) {
+            payload.pontosTotal = window.firebase.firestore.FieldValue.increment(item.pontosExtras);
+            payload.partidas = window.firebase.firestore.FieldValue.increment(1);
+          }
+          return db.collection('alunos').doc(item.aid).set(payload, { merge: true }).then(function () {
+            sincronizarRankingPublico(item.aid, item.dados, item.pontosExtras || 0);
+          }).catch(function () { restantes.push(item); });
+        }
+      });
+    });
+    chain.then(function () {
+      gravarFilaSync(restantes);
+      processandoFilaSync = false;
+      if (!restantes.length) {
+        mostrarSyncPill('ok', 'Dados sincronizados na nuvem ✓');
+      } else {
+        mostrarSyncPill('err', 'Falha ao sincronizar (' + restantes.length + ') — toque para tentar');
+      }
+    });
+  }
+
+  function sincronizarAlunoNuvem(nome, turma, perfil, pontosExtras) {
+    if (!nome) return;
+    var aid = estado.alunoId || alunoDocId(turma, nome, perfil.pin || estado.pin);
+    var dadosBase = {
+      turma: turma || 'GERAL',
+      nome: nome,
+      chave: chaveNome(nome),
+      avatar: avatarSeguro(perfil.avatar || estado.avatar || AVATARES[0]),
+      ganhas: perfil.ganhas || [],
+      temas: perfil.temas || [],
+      conforto: !!perfil.conforto,
+      letraEnorme: !!perfil.letraEnorme,
+      leituraAuto: !!perfil.leituraAuto,
+      piVisual: perfil.piVisual || { cor: 'azul', chapeu: 'nenhum', oculos: 'nenhum', extra: 'nenhum' },
+      lojaItens: perfil.lojaItens || ['cor_azul', 'ch_nenhum', 'oc_nenhum', 'ex_nenhum'],
+      gastoLoja: perfil.gastoLoja || 0,
+      estrelasTema: perfil.estrelasTema || {},
+      atualizadoEm: new Date().getTime()
+    };
+    if (!db || !fbOnline) {
+      if (pontosExtras) enfileirarSync({ tipo: 'aluno', aid: aid, dados: dadosBase, pontosExtras: pontosExtras });
+      return;
+    }
+    try {
+      var ref = db.collection('alunos').doc(aid);
+      var dados = {};
+      for (var k in dadosBase) if (Object.prototype.hasOwnProperty.call(dadosBase, k)) dados[k] = dadosBase[k];
       if (pontosExtras) {
         dados.pontosTotal = window.firebase.firestore.FieldValue.increment(pontosExtras);
         dados.partidas = window.firebase.firestore.FieldValue.increment(1);
       }
-      ref.set(dados, { merge: true }).catch(function () { /* ok */ });
-    } catch (e) { /* ok */ }
+      ref.set(dados, { merge: true }).then(function () {
+        sincronizarRankingPublico(aid, dadosBase, pontosExtras || 0);
+        if (pontosExtras) mostrarSyncPill('ok', 'Salvo na nuvem ✓');
+      }).catch(function () {
+        enfileirarSync({ tipo: 'aluno', aid: aid, dados: dadosBase, pontosExtras: pontosExtras || 0 });
+      });
+    } catch (e) {
+      enfileirarSync({ tipo: 'aluno', aid: aid, dados: dadosBase, pontosExtras: pontosExtras || 0 });
+    }
   }
 
   function puxarPerfilDaNuvem(nome, turma) {
@@ -7440,11 +7922,16 @@
             return;
           }
           // Mesmo que já exista outro aluno com o mesmo nome e sobrenome, usa aidNovo (com PIN) para criar perfil separado!
-          db.collection('alunos').doc(aidNovo).set({
+          var novoAlDoc = {
             turma: turma, nome: nome, chave: chave,
-            avatar: avatar || AVATARES[0], pin: pin, pontosTotal: 0, partidas: 0,
+            avatar: avatarSeguro(avatar || AVATARES[0]), pin: pin, pontosTotal: 0, partidas: 0,
             ganhas: [], temas: [], conforto: false, excluido: false, atualizadoEm: new Date().getTime()
-          }, { merge: true }).catch(function () { /* ok */ });
+          };
+          db.collection('alunos').doc(aidNovo).set(novoAlDoc, { merge: true }).then(function () {
+            sincronizarRankingPublico(aidNovo, novoAlDoc, 0);
+          }).catch(function () {
+            mostrarSyncPill('warn', 'Sem internet — perfil salvo neste aparelho');
+          });
           ativarJogador(nome, avatar || AVATARES[0], turma, pin, aidNovo);
           onOk();
           return;
@@ -7479,11 +7966,16 @@
           ativarJogador(dLeg.nome || nome, dLeg.avatar || avatar || AVATARES[0], turma, pin, aidLegado);
           onOk();
         } else {
-          db.collection('alunos').doc(aidNovo).set({
+          var novoAlDoc = {
             turma: turma, nome: nome, chave: chave,
-            avatar: avatar || AVATARES[0], pin: pin, pontosTotal: 0, partidas: 0,
+            avatar: avatarSeguro(avatar || AVATARES[0]), pin: pin, pontosTotal: 0, partidas: 0,
             ganhas: [], temas: [], conforto: false, excluido: false, atualizadoEm: new Date().getTime()
-          }, { merge: true }).catch(function () { /* ok */ });
+          };
+          db.collection('alunos').doc(aidNovo).set(novoAlDoc, { merge: true }).then(function () {
+            sincronizarRankingPublico(aidNovo, novoAlDoc, 0);
+          }).catch(function () {
+            mostrarSyncPill('warn', 'Sem internet — perfil salvo neste aparelho');
+          });
           ativarJogador(nome, avatar || AVATARES[0], turma, pin, aidNovo);
           onOk();
         }
@@ -7592,7 +8084,7 @@
       for (var i = 0; i < salvos.length; i++) {
         var s = salvos[i], ativo = estado.nome && chaveNome(s.nome) === chaveNome(estado.nome);
         h += '<button class="perfil-card' + (ativo ? ' ativo' : '') + '" data-nome="' + esc(s.nome) + '" data-av="' + esc(s.avatar) + '" data-turma="' + esc(s.turma || 'GERAL') + '">' +
-          '<span class="perfil-av">' + s.avatar + '</span>' +
+          '<span class="perfil-av">' + avatarSeguro(s.avatar) + '</span>' +
           '<div><b>' + esc(s.nome) + '</b><span>' + esc(s.turma || 'GERAL') + ' · ' + s.medalhas + ' med.</span></div></button>';
       }
       $('perfis-grade').innerHTML = h;
@@ -7827,7 +8319,7 @@
     if (!semFim()) for (var i = 0; i < estado.total; i++) estado.perguntas.push(perguntaNova(estado.chaves));
 
     var t = temaPorId(estado.tema);
-    $('q-aluno').innerHTML = estado.avatar + ' ' + esc(primeiroNome(estado.nome) || estado.nome);
+    $('q-aluno').innerHTML = avatarSeguro(estado.avatar) + ' ' + esc(primeiroNome(estado.nome) || estado.nome);
     $('q-tema').innerHTML = t.nome + ' · ' + estado.ano + 'º · ' + NIVEIS[estado.nivel].nome;
     $('q-tempo').hidden = !relampago();
     $('btn-ajuda').hidden = relampago();
@@ -8304,7 +8796,7 @@
     for (var i = 0; i < lista.length; i++) {
       var r = lista[i], t = temaPorId(r.tema);
       h += '<tr class="entra-item" style="animation-delay:' + (i * 30) + 'ms"><td class="pos">' + (i + 1) + 'º</td>' +
-        '<td><b>' + (r.avatar || '') + ' ' + esc(r.nome) + '</b></td>' +
+        '<td><b>' + avatarSeguro(r.avatar) + ' ' + esc(r.nome) + '</b></td>' +
         '<td><span class="tag-turma" style="margin:0;">' + esc(r.turma || 'GERAL') + '</span></td>' +
         '<td>' + t.nome + '</td>' +
         '<td>' + (NIVEIS[r.nivel] ? NIVEIS[r.nivel].nome : '') + '</td>' +
@@ -8338,9 +8830,9 @@
       h += '<div class="admin-item"' + (eu ? ' style="border-color:var(--verde);background:var(--verde-fundo);"' : '') + '>' +
         '<div class="admin-item-info">' +
           '<span style="font-size:22px;font-weight:900;min-width:34px;text-align:center;">' + pos + '</span>' +
-          avatarBadgeHTML(al.avatar, (al.piVisual && al.piVisual.moldura) || 'nenhuma', '') +
-          '<div><b>' + esc(al.nome || 'Aluno') + '<span class="tag-turma">' + esc(al.turma || 'GERAL') + '</span></b>' +
-          '<span>Nível ' + nv.num + ' · ' + nv.nome + ' · ' + ((al.ganhas || []).length) + ' medalhas</span></div>' +
+          avatarBadgeHTML(al.avatar, al.moldura || (al.piVisual && al.piVisual.moldura) || 'nenhuma', '') +
+          '<div><b>' + esc(primeiroNome(al.nome) || al.nome || 'Aluno') + '<span class="tag-turma">' + esc(al.turma || 'GERAL') + '</span></b>' +
+          '<span>Nível ' + nv.num + ' · ' + nv.nome + ' · ' + (typeof al.ganhasCount === 'number' ? al.ganhasCount : (al.ganhas || []).length) + ' medalhas</span></div>' +
         '</div>' +
         '<div style="font-family:var(--display);font-size:20px;font-weight:700;color:var(--azul-texto);">' + fmt(al.pontosTotal || 0) + ' XP</div>' +
       '</div>';
@@ -8362,10 +8854,24 @@
       if (db && fbOnline) {
         $('placar-sub').innerHTML = 'Ranking Global de XP (maior pontuação da escola ou da turma)';
         $('placar-conteudo').innerHTML = '<div class="vazio">Carregando ranking global...</div>';
-        db.collection('alunos').get().then(function (snap) {
+        var lerRankingPublico = function () {
+          return db.collection('ranking').orderBy('pontosTotal', 'desc').limit(150).get().catch(function () {
+            return db.collection('ranking').limit(200).get();
+          });
+        };
+        lerRankingPublico().then(function (snap) {
           var arr = [];
           snap.forEach(function (doc) { arr.push(doc.data() || {}); });
-          renderRankingGlobalXP(arr);
+          if (arr.length > 0) {
+            renderRankingGlobalXP(arr);
+            return;
+          }
+          // Fallback suave enquanto a coleção pública ainda está sendo populada
+          return db.collection('alunos').limit(200).get().then(function (snapAl) {
+            var arrAl = [];
+            snapAl.forEach(function (doc) { arrAl.push(doc.data() || {}); });
+            renderRankingGlobalXP(arrAl);
+          }).catch(function () { renderRankingGlobalXP([]); });
         }).catch(function () {
           $('placar-sub').innerHTML = 'Ranking local (offline)';
           renderRankingGlobalXP([]);
@@ -8373,16 +8879,18 @@
       } else {
         $('placar-sub').innerHTML = 'Ranking local deste aparelho (offline)';
         var reg = ler(CHAVE_MEDALHAS, {}), loc = [];
-        for (var k in reg) if (Object.prototype.hasOwnProperty.call(reg, k)) loc.push({ nome: reg[k].nomeExibicao || k, avatar: reg[k].avatar || '🦊', turma: reg[k].turma || 'GERAL', pontosTotal: reg[k].pontosTotal || 0, ganhas: reg[k].ganhas || [] });
+        for (var k in reg) if (Object.prototype.hasOwnProperty.call(reg, k)) loc.push({ nome: reg[k].nomeExibicao || k, avatar: avatarSeguro(reg[k].avatar), turma: reg[k].turma || 'GERAL', pontosTotal: reg[k].pontosTotal || 0, ganhas: reg[k].ganhas || [] });
         renderRankingGlobalXP(loc);
       }
       return;
     }
 
     if (db && fbOnline) {
-      $('placar-sub').innerHTML = 'Ranking online em tempo real';
+      $('placar-sub').innerHTML = 'Melhores pontuações online em tempo real';
       $('placar-conteudo').innerHTML = '<div class="vazio">Carregando placar online...</div>';
-      db.collection('partidas').limit(200).get().then(function (snap) {
+      db.collection('partidas').orderBy('pontos', 'desc').limit(200).get().catch(function () {
+        return db.collection('partidas').limit(200).get();
+      }).then(function (snap) {
         var arr = [];
         snap.forEach(function (doc) { arr.push(doc.data()); });
         renderListaPlacar(arr);
@@ -8449,14 +8957,16 @@
   function trocarAbaAdmin(aba) {
     abaAdmin = aba;
     var bs = $('abas-admin').getElementsByTagName('button');
-    var idx = aba === 'alunos' ? 0 : aba === 'turmas' ? 1 : 2;
+    var idx = aba === 'alunos' ? 0 : aba === 'turmas' ? 1 : aba === 'recados' ? 2 : 3;
     for (var i = 0; i < bs.length; i++) bs[i].className = 'seg-btn' + (bs[i].getAttribute('data-aba') === aba ? ' sel' : '');
     $('thumb-admin').style.transform = 'translateX(' + (idx * 100) + '%)';
     $('admin-aba-alunos').hidden = (aba !== 'alunos');
     $('admin-aba-turmas').hidden = (aba !== 'turmas');
+    if ($('admin-aba-recados')) $('admin-aba-recados').hidden = (aba !== 'recados');
     $('admin-aba-relatorio').hidden = (aba !== 'relatorio');
     if (aba === 'alunos') renderAdminAlunos();
     if (aba === 'turmas') { renderAdminTurmas(); carregarProfessoresAdmin(); }
+    if (aba === 'recados' && typeof renderAdminRecados === 'function') renderAdminRecados();
     if (aba === 'relatorio') renderAdminRelatorio();
   }
 
@@ -8537,6 +9047,72 @@
     $('kpi-bem').innerHTML = bem;
   }
 
+  var partidasUltimoDoc = null, partidasTemMais = false, rankingBackfillFeito = false;
+
+  function atualizarBarraPaginacaoRelatorio() {
+    var bar = $('rel-paginacao-bar'), txt = $('rel-paginacao-txt'), btn = $('btn-rel-carregar-mais');
+    if (!bar || !txt || !btn) return;
+    if (partidasCloud.length >= 500 || partidasTemMais) {
+      bar.hidden = false;
+      txt.textContent = partidasTemMais
+        ? ('Mostrando as ' + partidasCloud.length + ' rodadas mais recentes (há mais no histórico).')
+        : ('Todas as ' + partidasCloud.length + ' rodadas carregadas.');
+      btn.hidden = !partidasTemMais;
+    } else {
+      bar.hidden = true;
+    }
+  }
+
+  function carregarMaisPartidasAdmin() {
+    if (!db || !usuarioAdmin || !partidasUltimoDoc || !partidasTemMais) return;
+    var btn = $('btn-rel-carregar-mais');
+    if (btn) { btn.disabled = true; btn.textContent = 'Carregando...'; }
+    db.collection('partidas').orderBy('quando', 'desc').startAfter(partidasUltimoDoc).limit(500).get().then(function (snap) {
+      var novos = 0;
+      snap.forEach(function (doc) {
+        var d = doc.data() || {};
+        d._id = doc.id;
+        partidasCloud.push(d);
+        novos++;
+      });
+      partidasUltimoDoc = snap.docs.length ? snap.docs[snap.docs.length - 1] : null;
+      partidasTemMais = snap.docs.length === 500;
+      if (btn) { btn.disabled = false; btn.textContent = 'Carregar mais rodadas (+500)'; }
+      atualizarKPIsAdmin();
+      atualizarBarraPaginacaoRelatorio();
+      if (abaAdmin === 'relatorio') renderAdminRelatorio();
+      if (abaAdmin === 'alunos') renderAdminAlunos();
+      if (novos > 0) mostrarToastDesfazer('+' + novos + ' rodadas carregadas no relatório.');
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = 'Carregar mais rodadas (+500)'; }
+      mostrarSyncPill('err', 'Não foi possível carregar mais rodadas.');
+    });
+  }
+
+  function sincronizarRankingEmLoteAdmin() {
+    if (rankingBackfillFeito || !db || !usuarioAdmin || !alunosCloud.length) return;
+    rankingBackfillFeito = true;
+    try {
+      var batch = db.batch(), n = 0;
+      for (var i = 0; i < alunosCloud.length && n < 400; i++) {
+        var a = alunosCloud[i];
+        if (!a._id) continue;
+        batch.set(db.collection('ranking').doc(a._id), {
+          nome: primeiroNome(a.nome) || 'Aluno',
+          turma: a.turma || 'GERAL',
+          avatar: avatarSeguro(a.avatar),
+          moldura: molduraSegura((a.piVisual && a.piVisual.moldura) || 'nenhuma'),
+          pontosTotal: Number(a.pontosTotal || 0),
+          ganhasCount: Array.isArray(a.ganhas) ? a.ganhas.length : 0,
+          excluido: !!a.excluido,
+          atualizadoEm: a.atualizadoEm || new Date().getTime()
+        }, { merge: true });
+        n++;
+      }
+      if (n > 0) batch.commit().catch(function () {});
+    } catch (e) {}
+  }
+
   function carregarDadosAdmin() {
     if (!db || !usuarioAdmin) return;
     atualizarSelectsTurma();
@@ -8548,19 +9124,25 @@
         alunosCloud.push(d);
       });
       alunosCloud.sort(function (a, b) { return String(a.nome || '').localeCompare(String(b.nome || '')); });
+      sincronizarRankingEmLoteAdmin();
     }).catch(function () { /* ok */ });
 
-    var p2 = db.collection('partidas').limit(500).get().then(function (snap) {
+    var p2 = db.collection('partidas').orderBy('quando', 'desc').limit(500).get().catch(function () {
+      return db.collection('partidas').limit(500).get();
+    }).then(function (snap) {
       partidasCloud = [];
       snap.forEach(function (doc) {
         var d = doc.data() || {};
         d._id = doc.id;
         partidasCloud.push(d);
       });
+      partidasUltimoDoc = snap.docs && snap.docs.length ? snap.docs[snap.docs.length - 1] : null;
+      partidasTemMais = !!(snap.docs && snap.docs.length === 500);
     }).catch(function () { /* ok */ });
 
     Promise.all([p1, p2]).then(function () {
       atualizarKPIsAdmin();
+      atualizarBarraPaginacaoRelatorio();
       if (abaAdmin === 'alunos') renderAdminAlunos();
       if (abaAdmin === 'turmas') { renderAdminTurmas(); carregarProfessoresAdmin(); }
       if (abaAdmin === 'relatorio') renderAdminRelatorio();
@@ -8635,7 +9217,7 @@
       var statsTxt = fmt(al.pontosTotal || 0) + ' XP · ' + item.rodadas + ' rodada' + (item.rodadas === 1 ? '' : 's') + ' · ' + ((al.ganhas || []).length) + ' medalha' + (((al.ganhas || []).length) === 1 ? '' : 's') + (al.conforto ? ' · Conforto' : '');
       h += '<div class="admin-item' + (al.excluido ? ' excluido' : '') + '">' +
         '<div class="admin-item-info">' +
-          '<div class="admin-av-wrap">' + (al.avatar || '🦊') + (onl ? '<span class="admin-av-dot" title="Online agora"></span>' : '') + '</div>' +
+          '<div class="admin-av-wrap">' + avatarSeguro(al.avatar) + (onl ? '<span class="admin-av-dot" title="Online agora"></span>' : '') + '</div>' +
           '<div class="admin-detalhes">' +
             '<div class="admin-linha-topo">' +
               '<span class="admin-nome">' + esc(al.nome || al._id) + '</span>' +
@@ -8651,7 +9233,8 @@
         '</div>' +
         '<div class="admin-acoes">';
       if (al.excluido) {
-        h += '<button class="admin-act-btn recado" data-acao="restaurar" data-id="' + esc(al._id) + '">Restaurar</button>';
+        h += '<button class="admin-act-btn recado" data-acao="restaurar" data-id="' + esc(al._id) + '">↩️ Restaurar</button>' +
+          '<button class="admin-act-btn perigo" data-acao="apagar-definitivo" data-id="' + esc(al._id) + '" title="Apagar definitivamente do banco">🗑️ Apagar de vez</button>';
       } else {
         if (item.rodadas > 0) h += '<button class="admin-act-btn" data-acao="detalhe" data-id="' + esc(al._id) + '" title="Ver desempenho">📊 Desempenho</button>';
         h += '<button class="admin-act-btn recado" data-acao="recado" data-id="' + esc(al._id) + '" title="Mandar recado para ' + esc(al.nome || '') + '">💬 Recado</button>' +
@@ -8672,7 +9255,7 @@
     var est = calcularEstatisticasAlunos('TODAS').mapa[id];
     if (!est) return;
     var al = est.aluno;
-    $('det-av').innerHTML = al.avatar || '🦊';
+    $('det-av').innerHTML = avatarSeguro(al.avatar);
     $('det-nome').innerHTML = esc(al.nome || id);
     $('det-sub').innerHTML = 'Turma ' + esc(al.turma || 'GERAL') + ' · ' + est.rodadas + ' rodada' + (est.rodadas === 1 ? '' : 's') + ' · ' + fmt(al.pontosTotal || 0) + ' XP';
     $('det-badge').className = 'badge-nivel ' + est.faixa;
@@ -8754,8 +9337,11 @@
 
     $('modal-edit-aluno').hidden = true;
     db.collection('alunos').doc(docId).set(depois, { merge: true }).then(function () {
+      sincronizarRankingPublico(docId, { nome: novoNome, turma: depois.turma, avatar: depois.avatar, pontosTotal: depois.pontosTotal, excluido: false }, 0);
       registrarDesfazer('Aluno "' + novoNome + '" atualizado.', function () {
-        return db.collection('alunos').doc(docId).set(antes, { merge: true });
+        return db.collection('alunos').doc(docId).set(antes, { merge: true }).then(function () {
+          sincronizarRankingPublico(docId, antes, 0);
+        });
       });
       carregarDadosAdmin();
     });
@@ -8773,8 +9359,11 @@
       if (typeof atualizarCardContinuar === 'function') atualizarCardContinuar();
     }
     db.collection('alunos').doc(id).set({ excluido: excluir }, { merge: true }).then(function () {
-      registrarDesfazer((excluir ? 'Aluno "' + al.nome + '" apagado.' : 'Aluno "' + al.nome + '" restaurado.'), function () {
-        return db.collection('alunos').doc(id).set({ excluido: !excluir }, { merge: true });
+      db.collection('ranking').doc(id).set({ excluido: excluir }, { merge: true }).catch(function () {});
+      registrarDesfazer((excluir ? 'Aluno "' + al.nome + '" movido para a Lixeira.' : 'Aluno "' + al.nome + '" restaurado.'), function () {
+        return db.collection('alunos').doc(id).set({ excluido: !excluir }, { merge: true }).then(function () {
+          db.collection('ranking').doc(id).set({ excluido: !excluir }, { merge: true }).catch(function () {});
+        });
       });
       carregarDadosAdmin();
     });
@@ -8946,7 +9535,7 @@
         } else {
           for (var m = 0; m < alTema.length; m++) {
             var tc = alTema[m].pct < 60 ? 'fraco' : alTema[m].pct < 80 ? 'medio' : 'forte';
-            h += '<span class="tag-area ' + tc + '">' + alTema[m].av + ' ' + esc(alTema[m].nome) + ' · ' + alTema[m].pct + '%</span>';
+            h += '<span class="tag-area ' + tc + '">' + avatarSeguro(alTema[m].av) + ' ' + esc(alTema[m].nome) + ' · ' + alTema[m].pct + '%</span>';
           }
         }
         h += '</div>';
@@ -8991,7 +9580,7 @@
       var badgeTxt = s.pct + '% · ' + (s.faixa === 'baixo' ? 'Precisa de apoio' : s.faixa === 'medio' ? 'Em evolução' : 'Mandando bem');
       ha += '<div class="rel-aluno-card faixa-' + s.faixa + '">' +
         '<div class="rel-aluno-topo">' +
-          '<div class="rel-aluno-id"><span class="admin-item-av">' + (al2.avatar || '🦊') + '</span>' +
+          '<div class="rel-aluno-id"><span class="admin-item-av">' + avatarSeguro(al2.avatar) + '</span>' +
           '<div><b>' + esc(al2.nome) + '<span class="tag-turma">' + esc(al2.turma || 'GERAL') + '</span></b>' +
           '<div style="font-size:12.5px;font-weight:700;color:var(--suave);">' + s.rodadas + ' rodada' + (s.rodadas === 1 ? '' : 's') + ' · ' + s.acertos + '/' + s.total + ' acertos</div></div></div>' +
           '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
@@ -9479,10 +10068,11 @@
     if (!b || !b.getAttribute('data-acao')) return;
     var acao = b.getAttribute('data-acao'), id = b.getAttribute('data-id');
     if (acao === 'detalhe') abrirDetalheAluno(id);
-    if (acao === 'recado') abrirModalRecadoProf(id);
+    if (acao === 'recado') abrirRecadoDoAlunoNoPainel(id);
     if (acao === 'editar') abrirModalEditAluno(id);
     if (acao === 'apagar') apagarOuRestaurarAluno(id, true);
     if (acao === 'restaurar') apagarOuRestaurarAluno(id, false);
+    if (acao === 'apagar-definitivo') pedirConfirmacaoExclusaoDefinitiva(id);
   };
   $('edit-avatares').onclick = function (ev) {
     var b = acharBotao(ev.target, 'avatar');
@@ -11083,7 +11673,7 @@
       var posN = rIdx + 1;
       if (emEquipes && jr.eqObj) {
         var avsHtml = '';
-        for (var mi = 0; mi < Math.min(8, jr.membros.length); mi++) avsHtml += '<span>' + (jr.membros[mi].avatar || '🦊') + '</span>';
+        for (var mi = 0; mi < Math.min(8, jr.membros.length); mi++) avsHtml += '<span>' + avatarSeguro(jr.membros[mi].avatar) + '</span>';
         ph += '<div class="podio-degrau p' + posN + (semAnim ? ' revelado' : ' oculto') + '" data-podio-pos="' + posN + '" style="border-top:5px solid ' + jr.eqObj.cor + ';">' +
           '<div class="podio-med">' + med[rIdx] + '</div>' +
           '<div class="podio-av" style="font-size:44px;">' + jr.eqObj.ic + '</div>' +
@@ -14676,42 +15266,56 @@
   window.__quizChave = chaveDe;
 
   /* ==========================================================================
-     PRESENÇA ONLINE / ÚLTIMA VEZ VISTO + RECADOS DO PROFESSOR
+     ECOSSISTEMA DE PRESENÇA ONLINE / ÚLTIMO VISTO + RECADOS (ALUNO & PROFESSOR)
      ========================================================================== */
   var _presencaTimer = null;
   var _unsubAlunoDoc = null;
-  var _recadoProfAlvoId = null; // null = turma/todos, string = docId individual
-  var _recadoProfConfirmouTodos = false;
   var _recadoAlunoAtual = null;
+  var _recadosAlunoCache = [];
+  var _waModo = 'aluno'; // 'aluno' | 'broadcast'
+  var _waSelId = null;
+  var _waFiltro = 'todos';
+  var _waConfirmouTodos = false;
   var CHAVE_RECADOS_LIDOS = 'quizPi_recadosLidos_v1';
 
   function alunoEstaOnline(al) {
     if (!al) return false;
     var uv = Number(al.ultimoVisto || 0);
-    if (!uv) return false;
-    if (al.onlineAgora === false) return false;
-    return (Date.now() - uv) <= 120000; // 2 minutos
+    if (!uv || al.onlineAgora === false) return false;
+    return (Date.now() - uv) <= 120000;
+  }
+
+  function formatarDataHoraCurta(ts) {
+    if (!ts) return '';
+    var d = new Date(ts), hj = new Date();
+    var hh = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    if (d.getDate() === hj.getDate() && d.getMonth() === hj.getMonth() && d.getFullYear() === hj.getFullYear()) return 'Hoje às ' + hh;
+    var ont = new Date(Date.now() - 86400000);
+    if (d.getDate() === ont.getDate() && d.getMonth() === ont.getMonth() && d.getFullYear() === ont.getFullYear()) return 'Ontem às ' + hh;
+    return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + ' às ' + hh;
   }
 
   function formatarUltimoVisto(al) {
     if (!al) return 'Nunca entrou';
     var ts = Number(al.ultimoVisto || al.atualizadoEm || 0);
     if (!ts) return 'Sem registro';
-    var agora = Date.now();
-    var diff = Math.max(0, agora - ts);
+    var diff = Math.max(0, Date.now() - ts);
     var min = Math.floor(diff / 60000);
     if (min < 2) return 'Visto agora há pouco';
     if (min < 60) return 'Visto há ' + min + ' min';
-    var d = new Date(ts);
-    var hj = new Date(agora);
-    var hh = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-    var mesmoDia = d.getDate() === hj.getDate() && d.getMonth() === hj.getMonth() && d.getFullYear() === hj.getFullYear();
-    if (mesmoDia) return 'Visto hoje às ' + hh;
-    var ontem = new Date(agora - 86400000);
-    var foiOntem = d.getDate() === ontem.getDate() && d.getMonth() === ontem.getMonth() && d.getFullYear() === ontem.getFullYear();
-    if (foiOntem) return 'Visto ontem às ' + hh;
-    var dd = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
-    return 'Visto em ' + dd + ' às ' + hh;
+    return 'Visto ' + formatarDataHoraCurta(ts).toLowerCase();
+  }
+
+  function obterHistoricoRecados(al) {
+    if (!al) return [];
+    var lista = Array.isArray(al.recadosHist) ? al.recadosHist.slice() : [];
+    if (al.recadoProf && al.recadoProf.texto) {
+      var jaTem = false;
+      for (var i = 0; i < lista.length; i++) if (lista[i].id === al.recadoProf.id) { jaTem = true; break; }
+      if (!jaTem) lista.push(al.recadoProf);
+    }
+    lista.sort(function (a, b) { return Number(a.criadoEm || 0) - Number(b.criadoEm || 0); });
+    return lista;
   }
 
   function enviarHeartbeatPresenca(estaOnline) {
@@ -14736,17 +15340,71 @@
     gravar(CHAVE_RECADOS_LIDOS, lidos);
   }
 
+  function atualizarBadgeRecadosTopo() {
+    var b = $('badge-recados-topo');
+    if (!b) return;
+    var naoLidos = 0;
+    for (var i = 0; i < _recadosAlunoCache.length; i++) {
+      var r = _recadosAlunoCache[i];
+      if (r && r.texto && !r.lidoEm && !recadoJaLidoLocal(r.id)) naoLidos++;
+    }
+    b.textContent = naoLidos > 9 ? '9+' : String(naoLidos);
+    b.hidden = naoLidos <= 0;
+  }
+
+  function marcarTodosRecadosAlunoLidos() {
+    if (!_recadosAlunoCache.length) return;
+    var mudou = false, agora = Date.now();
+    for (var i = 0; i < _recadosAlunoCache.length; i++) {
+      var r = _recadosAlunoCache[i];
+      if (r && !r.lidoEm) {
+        r.lidoEm = agora;
+        marcarRecadoLidoLocal(r.id);
+        mudou = true;
+      }
+    }
+    atualizarBadgeRecadosTopo();
+    if (mudou && db && fbOnline && estado.alunoId) {
+      var ult = _recadosAlunoCache[_recadosAlunoCache.length - 1] || null;
+      db.collection('alunos').doc(estado.alunoId).set({
+        recadosHist: _recadosAlunoCache.slice(-20),
+        recadoProf: ult
+      }, { merge: true }).catch(function () {});
+    }
+  }
+
+  function abrirCaixaRecadosAluno() {
+    var box = $('rec-inbox-lista');
+    if (!box) return;
+    var lista = _recadosAlunoCache.slice().reverse();
+    if (!lista.length) {
+      box.innerHTML = '<div class="vazio">Nenhum recado do professor ainda.</div>';
+    } else {
+      var h = '';
+      for (var i = 0; i < lista.length; i++) {
+        var r = lista[i];
+        var ehNovo = !r.lidoEm && !recadoJaLidoLocal(r.id);
+        h += '<div class="rec-inbox-card' + (ehNovo ? ' novo' : '') + '">' +
+          '<div class="rec-inbox-card-topo">' +
+            '<span>👩‍🏫 ' + esc(r.autor || 'Professor') + (ehNovo ? ' <span class="rec-tag-novo">Novo</span>' : '') + '</span>' +
+            '<span>' + esc(formatarDataHoraCurta(r.criadoEm)) + '</span>' +
+          '</div>' +
+          '<div class="rec-inbox-card-txt">' + esc(r.texto) + '</div>' +
+        '</div>';
+      }
+      box.innerHTML = h;
+    }
+    if ($('modal-caixa-recados-aluno')) $('modal-caixa-recados-aluno').hidden = false;
+    marcarTodosRecadosAlunoLidos();
+  }
+
   function exibirRecadoParaAluno(rec) {
     if (!rec || !rec.texto || !rec.id) return;
     if (rec.lidoEm || recadoJaLidoLocal(rec.id)) return;
     if (_recadoAlunoAtual && _recadoAlunoAtual.id === rec.id) return;
     _recadoAlunoAtual = rec;
     if ($('rec-al-texto')) $('rec-al-texto').textContent = rec.texto;
-    var meta = (rec.autor ? ('Enviado por ' + rec.autor) : 'Enviado pelo professor');
-    if (rec.criadoEm) {
-      var dr = new Date(rec.criadoEm);
-      meta += ' · ' + String(dr.getHours()).padStart(2, '0') + ':' + String(dr.getMinutes()).padStart(2, '0');
-    }
+    var meta = (rec.autor ? ('Enviado por ' + rec.autor) : 'Enviado pelo professor') + (rec.criadoEm ? (' · ' + formatarDataHoraCurta(rec.criadoEm)) : '');
     if ($('rec-al-meta')) $('rec-al-meta').textContent = meta;
     if ($('modal-recado-aluno')) $('modal-recado-aluno').hidden = false;
     try { if (typeof somMgPowerup === 'function' && estado.som) somMgPowerup(); } catch (e) {}
@@ -14755,6 +15413,8 @@
   function pararPresencaAluno() {
     if (_presencaTimer) { clearInterval(_presencaTimer); _presencaTimer = null; }
     if (_unsubAlunoDoc) { try { _unsubAlunoDoc(); } catch (e) {} _unsubAlunoDoc = null; }
+    _recadosAlunoCache = [];
+    atualizarBadgeRecadosTopo();
   }
 
   function iniciarPresencaAluno() {
@@ -14770,8 +15430,11 @@
         _unsubAlunoDoc = db.collection('alunos').doc(estado.alunoId).onSnapshot(function (doc) {
           if (!doc || !doc.exists) return;
           var d = doc.data() || {};
-          if (d.recadoProf && d.recadoProf.texto && !d.recadoProf.lidoEm) {
-            exibirRecadoParaAluno(d.recadoProf);
+          _recadosAlunoCache = obterHistoricoRecados(d);
+          atualizarBadgeRecadosTopo();
+          var ult = _recadosAlunoCache.length ? _recadosAlunoCache[_recadosAlunoCache.length - 1] : null;
+          if (ult && !ult.lidoEm && !recadoJaLidoLocal(ult.id)) {
+            exibirRecadoParaAluno(ult);
           }
         }, function () {});
       } catch (e) {}
@@ -14779,162 +15442,362 @@
   }
 
   document.addEventListener('visibilitychange', function () {
-    if (estado.alunoId && estado.nome) {
-      enviarHeartbeatPresenca(document.visibilityState === 'visible');
-    }
+    if (estado.alunoId && estado.nome) enviarHeartbeatPresenca(document.visibilityState === 'visible');
   });
   window.addEventListener('pagehide', function () {
     if (estado.alunoId && estado.nome) enviarHeartbeatPresenca(false);
   });
 
+  if ($('btn-recados-topo')) $('btn-recados-topo').onclick = abrirCaixaRecadosAluno;
+  if ($('btn-fechar-caixa-rec')) $('btn-fechar-caixa-rec').onclick = function () { if ($('modal-caixa-recados-aluno')) $('modal-caixa-recados-aluno').hidden = true; };
+  if ($('btn-ok-caixa-rec')) $('btn-ok-caixa-rec').onclick = function () { if ($('modal-caixa-recados-aluno')) $('modal-caixa-recados-aluno').hidden = true; };
   if ($('btn-rec-al-ok')) {
     $('btn-rec-al-ok').onclick = function () {
-      var rec = _recadoAlunoAtual;
       _recadoAlunoAtual = null;
       if ($('modal-recado-aluno')) $('modal-recado-aluno').hidden = true;
-      if (rec && rec.id) {
-        marcarRecadoLidoLocal(rec.id);
-        if (db && fbOnline && estado.alunoId) {
-          var recLido = {
-            id: rec.id, texto: rec.texto, autor: rec.autor || 'Professor',
-            criadoEm: rec.criadoEm || Date.now(), lidoEm: Date.now()
-          };
-          db.collection('alunos').doc(estado.alunoId).set({ recadoProf: recLido }, { merge: true }).catch(function () {});
-        }
-      }
+      marcarTodosRecadosAlunoLidos();
     };
   }
 
-  function abrirModalRecadoProf(alunoId) {
-    _recadoProfAlvoId = alunoId || null;
-    _recadoProfConfirmouTodos = false;
-    if ($('rec-prof-aviso-todos')) $('rec-prof-aviso-todos').hidden = true;
-    if ($('btn-rec-prof-enviar')) $('btn-rec-prof-enviar').textContent = '📨 Enviar recado';
-    var txt = $('rec-prof-texto');
-    var dest = $('rec-prof-destino');
-    var escopoWrap = $('rec-prof-escopo-wrap');
-    var btnLimpar = $('btn-rec-prof-limpar');
-    if ($('rec-prof-erro')) $('rec-prof-erro').textContent = '';
-
-    if (_recadoProfAlvoId) {
-      var al = acharAlunoPorId(_recadoProfAlvoId);
-      if (!al) return;
-      if (dest) dest.textContent = 'Para: ' + (al.nome || al._id) + ' (' + (al.turma || 'GERAL') + ')';
-      if (escopoWrap) escopoWrap.hidden = true;
-      var recAnt = al.recadoProf && al.recadoProf.texto ? al.recadoProf.texto : '';
-      if (txt) txt.value = recAnt;
-      if (btnLimpar) btnLimpar.hidden = !recAnt;
-    } else {
-      var turmaSel = $('admin-filtro-turma') ? ($('admin-filtro-turma').value || 'TODAS') : 'TODAS';
-      if (dest) dest.textContent = turmaSel === 'TODAS' ? 'Para: todos os alunos ativos' : ('Para a turma: ' + turmaSel);
-      if (escopoWrap) escopoWrap.hidden = (turmaSel === 'TODAS');
-      if ($('rec-prof-escopo')) $('rec-prof-escopo').value = 'turma';
-      if (txt) txt.value = '';
-      if (btnLimpar) btnLimpar.hidden = true;
-    }
-    if ($('rec-prof-cont') && txt) $('rec-prof-cont').textContent = txt.value.length + '/240';
-    if ($('modal-recado-prof')) $('modal-recado-prof').hidden = false;
-    if (txt) setTimeout(function () { txt.focus(); }, 60);
+  /* ====== PAINEL DO PROFESSOR: ABA RECADOS (2 COLUNAS ESTILO WHATSAPP) ====== */
+  function abrirRecadoDoAlunoNoPainel(alunoId) {
+    _waModo = 'aluno';
+    _waSelId = alunoId;
+    _waConfirmouTodos = false;
+    trocarAbaAdmin('recados');
   }
 
-  function enviarRecadoProf(limpar) {
-    var txt = $('rec-prof-texto');
-    var msg = limpar ? '' : (txt ? txt.value.trim() : '');
-    if (!limpar && !msg) {
-      if ($('rec-prof-erro')) $('rec-prof-erro').textContent = 'Escreva um recado antes de enviar.';
-      return;
+  function preencherSelectTurmaRecados() {
+    var sel = $('rec-wa-turma-dest');
+    if (!sel) return;
+    var valAnt = sel.value || 'TODAS';
+    var h = '<option value="TODAS">Todos os alunos ativos</option>';
+    var vistas = {};
+    for (var i = 0; i < alunosCloud.length; i++) {
+      var al = alunosCloud[i];
+      if (al.excluido) continue;
+      var t = al.turma || 'GERAL';
+      if (!vistas[t]) { vistas[t] = true; h += '<option value="' + esc(t) + '">Turma ' + esc(t) + '</option>'; }
     }
-    var alvos = [];
-    if (_recadoProfAlvoId) {
-      var a1 = acharAlunoPorId(_recadoProfAlvoId);
-      if (a1) alvos.push(a1);
-    } else {
-      var turmaSel = $('admin-filtro-turma') ? ($('admin-filtro-turma').value || 'TODAS') : 'TODAS';
-      var escopo = $('rec-prof-escopo') ? $('rec-prof-escopo').value : 'turma';
+    sel.innerHTML = h;
+    sel.value = valAnt;
+    if (!sel.value) sel.value = 'TODAS';
+  }
+
+  function renderAdminRecados() {
+    preencherSelectTurmaRecados();
+    var busca = chaveNome($('rec-wa-busca') ? ($('rec-wa-busca').value || '') : '');
+    var ativos = [];
+    for (var i = 0; i < alunosCloud.length; i++) {
+      var al = alunosCloud[i];
+      if (al.excluido) continue;
+      var hist = obterHistoricoRecados(al);
+      var onl = alunoEstaOnline(al);
+      if (_waFiltro === 'com' && !hist.length) continue;
+      if (_waFiltro === 'online' && !onl) continue;
+      if (busca && chaveNome(al.nome).indexOf(busca) === -1) continue;
+      var ult = hist.length ? hist[hist.length - 1] : null;
+      ativos.push({ al: al, hist: hist, ult: ult, onl: onl, ord: ult ? Number(ult.criadoEm || 0) : 0 });
+    }
+    ativos.sort(function (a, b) {
+      return (b.ord - a.ord) || (b.onl - a.onl) || String(a.al.nome || '').localeCompare(String(b.al.nome || ''));
+    });
+
+    if (_waModo === 'aluno' && (!_waSelId || !acharAlunoPorId(_waSelId)) && ativos.length) {
+      _waSelId = ativos[0].al._id;
+    }
+
+    var boxLista = $('rec-wa-lista');
+    if (boxLista) {
+      if (!ativos.length) {
+        boxLista.innerHTML = '<div class="vazio" style="padding:20px 10px;">Nenhum aluno neste filtro.</div>';
+      } else {
+        var h = '';
+        for (var j = 0; j < ativos.length; j++) {
+          var it = ativos[j], a = it.al;
+          var selCls = (_waModo === 'aluno' && _waSelId === a._id) ? ' ativo' : '';
+          var prevTxt = it.ult ? it.ult.texto : 'Nenhum recado ainda';
+          var horaTxt = it.ult ? formatarDataHoraCurta(it.ult.criadoEm).replace('Hoje às ', '') : '';
+          var tick = it.ult ? (it.ult.lidoEm ? '<span class="rec-tick lido" title="Lido">✓✓</span>' : '<span class="rec-tick enviado" title="Enviado">✓</span>') : '';
+          h += '<button class="rec-wa-row' + selCls + '" type="button" data-wa-id="' + esc(a._id) + '">' +
+            '<div class="rec-wa-row-av">' + avatarSeguro(a.avatar) + (it.onl ? '<span class="admin-av-dot"></span>' : '') + '</div>' +
+            '<div class="rec-wa-row-body">' +
+              '<div class="rec-wa-row-l1"><span class="rec-wa-row-nome">' + esc(a.nome || a._id) + '</span><span class="rec-wa-row-hora">' + esc(horaTxt) + '</span></div>' +
+              '<div class="rec-wa-row-l2">' + tick + '<span class="rec-wa-prev">' + esc(prevTxt) + '</span></div>' +
+            '</div>' +
+          '</button>';
+        }
+        boxLista.innerHTML = h;
+      }
+    }
+
+    renderColunaChatRecados();
+  }
+
+  function renderColunaChatRecados() {
+    var av = $('rec-wa-hdr-av'), tit = $('rec-wa-hdr-tit'), sub = $('rec-wa-hdr-sub');
+    var selTurma = $('rec-wa-turma-dest'), feed = $('rec-wa-feed');
+    var avisoTodos = $('rec-wa-aviso-todos'), btnEnv = $('btn-wa-enviar');
+    if (avisoTodos) avisoTodos.hidden = !_waConfirmouTodos;
+    if (btnEnv) btnEnv.textContent = _waConfirmouTodos ? '✓ Confirmar envio' : 'Enviar ➤';
+
+    if (_waModo === 'broadcast') {
+      if (av) av.textContent = '📢';
+      var tDest = selTurma ? selTurma.value : 'TODAS';
+      var qtdDest = 0;
       for (var i = 0; i < alunosCloud.length; i++) {
-        var al = alunosCloud[i];
-        if (al.excluido) continue;
-        if (escopo === 'turma' && turmaSel !== 'TODAS' && (al.turma || 'GERAL') !== turmaSel) continue;
-        alvos.push(al);
+        if (alunosCloud[i].excluido) continue;
+        if (tDest === 'TODAS' || (alunosCloud[i].turma || 'GERAL') === tDest) qtdDest++;
       }
-    }
-    if (!alvos.length) {
-      if ($('rec-prof-erro')) $('rec-prof-erro').textContent = 'Nenhum aluno encontrado para receber este recado.';
+      if (tit) tit.textContent = tDest === 'TODAS' ? 'Enviar para Todos os Alunos' : ('Enviar para a Turma ' + tDest);
+      if (sub) sub.textContent = qtdDest + ' aluno' + (qtdDest === 1 ? '' : 's') + ' cadastrado' + (qtdDest === 1 ? '' : 's') + ' receberão este recado';
+      if (selTurma) selTurma.hidden = false;
+      if (feed) {
+        feed.innerHTML = '<div class="vazio" style="margin:auto;max-width:340px;">📢 Escreva abaixo para enviar um recado de uma vez para <b>' + (tDest === 'TODAS' ? ('todos os ' + qtdDest + ' alunos ativos') : ('toda a turma ' + esc(tDest) + ' (' + qtdDest + ' alunos)')) + '</b>.<br><br>O recado aparece na hora na tela de quem estiver online e fica salvo na caixa de recados de quem entrar depois.</div>';
+      }
       return;
     }
-    var ehParaTodos = !_recadoProfAlvoId && (
-      ($('admin-filtro-turma') ? ($('admin-filtro-turma').value || 'TODAS') : 'TODAS') === 'TODAS' ||
-      ($('rec-prof-escopo') && $('rec-prof-escopo').value === 'todos')
-    );
-    if (!limpar && ehParaTodos && alvos.length > 1 && !_recadoProfConfirmouTodos) {
-      _recadoProfConfirmouTodos = true;
-      if ($('rec-prof-aviso-txt')) {
-        $('rec-prof-aviso-txt').textContent = '⚠️ Atenção: este recado será enviado para TODOS os ' + alvos.length + ' alunos ativos de todas as turmas. Clique novamente para confirmar.';
-      }
-      if ($('rec-prof-aviso-todos')) $('rec-prof-aviso-todos').hidden = false;
-      if ($('btn-rec-prof-enviar')) $('btn-rec-prof-enviar').textContent = '✓ Sim, enviar para todos';
-      return;
-    }
-    var autor = (usuarioAdmin && (usuarioAdmin.displayName || usuarioAdmin.email)) ? (usuarioAdmin.displayName || 'Professor') : 'Professor';
-    var payload = limpar ? { recadoProf: null } : {
-      recadoProf: { id: 'rec_' + Date.now(), texto: msg, autor: autor, criadoEm: Date.now(), lidoEm: null }
-    };
 
-    if ($('modal-recado-prof')) $('modal-recado-prof').hidden = true;
-    if (db && fbOnline) {
-      var promessas = [];
-      for (var j = 0; j < alvos.length; j++) {
-        alvos[j].recadoProf = payload.recadoProf;
-        promessas.push(db.collection('alunos').doc(alvos[j]._id).set(payload, { merge: true }).catch(function () {}));
+    if (selTurma) selTurma.hidden = true;
+    var al = _waSelId ? acharAlunoPorId(_waSelId) : null;
+    if (!al) {
+      if (av) av.textContent = '💬';
+      if (tit) tit.textContent = 'Selecione um aluno';
+      if (sub) sub.textContent = 'Escolha na coluna à esquerda';
+      if (feed) feed.innerHTML = '<div class="vazio" style="margin:auto;">Nenhum aluno selecionado.</div>';
+      return;
+    }
+
+    var onl = alunoEstaOnline(al);
+    if (av) av.innerHTML = avatarSeguro(al.avatar) + (onl ? '<span class="admin-av-dot"></span>' : '');
+    if (tit) tit.innerHTML = esc(al.nome || al._id) + ' <span class="tag-turma" style="font-size:11px;">' + esc(al.turma || 'GERAL') + '</span>';
+    if (sub) sub.innerHTML = onl ? '<span class="admin-meta-online">Online agora</span>' : ('🕒 ' + esc(formatarUltimoVisto(al)));
+
+    var hist = obterHistoricoRecados(al);
+    if (!hist.length) {
+      if (feed) feed.innerHTML = '<div class="vazio" style="margin:auto;">Nenhum recado enviado para <b>' + esc(al.nome || '') + '</b> ainda. Use o campo abaixo para mandar o primeiro!</div>';
+    } else if (feed) {
+      var fh = '';
+      for (var k = 0; k < hist.length; k++) {
+        var m = hist[k];
+        var stLido = m.lidoEm
+          ? '<span class="rec-tick lido">✓✓ Lido ' + esc(formatarDataHoraCurta(m.lidoEm).toLowerCase()) + '</span>'
+          : '<span class="rec-tick enviado">✓ Enviado</span>';
+        fh += '<div class="rec-wa-bolha">' +
+          '<div class="rec-wa-bolha-txt">' + esc(m.texto) + '</div>' +
+          '<div class="rec-wa-bolha-rod">' +
+            '<span>' + esc(formatarDataHoraCurta(m.criadoEm)) + '</span>' +
+            stLido +
+            '<button class="rec-wa-del" type="button" data-del-rec="' + esc(m.id) + '" title="Apagar este recado">✕</button>' +
+          '</div>' +
+        '</div>';
       }
-      Promise.all(promessas).then(function () {
-        renderAdminAlunos();
-        if (typeof mostrarToastDesfazer === 'function') {
-          mostrarToastDesfazer(limpar ? 'Recado removido.' : (alvos.length === 1 ? ('Recado enviado para ' + alvos[0].nome + '!') : ('Recado enviado para ' + alvos.length + ' alunos!')));
-        }
-      });
+      feed.innerHTML = fh;
+      feed.scrollTop = feed.scrollHeight;
+    }
+  }
+
+  function enviarRecadoWhatsApp() {
+    var inp = $('rec-wa-input');
+    var txt = inp ? inp.value.trim() : '';
+    if (!txt) return;
+
+    var alvos = [];
+    var ehTodos = false;
+    if (_waModo === 'broadcast') {
+      var tDest = $('rec-wa-turma-dest') ? $('rec-wa-turma-dest').value : 'TODAS';
+      ehTodos = (tDest === 'TODAS');
+      for (var i = 0; i < alunosCloud.length; i++) {
+        if (alunosCloud[i].excluido) continue;
+        if (tDest === 'TODAS' || (alunosCloud[i].turma || 'GERAL') === tDest) alvos.push(alunosCloud[i]);
+      }
     } else {
-      for (var k = 0; k < alvos.length; k++) alvos[k].recadoProf = payload.recadoProf;
-      renderAdminAlunos();
+      var a1 = _waSelId ? acharAlunoPorId(_waSelId) : null;
+      if (a1) alvos.push(a1);
     }
+    if (!alvos.length) return;
+
+    if (ehTodos && alvos.length > 1 && !_waConfirmouTodos) {
+      _waConfirmouTodos = true;
+      if ($('rec-wa-aviso-todos')) {
+        $('rec-wa-aviso-todos').textContent = '⚠️ Atenção: este recado será enviado para TODOS os ' + alvos.length + ' alunos ativos de todas as turmas. Clique em "✓ Confirmar envio" para continuar.';
+        $('rec-wa-aviso-todos').hidden = false;
+      }
+      if ($('btn-wa-enviar')) $('btn-wa-enviar').textContent = '✓ Confirmar envio';
+      return;
+    }
+
+    _waConfirmouTodos = false;
+    if ($('rec-wa-aviso-todos')) $('rec-wa-aviso-todos').hidden = true;
+    if ($('btn-wa-enviar')) $('btn-wa-enviar').textContent = 'Enviar ➤';
+    if (inp) inp.value = '';
+
+    var autor = (usuarioAdmin && (usuarioAdmin.displayName || usuarioAdmin.email)) ? (usuarioAdmin.displayName || 'Professor') : 'Professor';
+    var novoRec = { id: 'rec_' + Date.now() + '_' + Math.floor(Math.random() * 999), texto: txt, autor: autor, criadoEm: Date.now(), lidoEm: null };
+
+    var promessas = [];
+    for (var j = 0; j < alvos.length; j++) {
+      var al = alvos[j];
+      var hist = obterHistoricoRecados(al);
+      hist.push(novoRec);
+      if (hist.length > 20) hist = hist.slice(-20);
+      al.recadosHist = hist;
+      al.recadoProf = novoRec;
+      if (db && fbOnline) {
+        promessas.push(db.collection('alunos').doc(al._id).set({ recadosHist: hist, recadoProf: novoRec }, { merge: true }).catch(function () {}));
+      }
+    }
+    Promise.all(promessas).then(function () {
+      renderAdminRecados();
+      if (typeof mostrarToastDesfazer === 'function') {
+        mostrarToastDesfazer(alvos.length === 1 ? ('Recado enviado para ' + alvos[0].nome + '!') : ('Recado enviado para ' + alvos.length + ' alunos!'));
+      }
+    });
   }
 
-  if ($('btn-admin-recado-turma')) $('btn-admin-recado-turma').onclick = function () { abrirModalRecadoProf(null); };
-  if ($('btn-rec-prof-cancelar')) $('btn-rec-prof-cancelar').onclick = function () { if ($('modal-recado-prof')) $('modal-recado-prof').hidden = true; };
-  if ($('btn-rec-prof-enviar')) $('btn-rec-prof-enviar').onclick = function () { enviarRecadoProf(false); };
-  if ($('btn-rec-prof-limpar')) $('btn-rec-prof-limpar').onclick = function () { enviarRecadoProf(true); };
-  if ($('rec-prof-texto')) {
-    $('rec-prof-texto').oninput = function () {
-      if ($('rec-prof-cont')) $('rec-prof-cont').textContent = $('rec-prof-texto').value.length + '/240';
-      if ($('rec-prof-erro')) $('rec-prof-erro').textContent = '';
-    };
+  function apagarRecadoEspecifico(recId) {
+    if (!_waSelId || !recId) return;
+    var al = acharAlunoPorId(_waSelId);
+    if (!al) return;
+    var hist = obterHistoricoRecados(al).filter(function (r) { return r.id !== recId; });
+    var ult = hist.length ? hist[hist.length - 1] : null;
+    al.recadosHist = hist;
+    al.recadoProf = ult;
+    if (db && fbOnline) {
+      db.collection('alunos').doc(al._id).set({ recadosHist: hist, recadoProf: ult }, { merge: true }).catch(function () {});
+    }
+    renderAdminRecados();
   }
-  // Atualiza etiquetas "Online agora / Visto há X min" automaticamente a cada 30s enquanto o painel está aberto
+
+  if ($('btn-wa-broadcast')) $('btn-wa-broadcast').onclick = function () { _waModo = 'broadcast'; _waConfirmouTodos = false; renderAdminRecados(); };
+  if ($('rec-wa-turma-dest')) $('rec-wa-turma-dest').onchange = function () { _waConfirmouTodos = false; renderColunaChatRecados(); };
+  if ($('rec-wa-busca')) $('rec-wa-busca').oninput = renderAdminRecados;
+  if ($('rec-wa-filtros')) $('rec-wa-filtros').onclick = function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest('[data-rf]');
+    if (!b) return;
+    _waFiltro = b.getAttribute('data-rf');
+    var bs = $('rec-wa-filtros').querySelectorAll('.rec-wa-fbtn');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('ativo', bs[i] === b);
+    renderAdminRecados();
+  };
+  if ($('rec-wa-lista')) $('rec-wa-lista').onclick = function (ev) {
+    var row = ev.target && ev.target.closest && ev.target.closest('[data-wa-id]');
+    if (!row) return;
+    _waModo = 'aluno';
+    _waSelId = row.getAttribute('data-wa-id');
+    _waConfirmouTodos = false;
+    renderAdminRecados();
+  };
+  if ($('rec-wa-feed')) $('rec-wa-feed').onclick = function (ev) {
+    var del = ev.target && ev.target.closest && ev.target.closest('[data-del-rec]');
+    if (del) apagarRecadoEspecifico(del.getAttribute('data-del-rec'));
+  };
+  if ($('rec-wa-chips')) $('rec-wa-chips').onclick = function (ev) {
+    var c = ev.target && ev.target.closest && ev.target.closest('[data-msg]');
+    if (!c || !$('rec-wa-input')) return;
+    $('rec-wa-input').value = c.getAttribute('data-msg');
+    $('rec-wa-input').focus();
+  };
+  if ($('btn-wa-enviar')) $('btn-wa-enviar').onclick = enviarRecadoWhatsApp;
+  if ($('rec-wa-input')) $('rec-wa-input').addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); enviarRecadoWhatsApp(); }
+  });
+
+  // Atualiza presença ao vivo a cada 30s enquanto o Painel do Professor está aberto
   setInterval(function () {
     var ta = $('tela-admin');
-    var modalRec = $('modal-recado-prof');
-    if (ta && ta.className.indexOf('ativa') !== -1 && (!modalRec || modalRec.hidden) && typeof renderAdminAlunos === 'function' && alunosCloud && alunosCloud.length) {
-      renderAdminAlunos();
+    if (ta && ta.className.indexOf('ativa') !== -1 && alunosCloud && alunosCloud.length) {
+      if (abaAdmin === 'alunos' && typeof renderAdminAlunos === 'function') renderAdminAlunos();
+      else if (abaAdmin === 'recados' && typeof renderAdminRecados === 'function') renderAdminRecados();
     }
   }, 30000);
 
-  if ($('rec-prof-escopo')) {
-    $('rec-prof-escopo').onchange = function () {
-      _recadoProfConfirmouTodos = false;
-      if ($('rec-prof-aviso-todos')) $('rec-prof-aviso-todos').hidden = true;
-      if ($('btn-rec-prof-enviar')) $('btn-rec-prof-enviar').textContent = '📨 Enviar recado';
-    };
-  }
-  if ($('rec-prof-chips')) {
-    $('rec-prof-chips').onclick = function (ev) {
-      var b = ev.target && ev.target.closest && ev.target.closest('[data-msg]');
-      if (!b || !$('rec-prof-texto')) return;
-      $('rec-prof-texto').value = b.getAttribute('data-msg');
-      if ($('rec-prof-cont')) $('rec-prof-cont').textContent = $('rec-prof-texto').value.length + '/240';
-      if ($('rec-prof-erro')) $('rec-prof-erro').textContent = '';
-    };
+
+  // ================= BLINDAGEM: PRIVACIDADE, EXCLUSÃO DEFINITIVA & FILA OFFLINE =================
+  var alunoExclDefId = null;
+
+  function pedirConfirmacaoExclusaoDefinitiva(id) {
+    var al = acharAlunoPorId(id);
+    if (!al) return;
+    alunoExclDefId = id;
+    if ($('conf-excl-msg')) {
+      $('conf-excl-msg').innerHTML = 'O perfil de <b>' + esc(al.nome || id) + '</b> (Turma ' + esc(al.turma || 'GERAL') + ') será removido permanentemente do banco de dados e do ranking. Essa ação não pode ser desfeita.';
+    }
+    if ($('modal-confirmar-exclusao')) $('modal-confirmar-exclusao').hidden = false;
   }
 
+  function executarExclusaoDefinitiva() {
+    if (!alunoExclDefId || !db) return;
+    var id = alunoExclDefId;
+    var al = acharAlunoPorId(id);
+    var nomeAl = al ? (al.nome || id) : id;
+    alunoExclDefId = null;
+    if ($('modal-confirmar-exclusao')) $('modal-confirmar-exclusao').hidden = true;
+    Promise.all([
+      db.collection('alunos').doc(id).delete(),
+      db.collection('ranking').doc(id).delete().catch(function () {})
+    ]).then(function () {
+      alunosCloud = alunosCloud.filter(function (x) { return x._id !== id; });
+      renderAdminAlunos();
+      atualizarKPIsAdmin();
+      mostrarToastDesfazer('Perfil "' + nomeAl + '" apagado definitivamente.', false);
+    }).catch(function () {
+      mostrarSyncPill('err', 'Erro ao apagar definitivamente. Tente novamente.');
+    });
+  }
+
+  if ($('btn-abrir-privacidade')) {
+    $('btn-abrir-privacidade').addEventListener('click', function () {
+      if ($('modal-privacidade')) $('modal-privacidade').hidden = false;
+    });
+  }
+  if ($('btn-fechar-privacidade')) {
+    $('btn-fechar-privacidade').addEventListener('click', function () {
+      if ($('modal-privacidade')) $('modal-privacidade').hidden = true;
+    });
+  }
+  if ($('modal-privacidade')) {
+    $('modal-privacidade').addEventListener('click', function (ev) {
+      if (ev.target === $('modal-privacidade')) $('modal-privacidade').hidden = true;
+    });
+  }
+  if ($('btn-cancelar-excl-def')) {
+    $('btn-cancelar-excl-def').addEventListener('click', function () {
+      alunoExclDefId = null;
+      if ($('modal-confirmar-exclusao')) $('modal-confirmar-exclusao').hidden = true;
+    });
+  }
+  if ($('btn-confirmar-excl-def')) {
+    $('btn-confirmar-excl-def').addEventListener('click', executarExclusaoDefinitiva);
+  }
+  if ($('modal-confirmar-exclusao')) {
+    $('modal-confirmar-exclusao').addEventListener('click', function (ev) {
+      if (ev.target === $('modal-confirmar-exclusao')) {
+        alunoExclDefId = null;
+        $('modal-confirmar-exclusao').hidden = true;
+      }
+    });
+  }
+  if ($('btn-rel-carregar-mais')) {
+    $('btn-rel-carregar-mais').addEventListener('click', carregarMaisPartidasAdmin);
+  }
+  if ($('sync-pill')) {
+    $('sync-pill').addEventListener('click', function () {
+      if ($('sync-pill').className.indexOf('warn') !== -1 || $('sync-pill').className.indexOf('err') !== -1) {
+        processarFilaSync();
+      }
+    });
+  }
+  window.addEventListener('online', function () {
+    setTimeout(processarFilaSync, 1200);
+  });
+  setTimeout(function () {
+    var pendentes = lerFilaSync();
+    if (pendentes.length) {
+      if (db && fbOnline) processarFilaSync();
+      else mostrarSyncPill('warn', 'Sem internet — ' + pendentes.length + ' salvamento(s) pendente(s)');
+    }
+  }, 2500);
 })();
 </script>
 </body>
