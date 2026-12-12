@@ -591,11 +591,12 @@
   #enunciado { font-size: calc(25px * var(--z)); line-height: 1.4; max-width: 740px; font-weight: 800; color: var(--tinta-forte); text-wrap: balance; }
   #destaque { font-family: var(--display); font-weight: 700; font-size: calc(58px * var(--z)); color: var(--numero); margin-top: 8px; letter-spacing: 1px; line-height: 1.15; }
   #destaque.longo { font-size: calc(36px * var(--z)); }
-  #destaque .interrog { color: var(--laranja); }
-  #destaque .lacuna { display: inline-block; min-width: 1.4em; padding: 0 .2em; border: 3px dashed currentColor; border-radius: .25em; line-height: 1.1; text-align: center; }
-  #destaque .marca { color: var(--btn-texto); background: var(--laranja); border-radius: 10px; padding: 0 8px; margin: 0 2px; }
-  #visual { margin-top: 12px; max-width: 100%; }
-  #visual svg { max-width: 100%; height: auto; }
+  #destaque .interrog, #live-host-dest .interrog, #live-al-dest .interrog { color: var(--laranja); }
+  #destaque .lacuna, #live-host-dest .lacuna, #live-al-dest .lacuna { display: inline-block; min-width: 1.4em; padding: 0 .2em; border: 3px dashed currentColor; border-radius: .25em; line-height: 1.1; text-align: center; }
+  #destaque .marca, #live-host-dest .marca, #live-al-dest .marca { display: inline-block; color: #fff; background: var(--laranja); border-radius: 10px; padding: 0 10px; margin: 0 2px; line-height: 1.12; }
+  #visual, #live-host-vis, #live-al-vis { margin-top: 12px; max-width: 100%; }
+  #visual svg, #live-host-vis svg, #live-al-vis svg { max-width: 100%; height: auto; }
+  .k-btn { touch-action: manipulation; }
 
   .opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .opcao {
@@ -1279,8 +1280,85 @@
     border: 2px solid var(--borda); border-bottom-width: 4px; border-radius: 999px;
     padding: 8px 14px; font-weight: 900; font-size: 16px; color: var(--tinta-forte);
   }
+  .live-player-chip.editavel {
+    cursor: pointer; user-select: none;
+    transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+  }
+  .live-player-chip.editavel:hover,
+  .live-player-chip.editavel.ativo {
+    border-color: var(--eq-cor, var(--azul));
+    box-shadow: 0 4px 12px rgba(15, 23, 42, .12);
+    transform: translateY(-1px);
+  }
+  .live-player-chip .eq-swap-ico {
+    color: var(--azul-texto); font-weight: 900; font-size: 13px; opacity: .72; line-height: 1;
+  }
+  .live-player-chip.editavel:hover .eq-swap-ico,
+  .live-player-chip.editavel.ativo .eq-swap-ico { opacity: 1; }
   .live-player-chip button {
     background: none; border: none; color: var(--erro-texto); font-weight: 900; cursor: pointer; font-size: 16px; padding: 0 2px;
+  }
+  .live-player-chip .btn-kick-jog {
+    width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; line-height: 1; opacity: .72; transition: background-color .12s ease, opacity .12s ease;
+  }
+  .live-player-chip .btn-kick-jog:hover {
+    opacity: 1; background: rgba(239, 68, 68, .14);
+  }
+  .live-lobby-dica {
+    font-size: 13px; font-weight: 700; color: var(--tinta-suave); margin: -2px 0 10px;
+  }
+  .live-eq-picker {
+    position: fixed; z-index: 1200; min-width: 224px; max-width: 276px;
+    background: var(--superficie-1); border: 2px solid var(--borda);
+    border-bottom-width: 4px; border-radius: 18px; padding: 10px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, .22);
+    animation: pop-chip .14s ease-out;
+  }
+  .live-eq-picker[hidden] { display: none !important; }
+  .live-eq-picker-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 2px 4px 8px; margin-bottom: 6px; border-bottom: 1.5px solid var(--borda);
+    font-size: 12px; font-weight: 900; color: var(--tinta-suave);
+  }
+  .live-eq-picker-hdr strong {
+    color: var(--tinta-forte); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .live-eq-picker-fechar {
+    background: none; border: none; color: var(--tinta-suave); font-size: 16px; font-weight: 900;
+    cursor: pointer; padding: 0 4px; line-height: 1; border-radius: 8px;
+  }
+  .live-eq-picker-fechar:hover { color: var(--tinta-forte); background: var(--superficie-3); }
+  .live-eq-picker-lista { display: flex; flex-direction: column; gap: 6px; }
+  .live-eq-picker-btn {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 12px; border-radius: 12px; cursor: pointer;
+    background: var(--eq-fundo, var(--superficie-2));
+    border: 2px solid var(--eq-cor, var(--borda)); border-bottom-width: 3px;
+    color: var(--eq-texto, var(--tinta-forte));
+    font-family: inherit; font-weight: 900; font-size: 14px; text-align: left;
+    transition: transform .1s ease, filter .12s ease;
+  }
+  .live-eq-picker-btn:hover { transform: translateY(-1px); filter: brightness(.97); }
+  .live-eq-picker-btn.atual {
+    box-shadow: 0 0 0 2px var(--eq-cor, var(--azul));
+  }
+  .live-eq-picker-meta {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 900;
+  }
+  .live-eq-picker-qtd {
+    background: rgba(255,255,255,.78); color: var(--eq-texto, var(--tinta-forte));
+    padding: 2px 7px; border-radius: 999px; font-size: 11px;
+  }
+  [data-tema="escuro"] .live-eq-picker {
+    background: var(--superficie-2); border-color: rgba(255,255,255,.16);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .52);
+  }
+  [data-tema="escuro"] .live-eq-picker-btn {
+    background: rgba(255,255,255,.06); color: #f8fafc;
+  }
+  [data-tema="escuro"] .live-eq-picker-qtd {
+    background: rgba(255,255,255,.14); color: #f8fafc;
   }
 
   /* Pergunta e 4 cores estilo Kahoot */
@@ -2364,6 +2442,375 @@
   [data-conforto="on"] #live-al-resultado.res-certo,
   [data-conforto="on"] #live-al-resultado.res-erro,
   [data-conforto="on"] #live-al-resultado.res-tempo { background: var(--superficie); border-color: var(--borda-forte); }
+
+  /* ===================== AULINHAS DO PI (CONTA ARMADA ANIMADA — VISUAL LIMPO) ===================== */
+  .aula-wrap { max-width: 780px; margin: 0 auto; padding-bottom: 24px; }
+  .aula-topo {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding-left: 54px;
+  }
+  .aula-op-seg {
+    display: inline-flex; background: var(--superficie);
+    border: 2px solid var(--borda); border-radius: 14px; padding: 3px; gap: 4px;
+  }
+  .aula-op-btn {
+    font-family: inherit; font-weight: 900; font-size: 14px;
+    padding: 7px 16px; border-radius: 10px; border: none; cursor: pointer;
+    background: transparent; color: var(--suave); transition: background .15s, color .15s;
+  }
+  .aula-op-btn.ativo {
+    background: var(--azul); color: #ffffff;
+    box-shadow: 0 2px 8px rgba(28, 176, 246, .28);
+  }
+
+  /* Gaveta retrátil de "Trocar conta" (só aparece quando o usuário pede) */
+  .aula-drawer-conta {
+    background: var(--superficie); border: 2px solid var(--borda); border-bottom-width: 4px;
+    border-radius: 18px; padding: 14px; margin-bottom: 12px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .aula-drawer-conta[hidden] { display: none !important; }
+  .aula-custom-bar {
+    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  }
+  .aula-inp-num {
+    width: 78px; padding: 7px 8px; border-radius: 10px;
+    border: 2px solid var(--borda); background: var(--superficie-2); color: var(--tinta-forte);
+    font-family: var(--display); font-weight: 800; font-size: 16px; text-align: center;
+  }
+  .aula-inp-num:focus { outline: none; border-color: var(--azul); }
+  .aula-sinal-inp { font-family: var(--display); font-weight: 900; font-size: 18px; color: var(--azul-texto); }
+  .aula-presets {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+  }
+  .aula-preset-chip {
+    font-family: var(--display); font-weight: 800; font-size: 13px;
+    padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    background: var(--superficie-2); color: var(--suave); border: 2px solid var(--borda);
+  }
+  .aula-preset-chip:hover, .aula-preset-chip.ativo {
+    border-color: var(--azul); color: var(--azul-texto); background: var(--azul-fundo);
+  }
+
+  /* Palco principal único e focado */
+  .aula-palco-grid {
+    display: grid; grid-template-columns: 1fr 200px; gap: 14px; align-items: start;
+  }
+  .aula-palco-grid.sem-colinha { grid-template-columns: 1fr; }
+  .aula-lousa {
+    background: var(--superficie); border: 2px solid var(--borda); border-bottom-width: 5px;
+    border-radius: 24px; padding: 18px 20px 20px; position: relative;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .aula-lousa-hdr {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .aula-modo-seg {
+    display: inline-flex; background: var(--superficie-2);
+    border: 2px solid var(--borda); border-radius: 12px; padding: 2px; gap: 3px;
+  }
+  .aula-modo-btn {
+    font-family: inherit; font-weight: 900; font-size: 13px;
+    padding: 5px 12px; border-radius: 9px; border: none; cursor: pointer;
+    background: transparent; color: var(--suave); transition: background .15s, color .15s;
+  }
+  .aula-modo-btn.ativo { background: var(--superficie); color: var(--tinta-forte); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+  .aula-passo-pill {
+    font-size: 13px; font-weight: 800; color: var(--suave);
+  }
+  .aula-prog-trilho {
+    width: 100%; height: 6px; background: var(--superficie-3); border-radius: 999px;
+    overflow: hidden; margin-bottom: 16px;
+  }
+  .aula-prog-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, var(--azul), var(--verde));
+    border-radius: 999px; transition: width .25s ease;
+  }
+  .aula-caderno {
+    width: 100%; min-height: 230px; border-radius: 16px; padding: 16px 8px;
+    display: flex; align-items: center; justify-content: center; overflow-x: auto;
+    background: var(--superficie-2);
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, .11) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, .11) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  [data-conforto="on"] .aula-caderno { background-image: none; }
+
+  /* Grade da multiplicação armada */
+  .alg-mult {
+    display: inline-grid; gap: 2px 4px; align-items: center; justify-items: center;
+    font-family: var(--display); font-weight: 900; user-select: none;
+  }
+  .alg-cel {
+    width: 44px; height: 48px; display: flex; align-items: center; justify-content: center;
+    font-size: 30px; border-radius: 12px; color: var(--tinta-forte); position: relative;
+    transition: background .2s, color .2s, transform .2s, border-color .2s;
+  }
+  .alg-cel.vai-row { height: 28px; font-size: 16px; }
+  .alg-cel.op { color: var(--azul-texto); font-size: 26px; }
+  .alg-cel.fator-ativo {
+    background: var(--azul-fundo); color: var(--azul-texto);
+    box-shadow: 0 0 0 3px var(--azul); transform: scale(1.06);
+  }
+  .alg-cel.soma-ativo {
+    background: var(--roxo-fundo); color: var(--roxo-texto);
+    box-shadow: 0 0 0 3px var(--roxo);
+  }
+  .alg-cel.novo {
+    background: var(--verde-fundo); color: var(--verde-texto);
+    box-shadow: 0 0 0 3px var(--verde);
+    animation: aula-pop .32s cubic-bezier(.22, 1.3, .36, 1);
+  }
+  .alg-cel.mais-slot {
+    color: var(--laranja-texto); background: var(--amarelo-fundo);
+    border: 2px dashed var(--laranja); font-size: 24px;
+  }
+  .alg-cel.alvo {
+    background: var(--amarelo-fundo); color: var(--laranja-texto);
+    border: 3px dashed var(--laranja);
+    animation: aula-pulso 1.1s ease-in-out infinite;
+  }
+  .alg-cel.erro-trem {
+    background: var(--erro-fundo); color: var(--erro-texto);
+    border: 3px solid var(--erro);
+    animation: aula-shake .32s ease;
+  }
+  .alg-vai-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px;
+    background: var(--laranja); color: #ffffff; font-size: 14px; font-weight: 900;
+    box-shadow: 0 2px 6px rgba(249, 115, 22, .35);
+    animation: aula-subir .32s cubic-bezier(.22, 1.3, .36, 1);
+  }
+  .alg-vai-badge.soma { background: var(--roxo); box-shadow: 0 2px 6px rgba(124, 58, 237, .35); }
+  .alg-vai-badge.usado { opacity: .42; transform: scale(.86); box-shadow: none; }
+  .alg-linha {
+    grid-column: 1 / -1; width: 100%; height: 4px; border-radius: 4px;
+    background: var(--tinta-forte); margin: 3px 0;
+  }
+  .alg-col-lbl {
+    font-family: inherit; font-size: 11px; font-weight: 900; letter-spacing: .5px;
+    color: var(--suave); height: 20px; text-transform: uppercase;
+  }
+
+  /* Divisão na chave brasileira */
+  .alg-div-wrap {
+    display: flex; align-items: flex-start; justify-content: center; gap: 0;
+    font-family: var(--display); font-weight: 900; user-select: none;
+  }
+  .alg-div-esq {
+    display: inline-grid; gap: 2px 2px; align-items: center; justify-items: center;
+    padding-right: 10px;
+  }
+  .alg-div-dir { display: flex; flex-direction: column; align-items: flex-start; min-width: 110px; }
+  .alg-div-divisor {
+    width: 100%; padding: 6px 14px 8px 14px; font-size: 30px; color: var(--tinta-forte);
+    border-left: 4px solid var(--tinta-forte); border-bottom: 4px solid var(--tinta-forte);
+    border-bottom-left-radius: 4px; min-height: 52px; display: flex; align-items: center;
+  }
+  .alg-div-divisor.ativo { background: var(--azul-fundo); color: var(--azul-texto); }
+  .alg-div-quoc { padding: 8px 12px 4px 12px; display: flex; align-items: center; gap: 4px; min-height: 54px; }
+  .alg-div-qdig {
+    width: 38px; height: 44px; border-radius: 10px; font-size: 30px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--verde-texto); background: var(--verde-fundo);
+    animation: aula-pop .3s cubic-bezier(.22, 1.3, .36, 1);
+  }
+  .alg-div-qdig.passado { background: transparent; color: var(--tinta-forte); animation: none; }
+  .alg-div-qdig.alvo {
+    background: var(--amarelo-fundo); color: var(--laranja-texto);
+    border: 3px dashed var(--laranja); animation: aula-pulso 1.1s ease-in-out infinite;
+  }
+  .alg-div-qdig.erro-trem {
+    background: var(--erro-fundo); color: var(--erro-texto);
+    border: 3px solid var(--erro); animation: aula-shake .32s ease;
+  }
+  .alg-div-sublinha { height: 3px; background: var(--tinta-forte); border-radius: 3px; width: 100%; }
+  .alg-div-seta { font-size: 16px; color: var(--azul-texto); line-height: 1; animation: aula-descer .35s ease; }
+  .alg-div-resto-tag {
+    margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+    font-family: inherit; font-size: 12px; font-weight: 900;
+    background: var(--verde-fundo); color: var(--verde-texto);
+  }
+
+  /* Colinha da tabuada ao lado da divisão */
+  .aula-colinha {
+    background: var(--superficie); border: 2px solid var(--borda); border-bottom-width: 4px;
+    border-radius: 18px; padding: 12px;
+  }
+  .aula-colinha-tit {
+    font-size: 13px; font-weight: 900; color: var(--azul-texto);
+    margin-bottom: 8px; text-align: center;
+  }
+  .aula-colinha-lista { display: grid; grid-template-columns: 1fr; gap: 4px; }
+  .aula-colinha-it {
+    font-family: var(--display); font-size: 14px; font-weight: 800;
+    padding: 5px 8px; border-radius: 9px; color: var(--suave);
+    background: var(--superficie-2); text-align: center;
+    transition: background .18s, color .18s, transform .18s;
+  }
+  .aula-colinha-it.dest {
+    background: var(--amarelo-fundo); color: var(--laranja-texto);
+    box-shadow: 0 0 0 2px var(--laranja); transform: scale(1.04);
+  }
+
+  /* Explicação integrada do Pi + Controles limpos */
+  .aula-pi-fala {
+    width: 100%; display: flex; align-items: center; gap: 12px;
+    margin-top: 14px; padding: 10px 12px; border-radius: 16px;
+    background: var(--superficie-2); border: 2px solid var(--borda);
+  }
+  .aula-pi-av { width: 44px; height: 44px; flex-shrink: 0; }
+  .aula-pi-txt { flex: 1; font-size: 15px; font-weight: 800; color: var(--tinta-forte); line-height: 1.35; }
+  .aula-controles {
+    width: 100%; display: flex; align-items: center; justify-content: center;
+    gap: 8px; flex-wrap: wrap; margin-top: 14px;
+  }
+  .aula-teclado {
+    width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    max-width: 390px; margin: 14px auto 0;
+  }
+  .aula-tecla {
+    font-family: var(--display); font-weight: 900; font-size: 22px;
+    padding: 11px 0; border-radius: 14px; cursor: pointer;
+    background: var(--superficie-2); color: var(--tinta-forte);
+    border: 2px solid var(--borda); border-bottom-width: 4px;
+    transition: transform .08s, background .12s, border-color .12s;
+  }
+  .aula-tecla:hover { border-color: var(--azul); background: var(--azul-fundo); color: var(--azul-texto); }
+  .aula-tecla:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+  @keyframes aula-pop { 0% { transform: scale(.55); opacity: .2; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes aula-subir { 0% { transform: translateY(14px) scale(.6); opacity: 0; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+  @keyframes aula-descer { 0% { transform: translateY(-10px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  @keyframes aula-pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  @keyframes aula-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  [data-conforto="on"] .alg-cel.novo,
+  [data-conforto="on"] .alg-cel.alvo,
+  [data-conforto="on"] .alg-vai-badge,
+  [data-conforto="on"] .alg-div-qdig { animation: none !important; }
+
+  @media (max-width: 720px) {
+    .aula-topo { justify-content: flex-start; gap: 8px; }
+    .aula-palco-grid { grid-template-columns: 1fr; }
+    .aula-colinha-lista { grid-template-columns: repeat(3, 1fr); }
+    .aula-lousa { padding: 14px 12px 16px; }
+    .alg-cel { width: 36px; height: 42px; font-size: 25px; }
+    .alg-div-divisor { font-size: 25px; padding: 4px 10px 6px; min-height: 44px; }
+    .alg-div-qdig { width: 32px; height: 38px; font-size: 24px; }
+  }
+  /* ================= MINIGAME: CORRIDA DO PI ================= */
+  .mg-wrap {
+    max-width: 900px; margin: 0 auto; padding: 14px 16px 24px;
+  }
+  .mg-topo {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding-left: 56px;
+  }
+  .mg-modos {
+    display: inline-flex; gap: 5px; background: var(--superficie-3);
+    padding: 4px; border-radius: 999px; border: 2px solid var(--borda);
+    flex-wrap: wrap;
+  }
+  .mg-modo-btn {
+    border: none; background: transparent; color: var(--tinta-suave);
+    font-family: inherit; font-weight: 900; font-size: 13px;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    transition: background-color .14s ease, color .14s ease;
+  }
+  .mg-modo-btn.ativo {
+    background: var(--azul); color: #fff;
+    box-shadow: 0 2px 8px rgba(28, 176, 246, .35);
+  }
+  .mg-rec-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--amarelo-fundo); color: var(--amarelo-texto);
+    border: 2px solid var(--amarelo); border-radius: 999px;
+    padding: 5px 12px; font-weight: 900; font-size: 13px;
+  }
+  .mg-palco-card {
+    background: var(--superficie-1); border: 2px solid var(--borda);
+    border-bottom-width: 5px; border-radius: 24px; padding: 12px;
+    box-shadow: var(--sombra);
+  }
+  .mg-canvas-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 460px; margin: 0 auto;
+    border-radius: 16px; overflow: hidden;
+    background: #38bdf8; border: 2px solid var(--borda);
+    user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  #mg-canvas {
+    width: 100%; height: 100%; display: block;
+  }
+  .mg-overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(15, 23, 42, .56); backdrop-filter: blur(4px);
+    padding: 16px; z-index: 4;
+  }
+  .mg-overlay[hidden] { display: none !important; }
+  .mg-modal-box {
+    background: var(--superficie-1); color: var(--tinta-forte);
+    border: 3px solid var(--borda); border-bottom-width: 6px;
+    border-radius: 22px; padding: 20px 22px; max-width: 400px; width: 100%;
+    text-align: center; box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+  }
+  .mg-modal-box h3 { margin: 0 0 6px; font-size: 23px; font-weight: 900; }
+  .mg-modal-box p { margin: 0 0 14px; font-size: 14px; color: var(--tinta-suave); line-height: 1.45; }
+  .mg-res-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+  }
+  .mg-res-kpi {
+    background: var(--superficie-3); border: 2px solid var(--borda);
+    border-radius: 14px; padding: 8px 6px;
+  }
+  .mg-res-kpi strong { display: block; font-size: 20px; font-weight: 900; color: var(--tinta-forte); }
+  .mg-res-kpi span { font-size: 11px; font-weight: 800; color: var(--tinta-suave); }
+  .mg-recompensa-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--verde-fundo); color: var(--verde-texto);
+    border: 2px solid var(--verde); border-radius: 999px;
+    padding: 5px 14px; font-weight: 900; font-size: 13px; margin-bottom: 14px;
+  }
+  .mg-controles {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-top: 12px; user-select: none; -webkit-user-select: none;
+  }
+  .mg-dpad { display: flex; gap: 10px; }
+  .mg-pad-btn {
+    min-width: 68px; height: 56px; border-radius: 16px;
+    border: 2px solid var(--borda); border-bottom-width: 5px;
+    background: var(--superficie-3); color: var(--tinta-forte);
+    font-family: inherit; font-weight: 900; font-size: 22px;
+    cursor: pointer; touch-action: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform .06s ease;
+  }
+  .mg-pad-btn:active, .mg-pad-btn.pressionado {
+    transform: translateY(3px); border-bottom-width: 2px;
+  }
+  .mg-pad-btn.pular {
+    min-width: 132px; background: var(--verde); border-color: var(--verde-esc);
+    color: #fff; font-size: 17px; padding: 0 18px;
+  }
+  .mg-dica-pc {
+    font-size: 12px; font-weight: 800; color: var(--tinta-suave);
+    text-align: center; flex: 1;
+  }
+  @media (max-width: 720px) {
+    .mg-palco-card { padding: 8px; border-radius: 18px; }
+    .mg-dica-pc { display: none; }
+    .mg-pad-btn { min-width: 64px; height: 58px; font-size: 24px; }
+    .mg-pad-btn.pular { min-width: 128px; height: 58px; font-size: 16px; }
+    .mg-modo-btn { font-size: 12px; padding: 5px 9px; }
+  }
+  [data-tema="escuro"] .mg-rec-badge {
+    background: rgba(245, 158, 11, .16); color: #fcd34d;
+  }
+  [data-tema="escuro"] .mg-recompensa-pill {
+    background: rgba(34, 197, 94, .16); color: #86efac;
+  }
 </style>
 </head>
 <body>
@@ -2412,6 +2859,13 @@
     <div class="menu-sec-lbl">Jogar e explorar</div>
     <button class="menu-item" id="menu-ir-missoes" type="button">
       <span class="menu-item-esq"><span class="menu-item-ic">🗺️</span><span>Missões</span></span>
+    </button>
+    <button class="menu-item" id="menu-ir-aulas" type="button">
+      <span class="menu-item-esq"><span class="menu-item-ic">📚</span><span>Aulinhas do Pi</span></span>
+    </button>
+    <button class="menu-item" id="menu-ir-minigame" type="button">
+      <span class="menu-item-esq"><span class="menu-item-ic">🕹️</span><span>Corrida do Pi</span></span>
+      <span class="menu-pill on">Novo</span>
     </button>
     <button class="menu-item" id="menu-ir-live" type="button">
       <span class="menu-item-esq"><span class="menu-item-ic">🎮</span><span>Sala ao Vivo</span></span>
@@ -2610,6 +3064,7 @@
 </div>
 
 <!-- Modal: Confirmação de Saída -->
+<div class="live-eq-picker" id="live-eq-picker" hidden role="menu" aria-label="Escolher equipe do aluno"></div>
 <div class="modal-fundo" id="modal" hidden>
   <div class="modal-caixa">
     <h2 style="margin-bottom:10px;">Sair da rodada?</h2>
@@ -2764,6 +3219,8 @@
       </div>
       <div class="hero-acoes">
         <button class="btn-hero-amarelo" id="btn-desafio-rapido">⚡ Desafio Rápido</button>
+        <button class="btn-hero-vidro" id="btn-hero-aulas">📚 Aulinhas</button>
+        <button class="btn-hero-vidro" id="btn-hero-minigame">🕹️ Minigame</button>
         <button class="btn-hero-vidro" id="btn-hero-loja">🛍️ Lojinha (<span id="hero-saldo-loja">0</span> ⭐)</button>
       </div>
     </div>
@@ -3299,6 +3756,13 @@
               <option value="4">🤝 4 Equipes (Azul, Laranja, Verde, Roxo)</option>
             </select>
           </div>
+          <div class="campo-form">
+            <label for="live-cfg-acesso">Quem pode entrar</label>
+            <select class="modal-input" id="live-cfg-acesso">
+              <option value="conta" selected>🔒 Só alunos com conta</option>
+              <option value="todos">🌐 Todos (com visitantes)</option>
+            </select>
+          </div>
         </div>
         <div class="modal-erro" id="live-host-erro" style="margin-bottom:10px;"></div>
         <button class="btn bloco" id="btn-criar-sala-live">🚀 Abrir Sala ao Vivo</button>
@@ -3334,11 +3798,13 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
             <h2 style="margin:0;font-size:20px;" id="live-host-qtd-jog">0 alunos na sala</h2>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn cinza pequeno" id="btn-live-trancar" type="button" style="margin:0;" title="Impede a entrada de novos alunos na sala">🔓 Trancar sala</button>
               <button class="btn roxo pequeno" id="btn-live-embaralhar-eq" type="button" style="margin:0;" hidden>🔀 Embaralhar equipes</button>
               <button class="btn" id="btn-iniciar-evento" style="margin:0;">▶ Começar Evento!</button>
               <button class="btn cinza pequeno" id="btn-cancelar-sala" style="margin:0;">Cancelar sala</button>
             </div>
           </div>
+          <div class="live-lobby-dica" id="live-host-dica-eq" hidden>💡 Clique em um aluno para escolher o time dele diretamente.</div>
           <div class="live-lobby-grade" id="live-host-lista-jog">
             <div class="vazio">Aguardando os alunos entrarem com o código acima...</div>
           </div>
@@ -3413,6 +3879,85 @@
             <button class="btn azul" id="btn-live-novo-evento">Novo Evento</button>
             <button class="btn cinza" id="btn-live-encerrar-voltar">Voltar ao Painel</button>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================== TELA 8B: AULINHAS DO PI (CONTA ARMADA ANIMADA) ===================== -->
+  <div class="tela" id="tela-aulas">
+    <div class="aula-wrap">
+      <div class="aula-topo">
+        <button class="btn-voltar-topo" id="btn-voltar-aulas" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          Voltar
+        </button>
+        <div class="aula-op-seg" id="aula-tabs" role="tablist">
+          <button class="aula-op-btn ativo" type="button" data-aula-tipo="mult2">✖️ Multiplicar</button>
+          <button class="aula-op-btn" type="button" data-aula-tipo="div">➗ Dividir</button>
+        </div>
+        <button class="btn cinza pequeno" id="btn-aula-trocar-conta" type="button" style="margin:0;">✏️ Trocar conta</button>
+      </div>
+
+      <div class="aula-drawer-conta" id="aula-drawer-conta" hidden>
+        <div class="aula-custom-bar">
+          <input class="aula-inp-num" id="aula-inp-a" type="number" min="10" max="9999" value="245" aria-label="Primeiro número">
+          <span class="aula-sinal-inp" id="aula-sinal-inp">×</span>
+          <input class="aula-inp-num" id="aula-inp-b" type="number" min="2" max="99" value="12" aria-label="Segundo número">
+          <button class="btn azul pequeno" id="btn-aula-armar" type="button" style="margin:0;">Armar!</button>
+          <button class="btn cinza pequeno" id="btn-aula-nova" type="button" style="margin:0;">🎲 Aleatória</button>
+        </div>
+        <div class="aula-presets" id="aula-presets"></div>
+      </div>
+
+      <div class="aula-palco-grid sem-colinha" id="aula-palco-grid">
+        <div class="aula-lousa">
+          <div class="aula-lousa-hdr">
+            <div class="aula-modo-seg">
+              <button class="aula-modo-btn ativo" id="btn-aula-modo-ver" type="button">🎬 Ver</button>
+              <button class="aula-modo-btn" id="btn-aula-modo-prat" type="button">✍️ Praticar</button>
+            </div>
+            <span class="aula-passo-pill" id="aula-passo-lbl">245 × 12 · 1/13</span>
+          </div>
+          <div class="aula-prog-trilho"><div class="aula-prog-fill" id="aula-prog-fill"></div></div>
+          <div class="aula-caderno" id="aula-grade-box"></div>
+
+          <div class="aula-pi-fala">
+            <div class="aula-pi-av" id="masc-aula"></div>
+            <div class="aula-pi-txt" id="aula-fala-txt">Vamos armar a conta juntos!</div>
+          </div>
+
+          <div class="aula-controles" id="aula-controles-ver">
+            <button class="btn cinza pequeno" id="btn-aula-ant" type="button" style="margin:0;" title="Passo anterior">◀</button>
+            <button class="btn azul pequeno" id="btn-aula-prox" type="button" style="margin:0;min-width:146px;">Próximo ▶</button>
+            <button class="btn pequeno" id="btn-aula-play" type="button" style="margin:0;">▶ Auto</button>
+            <button class="btn cinza pequeno" id="btn-aula-rein" type="button" style="margin:0;" title="Reiniciar">↺</button>
+          </div>
+
+          <div id="aula-controles-prat" style="width:100%;" hidden>
+            <div class="aula-teclado" id="aula-teclado">
+              <button class="aula-tecla" type="button" data-dig="1">1</button>
+              <button class="aula-tecla" type="button" data-dig="2">2</button>
+              <button class="aula-tecla" type="button" data-dig="3">3</button>
+              <button class="aula-tecla" type="button" data-dig="4">4</button>
+              <button class="aula-tecla" type="button" data-dig="5">5</button>
+              <button class="aula-tecla" type="button" data-dig="6">6</button>
+              <button class="aula-tecla" type="button" data-dig="7">7</button>
+              <button class="aula-tecla" type="button" data-dig="8">8</button>
+              <button class="aula-tecla" type="button" data-dig="9">9</button>
+              <button class="aula-tecla" type="button" data-dig="0">0</button>
+            </div>
+            <div style="text-align:center;margin-top:10px;display:flex;gap:8px;justify-content:center;">
+              <button class="btn cinza pequeno" id="btn-aula-dica-prat" type="button" style="margin:0;">💡 Dica</button>
+              <button class="btn cinza pequeno" id="btn-aula-rein-prat" type="button" style="margin:0;">↺ Recomeçar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="aula-colinha" id="aula-colinha-box" hidden>
+          <div class="aula-colinha-tit" id="aula-colinha-tit">Tabuada do 5</div>
+          <div class="aula-colinha-lista" id="aula-colinha-lista"></div>
         </div>
       </div>
     </div>
@@ -3547,6 +4092,61 @@
   </div>
 
 </div>
+
+  <!-- ==================== TELA 11: MINIGAME — CORRIDA DO PI ==================== -->
+  <div class="tela" id="tela-minigames">
+    <div class="mg-wrap">
+      <div class="mg-topo">
+        <button class="btn cinza pequeno" id="btn-voltar-mg" type="button" style="margin:0;">← Voltar</button>
+        <div class="mg-modos" id="mg-modos" role="tablist" aria-label="Tipo de contas do minigame">
+          <button class="mg-modo-btn ativo" type="button" data-mg-modo="tabuada">✖️ Tabuada</button>
+          <button class="mg-modo-btn" type="button" data-mg-modo="contas">➕➖ Contas</button>
+          <button class="mg-modo-btn" type="button" data-mg-modo="divisao">➗ Divisão</button>
+          <button class="mg-modo-btn" type="button" data-mg-modo="misturado">🎲 Misturado</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="btn cinza pequeno" id="btn-mg-pausar" type="button" style="margin:0;padding:6px 10px;" title="Pausar / Retomar">⏸</button>
+          <span class="mg-rec-badge" id="mg-recorde-badge">🏆 Recorde: 0</span>
+        </div>
+      </div>
+
+      <div class="mg-palco-card">
+        <div class="mg-canvas-wrap" id="mg-canvas-wrap">
+          <canvas id="mg-canvas" width="960" height="540" aria-label="Minigame Corrida do Pi"></canvas>
+          <div class="mg-overlay" id="mg-overlay">
+            <div class="mg-modal-box" id="mg-modal-inicio">
+              <h3>🍄 Corrida do Pi</h3>
+              <p>Corra, pule e <b>bata de baixo para cima no bloco ?</b> com a resposta certa! Pule em cima dos monstrinhos para ganhar pontos extras.</p>
+              <button class="btn" id="btn-mg-iniciar" type="button" style="width:100%;">▶ JOGAR AGORA!</button>
+            </div>
+            <div class="mg-modal-box" id="mg-modal-fim" hidden>
+              <h3 id="mg-fim-titulo">🏁 Fim de Fase!</h3>
+              <p id="mg-fim-sub">Ótima corrida! Veja o seu resultado:</p>
+              <div class="mg-res-grid">
+                <div class="mg-res-kpi"><strong id="mg-res-pontos">0</strong><span>Pontos</span></div>
+                <div class="mg-res-kpi"><strong id="mg-res-acertos">0</strong><span>Acertos</span></div>
+                <div class="mg-res-kpi"><strong id="mg-res-combo">0</strong><span>Maior Combo</span></div>
+              </div>
+              <div class="mg-recompensa-pill" id="mg-recompensa-pill" hidden>⭐ +0 XP na Lojinha!</div>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn" id="btn-mg-jogar-novo" type="button" style="margin:0;flex:1;">🔄 Jogar de novo</button>
+                <button class="btn cinza" id="btn-mg-sair" type="button" style="margin:0;">🏠 Sair</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mg-controles" aria-label="Controles do minigame">
+          <div class="mg-dpad">
+            <button class="mg-pad-btn" id="mg-btn-esq" type="button" aria-label="Andar para a esquerda">◀</button>
+            <button class="mg-pad-btn" id="mg-btn-dir" type="button" aria-label="Andar para a direita">▶</button>
+          </div>
+          <div class="mg-dica-pc">⌨️ PC: use <b>← →</b> (ou <b>A D</b>) para correr e <b>Espaço / ↑</b> para pular</div>
+          <button class="mg-pad-btn pular" id="mg-btn-pular" type="button" aria-label="Pular">⬆ PULAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
 <script>
 (function () {
@@ -6167,6 +6767,9 @@
   function mostrarTela(id) {
     // Limpeza automática de estado ao trocar de modo/tela (evita timers, modais e listeners zumbis)
     if ($('modal') && !$('modal').hidden) $('modal').hidden = true;
+    if (typeof fecharPickerEquipeHost === 'function') fecharPickerEquipeHost();
+    if (id !== 'tela-aulas' && typeof pararAutoAula === 'function') pararAutoAula();
+    if (id !== 'tela-minigames' && typeof pararMinigamePi === 'function') pararMinigamePi();
     if (id !== 'tela-quiz') {
       document.body.classList.remove('fb-visivel');
       if (typeof estado !== 'undefined' && estado && (estado.jogando || estado.timer || estado.autoProxima)) {
@@ -8636,8 +9239,19 @@
   if ($('menu-ir-missoes')) $('menu-ir-missoes').onclick = function () {
     navegarPeloMenu(function () { mostrarTela(estado.nome ? 'tela-inicio' : 'tela-entrada'); });
   };
+  if ($('menu-ir-aulas')) $('menu-ir-aulas').onclick = function () {
+    navegarPeloMenu(abrirAulasPi);
+  };
+  if ($('btn-hero-aulas')) $('btn-hero-aulas').onclick = abrirAulasPi;
+  if ($('menu-ir-minigame')) $('menu-ir-minigame').onclick = function () {
+    navegarPeloMenu(abrirMinigamePi);
+  };
+  if ($('btn-hero-minigame')) $('btn-hero-minigame').onclick = abrirMinigamePi;
   if ($('menu-ir-live')) $('menu-ir-live').onclick = function () {
-    navegarPeloMenu(function () { abrirEntradaLiveAluno(''); });
+    navegarPeloMenu(function () {
+      if (usuarioAdmin && !estado.nome) abrirHostLive();
+      else abrirEntradaLiveAluno('');
+    });
   };
   if ($('menu-ir-placar')) $('menu-ir-placar').onclick = function () {
     navegarPeloMenu(mostrarPlacar);
@@ -8689,6 +9303,17 @@
       if (kl >= 49 && kl <= 52) { responderLiveAluno(kl - 49); return; }
       if (kl >= 97 && kl <= 100) { responderLiveAluno(kl - 97); return; }
       if (kl >= 65 && kl <= 68) { responderLiveAluno(kl - 65); return; }
+    }
+    if ($('tela-aulas') && $('tela-aulas').className.indexOf('ativa') !== -1) {
+      var ka = ev.keyCode;
+      if (aulaEst.modo === 'praticar') {
+        if (ka >= 48 && ka <= 57) { responderDigitoAula(ka - 48); return; }
+        if (ka >= 96 && ka <= 105) { responderDigitoAula(ka - 96); return; }
+      } else {
+        if (ka === 39 || ka === 32) { ev.preventDefault(); avancarPassoAula(); return; }
+        if (ka === 37) { ev.preventDefault(); voltarPassoAula(); return; }
+      }
+      return;
     }
     if ($('tela-quiz').className.indexOf('ativa') === -1) return;
     var k = ev.keyCode;
@@ -9327,8 +9952,21 @@
     var qtdEquipes = $('live-cfg-equipes') ? (parseInt($('live-cfg-equipes').value, 10) || 0) : 0;
 
     var perguntas = [];
+    var usadasLive = {};
+    var destUsadosLive = {};
     for (var i = 0; i < qtd; i++) {
-      var q = gerarPergunta(tema, nivel, anoLive);
+      var q = null, chaveQ = '', chaveDest = '';
+      for (var tent = 0; tent < 45; tent++) {
+        var cand = gerarPergunta(tema, nivel, anoLive);
+        var ck = chaveDe(cand);
+        var cd = (cand.enunciado || '') + '|' + (cand.destaque || '') + '|' + (cand.certa || '');
+        if (!usadasLive[ck] && !destUsadosLive[cd]) {
+          q = cand; chaveQ = ck; chaveDest = cd; break;
+        }
+        if (!q) { q = cand; chaveQ = ck; chaveDest = cd; }
+      }
+      usadasLive[chaveQ] = true;
+      destUsadosLive[chaveDest] = true;
       var qObj = {
         enunciado: q.enunciado || '',
         destaque: q.destaque || '',
@@ -9354,6 +9992,9 @@
       tempoSeg: tempoSeg,
       modoPts: modoPts,
       qtdEquipes: qtdEquipes,
+      somenteCadastrados: (!$('live-cfg-acesso') || $('live-cfg-acesso').value !== 'todos'),
+      trancada: false,
+      expulsos: {},
       perguntaAtual: 0,
       inicioPerguntaEm: 0,
       perguntas: perguntas,
@@ -9472,7 +10113,13 @@
       $('live-host-jogo').hidden = true;
       $('live-host-podio').hidden = true;
       var eqsLobby = equipesAtivasSala(s);
+      if ($('btn-live-trancar')) {
+        var tr = !!(s && s.trancada);
+        $('btn-live-trancar').textContent = tr ? '🔒 Sala trancada' : '🔓 Trancar sala';
+        $('btn-live-trancar').className = 'btn ' + (tr ? 'laranja' : 'cinza') + ' pequeno';
+      }
       if ($('btn-live-embaralhar-eq')) $('btn-live-embaralhar-eq').hidden = !(eqsLobby.length >= 2 && jogs.length >= 2);
+      if ($('live-host-dica-eq')) $('live-host-dica-eq').hidden = !(eqsLobby.length >= 2 && jogs.length >= 1);
       $('live-host-qtd-jog').innerHTML = jogs.length + ' aluno' + (jogs.length === 1 ? '' : 's') + ' na sala' + (eqsLobby.length >= 2 ? (' · ' + eqsLobby.length + ' equipes') : '');
       var boxLista = $('live-host-lista-jog');
       if (eqsLobby.length >= 2) {
@@ -9496,9 +10143,12 @@
             he += '<div class="vazio" style="font-size:13px;padding:12px 4px;">Aguardando alunos...</div>';
           } else {
             for (var m = 0; m < mems.length; m++) {
-              he += '<span class="live-player-chip">' + avatarBadgeHTML(mems[m].avatar, mems[m].moldura, 'sm') + ' ' + esc(primeiroNome(mems[m].nome) || mems[m].nome) +
-                '<button class="btn-swap-eq" type="button" data-swap-eq="' + esc(mems[m]._id) + '" title="Trocar de equipe">⇄</button>' +
-                '<button type="button" data-kick-id="' + esc(mems[m]._id) + '" title="Remover da sala">×</button></span>';
+              var ativoPick = (live.pickerJogId === mems[m]._id) ? ' ativo' : '';
+              he += '<span class="live-player-chip editavel' + ativoPick + '" data-pick-eq="' + esc(mems[m]._id) + '" role="button" tabindex="0" title="Clique para escolher a equipe">' +
+                avatarBadgeHTML(mems[m].avatar, mems[m].moldura, 'sm') + ' ' + esc(primeiroNome(mems[m].nome) || mems[m].nome) +
+                (mems[m].visitante ? ' <span style="font-size:10px;opacity:.7;font-weight:800;">(visit.)</span>' : '') +
+                '<span class="eq-swap-ico" aria-hidden="true">⇄</span>' +
+                '<button class="btn-kick-jog" type="button" data-kick-id="' + esc(mems[m]._id) + '" title="Remover da sala">×</button></span>';
             }
           }
           he += '</div></div>';
@@ -9512,6 +10162,7 @@
           var h = '';
           for (var i2 = 0; i2 < jogs.length; i2++) {
             h += '<span class="live-player-chip">' + avatarBadgeHTML(jogs[i2].avatar, jogs[i2].moldura, 'sm') + ' ' + esc(primeiroNome(jogs[i2].nome) || jogs[i2].nome) +
+              (jogs[i2].visitante ? ' <span style="font-size:10px;opacity:.7;font-weight:800;">(visit.)</span>' : '') +
               '<button type="button" data-kick-id="' + esc(jogs[i2]._id) + '" title="Remover da sala">×</button></span>';
           }
           boxLista.innerHTML = h;
@@ -10193,6 +10844,7 @@
   }
 
   function iniciarEventoLiveHost() {
+    if (typeof fecharPickerEquipeHost === 'function') fecharPickerEquipeHost();
     if (!db || !live.codigo) return;
     if (live.salaData && live.salaData.status !== 'lobby') return;
     limparAnimacoesLive();
@@ -10320,7 +10972,16 @@
     btnEntLive.dataset.txtOrig = btnEntLive.dataset.txtOrig || btnEntLive.textContent;
     btnEntLive.textContent = 'Conectando à sala...';
 
-    var jid = estado.alunoId || ('visit_' + chaveNome(nome).replace(/[^a-z0-9]/g, '_'));
+    var devId = '';
+    try {
+      devId = sessionStorage.getItem('quizPi_devId') || '';
+      if (!devId) {
+        devId = Math.random().toString(36).slice(2, 8);
+        sessionStorage.setItem('quizPi_devId', devId);
+      }
+    } catch (e) { devId = Math.random().toString(36).slice(2, 8); }
+    var jidBase = estado.alunoId || ('visit_' + chaveNome(nome).replace(/[^a-z0-9]/g, '_') + '_' + devId);
+    var jid = jidBase;
     function liberarBtnEntrar() {
       btnEntLive.disabled = false;
       btnEntLive.textContent = btnEntLive.dataset.txtOrig || 'Entrar na sala';
@@ -10337,6 +10998,18 @@
       if (dadosSala.status === 'podio') {
         liberarBtnEntrar();
         $('live-aluno-erro').innerHTML = 'A sala ' + cod + ' já foi finalizada. Peça o código da próxima partida!';
+        return;
+      }
+      var temConta = !!(estado.alunoId && estado.nome);
+      if (dadosSala.somenteCadastrados && !temConta) {
+        liberarBtnEntrar();
+        $('live-aluno-erro').innerHTML = '🔒 Esta sala é só para alunos com conta. Volte e entre com seu perfil primeiro!';
+        return;
+      }
+      var expMap = dadosSala.expulsos || {};
+      if (expMap[jid] || expMap[devId]) {
+        liberarBtnEntrar();
+        $('live-aluno-erro').innerHTML = 'Você foi removido desta sala pelo professor.';
         return;
       }
       var entrouAtrasado = (dadosSala.status === 'pergunta' || dadosSala.status === 'resultado' || dadosSala.status === 'placar');
@@ -10358,6 +11031,21 @@
 
       Promise.all([refJog.get(), promJogsAtuais]).then(function (resArr) {
         var jdoc = resArr[0], jogsAtuais = resArr[1] || [];
+        // Se outro tablet já está usando este mesmo ID ativo na sala, cria um ID exclusivo para este tablet
+        var jdocData = jdoc.exists ? (jdoc.data() || {}) : null;
+        if (dadosSala.trancada && !jdoc.exists) {
+          liberarBtnEntrar();
+          live.codigo = '';
+          $('live-aluno-erro').innerHTML = '🔒 Esta sala foi trancada pelo professor para novos participantes.';
+          return;
+        }
+        if (jdocData && !jdocData.saiu && jdocData.devId && jdocData.devId !== devId) {
+          jid = jidBase + '_' + devId;
+          live.jogadorId = jid;
+          refJog = refSala.collection('jogadores').doc(jid);
+          jdoc = { exists: false, data: function () { return {}; } };
+          jdocData = null;
+        }
         var eqEscolhida = '';
         if (eqsSala.length >= 2) {
           var eqExist = jdoc.exists ? ((jdoc.data() || {}).equipe || '') : '';
@@ -10367,11 +11055,14 @@
         }
         var initProm = jdoc.exists ? refJog.set({
           saiu: false,
+          devId: devId,
           equipe: eqEscolhida,
           avatar: estado.avatar || AVATARES[0],
           moldura: visualAtualPi().moldura || 'nenhuma'
         }, { merge: true }) : refJog.set({
           saiu: false,
+          devId: devId,
+          visitante: !temConta,
           entrouAtrasado: entrouAtrasado,
           equipe: eqEscolhida,
           nome: nome,
@@ -10659,6 +11350,7 @@
         live.enviadoOpIdx = -1;
         live.enviadoRespObj = null;
         live.opcoesRenderChave = '';
+        live.botoesLiberadosEm = new Date().getTime() + 600;
       }
       var jaResp = (eu && eu.respostas && (eu.respostas[String(idx)] || eu.respostas[idx])) || (live.enviadoPergIdx === idx ? { idx: live.enviadoOpIdx } : null);
       var mostrarTexto = !!live.verPerguntaLocal;
@@ -10884,6 +11576,7 @@
   function responderLiveAluno(opIdx) {
     var s = live.salaData;
     if (!s || s.status !== 'pergunta' || !db || !live.codigo || !live.jogadorId) return;
+    if (live.botoesLiberadosEm && new Date().getTime() < live.botoesLiberadosEm) return;
     var idx = s.perguntaAtual || 0;
     var q = (s.perguntas || [])[idx];
     if (!q) return;
@@ -10947,6 +11640,7 @@
   }
 
   function sairDaSalaLive(irParaAdmin, jaEncerrada) {
+    if (typeof fecharPickerEquipeHost === 'function') fecharPickerEquipeHost();
     var codAntes = live.codigo, papelAntes = live.papel, jidAntes = live.jogadorId;
     limparListenersLive();
     if (live.unsubSalasAtivas) { try { live.unsubSalasAtivas(); } catch (e) {} live.unsubSalasAtivas = null; }
@@ -11042,29 +11736,154 @@
       somSalaEncerrada();
     });
   };
-  if ($('live-host-lista-jog')) $('live-host-lista-jog').onclick = function (ev) {
-    var kickId = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-kick-id');
-    if (kickId && db && live.codigo) {
-      db.collection('salas').doc(live.codigo).collection('jogadores').doc(kickId).delete();
-      return;
+  function fecharPickerEquipeHost() {
+    var pk = $('live-eq-picker');
+    if (pk) pk.hidden = true;
+    if (typeof live !== 'undefined' && live) live.pickerJogId = null;
+    if ($('live-host-lista-jog')) {
+      var ativos = $('live-host-lista-jog').querySelectorAll('.live-player-chip.ativo');
+      for (var i = 0; i < ativos.length; i++) ativos[i].classList.remove('ativo');
     }
-    var swapId = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-swap-eq');
-    if (swapId && db && live.codigo && live.salaData) {
-      var eqsS = equipesAtivasSala(live.salaData);
-      if (eqsS.length < 2) return;
-      var atualEq = '';
-      for (var i = 0; i < live.jogadores.length; i++) if (live.jogadores[i]._id === swapId) { atualEq = live.jogadores[i].equipe || ''; break; }
-      var idxEq = 0;
-      for (var k = 0; k < eqsS.length; k++) if (eqsS[k].id === atualEq) { idxEq = k; break; }
-      var proxEq = eqsS[(idxEq + 1) % eqsS.length].id;
-      for (var j2 = 0; j2 < live.jogadores.length; j2++) {
-        if (live.jogadores[j2]._id === swapId) { live.jogadores[j2].equipe = proxEq; break; }
+  }
+  function moverJogadorParaEquipeHost(jogId, novaEqId) {
+    if (!jogId || !novaEqId || !db || !live.codigo || !live.salaData) { fecharPickerEquipeHost(); return; }
+    var atualEq = '';
+    for (var i = 0; i < live.jogadores.length; i++) {
+      if (live.jogadores[i]._id === jogId) { atualEq = live.jogadores[i].equipe || ''; break; }
+    }
+    fecharPickerEquipeHost();
+    if (atualEq === novaEqId) return;
+    for (var j2 = 0; j2 < live.jogadores.length; j2++) {
+      if (live.jogadores[j2]._id === jogId) { live.jogadores[j2].equipe = novaEqId; break; }
+    }
+    somClique(false);
+    renderTelaHost();
+    db.collection('salas').doc(live.codigo).collection('jogadores').doc(jogId).set({ equipe: novaEqId }, { merge: true }).catch(function () {});
+  }
+  function abrirPickerEquipeHost(jogId, anchorEl) {
+    var pk = $('live-eq-picker');
+    if (!pk || !live.salaData || !jogId) return;
+    if (live.pickerJogId === jogId && !pk.hidden) { fecharPickerEquipeHost(); return; }
+    var eqsS = equipesAtivasSala(live.salaData);
+    if (eqsS.length < 2) return;
+    var jog = null;
+    for (var i = 0; i < live.jogadores.length; i++) {
+      if (live.jogadores[i]._id === jogId) { jog = live.jogadores[i]; break; }
+    }
+    if (!jog) return;
+    var contagens = {};
+    for (var c = 0; c < eqsS.length; c++) contagens[eqsS[c].id] = 0;
+    for (var j = 0; j < live.jogadores.length; j++) {
+      var eid = (live.jogadores[j].equipe && contagens[live.jogadores[j].equipe] !== undefined)
+        ? live.jogadores[j].equipe : eqsS[j % eqsS.length].id;
+      contagens[eid]++;
+    }
+    var atualEq = (jog.equipe && contagens[jog.equipe] !== undefined) ? jog.equipe : eqsS[0].id;
+    var nomeCurto = primeiroNome(jog.nome) || jog.nome;
+    var html = '<div class="live-eq-picker-hdr"><span>Mover <strong>' + esc(nomeCurto) + '</strong> para:</span>' +
+      '<button type="button" class="live-eq-picker-fechar" data-fechar-picker="1" title="Fechar">×</button></div>' +
+      '<div class="live-eq-picker-lista">';
+    for (var k = 0; k < eqsS.length; k++) {
+      var eq = eqsS[k], ehAtual = (eq.id === atualEq);
+      html += '<button type="button" role="menuitemradio" aria-checked="' + (ehAtual ? 'true' : 'false') + '" ' +
+        'class="live-eq-picker-btn' + (ehAtual ? ' atual' : '') + '" ' +
+        'style="--eq-cor:' + eq.cor + ';--eq-fundo:' + eq.fundo + ';--eq-texto:' + eq.texto + ';" ' +
+        'data-pick-target-eq="' + esc(eq.id) + '" data-pick-target-jog="' + esc(jogId) + '">' +
+        '<span>' + eq.ic + ' ' + esc(eq.nome) + '</span>' +
+        '<span class="live-eq-picker-meta"><span class="live-eq-picker-qtd">' + contagens[eq.id] + '</span>' + (ehAtual ? '✓' : '') + '</span>' +
+      '</button>';
+    }
+    html += '</div>';
+    pk.innerHTML = html;
+    pk.hidden = false;
+    live.pickerJogId = jogId;
+    if ($('live-host-lista-jog')) {
+      var chips = $('live-host-lista-jog').querySelectorAll('.live-player-chip.editavel');
+      for (var ch = 0; ch < chips.length; ch++) {
+        chips[ch].classList.toggle('ativo', chips[ch].getAttribute('data-pick-eq') === jogId);
       }
-      renderTelaHost();
-      db.collection('salas').doc(live.codigo).collection('jogadores').doc(swapId).set({ equipe: proxEq }, { merge: true }).catch(function () {});
+    }
+    // Posicionamento inteligente dentro da viewport
+    var rect = anchorEl.getBoundingClientRect();
+    var pw = pk.offsetWidth || 240;
+    var ph = pk.offsetHeight || 180;
+    var vw = window.innerWidth || 1024;
+    var vh = window.innerHeight || 768;
+    var left = rect.left;
+    if (left + pw > vw - 12) left = vw - pw - 12;
+    if (left < 12) left = 12;
+    var top = rect.bottom + 8;
+    if (top + ph > vh - 12) top = Math.max(12, rect.top - ph - 8);
+    pk.style.left = Math.round(left) + 'px';
+    pk.style.top = Math.round(top) + 'px';
+  }
+  if ($('live-eq-picker')) $('live-eq-picker').onclick = function (ev) {
+    ev.stopPropagation();
+    var btnClose = ev.target && ev.target.closest && ev.target.closest('[data-fechar-picker]');
+    if (btnClose) { fecharPickerEquipeHost(); return; }
+    var btnEq = ev.target && ev.target.closest && ev.target.closest('[data-pick-target-eq]');
+    if (btnEq) {
+      moverJogadorParaEquipeHost(btnEq.getAttribute('data-pick-target-jog'), btnEq.getAttribute('data-pick-target-eq'));
     }
   };
+  document.addEventListener('click', function (ev) {
+    var pk = $('live-eq-picker');
+    if (!pk || pk.hidden) return;
+    if (pk.contains(ev.target)) return;
+    if (ev.target && ev.target.closest && ev.target.closest('[data-pick-eq]')) return;
+    fecharPickerEquipeHost();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && $('live-eq-picker') && !$('live-eq-picker').hidden) {
+      fecharPickerEquipeHost();
+    }
+  });
+  window.addEventListener('resize', function () {
+    if ($('live-eq-picker') && !$('live-eq-picker').hidden) fecharPickerEquipeHost();
+  });
+  if ($('live-host-lista-jog')) {
+    $('live-host-lista-jog').onclick = function (ev) {
+      var kickBtn = ev.target && ev.target.closest && ev.target.closest('[data-kick-id]');
+      if (kickBtn && db && live.codigo) {
+        ev.stopPropagation();
+        fecharPickerEquipeHost();
+        var kid = kickBtn.getAttribute('data-kick-id');
+        var expUpd = {};
+        expUpd[kid] = true;
+        for (var kj = 0; kj < live.jogadores.length; kj++) {
+          if (live.jogadores[kj]._id === kid && live.jogadores[kj].devId) expUpd[live.jogadores[kj].devId] = true;
+        }
+        db.collection('salas').doc(live.codigo).set({ expulsos: expUpd }, { merge: true }).catch(function () {});
+        db.collection('salas').doc(live.codigo).collection('jogadores').doc(kid).delete();
+        return;
+      }
+      var chipEl = ev.target && ev.target.closest && ev.target.closest('[data-pick-eq]');
+      if (chipEl && live.codigo && live.salaData) {
+        ev.stopPropagation();
+        abrirPickerEquipeHost(chipEl.getAttribute('data-pick-eq'), chipEl);
+      }
+    };
+    $('live-host-lista-jog').onkeydown = function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      var chipEl = ev.target && ev.target.closest && ev.target.closest('[data-pick-eq]');
+      if (chipEl && !(ev.target && ev.target.closest && ev.target.closest('[data-kick-id]'))) {
+        ev.preventDefault();
+        abrirPickerEquipeHost(chipEl.getAttribute('data-pick-eq'), chipEl);
+      }
+    };
+  }
+  if ($('btn-live-trancar')) $('btn-live-trancar').onclick = function () {
+    if (!db || !live.codigo || !live.salaData) return;
+    var novoTr = !live.salaData.trancada;
+    live.salaData.trancada = novoTr;
+    renderTelaHost();
+    db.collection('salas').doc(live.codigo).set({ trancada: novoTr }, { merge: true }).then(function () {
+      somClique(false);
+      mostrarToastDesfazer(novoTr ? '🔒 Sala trancada! Ninguém novo entra agora.' : '🔓 Sala destrancada para novos alunos.');
+    }).catch(function () {});
+  };
   if ($('btn-live-embaralhar-eq')) $('btn-live-embaralhar-eq').onclick = function () {
+    fecharPickerEquipeHost();
     var bSh = $('btn-live-embaralhar-eq');
     if (!db || !live.codigo || !live.salaData || !live.jogadores.length || (bSh && bSh.disabled)) return;
     var eqsS = equipesAtivasSala(live.salaData);
@@ -11085,7 +11904,14 @@
     });
   };
 
-  if ($('btn-abrir-live-entrada')) $('btn-abrir-live-entrada').onclick = function () { abrirEntradaLiveAluno(''); };
+  if ($('btn-abrir-live-entrada')) $('btn-abrir-live-entrada').onclick = function () {
+    if (usuarioAdmin && !estado.nome) { abrirHostLive(); return; }
+    abrirEntradaLiveAluno('');
+    var nomeDig = ($('ent-nome') && $('ent-nome').value || '').replace(/^\s+|\s+$/g, '');
+    if (!estado.nome && nomeDig && $('live-aluno-nome') && !$('live-aluno-nome').value) {
+      $('live-aluno-nome').value = nomeDig;
+    }
+  };
   if ($('btn-sair-live-aluno')) $('btn-sair-live-aluno').onclick = function () { sairDaSalaLive(false); };
   if ($('btn-live-al-voltar-jogo')) $('btn-live-al-voltar-jogo').onclick = function () { sairDaSalaLive(false); };
   if ($('btn-entrar-sala-live')) $('btn-entrar-sala-live').onclick = entrarSalaLiveAluno;
@@ -11142,8 +11968,1929 @@
     }
   })();
 
+
+  // ================= AULINHAS DO PI: CONTA ARMADA ANIMADA (MULTIPLICAÇÃO E DIVISÃO) =================
+  var AULA_PRESETS = {
+    mult1: [[36, 4], [148, 3], [245, 12], [134, 23], [318, 14]],
+    mult2: [[245, 12], [36, 4], [148, 3], [134, 23], [318, 14]],
+    div:   [[245, 5], [84, 4], [156, 12], [372, 6], [95, 4]]
+  };
+
+  var aulaEst = {
+    tipo: 'mult2',
+    modo: 'ver', // 'ver' | 'praticar'
+    a: 245,
+    b: 12,
+    passos: [],
+    passoIdx: 0,
+    autoTimer: null,
+    erroCel: false,
+    xpDadoChave: ''
+  };
+
+  function pararAutoAula() {
+    if (typeof aulaEst !== 'undefined' && aulaEst && aulaEst.autoTimer) { clearInterval(aulaEst.autoTimer); aulaEst.autoTimer = null; }
+    if ($('btn-aula-play')) $('btn-aula-play').textContent = '▶ Auto';
+  }
+
+  function clonarObj(o) { return JSON.parse(JSON.stringify(o)); }
+
+  // Gera todos os passos animados da multiplicação armada (1 ou 2 algarismos)
+  function gerarPassosMult(A, B) {
+    var sA = String(A), sB = String(B);
+    var dA = sA.split('').map(Number);
+    var dB = sB.split('').map(Number);
+    var prodTotal = A * B;
+    var sTot = String(prodTotal);
+    var cols = Math.max(sA.length, sB.length, sTot.length) + 1; // +1 para sinal ×
+    var doisAlg = dB.length >= 2;
+
+    var st = {
+      tipo: 'mult', A: A, B: B, cols: cols, doisAlg: doisAlg,
+      dA: dA, dB: dB,
+      vai1: {}, vai2: {}, vaiSoma: {},
+      p1: {}, p2: {}, soma: {},
+      mostrarMais: false,
+      mostrarLinha1: true, mostrarLinha2: false,
+      fatorA: -1, fatorB: -1, somaCol: -1,
+      novoCel: null, // { row, col }
+      vaiNovo: null  // { row, col }
+    };
+
+    var passos = [];
+    function pushPasso(falaTxt, subTxt, alvo) {
+      passos.push({
+        st: clonarObj(st),
+        fala: falaTxt,
+        sub: subTxt || '',
+        alvo: alvo || null // { row, col, esperado, dica }
+      });
+    }
+
+    pushPasso(
+      'Vamos armar ' + fmt(A) + ' × ' + fmt(B) + '! Alinhamos unidade embaixo de unidade.',
+      'Começamos sempre da direita para a esquerda (pelas unidades).'
+    );
+
+    // Fase 1: multiplicar A pelo dígito das unidades de B
+    var uB = dB[dB.length - 1];
+    var vai = 0;
+    for (var i = dA.length - 1; i >= 0; i--) {
+      var col = cols - (dA.length - i);
+      var prod = dA[i] * uB + vai;
+      var dig = prod % 10;
+      var novoVai = Math.floor(prod / 10);
+      var vaiAnt = vai;
+      st.fatorA = col;
+      st.fatorB = cols - 1;
+      st.novoCel = { row: 'p1', col: col };
+      st.vaiNovo = null;
+      var alvoDig = {
+        row: 'p1', col: col, esperado: dig,
+        dica: vaiAnt > 0
+          ? (uB + ' × ' + dA[i] + ' = ' + (uB * dA[i]) + ', somando +' + vaiAnt + ' que subiu dá ' + prod + '. Fica o ' + dig + '!')
+          : (uB + ' × ' + dA[i] + ' = ' + prod + '. Fica o algarismo ' + dig + '!')
+      };
+      // Marcar vai anterior como usado
+      if (vaiAnt > 0 && st.vai1[col]) st.vai1[col].usado = true;
+      st.p1[col] = dig;
+      var txt = uB + ' × ' + dA[i] + ' = ' + (uB * dA[i]);
+      if (vaiAnt > 0) txt += ' (+ ' + vaiAnt + ' que subiu = ' + prod + ')';
+      if (novoVai > 0 && i > 0) {
+        st.vai1[col - 1] = { val: novoVai, usado: false };
+        st.vaiNovo = { row: 'vai1', col: col - 1 };
+        txt += ': fica o ' + dig + ' e sobe ' + novoVai + '!';
+      } else if (novoVai > 0 && i === 0) {
+        txt += ': escrevemos o ' + dig + ' e colocamos o ' + novoVai + ' à esquerda.';
+      } else {
+        txt += ': escrevemos ' + dig + '.';
+      }
+      pushPasso(txt, doisAlg ? '1ª linha: multiplicando pelas unidades (' + uB + ').' : 'Multiplicando coluna por coluna.', alvoDig);
+      vai = novoVai;
+    }
+    if (vai > 0) {
+      var colExtra = cols - dA.length - 1;
+      st.p1[colExtra] = vai;
+      st.novoCel = { row: 'p1', col: colExtra };
+      st.vaiNovo = null;
+      pushPasso(
+        'Não tem mais algarismo para multiplicar: descemos o ' + vai + ' na frente!',
+        '1ª parte pronta: ' + fmt(A * uB) + '.',
+        { row: 'p1', col: colExtra, esperado: vai, dica: 'Sobrou ' + vai + ' para colocar na casa à esquerda!' }
+      );
+    }
+
+    if (doisAlg) {
+      // Fase 2: colocar o + na casa das unidades e multiplicar pela dezena de B
+      var decB = dB[0];
+      st.fatorA = -1;
+      st.fatorB = cols - 2;
+      st.mostrarMais = true;
+      st.novoCel = { row: 'mais', col: cols - 1 };
+      st.vaiNovo = null;
+      pushPasso(
+        'Agora vamos multiplicar o ' + decB + ' (das dezenas)! Colocamos o sinal + na casa das unidades.',
+        'Pulamos 1 casa para a esquerda porque ' + decB + ' vale ' + (decB * 10) + '.'
+      );
+
+      var vai2 = 0;
+      for (var i2 = dA.length - 1; i2 >= 0; i2--) {
+        var colA = cols - (dA.length - i2);
+        var colDest = colA - 1; // deslocado 1 casa à esquerda
+        var prod2 = dA[i2] * decB + vai2;
+        var dig2 = prod2 % 10;
+        var novoVai2 = Math.floor(prod2 / 10);
+        var vaiAnt2 = vai2;
+        st.fatorA = colA;
+        st.fatorB = cols - 2;
+        st.novoCel = { row: 'p2', col: colDest };
+        st.vaiNovo = null;
+        if (vaiAnt2 > 0 && st.vai2[colA]) st.vai2[colA].usado = true;
+        st.p2[colDest] = dig2;
+        var txt2 = decB + ' × ' + dA[i2] + ' = ' + (decB * dA[i2]);
+        if (vaiAnt2 > 0) txt2 += ' (+ ' + vaiAnt2 + ' que subiu = ' + prod2 + ')';
+        if (novoVai2 > 0 && i2 > 0) {
+          st.vai2[colA - 1] = { val: novoVai2, usado: false };
+          st.vaiNovo = { row: 'vai2', col: colA - 1 };
+          txt2 += ': fica o ' + dig2 + ' e sobe ' + novoVai2 + '!';
+        } else if (novoVai2 > 0 && i2 === 0) {
+          txt2 += ': escrevemos o ' + dig2 + ' e colocamos o ' + novoVai2 + ' na frente.';
+        } else {
+          txt2 += ': escrevemos ' + dig2 + '.';
+        }
+        pushPasso(
+          txt2,
+          '2ª linha: multiplicando pelas dezenas (' + decB + ').',
+          {
+            row: 'p2', col: colDest, esperado: dig2,
+            dica: vaiAnt2 > 0
+              ? (decB + ' × ' + dA[i2] + ' = ' + (decB * dA[i2]) + ', com +' + vaiAnt2 + ' dá ' + prod2 + '. Coloque ' + dig2 + '!')
+              : (decB + ' × ' + dA[i2] + ' = ' + prod2 + '. Coloque ' + dig2 + '!')
+          }
+        );
+        vai2 = novoVai2;
+      }
+      if (vai2 > 0) {
+        var colEx2 = cols - dA.length - 2;
+        st.p2[colEx2] = vai2;
+        st.novoCel = { row: 'p2', col: colEx2 };
+        st.vaiNovo = null;
+        pushPasso(
+          'Descemos o ' + vai2 + ' na frente para fechar a 2ª linha!',
+          'Agora só falta somar as duas linhas.',
+          { row: 'p2', col: colEx2, esperado: vai2, dica: 'Coloque o ' + vai2 + ' que subiu na última casa.' }
+        );
+      }
+
+      // Fase 3: Somar p1 + p2 coluna por coluna
+      st.fatorA = -1; st.fatorB = -1;
+      st.mostrarLinha2 = true;
+      var vaiS = 0;
+      for (var c = cols - 1; c >= cols - sTot.length; c--) {
+        var v1 = st.p1[c] !== undefined ? st.p1[c] : 0;
+        var v2 = st.p2[c] !== undefined ? st.p2[c] : 0;
+        var sm = v1 + v2 + vaiS;
+        var digS = sm % 10;
+        var novoVaiS = Math.floor(sm / 10);
+        var vaiSAnt = vaiS;
+        st.somaCol = c;
+        st.novoCel = { row: 'soma', col: c };
+        st.vaiNovo = null;
+        if (vaiSAnt > 0 && st.vaiSoma[c]) st.vaiSoma[c].usado = true;
+        st.soma[c] = digS;
+        var txtS;
+        if (c === cols - 1) {
+          txtS = 'Somando a última coluna: desce o ' + digS + ' direto!';
+        } else {
+          var partes = [];
+          if (vaiSAnt > 0) partes.push(vaiSAnt + ' (subiu)');
+          if (st.p1[c] !== undefined) partes.push(v1);
+          if (st.p2[c] !== undefined) partes.push(v2);
+          txtS = 'Somando a coluna: ' + partes.join(' + ') + ' = ' + sm;
+          if (novoVaiS > 0 && c > cols - sTot.length) {
+            st.vaiSoma[c - 1] = { val: novoVaiS, usado: false };
+            st.vaiNovo = { row: 'vaiSoma', col: c - 1 };
+            txtS += ' → fica ' + digS + ' e sobe ' + novoVaiS + '!';
+          } else {
+            txtS += ' → escrevemos ' + digS + '.';
+          }
+        }
+        pushPasso(
+          txtS,
+          'Soma final das duas linhas.',
+          {
+            row: 'soma', col: c, esperado: digS,
+            dica: 'Some esta coluna: ' + (vaiSAnt ? vaiSAnt + ' + ' : '') + v1 + ' + ' + v2 + ' = ' + sm + '. Fica o ' + digS + '!'
+          }
+        );
+        vaiS = novoVaiS;
+      }
+    }
+
+    st.fatorA = -1; st.fatorB = -1; st.somaCol = -1; st.novoCel = null; st.vaiNovo = null;
+    pushPasso(
+      'Prontinho! ' + fmt(A) + ' × ' + fmt(B) + ' = ' + fmt(prodTotal) + '! 🎉',
+      'Você dominou a multiplicação armada!'
+    );
+    return passos;
+  }
+
+  // Gera todos os passos animados da divisão na chave brasileira
+  function gerarPassosDiv(dividendo, divisor) {
+    var sDiv = String(dividendo);
+    var dDiv = sDiv.split('').map(Number);
+    var cols = dDiv.length;
+    var quocTotal = Math.floor(dividendo / divisor);
+    var restoTotal = dividendo % divisor;
+
+    var st = {
+      tipo: 'div', dividendo: dividendo, divisor: divisor, dDiv: dDiv, cols: cols,
+      pegosAte: -1, // índices destacados no dividendo
+      quoc: [],
+      linhas: [], // { tipo: 'sub'|'resto', startCol, texto, setaCol }
+      tabDest: -1,
+      novoQuocIdx: -1,
+      divisorAtivo: false,
+      concluida: false,
+      restoFinal: restoTotal
+    };
+    var passos = [];
+    function pushPasso(falaTxt, subTxt, alvo) {
+      passos.push({ st: clonarObj(st), fala: falaTxt, sub: subTxt || '', alvo: alvo || null });
+    }
+
+    pushPasso(
+      'Vamos armar ' + fmt(dividendo) + ' ÷ ' + divisor + ' na chave!',
+      'O ' + fmt(dividendo) + ' fica à esquerda e o divisor ' + divisor + ' dentro da chave.'
+    );
+
+    // Acha menor prefixo >= divisor
+    var pos = 0, atual = dDiv[0];
+    while (atual < divisor && pos + 1 < dDiv.length) {
+      pos++;
+      atual = atual * 10 + dDiv[pos];
+    }
+    st.pegosAte = pos;
+    st.divisorAtivo = true;
+    pushPasso(
+      pos > 0
+        ? ('O ' + dDiv[0] + ' é menor que ' + divisor + ', então pegamos o ' + atual + '!')
+        : ('Começamos pegando o primeiro algarismo: ' + atual + '!'),
+      'Quantas vezes o ' + divisor + ' cabe dentro do ' + atual + '?'
+    );
+
+    while (true) {
+      var qDig = Math.floor(atual / divisor);
+      var prod = qDig * divisor;
+      var resto = atual - prod;
+
+      st.tabDest = qDig;
+      st.quoc.push(qDig);
+      st.novoQuocIdx = st.quoc.length - 1;
+      var qIdxAtual = st.novoQuocIdx;
+      var falaQ = qDig === 0
+        ? (atual + ' é menor que ' + divisor + '! Colocamos 0 no quociente.')
+        : ('Na tabuada do ' + divisor + ', ' + divisor + ' × ' + qDig + ' = ' + prod + '. Colocamos ' + qDig + ' no quociente!');
+      pushPasso(
+        falaQ,
+        qDig > 0 ? ('Olhe a colinha ao lado: ' + divisor + ' × ' + qDig + ' = ' + prod + '.') : ('Sempre que não cabe, vai 0 no quociente!'),
+        {
+          tipo: 'quoc', qIdx: qIdxAtual, esperado: qDig,
+          dica: qDig === 0
+            ? ('Como ' + atual + ' é menor que ' + divisor + ', o algarismo do quociente é 0!')
+            : ('Veja a tabuada do ' + divisor + ': qual número vezes ' + divisor + ' chega mais perto de ' + atual + ' sem passar? É ' + qDig + ' (' + divisor + ' × ' + qDig + ' = ' + prod + ')!')
+        }
+      );
+
+      // Subtração (sempre mostra quando prod > 0 ou quando é o passo final)
+      st.novoQuocIdx = -1;
+      var prodStr = String(prod);
+      var startProd = pos - prodStr.length + 1;
+      st.linhas.push({ tipo: 'sub', startCol: startProd, texto: prodStr, endCol: pos });
+      var restoStr = String(resto);
+      var startResto = pos - restoStr.length + 1;
+      st.linhas.push({ tipo: 'resto', startCol: startResto, texto: restoStr, endCol: pos, setaCol: -1 });
+      pushPasso(
+        'Fazemos ' + atual + ' − ' + prod + ' = ' + resto + '.',
+        resto === 0 ? 'Não sobrou nada nesta etapa!' : ('Sobrou ' + resto + ' de resto parcial.')
+      );
+
+      if (pos + 1 < dDiv.length) {
+        pos++;
+        var proxDig = dDiv[pos];
+        var novoAtual = resto * 10 + proxDig;
+        var ultLinha = st.linhas[st.linhas.length - 1];
+        ultLinha.texto = (resto === 0 ? '0' : String(resto)) + String(proxDig);
+        ultLinha.startCol = pos - ultLinha.texto.length + 1;
+        ultLinha.endCol = pos;
+        ultLinha.setaCol = pos;
+        st.pegosAte = pos;
+        st.tabDest = -1;
+        pushPasso(
+          'Abaixamos o próximo algarismo (' + proxDig + ')! Agora temos ' + novoAtual + ' para dividir por ' + divisor + '.',
+          'Siga a setinha ↓ descendo o ' + proxDig + '.'
+        );
+        atual = novoAtual;
+      } else {
+        break;
+      }
+    }
+
+    st.tabDest = -1;
+    st.divisorAtivo = false;
+    st.concluida = true;
+    pushPasso(
+      restoTotal === 0
+        ? ('Prontinho! ' + fmt(dividendo) + ' ÷ ' + divisor + ' = ' + fmt(quocTotal) + ' (divisão exata, resto 0)! 🎉')
+        : ('Prontinho! ' + fmt(dividendo) + ' ÷ ' + divisor + ' = ' + fmt(quocTotal) + ' e sobra resto ' + restoTotal + '! 🎉'),
+      'Prova real: ' + fmt(quocTotal) + ' × ' + divisor + (restoTotal ? (' + ' + restoTotal) : '') + ' = ' + fmt(dividendo) + '.'
+    );
+    return passos;
+  }
+
+  function montarAula(tipo, a, b) {
+    pararAutoAula();
+    calarVoz();
+    aulaEst.tipo = tipo;
+    aulaEst.a = a;
+    aulaEst.b = b;
+    aulaEst.erroCel = false;
+    aulaEst.xpDadoChave = '';
+    if (tipo === 'div') {
+      aulaEst.passos = gerarPassosDiv(a, b);
+    } else {
+      aulaEst.passos = gerarPassosMult(a, b);
+    }
+    // No modo praticar, começa no primeiro passo que tem alvo interativo
+    if (aulaEst.modo === 'praticar') {
+      aulaEst.passoIdx = proximoPassoComAlvo(0);
+    } else {
+      aulaEst.passoIdx = 0;
+    }
+    if ($('aula-inp-a')) $('aula-inp-a').value = a;
+    if ($('aula-inp-b')) $('aula-inp-b').value = b;
+    if ($('aula-sinal-inp')) $('aula-sinal-inp').textContent = tipo === 'div' ? '÷' : '×';
+    renderPresetsAula();
+    renderAulaAtual();
+  }
+
+  function proximoPassoComAlvo(aPartirDe) {
+    for (var i = aPartirDe; i < aulaEst.passos.length; i++) {
+      if (aulaEst.passos[i].alvo) return i;
+    }
+    return aulaEst.passos.length - 1;
+  }
+
+  function renderPresetsAula() {
+    var box = $('aula-presets');
+    if (!box) return;
+    var lista = AULA_PRESETS[aulaEst.tipo] || [];
+    var sin = aulaEst.tipo === 'div' ? ' ÷ ' : ' × ';
+    var h = '<span style="font-size:12px;font-weight:800;color:var(--suave);">Exemplos rápidos:</span>';
+    for (var i = 0; i < lista.length; i++) {
+      var at = (lista[i][0] === aulaEst.a && lista[i][1] === aulaEst.b) ? ' ativo' : '';
+      h += '<button class="aula-preset-chip' + at + '" type="button" data-pa="' + lista[i][0] + '" data-pb="' + lista[i][1] + '">' + lista[i][0] + sin + lista[i][1] + '</button>';
+    }
+    box.innerHTML = h;
+  }
+
+  function renderGradeMultHTML(st, modoPrat, alvo, erroCel) {
+    var cols = st.cols;
+    var nomesCol = ['U', 'D', 'C', 'UM', 'DM'];
+    var h = '<div class="alg-mult" style="grid-template-columns:repeat(' + cols + ', auto);">';
+
+    // Cabeçalho das casas (UM, C, D, U)
+    for (var hc = 0; hc < cols; hc++) {
+      var distDir = cols - 1 - hc;
+      h += '<div class="alg-col-lbl">' + (hc === 0 && distDir >= st.dA.length && distDir >= 3 ? '' : (nomesCol[distDir] || '')) + '</div>';
+    }
+
+    // Linha de "vai 1" (multiplicação)
+    var mapaVai = (st.fatorB === cols - 2 || st.mostrarMais) && Object.keys(st.vai2).length ? st.vai2 : st.vai1;
+    var temVai = Object.keys(mapaVai).length > 0;
+    if (temVai) {
+      for (var vc = 0; vc < cols; vc++) {
+        var vObj = mapaVai[vc];
+        h += '<div class="alg-cel vai-row">' + (vObj ? ('<span class="alg-vai-badge' + (vObj.usado ? ' usado' : '') + '">+' + vObj.val + '</span>') : '') + '</div>';
+      }
+    }
+
+    // Linha do multiplicando (A)
+    for (var ac = 0; ac < cols; ac++) {
+      var idxA = ac - (cols - st.dA.length);
+      var clsA = 'alg-cel' + (st.fatorA === ac ? ' fator-ativo' : '');
+      h += '<div class="' + clsA + '">' + (idxA >= 0 ? st.dA[idxA] : '') + '</div>';
+    }
+
+    // Linha do multiplicador (× B)
+    var sinalCol = Math.max(0, cols - Math.max(st.dA.length, st.dB.length) - 1);
+    for (var bc = 0; bc < cols; bc++) {
+      var idxB = bc - (cols - st.dB.length);
+      if (bc === sinalCol && idxB < 0) {
+        h += '<div class="alg-cel op">×</div>';
+      } else {
+        var clsB = 'alg-cel' + (st.fatorB === bc ? ' fator-ativo' : '');
+        h += '<div class="' + clsB + '">' + (idxB >= 0 ? st.dB[idxB] : '') + '</div>';
+      }
+    }
+
+    h += '<div class="alg-linha"></div>';
+
+    // Linha de "vai 1" da soma final (no modo 2 algarismos)
+    if (st.doisAlg && Object.keys(st.vaiSoma).length > 0) {
+      for (var vsc = 0; vsc < cols; vsc++) {
+        var vsObj = st.vaiSoma[vsc];
+        h += '<div class="alg-cel vai-row">' + (vsObj ? ('<span class="alg-vai-badge soma' + (vsObj.usado ? ' usado' : '') + '">+' + vsObj.val + '</span>') : '') + '</div>';
+      }
+    }
+
+    // 1ª linha de resultado (p1)
+    for (var p1c = 0; p1c < cols; p1c++) {
+      var ehAlvoP1 = modoPrat && alvo && alvo.row === 'p1' && alvo.col === p1c;
+      var ehNovoP1 = !modoPrat && st.novoCel && st.novoCel.row === 'p1' && st.novoCel.col === p1c;
+      var clsP1 = 'alg-cel' + (ehAlvoP1 ? (erroCel ? ' erro-trem' : ' alvo') : ehNovoP1 ? ' novo' : (st.somaCol === p1c ? ' soma-ativo' : ''));
+      var txtP1 = ehAlvoP1 ? '?' : (st.p1[p1c] !== undefined ? st.p1[p1c] : '');
+      h += '<div class="' + clsP1 + '">' + txtP1 + '</div>';
+    }
+
+    // 2ª linha (p2 + sinal +) se multiplicação por 2 algarismos
+    if (st.doisAlg && (st.mostrarMais || Object.keys(st.p2).length > 0)) {
+      for (var p2c = 0; p2c < cols; p2c++) {
+        if (p2c === cols - 1 && st.mostrarMais) {
+          var ehNovoMais = !modoPrat && st.novoCel && st.novoCel.row === 'mais';
+          h += '<div class="alg-cel mais-slot' + (ehNovoMais ? ' novo' : '') + '">+</div>';
+        } else {
+          var ehAlvoP2 = modoPrat && alvo && alvo.row === 'p2' && alvo.col === p2c;
+          var ehNovoP2 = !modoPrat && st.novoCel && st.novoCel.row === 'p2' && st.novoCel.col === p2c;
+          var clsP2 = 'alg-cel' + (ehAlvoP2 ? (erroCel ? ' erro-trem' : ' alvo') : ehNovoP2 ? ' novo' : (st.somaCol === p2c ? ' soma-ativo' : ''));
+          var txtP2 = ehAlvoP2 ? '?' : (st.p2[p2c] !== undefined ? st.p2[p2c] : '');
+          h += '<div class="' + clsP2 + '">' + txtP2 + '</div>';
+        }
+      }
+    }
+
+    // Linha final de soma
+    if (st.doisAlg && st.mostrarLinha2) {
+      h += '<div class="alg-linha"></div>';
+      for (var sc = 0; sc < cols; sc++) {
+        var ehAlvoS = modoPrat && alvo && alvo.row === 'soma' && alvo.col === sc;
+        var ehNovoS = !modoPrat && st.novoCel && st.novoCel.row === 'soma' && st.novoCel.col === sc;
+        var clsS = 'alg-cel' + (ehAlvoS ? (erroCel ? ' erro-trem' : ' alvo') : ehNovoS ? ' novo' : '');
+        var txtS = ehAlvoS ? '?' : (st.soma[sc] !== undefined ? st.soma[sc] : '');
+        h += '<div class="' + clsS + '">' + txtS + '</div>';
+      }
+    }
+
+    h += '</div>';
+    return h;
+  }
+
+  function renderGradeDivHTML(st, modoPrat, alvo, erroCel) {
+    var cols = st.cols + 1; // +1 à esquerda para o sinal −
+    var h = '<div class="alg-div-wrap">';
+
+    // Lado esquerdo: dividendo + subtrações passo a passo
+    h += '<div class="alg-div-esq" style="grid-template-columns:repeat(' + cols + ', auto);">';
+    // Linha do dividendo
+    h += '<div class="alg-cel"></div>';
+    for (var i = 0; i < st.dDiv.length; i++) {
+      var clsD = 'alg-cel' + (i <= st.pegosAte && !st.concluida ? ' fator-ativo' : '');
+      h += '<div class="' + clsD + '">' + st.dDiv[i] + '</div>';
+    }
+
+    // Linhas de subtração e resto
+    for (var l = 0; l < st.linhas.length; l++) {
+      var ln = st.linhas[l];
+      var ehUlt = (l === st.linhas.length - 1);
+      if (ln.tipo === 'sub') {
+        for (var c = 0; c < cols; c++) {
+          var colNum = c - 1;
+          var idxTxt = colNum - ln.startCol;
+          if (colNum === ln.startCol - 1) {
+            h += '<div class="alg-cel op" style="color:var(--erro-texto);">−</div>';
+          } else if (idxTxt >= 0 && idxTxt < ln.texto.length) {
+            h += '<div class="alg-cel" style="color:var(--erro-texto);">' + ln.texto[idxTxt] + '</div>';
+          } else {
+            h += '<div class="alg-cel"></div>';
+          }
+        }
+        // Traço da subtração ocupando a linha inteira sem deslocar a próxima linha da grade
+        for (var cl = 0; cl < cols; cl++) {
+          var colL = cl - 1;
+          var temTraco = (colL >= ln.startCol && colL <= ln.endCol);
+          h += '<div class="' + (temTraco ? 'alg-div-sublinha' : '') + '" style="height:3px;"></div>';
+        }
+      } else {
+        for (var c2 = 0; c2 < cols; c2++) {
+          var colNum2 = c2 - 1;
+          var idxTxt2 = colNum2 - ln.startCol;
+          if (idxTxt2 >= 0 && idxTxt2 < ln.texto.length) {
+            var ehSeta = (ln.setaCol === colNum2);
+            var clsR = 'alg-cel' + (ehUlt && ehSeta ? ' novo' : (ehUlt && st.concluida ? ' soma-ativo' : ''));
+            h += '<div class="' + clsR + '">' + (ehSeta ? '<span class="alg-div-seta" style="position:absolute;top:-13px;">↓</span>' : '') + ln.texto[idxTxt2] + '</div>';
+          } else {
+            h += '<div class="alg-cel"></div>';
+          }
+        }
+      }
+    }
+    h += '</div>';
+
+    // Lado direito: chave brasileira + quociente
+    h += '<div class="alg-div-dir">';
+    h += '<div class="alg-div-divisor' + (st.divisorAtivo ? ' ativo' : '') + '">' + st.divisor + '</div>';
+    h += '<div class="alg-div-quoc">';
+    for (var q = 0; q < st.quoc.length; q++) {
+      var ehAlvoQ = modoPrat && alvo && alvo.tipo === 'quoc' && alvo.qIdx === q;
+      var ehNovoQ = !modoPrat && st.novoQuocIdx === q;
+      var clsQ = 'alg-div-qdig' + (ehAlvoQ ? (erroCel ? ' erro-trem' : ' alvo') : ehNovoQ ? '' : ' passado');
+      h += '<span class="' + clsQ + '">' + (ehAlvoQ ? '?' : st.quoc[q]) + '</span>';
+    }
+    h += '</div>';
+    if (st.concluida) {
+      h += '<div class="alg-div-resto-tag">' + (st.restoFinal === 0 ? '✅ Resto 0 (Exata)' : ('Resto: ' + st.restoFinal)) + '</div>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  function renderColinhaTabuada(divisor, tabDest) {
+    var box = $('aula-colinha-box'), grid = $('aula-palco-grid'), lista = $('aula-colinha-lista');
+    if (!box || !grid || !lista) return;
+    if (aulaEst.tipo !== 'div') {
+      box.hidden = true;
+      grid.className = 'aula-palco-grid sem-colinha';
+      return;
+    }
+    box.hidden = false;
+    grid.className = 'aula-palco-grid';
+    if ($('aula-colinha-tit')) $('aula-colinha-tit').textContent = 'Colinha · Tabuada do ' + divisor;
+    var h = '';
+    for (var m = 1; m <= 9; m++) {
+      h += '<div class="aula-colinha-it' + (tabDest === m ? ' dest' : '') + '">' + divisor + ' × ' + m + ' = ' + (divisor * m) + '</div>';
+    }
+    lista.innerHTML = h;
+  }
+
+  function renderAulaAtual() {
+    var passo = aulaEst.passos[aulaEst.passoIdx];
+    if (!passo) return;
+    var st = passo.st;
+    var tot = aulaEst.passos.length;
+    var modoPrat = (aulaEst.modo === 'praticar');
+    var sin = aulaEst.tipo === 'div' ? ' ÷ ' : ' × ';
+
+    if ($('aula-passo-lbl')) $('aula-passo-lbl').textContent = fmt(aulaEst.a) + sin + fmt(aulaEst.b) + ' · ' + (aulaEst.passoIdx + 1) + '/' + tot;
+    if ($('aula-prog-fill')) $('aula-prog-fill').style.width = Math.round(((aulaEst.passoIdx + 1) / Math.max(1, tot)) * 100) + '%';
+
+    var boxGrade = $('aula-grade-box');
+    if (boxGrade) {
+      boxGrade.innerHTML = st.tipo === 'div'
+        ? renderGradeDivHTML(st, modoPrat, passo.alvo, aulaEst.erroCel)
+        : renderGradeMultHTML(st, modoPrat, passo.alvo, aulaEst.erroCel);
+    }
+    renderColinhaTabuada(aulaEst.b, modoPrat ? -1 : st.tabDest);
+
+    if ($('masc-aula') && !$('masc-aula').innerHTML) $('masc-aula').innerHTML = mascoteSVG();
+
+    var falaEl = $('aula-fala-txt'), subEl = $('aula-fala-sub');
+    if (modoPrat && passo.alvo) {
+      if (falaEl) falaEl.textContent = aulaEst.erroCel
+        ? ('Quase! ' + passo.alvo.dica)
+        : ('Qual algarismo vai no quadradinho amarelo (?) agora?');
+      if (subEl) subEl.textContent = aulaEst.erroCel ? 'Tente novamente no teclado abaixo!' : passo.sub;
+      humor('masc-aula', aulaEst.erroCel ? 'triste' : 'feliz', aulaEst.erroCel ? 'balancando' : 'acenando');
+    } else {
+      if (falaEl) falaEl.textContent = passo.fala;
+      if (subEl) subEl.textContent = passo.sub;
+      humor('masc-aula', aulaEst.passoIdx === tot - 1 ? 'festa' : 'feliz', aulaEst.passoIdx === tot - 1 ? 'festa' : 'pulando');
+    }
+
+    if ($('aula-controles-ver')) $('aula-controles-ver').hidden = modoPrat;
+    if ($('aula-controles-prat')) $('aula-controles-prat').hidden = !modoPrat || !passo.alvo;
+    if ($('btn-aula-ant')) $('btn-aula-ant').disabled = (aulaEst.passoIdx <= 0);
+    if ($('btn-aula-prox')) {
+      $('btn-aula-prox').disabled = (aulaEst.passoIdx >= tot - 1);
+      $('btn-aula-prox').textContent = (aulaEst.passoIdx >= tot - 1) ? 'Concluído ✓' : 'Próximo ▶';
+    }
+    if ($('btn-aula-modo-ver')) $('btn-aula-modo-ver').className = 'aula-modo-btn' + (!modoPrat ? ' ativo' : '');
+    if ($('btn-aula-modo-prat')) $('btn-aula-modo-prat').className = 'aula-modo-btn' + (modoPrat ? ' ativo' : '');
+
+    var tabs = $('aula-tabs') ? $('aula-tabs').querySelectorAll('.aula-op-btn') : [];
+    for (var t = 0; t < tabs.length; t++) {
+      var tpBtn = tabs[t].getAttribute('data-aula-tipo');
+      var ativoTab = (tpBtn === 'div') ? (aulaEst.tipo === 'div') : (aulaEst.tipo !== 'div');
+      tabs[t].className = 'aula-op-btn' + (ativoTab ? ' ativo' : '');
+    }
+  }
+
+  function avancarPassoAula() {
+    if (aulaEst.passoIdx < aulaEst.passos.length - 1) {
+      aulaEst.passoIdx++;
+      aulaEst.erroCel = false;
+      somClique(false);
+      renderAulaAtual();
+      if (aulaEst.passoIdx === aulaEst.passos.length - 1) {
+        pararAutoAula();
+        somAcerto(3);
+      }
+    } else {
+      pararAutoAula();
+    }
+  }
+
+  function voltarPassoAula() {
+    pararAutoAula();
+    if (aulaEst.passoIdx > 0) {
+      aulaEst.passoIdx--;
+      aulaEst.erroCel = false;
+      somClique(false);
+      renderAulaAtual();
+    }
+  }
+
+  function responderDigitoAula(dig) {
+    var passo = aulaEst.passos[aulaEst.passoIdx];
+    if (!passo || !passo.alvo) return;
+    if (dig === passo.alvo.esperado) {
+      aulaEst.erroCel = false;
+      somAcerto(2);
+      var prox = proximoPassoComAlvo(aulaEst.passoIdx + 1);
+      aulaEst.passoIdx = prox;
+      renderAulaAtual();
+      if (prox === aulaEst.passos.length - 1 && !aulaEst.passos[prox].alvo) {
+        somPodio();
+        if (!estado.conforto && !movimentoReduzido()) confetes();
+        var chaveXp = aulaEst.tipo + '_' + aulaEst.a + '_' + aulaEst.b;
+        if (estado.nome && aulaEst.xpDadoChave !== chaveXp) {
+          aulaEst.xpDadoChave = chaveXp;
+          var pA = perfilDe(estado.nome);
+          pA.pontosTotal = (pA.pontosTotal || 0) + 25;
+          salvarPerfil(estado.nome, pA);
+          sincronizarAlunoNuvem(estado.nome, estado.turma, pA, 25);
+          atualizarResumoPerfil();
+          mostrarToastDesfazer('🎉 Conta resolvida! +25 XP na sua conta!');
+        }
+      }
+    } else {
+      aulaEst.erroCel = true;
+      somErro();
+      renderAulaAtual();
+    }
+  }
+
+  function gerarContaAleatoriaAula(tipo) {
+    if (tipo === 'mult1') {
+      return [rand(24, 389), rand(2, 9)];
+    }
+    if (tipo === 'mult2') {
+      return [rand(112, 489), rand(12, 34)];
+    }
+    // Divisão (75% exata para facilitar o aprendizado, 25% com resto)
+    var div = rand(2, 12);
+    var quoc = rand(12, 85);
+    var resto = Math.random() < 0.25 ? rand(1, div - 1) : 0;
+    return [div * quoc + resto, div];
+  }
+
+  function abrirAulasPi() {
+    mostrarTela('tela-aulas');
+    if ($('masc-aula')) $('masc-aula').innerHTML = mascoteSVG();
+    if (!aulaEst.passos.length) {
+      montarAula('mult2', 245, 12);
+    } else {
+      renderAulaAtual();
+    }
+  }
+
+  // Eventos de Aulinhas do Pi
+  if ($('btn-voltar-aulas')) $('btn-voltar-aulas').onclick = function () {
+    pararAutoAula();
+    mostrarTela(estado.nome ? 'tela-inicio' : 'tela-entrada');
+  };
+  if ($('aula-tabs')) $('aula-tabs').onclick = function (ev) {
+    var b = ev.target;
+    while (b && b !== $('aula-tabs') && !b.getAttribute('data-aula-tipo')) b = b.parentNode;
+    if (!b || !b.getAttribute('data-aula-tipo')) return;
+    var tp = b.getAttribute('data-aula-tipo');
+    var def = AULA_PRESETS[tp][0];
+    montarAula(tp, def[0], def[1]);
+  };
+  if ($('btn-aula-modo-ver')) $('btn-aula-modo-ver').onclick = function () {
+    pararAutoAula();
+    aulaEst.modo = 'ver';
+    aulaEst.erroCel = false;
+    aulaEst.passoIdx = 0;
+    renderAulaAtual();
+  };
+  if ($('btn-aula-modo-prat')) $('btn-aula-modo-prat').onclick = function () {
+    pararAutoAula();
+    aulaEst.modo = 'praticar';
+    aulaEst.erroCel = false;
+    aulaEst.passoIdx = proximoPassoComAlvo(0);
+    renderAulaAtual();
+  };
+  if ($('btn-aula-nova')) $('btn-aula-nova').onclick = function () {
+    var par = gerarContaAleatoriaAula(aulaEst.tipo);
+    montarAula(aulaEst.tipo, par[0], par[1]);
+    if ($('aula-drawer-conta')) $('aula-drawer-conta').hidden = true;
+  };
+  if ($('btn-aula-armar')) $('btn-aula-armar').onclick = function () {
+    var va = parseInt($('aula-inp-a').value, 10);
+    var vb = parseInt($('aula-inp-b').value, 10);
+    if (isNaN(va) || isNaN(vb) || va < 10 || va > 9999 || vb < 2 || vb > 99) {
+      mostrarToastDesfazer('Digite números válidos (ex.: 245 e 12).');
+      return;
+    }
+    if (aulaEst.tipo === 'div') {
+      if (vb > 25) { mostrarToastDesfazer('Na divisão na chave, use divisor entre 2 e 25.'); return; }
+      if (va < vb) { mostrarToastDesfazer('O primeiro número precisa ser maior ou igual ao divisor.'); return; }
+      montarAula('div', va, vb);
+    } else {
+      if (va > 999) { mostrarToastDesfazer('Na multiplicação armada, use até 3 algarismos no 1º número (máx. 999).'); return; }
+      var tpAuto = vb >= 10 ? 'mult2' : 'mult1';
+      montarAula(tpAuto, va, vb);
+    }
+    if ($('aula-drawer-conta')) $('aula-drawer-conta').hidden = true;
+  };
+  if ($('btn-aula-prox')) $('btn-aula-prox').onclick = function () { pararAutoAula(); avancarPassoAula(); };
+  if ($('btn-aula-ant')) $('btn-aula-ant').onclick = voltarPassoAula;
+  if ($('btn-aula-rein')) $('btn-aula-rein').onclick = function () {
+    pararAutoAula();
+    aulaEst.passoIdx = 0;
+    aulaEst.erroCel = false;
+    renderAulaAtual();
+  };
+  if ($('btn-aula-play')) $('btn-aula-play').onclick = function () {
+    if (aulaEst.autoTimer) { pararAutoAula(); return; }
+    if (aulaEst.passoIdx >= aulaEst.passos.length - 1) {
+      aulaEst.passoIdx = 0;
+      renderAulaAtual();
+    }
+    $('btn-aula-play').textContent = '⏸ Pausar';
+    aulaEst.autoTimer = setInterval(function () {
+      if (falando) return;
+      avancarPassoAula();
+    }, 2200);
+  };
+  if ($('btn-aula-trocar-conta')) $('btn-aula-trocar-conta').onclick = function () {
+    var dr = $('aula-drawer-conta');
+    if (dr) dr.hidden = !dr.hidden;
+  };
+  if ($('aula-teclado')) $('aula-teclado').onclick = function (ev) {
+    var b = ev.target;
+    while (b && b !== $('aula-teclado') && b.getAttribute('data-dig') === null) b = b.parentNode;
+    if (b && b.getAttribute('data-dig') !== null) responderDigitoAula(parseInt(b.getAttribute('data-dig'), 10));
+  };
+  if ($('btn-aula-dica-prat')) $('btn-aula-dica-prat').onclick = function () {
+    var p = aulaEst.passos[aulaEst.passoIdx];
+    if (p && p.alvo) {
+      if ($('aula-fala-txt')) $('aula-fala-txt').textContent = '💡 Dica do Pi: ' + p.alvo.dica;
+      somClique(false);
+    }
+  };
+  if ($('btn-aula-rein-prat')) $('btn-aula-rein-prat').onclick = function () {
+    aulaEst.erroCel = false;
+    aulaEst.passoIdx = proximoPassoComAlvo(0);
+    renderAulaAtual();
+  };
+  if ($('aula-presets')) $('aula-presets').onclick = function (ev) {
+    var b = ev.target;
+    while (b && b !== $('aula-presets') && !b.getAttribute('data-pa')) b = b.parentNode;
+    if (b && b.getAttribute('data-pa')) {
+      var pa = parseInt(b.getAttribute('data-pa'), 10), pb = parseInt(b.getAttribute('data-pb'), 10);
+      var tpP = aulaEst.tipo === 'div' ? 'div' : (pb >= 10 ? 'mult2' : 'mult1');
+      montarAula(tpP, pa, pb);
+      if ($('aula-drawer-conta')) $('aula-drawer-conta').hidden = true;
+    }
+  };
+  window.__aulaTesteMult = gerarPassosMult;
+  window.__aulaTesteDiv = gerarPassosDiv;
+
   window.__quizTeste = function (tema, nv, ano) { return gerarPergunta(tema, nv, ano || 4); };
   window.__quizFala = paraFala;
+
+  // ================= MINIGAME 1: CORRIDA DO PI v2 (MARIO MATEMÁTICO) =================
+  var MG_W = 960, MG_H = 540, MG_CHAO = 452;
+  var MG_MUNDOS = [
+    { nome: 'Pradaria do Pi', ic: '🌤️', ceu1: '#2563eb', ceu2: '#7dd3fc', morro1: '#86efac', morro2: '#22c55e', grama: '#16a34a', gramaTop: '#4ade80', terra: '#b45309', tijolo: '#d97706', estrelas: false, tema: 'pradaria' },
+    { nome: 'Deserto Dourado', ic: '🌅', ceu1: '#ea580c', ceu2: '#fde68a', morro1: '#fdba74', morro2: '#f97316', grama: '#ca8a04', gramaTop: '#facc15', terra: '#92400e', tijolo: '#c2410c', estrelas: false, tema: 'deserto' },
+    { nome: 'Noite Estrelada', ic: '🌙', ceu1: '#020617', ceu2: '#312e81', morro1: '#334155', morro2: '#1e293b', grama: '#0d9488', gramaTop: '#2dd4bf', terra: '#1e293b', tijolo: '#0284c7', estrelas: true, tema: 'noite' },
+    { nome: 'Castelo da Tabuada', ic: '🏰', ceu1: '#2e1065', ceu2: '#6b21a8', morro1: '#581c87', morro2: '#3b0764', grama: '#9333ea', gramaTop: '#c084fc', terra: '#334155', tijolo: '#475569', estrelas: true, tema: 'castelo' }
+  ];
+  var mg = {
+    rodando: false, pausado: false, rafId: null, ultimoT: 0,
+    modo: 'tabuada', fase: 1, pontos: 0, acertos: 0, moedas: 0,
+    vidas: 3, combo: 0, maxCombo: 0, recorde: 0,
+    camX: 0, tempo: 0, shakeT: 0, shakeAmp: 0,
+    escudo: false, dobroT: 0, ehBonus: false,
+    pi: { x: 90, y: MG_CHAO - 48, vx: 0, vy: 0, w: 46, h: 48, dir: 1, noChao: true, coyote: 0, jumpBuf: 0, invuln: 0, passo: 0, sqX: 1, sqY: 1, asaAng: 0, felizT: 0 },
+    keys: { esq: false, dir: false, pularSeg: false },
+    zonaIdx: 0, zonaResolvida: false, barreiraX: 840, bandY: 0,
+    pergunta: null, blocos: [], plataformas: [], canos: [], powerup: null,
+    moedasArr: [], inimigos: [], particulas: [], flutuantes: [], moedaPops: [],
+    avisoFase: '', avisoFaseT: 0
+  };
+
+  function mgRecordeAtual() {
+    var rec = 0;
+    try { rec = parseInt(localStorage.getItem('quizPi_mgRecorde') || '0', 10) || 0; } catch (e) {}
+    if (estado.nome) {
+      var p = perfilDe(estado.nome);
+      if (p && p.mgRecorde > rec) rec = p.mgRecorde;
+    }
+    return rec;
+  }
+
+  function somMgPulo() {
+    if (!estado.som) return;
+    try {
+      var c = obterAudioCtx(); if (!c) return;
+      var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(260, t);
+      o.frequency.exponentialRampToValueAtTime(620, t + 0.13);
+      g.gain.setValueAtTime(0.14, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + 0.15);
+    } catch (e) {}
+  }
+  function somMgMoeda() {
+    if (!estado.som) return;
+    try {
+      var c = obterAudioCtx(); if (!c) return;
+      var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(988, t);
+      o.frequency.setValueAtTime(1318, t + 0.06);
+      g.gain.setValueAtTime(0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + 0.22);
+    } catch (e) {}
+  }
+  function somMgStomp() {
+    if (!estado.som) return;
+    try {
+      var c = obterAudioCtx(); if (!c) return;
+      var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = 'square';
+      o.frequency.setValueAtTime(220, t);
+      o.frequency.exponentialRampToValueAtTime(540, t + 0.09);
+      g.gain.setValueAtTime(0.08, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + 0.11);
+    } catch (e) {}
+  }
+  function somMgPowerup() {
+    if (!estado.som) return;
+    try {
+      var c = obterAudioCtx(); if (!c) return;
+      var notas = [523, 659, 784, 1046];
+      for (var i = 0; i < notas.length; i++) {
+        var o = c.createOscillator(), g = c.createGain();
+        var t0 = c.currentTime + i * 0.065;
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(notas[i], t0);
+        g.gain.setValueAtTime(0.11, t0);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.16);
+        o.connect(g); g.connect(c.destination);
+        o.start(t0); o.stop(t0 + 0.16);
+      }
+    } catch (e) {}
+  }
+  function somMgFaseUp() {
+    if (!estado.som) return;
+    try {
+      var c = obterAudioCtx(); if (!c) return;
+      var notas = [523, 659, 784, 1046, 1318];
+      for (var i = 0; i < notas.length; i++) {
+        var o = c.createOscillator(), g = c.createGain();
+        var t0 = c.currentTime + i * 0.075;
+        o.type = 'sine';
+        o.frequency.setValueAtTime(notas[i], t0);
+        g.gain.setValueAtTime(0.13, t0);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.22);
+        o.connect(g); g.connect(c.destination);
+        o.start(t0); o.stop(t0 + 0.22);
+      }
+    } catch (e) {}
+  }
+
+  function gerarPerguntaMg(modo, fase) {
+    var m = modo;
+    if (m === 'misturado') {
+      var tipos = ['tabuada', 'contas', 'divisao'];
+      m = tipos[Math.floor(Math.random() * tipos.length)];
+    }
+    var a, b, resp, texto, opcoes = [];
+    if (m === 'tabuada') {
+      var maxF = fase === 1 ? 6 : (fase === 2 ? 8 : 9);
+      a = 2 + Math.floor(Math.random() * (maxF - 1));
+      b = 2 + Math.floor(Math.random() * 8);
+      resp = a * b;
+      texto = a + ' × ' + b + ' = ?';
+      var cands = [resp + a, resp - a, resp + b, resp - b, resp + 2, resp - 2, resp + 4, resp + 1];
+      opcoes = [resp];
+      for (var i = 0; i < cands.length && opcoes.length < 3; i++) {
+        var v = cands[i];
+        if (v > 0 && opcoes.indexOf(v) === -1) opcoes.push(v);
+      }
+    } else if (m === 'divisao') {
+      var maxD = fase === 1 ? 5 : (fase === 2 ? 7 : 9);
+      b = 2 + Math.floor(Math.random() * (maxD - 1));
+      resp = 2 + Math.floor(Math.random() * 8);
+      a = b * resp;
+      texto = a + ' ÷ ' + b + ' = ?';
+      var candsD = [resp + 1, resp - 1, resp + 2, resp - 2, resp + 3];
+      opcoes = [resp];
+      for (var j = 0; j < candsD.length && opcoes.length < 3; j++) {
+        var vd = candsD[j];
+        if (vd > 0 && opcoes.indexOf(vd) === -1) opcoes.push(vd);
+      }
+    } else {
+      var ehSub = Math.random() < 0.45;
+      var teto = fase === 1 ? 25 : (fase === 2 ? 45 : 75);
+      if (ehSub) {
+        a = 12 + Math.floor(Math.random() * teto);
+        b = 4 + Math.floor(Math.random() * (a - 5));
+        resp = a - b;
+        texto = a + ' − ' + b + ' = ?';
+      } else {
+        a = 6 + Math.floor(Math.random() * teto);
+        b = 5 + Math.floor(Math.random() * Math.max(12, Math.floor(teto * 0.7)));
+        resp = a + b;
+        texto = a + ' + ' + b + ' = ?';
+      }
+      var candsC = [resp + 2, resp - 2, resp + 10, resp - 10, resp + 1, resp - 1, resp + 5];
+      opcoes = [resp];
+      for (var k = 0; k < candsC.length && opcoes.length < 3; k++) {
+        var vc = candsC[k];
+        if (vc >= 0 && opcoes.indexOf(vc) === -1) opcoes.push(vc);
+      }
+    }
+    while (opcoes.length < 3) {
+      var extra = Math.max(1, resp + opcoes.length * 3);
+      if (opcoes.indexOf(extra) === -1) opcoes.push(extra);
+    }
+    opcoes = embaralhar(opcoes);
+    return { texto: texto, resp: resp, opcoes: opcoes };
+  }
+
+  function mgShake(amp, dur) {
+    if (document.documentElement.getAttribute('data-conforto') === 'on') return;
+    mg.shakeAmp = amp || 6;
+    mg.shakeT = dur || 0.2;
+  }
+  function mgSpawnParticulas(x, y, cor, qtd, grav) {
+    if (document.documentElement.getAttribute('data-conforto') === 'on') return;
+    for (var i = 0; i < qtd; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var vel = 75 + Math.random() * 220;
+      mg.particulas.push({
+        x: x, y: y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel - 115,
+        r: 3.5 + Math.random() * 5, cor: cor, vida: 0.45 + Math.random() * 0.3, maxVida: 0.75,
+        grav: grav !== undefined ? grav : 680
+      });
+    }
+  }
+  function mgAddFlutuante(x, y, texto, cor) {
+    mg.flutuantes.push({ x: x, y: y, texto: texto, cor: cor || '#fef08a', vida: 1.15, maxVida: 1.15 });
+  }
+  function mgSpawnMoedaPop(x, y) {
+    mg.moedaPops.push({ x: x, y: y, vy: -340, vida: 0.52, maxVida: 0.52 });
+  }
+
+  function mgGerarZona(idx) {
+    mg.zonaIdx = idx;
+    mg.zonaResolvida = false;
+    mg.bandY = 0;
+    mg.ehBonus = (idx > 0 && (idx + 1) % 5 === 0);
+    var baseX = idx * 860;
+    mg.pergunta = gerarPerguntaMg(mg.modo, mg.fase);
+
+    // 3 Blocos ? de resposta em altura super confortável
+    mg.blocos = [];
+    var xs = [baseX + 275, baseX + 465, baseX + 655];
+    for (var i = 0; i < 3; i++) {
+      mg.blocos.push({
+        x: xs[i], y: 294, w: 96, h: 62,
+        valor: mg.pergunta.opcoes[i],
+        correto: mg.pergunta.opcoes[i] === mg.pergunta.resp,
+        estado: 'ativo', bumpY: 0, shakeT: 0
+      });
+    }
+    mg.barreiraX = baseX + 820;
+
+    // Canos verdes estilo Mario (decorativos e pisáveis!)
+    mg.canos = [];
+    if (idx > 0) {
+      mg.canos.push({ x: baseX + 148, y: MG_CHAO - 56, w: 54, h: 56 });
+    }
+
+    // Plataformas de tijolos decorativas/alcançáveis para pegar moedas bônus
+    mg.plataformas = [];
+    if (idx % 2 === 1) {
+      mg.plataformas.push({ x: baseX + 365, y: 204, w: 108, h: 24 });
+    }
+
+    // Power-up Estrela/Escudo a cada 2 zonas!
+    mg.powerup = null;
+    if (idx > 0 && idx % 2 === 0 && !mg.escudo) {
+      mg.powerup = { x: baseX + 175, y: 316, pega: false, tipo: 'escudo', bob: 0 };
+    }
+
+    // Arco de moedas convidativas
+    mg.moedasArr = [];
+    var qtdM = mg.ehBonus ? 5 : 3;
+    for (var c = 0; c < qtdM; c++) {
+      var mx = baseX + (idx > 0 ? 132 : 120) + c * 34;
+      var my = (idx > 0 ? 344 : 384) - Math.sin((c / (qtdM - 1)) * Math.PI) * 34;
+      mg.moedasArr.push({ x: mx, y: my, pega: false, bob: c * 0.7 });
+    }
+    if (mg.plataformas.length) {
+      mg.moedasArr.push({ x: baseX + 402, y: 174, pega: false, bob: 1.1 });
+      mg.moedasArr.push({ x: baseX + 438, y: 174, pega: false, bob: 1.9 });
+    }
+
+    // Monstrinhos: Slime no chão + Abelha voadora a partir da Fase 2!
+    mg.inimigos = [];
+    if (idx >= 1) {
+      var velIn = 62 + Math.min(52, mg.fase * 13);
+      mg.inimigos.push({
+        tipo: 'slime', x: baseX + 540, y: MG_CHAO - 36, w: 38, h: 36,
+        minX: baseX + 235, maxX: baseX + 745,
+        vx: -velIn, vivo: true, esmagadoT: 0, baseY: MG_CHAO - 36, bob: 0
+      });
+      if (mg.fase >= 2 && idx % 2 === 0) {
+        mg.inimigos.push({
+          tipo: 'abelha', x: baseX + 410, y: 224, w: 38, h: 32,
+          minX: baseX + 260, maxX: baseX + 680,
+          vx: velIn * 0.85, vivo: true, esmagadoT: 0, baseY: 224, bob: 0
+        });
+      }
+    }
+  }
+
+  function mgAtualizarBotaoPausa() {
+    var b = $('btn-mg-pausar');
+    if (b) b.textContent = mg.pausado ? '▶' : '⏸';
+  }
+
+  function mgIniciarPartida() {
+    mg.fase = 1; mg.pontos = 0; mg.acertos = 0; mg.moedas = 0;
+    mg.vidas = 3; mg.combo = 0; mg.maxCombo = 0;
+    mg.escudo = false; mg.dobroT = 0; mg.ehBonus = false;
+    mg.pausado = false; mg.shakeT = 0;
+    mg.recorde = mgRecordeAtual();
+    mg.camX = 0; mg.tempo = 0;
+    mg.pi = { x: 80, y: MG_CHAO - 48, vx: 0, vy: 0, w: 46, h: 48, dir: 1, noChao: true, coyote: 0, jumpBuf: 0, invuln: 0, passo: 0, sqX: 1, sqY: 1, asaAng: 0, felizT: 0 };
+    mg.keys = { esq: false, dir: false, pularSeg: false };
+    mg.particulas = []; mg.flutuantes = []; mg.moedaPops = [];
+    mg.avisoFase = '🌤️ Fase 1 · Pradaria do Pi';
+    mg.avisoFaseT = 2.0;
+    mgGerarZona(0);
+    mgAtualizarBotaoPausa();
+    if ($('mg-overlay')) $('mg-overlay').hidden = true;
+    if ($('mg-modal-inicio')) $('mg-modal-inicio').hidden = true;
+    if ($('mg-modal-fim')) $('mg-modal-fim').hidden = true;
+    if ($('mg-recorde-badge')) $('mg-recorde-badge').textContent = '🏆 Recorde: ' + mg.recorde;
+    mg.rodando = true;
+    mg.ultimoT = performance.now();
+    if (mg.rafId) cancelAnimationFrame(mg.rafId);
+    mg.rafId = requestAnimationFrame(mgLoop);
+  }
+
+  function mgEncerrarPartida() {
+    mg.rodando = false; mg.pausado = false;
+    mgAtualizarBotaoPausa();
+    if (mg.rafId) { cancelAnimationFrame(mg.rafId); mg.rafId = null; }
+    var novoRec = mg.pontos > mg.recorde;
+    if (novoRec) {
+      mg.recorde = mg.pontos;
+      try { localStorage.setItem('quizPi_mgRecorde', String(mg.recorde)); } catch (e) {}
+    }
+    if ($('mg-recorde-badge')) $('mg-recorde-badge').textContent = '🏆 Recorde: ' + mg.recorde;
+    var ganhoXP = Math.min(80, mg.acertos * 5 + mg.moedas);
+    if (estado.nome && ganhoXP > 0) {
+      var p = perfilDe(estado.nome);
+      p.pontosTotal = (p.pontosTotal || 0) + ganhoXP;
+      if (mg.pontos > (p.mgRecorde || 0)) p.mgRecorde = mg.pontos;
+      salvarPerfil(estado.nome, p);
+      if (typeof atualizarCabecalhoInicio === 'function') atualizarCabecalhoInicio();
+    }
+    if ($('mg-fim-titulo')) $('mg-fim-titulo').textContent = novoRec ? '🏆 Novo Recorde!' : '🏁 Fim da Corrida!';
+    if ($('mg-fim-sub')) $('mg-fim-sub').textContent = mg.acertos >= 5 ? 'Você mandou muito bem nas continhas!' : 'Treine mais uma rodada para bater seu recorde!';
+    if ($('mg-res-pontos')) $('mg-res-pontos').textContent = String(mg.pontos);
+    if ($('mg-res-acertos')) $('mg-res-acertos').textContent = String(mg.acertos);
+    if ($('mg-res-combo')) $('mg-res-combo').textContent = 'x' + mg.maxCombo;
+    var pill = $('mg-recompensa-pill');
+    if (pill) {
+      if (ganhoXP > 0 && estado.nome) {
+        pill.textContent = '⭐ +' + ganhoXP + ' XP adicionados à Lojinha!';
+        pill.hidden = false;
+      } else {
+        pill.hidden = true;
+      }
+    }
+    if ($('mg-modal-inicio')) $('mg-modal-inicio').hidden = true;
+    if ($('mg-modal-fim')) $('mg-modal-fim').hidden = false;
+    if ($('mg-overlay')) $('mg-overlay').hidden = false;
+  }
+
+  function pararMinigamePi() {
+    if (typeof mg === 'undefined' || !mg) return;
+    mg.rodando = false; mg.pausado = false;
+    mg.keys.esq = false; mg.keys.dir = false; mg.keys.pularSeg = false;
+    if (mg.rafId) { cancelAnimationFrame(mg.rafId); mg.rafId = null; }
+  }
+
+  function abrirMinigamePi() {
+    mostrarTela('tela-minigames');
+    pararMinigamePi();
+    mg.recorde = mgRecordeAtual();
+    mgAtualizarBotaoPausa();
+    if ($('mg-recorde-badge')) $('mg-recorde-badge').textContent = '🏆 Recorde: ' + mg.recorde;
+    if ($('mg-modal-inicio')) $('mg-modal-inicio').hidden = false;
+    if ($('mg-modal-fim')) $('mg-modal-fim').hidden = true;
+    if ($('mg-overlay')) $('mg-overlay').hidden = false;
+    mgGerarZona(0);
+    mgRender();
+  }
+
+  function mgAcionarPulo() {
+    if (!mg.rodando || mg.pausado) return;
+    mg.keys.pularSeg = true;
+    mg.pi.jumpBuf = 0.13;
+  }
+  function mgSoltarPulo() {
+    mg.keys.pularSeg = false;
+    if (mg.rodando && mg.pi.vy < -280) mg.pi.vy *= 0.58;
+  }
+
+  function mgUpdate(dt) {
+    if (mg.pausado) return;
+    mg.tempo += dt;
+    if (mg.avisoFaseT > 0) mg.avisoFaseT = Math.max(0, mg.avisoFaseT - dt);
+    if (mg.shakeT > 0) mg.shakeT = Math.max(0, mg.shakeT - dt);
+    if (mg.dobroT > 0) mg.dobroT = Math.max(0, mg.dobroT - dt);
+
+    var p = mg.pi;
+    if (p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
+    if (p.felizT > 0) p.felizT = Math.max(0, p.felizT - dt);
+
+    // Movimento horizontal responsivo
+    var velMax = 345;
+    var alvoVx = (mg.keys.dir ? 1 : 0) - (mg.keys.esq ? 1 : 0);
+    if (alvoVx !== 0) {
+      p.dir = alvoVx;
+      p.vx += (alvoVx * velMax - p.vx) * Math.min(1, dt * 17);
+      if (p.noChao) {
+        p.passo += dt * 14;
+        if (Math.random() < dt * 9) mgSpawnParticulas(p.x + p.w / 2 - p.dir * 12, MG_CHAO - 2, 'rgba(255,255,255,0.65)', 1, -40);
+      }
+    } else {
+      p.vx *= Math.pow(0.0008, dt);
+      if (Math.abs(p.vx) < 4) p.vx = 0;
+    }
+
+    if (p.noChao) p.coyote = 0.11;
+    else p.coyote = Math.max(0, p.coyote - dt);
+    if (p.jumpBuf > 0) p.jumpBuf = Math.max(0, p.jumpBuf - dt);
+
+    if (p.jumpBuf > 0 && p.coyote > 0) {
+      p.vy = -685;
+      p.noChao = false;
+      p.coyote = 0;
+      p.jumpBuf = 0;
+      p.sqX = 0.8; p.sqY = 1.24;
+      mgSpawnParticulas(p.x + p.w / 2, p.y + p.h, 'rgba(255,255,255,0.8)', 5, -20);
+      somMgPulo();
+    }
+
+    p.vy += 1740 * dt;
+    if (p.vy > 940) p.vy = 940;
+    p.asaAng = p.noChao ? 0 : Math.sin(mg.tempo * 26) * 0.5;
+
+    var prevX = p.x, prevY = p.y;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+
+    var minX = mg.zonaIdx * 860 + 18;
+    if (p.x < minX) { p.x = minX; p.vx = 0; }
+    if (!mg.zonaResolvida && p.x + p.w > mg.barreiraX) {
+      p.x = mg.barreiraX - p.w; p.vx = 0;
+    }
+
+    // Chão
+    if (p.y + p.h >= MG_CHAO) {
+      if (!p.noChao && p.vy > 210) {
+        p.sqX = 1.2; p.sqY = 0.82;
+        mgSpawnParticulas(p.x + p.w / 2, MG_CHAO - 2, 'rgba(255,255,255,0.75)', 4, -30);
+      }
+      p.y = MG_CHAO - p.h;
+      p.vy = 0;
+      p.noChao = true;
+    } else {
+      p.noChao = false;
+    }
+
+    // Canos sólidos estilo Mario (pousar em cima ou bloquear lateral)
+    for (var cn = 0; cn < mg.canos.length; cn++) {
+      var ca = mg.canos[cn];
+      var ovX = (p.x + p.w - 4 > ca.x) && (p.x + 4 < ca.x + ca.w);
+      var ovY = (p.y + p.h > ca.y) && (p.y < ca.y + ca.h);
+      if (ovX && ovY) {
+        if (p.vy >= 0 && prevY + p.h <= ca.y + 14) {
+          p.y = ca.y - p.h; p.vy = 0; p.noChao = true;
+        } else if (prevX + p.w <= ca.x + 8) {
+          p.x = ca.x - p.w + 4; p.vx = 0;
+        } else if (prevX >= ca.x + ca.w - 8) {
+          p.x = ca.x + ca.w - 4; p.vx = 0;
+        }
+      }
+    }
+
+    // Plataformas suspensas (one-way: atravessa por baixo e pousa por cima!)
+    for (var pl = 0; pl < mg.plataformas.length; pl++) {
+      var ptF = mg.plataformas[pl];
+      if (p.vy >= 0 && (p.x + p.w - 6 > ptF.x) && (p.x + 6 < ptF.x + ptF.w) && prevY + p.h <= ptF.y + 12 && p.y + p.h >= ptF.y) {
+        p.y = ptF.y - p.h; p.vy = 0; p.noChao = true;
+      }
+    }
+
+    p.sqX += (1 - p.sqX) * Math.min(1, dt * 14);
+    p.sqY += (1 - p.sqY) * Math.min(1, dt * 14);
+
+    // Animação da bandeira subindo quando acerta!
+    if (mg.zonaResolvida && mg.bandY < 1) mg.bandY = Math.min(1, mg.bandY + dt * 3.5);
+
+    // Blocos ? de resposta
+    for (var i = 0; i < mg.blocos.length; i++) {
+      var bl = mg.blocos[i];
+      if (bl.bumpY < 0) bl.bumpY = Math.min(0, bl.bumpY + dt * 120);
+      if (bl.shakeT > 0) bl.shakeT = Math.max(0, bl.shakeT - dt);
+
+      var overlapX = (p.x + p.w - 6 > bl.x) && (p.x + 6 < bl.x + bl.w);
+      if (!overlapX) continue;
+
+      if (p.vy < 0 && prevY >= bl.y + bl.h - 12 && p.y <= bl.y + bl.h && p.y + p.h > bl.y) {
+        p.y = bl.y + bl.h;
+        p.vy = 110;
+        bl.bumpY = -18;
+        if (bl.estado === 'ativo' && !mg.zonaResolvida) {
+          if (bl.correto) {
+            bl.estado = 'certo';
+            mg.zonaResolvida = true;
+            p.felizT = 1.0;
+            mg.acertos++;
+            mg.combo++;
+            if (mg.combo > mg.maxCombo) mg.maxCombo = mg.combo;
+            var mult = (mg.ehBonus || mg.dobroT > 0) ? 2 : 1;
+            var ganho = (10 + Math.min(20, (mg.combo - 1) * 5)) * mult;
+            mg.pontos += ganho;
+            somAcerto();
+            mgSpawnMoedaPop(bl.x + bl.w / 2, bl.y - 6);
+            mgSpawnParticulas(bl.x + bl.w / 2, bl.y + 8, '#facc15', 22);
+            mgSpawnParticulas(mg.barreiraX + 20, MG_CHAO - 150, '#4ade80', 14);
+            mgAddFlutuante(bl.x + bl.w / 2, bl.y - 16, '+' + ganho + ' ⭐' + (mult === 2 ? ' (2×!)' : ''), '#fef08a');
+            // Moedas extras de comemoração até a bandeira
+            for (var cmB = 0; cmB < 3; cmB++) {
+              mg.moedasArr.push({ x: mg.barreiraX - 90 + cmB * 36, y: 392, pega: false, bob: cmB });
+            }
+            var novaFase = Math.floor(mg.acertos / 5) + 1;
+            if (novaFase > mg.fase) {
+              mg.fase = novaFase;
+              var md = MG_MUNDOS[(mg.fase - 1) % MG_MUNDOS.length];
+              mg.avisoFase = md.ic + ' Fase ' + mg.fase + ' · ' + md.nome + '!';
+              mg.avisoFaseT = 2.6;
+              somMgFaseUp();
+              if (mg.vidas < 3) { mg.vidas++; mgAddFlutuante(p.x + 20, p.y - 26, '+1 ❤️', '#fda4af'); }
+            }
+          } else {
+            bl.estado = 'errado';
+            bl.shakeT = 0.38;
+            mgShake(7, 0.24);
+            mg.combo = 0;
+            if (mg.escudo) {
+              mg.escudo = false;
+              p.invuln = 1.0;
+              somErro();
+              mgSpawnParticulas(p.x + p.w / 2, p.y + p.h / 2, '#38bdf8', 16);
+              mgAddFlutuante(bl.x + bl.w / 2, bl.y - 12, '🛡️ Escudo salvou!', '#7dd3fc');
+            } else {
+              mg.vidas--;
+              p.invuln = 1.0;
+              somErro();
+              mgSpawnParticulas(bl.x + bl.w / 2, bl.y + bl.h / 2, '#f87171', 12);
+              mgAddFlutuante(bl.x + bl.w / 2, bl.y - 12, 'Ops! Tente outro', '#fca5a5');
+              if (mg.vidas <= 0) { mgEncerrarPartida(); return; }
+            }
+          }
+        }
+      } else if (p.vy >= 0 && prevY + p.h <= bl.y + 12 && p.y + p.h >= bl.y && p.y < bl.y) {
+        p.y = bl.y - p.h; p.vy = 0; p.noChao = true;
+      }
+    }
+
+    // Power-up Escudo Estelar
+    if (mg.powerup && !mg.powerup.pega) {
+      var pw = mg.powerup;
+      var pdx = (p.x + p.w / 2) - pw.x, pdy = (p.y + p.h / 2) - pw.y;
+      if (pdx * pdx + pdy * pdy < 36 * 36) {
+        pw.pega = true;
+        mg.escudo = true;
+        mg.dobroT = 14;
+        somMgPowerup();
+        mgSpawnParticulas(pw.x, pw.y, '#38bdf8', 18);
+        mgAddFlutuante(pw.x, pw.y - 16, '🛡️ ESCUDO + 2×!', '#7dd3fc');
+      }
+    }
+
+    // Coletar moedas
+    for (var m = 0; m < mg.moedasArr.length; m++) {
+      var mo = mg.moedasArr[m];
+      if (mo.pega) continue;
+      var dx = (p.x + p.w / 2) - mo.x, dy = (p.y + p.h / 2) - mo.y;
+      if (dx * dx + dy * dy < 33 * 33) {
+        mo.pega = true;
+        mg.moedas++;
+        mg.pontos += 3;
+        somMgMoeda();
+        mgSpawnParticulas(mo.x, mo.y, '#fde047', 8);
+        mgAddFlutuante(mo.x, mo.y - 10, '+3 🪙', '#fde047');
+      }
+    }
+
+    // Inimigos (Slime no chão + Abelha voadora)
+    for (var e = 0; e < mg.inimigos.length; e++) {
+      var inM = mg.inimigos[e];
+      if (!inM.vivo) {
+        if (inM.esmagadoT > 0) inM.esmagadoT = Math.max(0, inM.esmagadoT - dt);
+        continue;
+      }
+      inM.x += inM.vx * dt;
+      if (inM.x < inM.minX) { inM.x = inM.minX; inM.vx = Math.abs(inM.vx); }
+      if (inM.x + inM.w > inM.maxX) { inM.x = inM.maxX - inM.w; inM.vx = -Math.abs(inM.vx); }
+      if (inM.tipo === 'abelha') {
+        inM.bob += dt * 4.5;
+        inM.y = inM.baseY + Math.sin(inM.bob) * 18;
+      }
+
+      var bateu = (p.x + p.w - 8 > inM.x) && (p.x + 8 < inM.x + inM.w) && (p.y + p.h > inM.y + 4) && (p.y < inM.y + inM.h);
+      if (bateu) {
+        if (p.vy > 0 && prevY + p.h <= inM.y + 22) {
+          inM.vivo = false; inM.esmagadoT = 0.5;
+          p.vy = -460; p.noChao = false;
+          mg.pontos += 5;
+          mgShake(3, 0.1);
+          somMgStomp();
+          mgSpawnParticulas(inM.x + inM.w / 2, inM.y + 10, inM.tipo === 'abelha' ? '#facc15' : '#c084fc', 14);
+          mgAddFlutuante(inM.x + inM.w / 2, inM.y - 14, '+5 ⭐', '#e9d5ff');
+        } else if (p.invuln <= 0) {
+          if (mg.escudo) {
+            mg.escudo = false;
+            p.invuln = 1.2; p.vy = -320;
+            mgShake(4, 0.16); somErro();
+            mgSpawnParticulas(p.x + p.w / 2, p.y + p.h / 2, '#38bdf8', 16);
+            mgAddFlutuante(p.x + p.w / 2, p.y - 16, '🛡️ Escudo absorveu!', '#7dd3fc');
+          } else {
+            mg.vidas--; mg.combo = 0;
+            p.invuln = 1.3; p.vy = -340;
+            p.vx = (p.x < inM.x ? -220 : 220);
+            mgShake(6, 0.22); somErro();
+            mgAddFlutuante(p.x + p.w / 2, p.y - 14, '-1 ❤️', '#fca5a5');
+            if (mg.vidas <= 0) { mgEncerrarPartida(); return; }
+          }
+        }
+      }
+    }
+
+    if (mg.zonaResolvida && p.x > mg.barreiraX + 26) {
+      mgGerarZona(mg.zonaIdx + 1);
+    }
+
+    var zonaStart = mg.zonaIdx * 860;
+    var alvoCam = Math.max(zonaStart, Math.min(zonaStart + 90, p.x - 250));
+    mg.camX += (alvoCam - mg.camX) * Math.min(1, dt * 8);
+
+    for (var pt = mg.particulas.length - 1; pt >= 0; pt--) {
+      var par = mg.particulas[pt];
+      par.x += par.vx * dt; par.y += par.vy * dt; par.vy += par.grav * dt;
+      par.vida -= dt;
+      if (par.vida <= 0) mg.particulas.splice(pt, 1);
+    }
+    for (var mp = mg.moedaPops.length - 1; mp >= 0; mp--) {
+      var mpop = mg.moedaPops[mp];
+      mpop.y += mpop.vy * dt; mpop.vy += 900 * dt; mpop.vida -= dt;
+      if (mpop.vida <= 0) mg.moedaPops.splice(mp, 1);
+    }
+    for (var fl = mg.flutuantes.length - 1; fl >= 0; fl--) {
+      var f = mg.flutuantes[fl];
+      f.y -= 48 * dt; f.vida -= dt;
+      if (f.vida <= 0) mg.flutuantes.splice(fl, 1);
+    }
+  }
+
+  function mgRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function mgRender() {
+    var cv = $('mg-canvas');
+    if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var md = MG_MUNDOS[(mg.fase - 1) % MG_MUNDOS.length];
+
+    ctx.save();
+    if (mg.shakeT > 0) {
+      var shx = (Math.random() - 0.5) * 2 * mg.shakeAmp;
+      var shy = (Math.random() - 0.5) * 2 * mg.shakeAmp;
+      ctx.translate(shx, shy);
+    }
+
+    // Céu gradiente + brilho dourado em Rodada Bônus
+    var grad = ctx.createLinearGradient(0, 0, 0, MG_CHAO);
+    grad.addColorStop(0, mg.ehBonus ? '#ca8a04' : md.ceu1);
+    grad.addColorStop(1, mg.ehBonus ? '#fef08a' : md.ceu2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, MG_W, MG_H);
+
+    // Sol / Lua + Estrelas ou Nuvens
+    if (md.estrelas) {
+      ctx.fillStyle = '#fef9c3';
+      ctx.beginPath(); ctx.arc(820, 108, 30, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = md.ceu1;
+      ctx.beginPath(); ctx.arc(832, 100, 26, 0, Math.PI * 2); ctx.fill();
+      for (var st = 0; st < 32; st++) {
+        var sx = ((st * 137 - mg.camX * 0.12) % MG_W + MG_W) % MG_W;
+        var sy = 34 + (st * 53) % 190;
+        var tw = 0.5 + 0.5 * Math.sin(mg.tempo * 3 + st);
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.4 + tw * 0.6).toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(sx, sy, (st % 3 === 0) ? 2.5 : 1.5, 0, Math.PI * 2); ctx.fill();
+      }
+    } else {
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.35)';
+      ctx.beginPath(); ctx.arc(830, 104, 46, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.arc(830, 104, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      for (var nu = 0; nu < 5; nu++) {
+        var nx = ((nu * 230 - mg.camX * 0.18 - mg.tempo * 8) % (MG_W + 180) + (MG_W + 180)) % (MG_W + 180) - 90;
+        var ny = 76 + (nu % 2) * 38;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 22, 0, Math.PI * 2);
+        ctx.arc(nx + 24, ny - 9, 28, 0, Math.PI * 2);
+        ctx.arc(nx + 52, ny, 21, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Silhuetas temáticas (pirâmides no deserto / torres no castelo / morros Mario na pradaria)
+    if (md.tema === 'deserto') {
+      ctx.fillStyle = md.morro1;
+      for (var py = -1; py < 4; py++) {
+        var px = py * 340 - ((mg.camX * 0.25) % 340);
+        ctx.beginPath(); ctx.moveTo(px, MG_CHAO); ctx.lineTo(px + 130, MG_CHAO - 155); ctx.lineTo(px + 260, MG_CHAO); ctx.closePath(); ctx.fill();
+      }
+    } else {
+      ctx.fillStyle = md.morro1;
+      for (var m1 = -1; m1 < 5; m1++) {
+        var mx1 = m1 * 320 - ((mg.camX * 0.25) % 320);
+        ctx.beginPath(); ctx.arc(mx1 + 140, MG_CHAO + 20, 175, Math.PI, 0); ctx.fill();
+      }
+    }
+    ctx.fillStyle = md.morro2;
+    for (var m2 = -1; m2 < 6; m2++) {
+      var mx2 = m2 * 240 - ((mg.camX * 0.45) % 240);
+      ctx.beginPath(); ctx.arc(mx2 + 100, MG_CHAO + 15, 112, Math.PI, 0); ctx.fill();
+    }
+
+    // Arbustos fofos com florzinhas no chão
+    for (var ar = -1; ar < 6; ar++) {
+      var ax = ar * 210 - ((mg.camX * 0.72) % 210);
+      ctx.fillStyle = md.grama;
+      ctx.beginPath();
+      ctx.arc(ax + 30, MG_CHAO, 20, Math.PI, 0);
+      ctx.arc(ax + 52, MG_CHAO, 26, Math.PI, 0);
+      ctx.arc(ax + 74, MG_CHAO, 18, Math.PI, 0);
+      ctx.fill();
+    }
+
+    // Chão estilo Mario com borda brilhante + tijolos
+    ctx.fillStyle = md.terra;
+    ctx.fillRect(0, MG_CHAO, MG_W, MG_H - MG_CHAO);
+    ctx.fillStyle = md.grama;
+    ctx.fillRect(0, MG_CHAO, MG_W, 18);
+    ctx.fillStyle = md.gramaTop;
+    ctx.fillRect(0, MG_CHAO, MG_W, 6);
+    ctx.fillStyle = 'rgba(0,0,0,0.18)';
+    ctx.fillRect(0, MG_CHAO + 18, MG_W, 4);
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    ctx.lineWidth = 2;
+    var offTile = -(mg.camX % 48);
+    for (var tx = offTile; tx < MG_W + 48; tx += 48) {
+      ctx.strokeRect(tx, MG_CHAO + 22, 48, 32);
+      ctx.strokeRect(tx - 24, MG_CHAO + 54, 48, 32);
+    }
+
+    ctx.save();
+    ctx.translate(-mg.camX, 0);
+
+    // Canos verdes estilo Mario!
+    for (var cn = 0; cn < mg.canos.length; cn++) {
+      var ca = mg.canos[cn];
+      ctx.fillStyle = '#16a34a';
+      ctx.fillRect(ca.x + 5, ca.y + 18, ca.w - 10, ca.h - 18);
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(ca.x + 11, ca.y + 18, 9, ca.h - 18);
+      ctx.strokeStyle = '#14532d'; ctx.lineWidth = 3;
+      ctx.strokeRect(ca.x + 5, ca.y + 18, ca.w - 10, ca.h - 18);
+      // Boca do cano
+      ctx.fillStyle = '#22c55e';
+      mgRoundRect(ctx, ca.x, ca.y, ca.w, 20, 5); ctx.fill();
+      ctx.fillStyle = '#86efac';
+      ctx.fillRect(ca.x + 8, ca.y + 3, 10, 14);
+      ctx.strokeStyle = '#14532d'; ctx.lineWidth = 3;
+      mgRoundRect(ctx, ca.x, ca.y, ca.w, 20, 5); ctx.stroke();
+    }
+
+    // Plataformas suspensas de tijolo
+    for (var pl = 0; pl < mg.plataformas.length; pl++) {
+      var ptF = mg.plataformas[pl];
+      ctx.fillStyle = md.tijolo;
+      mgRoundRect(ctx, ptF.x, ptF.y, ptF.w, ptF.h, 6); ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(ptF.x + ptF.w / 3, ptF.y); ctx.lineTo(ptF.x + ptF.w / 3, ptF.y + ptF.h);
+      ctx.moveTo(ptF.x + (ptF.w * 2) / 3, ptF.y); ctx.lineTo(ptF.x + (ptF.w * 2) / 3, ptF.y + ptF.h);
+      ctx.stroke();
+    }
+
+    // Mastro e Bandeira estilo Mario (sobe quando acerta!)
+    var bx = mg.barreiraX;
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(bx + 12, MG_CHAO - 210, 8, 210);
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath(); ctx.arc(bx + 16, MG_CHAO - 214, 9, 0, Math.PI * 2); ctx.fill();
+    var flagTop = MG_CHAO - 80 - mg.bandY * 124;
+    ctx.fillStyle = mg.zonaResolvida ? '#22c55e' : '#f59e0b';
+    ctx.beginPath();
+    ctx.moveTo(bx + 20, flagTop);
+    ctx.lineTo(bx + 78, flagTop + 20);
+    ctx.lineTo(bx + 20, flagTop + 42);
+    ctx.closePath();
+    ctx.fill();
+    if (mg.zonaResolvida) {
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 18px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SIGA ➔', bx + 44, MG_CHAO - 232);
+    }
+
+    // Power-up Escudo Estelar
+    if (mg.powerup && !mg.powerup.pega) {
+      var pw = mg.powerup;
+      var pyB = pw.y + Math.sin(mg.tempo * 6) * 7;
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.3)';
+      ctx.beginPath(); ctx.arc(pw.x, pyB, 25 + Math.sin(mg.tempo * 8) * 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0ea5e9';
+      ctx.beginPath(); ctx.arc(pw.x, pyB, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.font = '900 18px Nunito, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('🛡️', pw.x, pyB + 1);
+    }
+
+    // Moedas girando
+    for (var cm = 0; cm < mg.moedasArr.length; cm++) {
+      var mo = mg.moedasArr[cm];
+      if (mo.pega) continue;
+      var by = mo.y + Math.sin(mg.tempo * 5 + mo.bob) * 5;
+      var spinW = 6 + Math.abs(Math.cos(mg.tempo * 5 + mo.bob)) * 8;
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.ellipse(mo.x, by, spinW, 14, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ca8a04'; ctx.lineWidth = 2.5; ctx.stroke();
+      if (spinW > 9) {
+        ctx.fillStyle = '#fef08a';
+        ctx.fillRect(mo.x - 1.5, by - 6, 3, 12);
+      }
+    }
+
+    // Moedas pulando de blocos acertados
+    for (var mp = 0; mp < mg.moedaPops.length; mp++) {
+      var mpop = mg.moedaPops[mp];
+      ctx.globalAlpha = Math.max(0, mpop.vida / mpop.maxVida);
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath(); ctx.arc(mpop.x, mpop.y, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ca8a04'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    // Blocos ? de resposta com brilho animado
+    for (var bi = 0; bi < mg.blocos.length; bi++) {
+      var bl = mg.blocos[bi];
+      var sx = bl.shakeT > 0 ? Math.sin(bl.shakeT * 52) * 6 : 0;
+      var rx = bl.x + sx, ry = bl.y + bl.bumpY;
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      mgRoundRect(ctx, rx + 4, ry + 7, bl.w, bl.h, 13); ctx.fill();
+      var blGrad = ctx.createLinearGradient(rx, ry, rx, ry + bl.h);
+      if (bl.estado === 'certo') { blGrad.addColorStop(0, '#4ade80'); blGrad.addColorStop(1, '#16a34a'); }
+      else if (bl.estado === 'errado') { blGrad.addColorStop(0, '#f87171'); blGrad.addColorStop(1, '#dc2626'); }
+      else { blGrad.addColorStop(0, '#fcd34d'); blGrad.addColorStop(1, '#d97706'); }
+      ctx.fillStyle = blGrad;
+      mgRoundRect(ctx, rx, ry, bl.w, bl.h, 13); ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = bl.estado === 'certo' ? '#15803d' : (bl.estado === 'errado' ? '#991b1b' : '#92400e');
+      ctx.stroke();
+      // Brilho superior + parafusos
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      mgRoundRect(ctx, rx + 6, ry + 5, bl.w - 12, 10, 5); ctx.fill();
+      ctx.fillStyle = 'rgba(120,53,15,0.45)';
+      ctx.fillRect(rx + 8, ry + 8, 5, 5); ctx.fillRect(rx + bl.w - 13, ry + 8, 5, 5);
+      ctx.fillRect(rx + 8, ry + bl.h - 13, 5, 5); ctx.fillRect(rx + bl.w - 13, ry + bl.h - 13, 5, 5);
+      // Valor
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 29px Nunito, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(15,23,42,0.45)';
+      ctx.strokeText(String(bl.valor), rx + bl.w / 2, ry + bl.h / 2 + 2);
+      ctx.fillText(String(bl.valor), rx + bl.w / 2, ry + bl.h / 2 + 2);
+    }
+
+    // Inimigos (Slime Roxo + Abelha Voadora!)
+    for (var ei = 0; ei < mg.inimigos.length; ei++) {
+      var inM = mg.inimigos[ei];
+      if (!inM.vivo && inM.esmagadoT <= 0) continue;
+      ctx.save();
+      ctx.translate(inM.x + inM.w / 2, inM.y + inM.h);
+      if (!inM.vivo) ctx.scale(1.35, 0.32);
+      if (inM.tipo === 'abelha') {
+        // Asinhas batendo
+        var aY = Math.sin(mg.tempo * 30) * 5;
+        ctx.fillStyle = 'rgba(224,242,254,0.85)';
+        ctx.beginPath(); ctx.ellipse(-10, -28 + aY, 10, 6, -0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(10, -28 + aY, 10, 6, 0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#facc15';
+        mgRoundRect(ctx, -18, -28, 36, 24, 12); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(-6, -27, 5, 22); ctx.fillRect(4, -27, 5, 22);
+        ctx.strokeStyle = '#854d0e'; ctx.lineWidth = 2.5;
+        mgRoundRect(ctx, -18, -28, 36, 24, 12); ctx.stroke();
+      } else {
+        ctx.fillStyle = '#9333ea';
+        mgRoundRect(ctx, -19, -34, 38, 30, 14); ctx.fill();
+        ctx.strokeStyle = '#581c87'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(-7, -20, 5, 0, Math.PI * 2); ctx.arc(7, -20, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(-6, -20, 2.5, 0, Math.PI * 2); ctx.arc(8, -20, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Pi com cor, acessórios da Lojinha (chapéu/coroa/óculos), asinhas e escudo!
+    var p = mg.pi;
+    var piscar = p.invuln > 0 && Math.floor(p.invuln * 14) % 2 === 0;
+    if (!piscar) {
+      var vis = (typeof visualAtualPi === 'function') ? visualAtualPi() : { cor: 'azul', chapeu: 'nenhum', oculos: 'nenhum' };
+      var corObj = (typeof LOJA_CORES !== 'undefined' && LOJA_CORES[vis.cor]) ? LOJA_CORES[vis.cor] : { principal: '#1cb0f6', escuro: '#0284c7' };
+      ctx.save();
+      ctx.translate(p.x + p.w / 2, p.y + p.h);
+      ctx.scale(p.sqX, p.sqY);
+
+      if (mg.escudo) {
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.9)';
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.2)';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, -24, 34 + Math.sin(mg.tempo * 8) * 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (mg.combo >= 3) {
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.3)';
+        ctx.beginPath(); ctx.arc(0, -24, 32 + Math.sin(mg.tempo * 10) * 3, 0, Math.PI * 2); ctx.fill();
+      }
+      // Asinhas batendo no pulo
+      ctx.fillStyle = corObj.escuro || '#0284c7';
+      ctx.save(); ctx.translate(-20, -26); ctx.rotate(-0.4 + p.asaAng);
+      ctx.beginPath(); ctx.ellipse(-5, 0, 9, 5, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.translate(20, -26); ctx.rotate(0.4 - p.asaAng);
+      ctx.beginPath(); ctx.ellipse(5, 0, 9, 5, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+
+      // Pezinhos
+      var swing = p.noChao ? Math.sin(p.passo) * 6 : 5;
+      ctx.fillStyle = '#f59e0b';
+      mgRoundRect(ctx, -15 + swing, -9, 13, 9, 4); ctx.fill();
+      mgRoundRect(ctx, 2 - swing, -9, 13, 9, 4); ctx.fill();
+
+      // Corpo
+      ctx.fillStyle = corObj.principal || '#1cb0f6';
+      mgRoundRect(ctx, -22, -46, 44, 40, 18); ctx.fill();
+      ctx.strokeStyle = corObj.escuro || '#0284c7'; ctx.lineWidth = 3.5; ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.beginPath(); ctx.ellipse(0, -22, 13, 12, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Olhos (felizes em arco quando acerta!)
+      var dxO = p.dir * 3;
+      if (p.felizT > 0) {
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(-8 + dxO, -31, 5, Math.PI, 0); ctx.stroke();
+        ctx.beginPath(); ctx.arc(8 + dxO, -31, 5, Math.PI, 0); ctx.stroke();
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(-8 + dxO, -32, 6, 0, Math.PI * 2); ctx.arc(8 + dxO, -32, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(-7 + dxO * 1.3, -32, 3, 0, Math.PI * 2); ctx.arc(9 + dxO * 1.3, -32, 3, 0, Math.PI * 2); ctx.fill();
+      }
+      // Óculos da Lojinha se equipado
+      if (vis.oculos && vis.oculos !== 'nenhum') {
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5;
+        ctx.fillStyle = 'rgba(15,23,42,0.45)';
+        ctx.fillRect(-15 + dxO, -36, 12, 8); ctx.strokeRect(-15 + dxO, -36, 12, 8);
+        ctx.fillRect(3 + dxO, -36, 12, 8); ctx.strokeRect(3 + dxO, -36, 12, 8);
+        ctx.beginPath(); ctx.moveTo(-3 + dxO, -32); ctx.lineTo(3 + dxO, -32); ctx.stroke();
+      }
+      // Biquinho
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.moveTo(-4 + dxO, -26); ctx.lineTo(4 + dxO, -26); ctx.lineTo(dxO, -20); ctx.closePath(); ctx.fill();
+
+      // Chapéu / Coroa da Lojinha se equipado
+      if (vis.chapeu && vis.chapeu !== 'nenhum') {
+        if (vis.chapeu === 'coroa') {
+          ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#a16207'; ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-12, -45); ctx.lineTo(-10, -57); ctx.lineTo(-4, -50); ctx.lineTo(0, -59);
+          ctx.lineTo(4, -50); ctx.lineTo(10, -57); ctx.lineTo(12, -45); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        } else {
+          ctx.fillStyle = '#ef4444'; ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 2;
+          mgRoundRect(ctx, -15, -55, 30, 12, 6); ctx.fill(); ctx.stroke();
+          ctx.fillRect(p.dir > 0 ? 2 : -22, -47, 20, 4);
+        }
+      }
+      ctx.restore();
+    }
+
+    // Partículas e textos flutuantes
+    for (var pt = 0; pt < mg.particulas.length; pt++) {
+      var par = mg.particulas[pt];
+      ctx.globalAlpha = Math.max(0, par.vida / par.maxVida);
+      ctx.fillStyle = par.cor;
+      ctx.beginPath(); ctx.arc(par.x, par.y, par.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    for (var fl = 0; fl < mg.flutuantes.length; fl++) {
+      var f = mg.flutuantes[fl];
+      ctx.globalAlpha = Math.max(0, f.vida / f.maxVida);
+      ctx.font = '900 22px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(15,23,42,0.8)';
+      ctx.strokeText(f.texto, f.x, f.y);
+      ctx.fillStyle = f.cor;
+      ctx.fillText(f.texto, f.x, f.y);
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+
+    // HUD Superior
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.62)';
+    mgRoundRect(ctx, 16, 14, 148, 42, 21); ctx.fill();
+    ctx.font = '900 20px Nunito, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var coracoes = '';
+    for (var v = 0; v < 3; v++) coracoes += (v < mg.vidas ? '❤️' : '🤍');
+    if (mg.escudo) coracoes += '🛡️';
+    ctx.fillText(coracoes, 90, 36);
+
+    if (mg.pergunta) {
+      ctx.fillStyle = mg.zonaResolvida ? 'rgba(21, 128, 61, 0.94)' : 'rgba(15, 23, 42, 0.86)';
+      mgRoundRect(ctx, MG_W / 2 - 178, 12, 356, 56, 18); ctx.fill();
+      ctx.strokeStyle = mg.zonaResolvida ? '#4ade80' : (mg.ehBonus ? '#fde047' : '#facc15');
+      ctx.lineWidth = 3.5; ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 30px Nunito, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(mg.zonaResolvida ? '✅ ' + mg.pergunta.texto.replace('?', mg.pergunta.resp) : mg.pergunta.texto, MG_W / 2, 41);
+    }
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.62)';
+    mgRoundRect(ctx, MG_W - 224, 14, 208, 42, 21); ctx.fill();
+    ctx.fillStyle = '#fef08a';
+    ctx.font = '900 18px Nunito, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var tagDir = '⭐ ' + mg.pontos + (mg.dobroT > 0 ? '  2×' : (mg.combo >= 2 ? ('  🔥x' + mg.combo) : ('  F' + mg.fase)));
+    ctx.fillText(tagDir, MG_W - 120, 36);
+
+    if (mg.ehBonus && !mg.zonaResolvida) {
+      ctx.fillStyle = 'rgba(234, 179, 8, 0.95)';
+      mgRoundRect(ctx, MG_W / 2 - 110, 74, 220, 28, 14); ctx.fill();
+      ctx.fillStyle = '#422006';
+      ctx.font = '900 14px Nunito, sans-serif';
+      ctx.fillText('✨ RODADA BÔNUS · 2× PONTOS!', MG_W / 2, 89);
+    } else if (mg.avisoFaseT > 0 && mg.avisoFase) {
+      ctx.globalAlpha = Math.min(1, mg.avisoFaseT);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+      mgRoundRect(ctx, MG_W / 2 - 190, 78, 380, 38, 19); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 17px Nunito, sans-serif';
+      ctx.fillText(mg.avisoFase, MG_W / 2, 98);
+      ctx.globalAlpha = 1;
+    }
+
+    if (mg.pausado) {
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+      ctx.fillRect(0, 0, MG_W, MG_H);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 38px Nunito, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('⏸ PAUSADO', MG_W / 2, MG_H / 2);
+    }
+
+    ctx.restore();
+  }
+
+  function mgLoop(ts) {
+    if (!mg.rodando) return;
+    var dt = Math.min(0.05, Math.max(0.001, (ts - mg.ultimoT) / 1000));
+    mg.ultimoT = ts;
+    mgUpdate(dt);
+    mgRender();
+    if (mg.rodando) mg.rafId = requestAnimationFrame(mgLoop);
+  }
+
+  if ($('btn-voltar-mg')) $('btn-voltar-mg').onclick = function () {
+    pararMinigamePi();
+    mostrarTela(estado.nome ? 'tela-inicio' : 'tela-entrada');
+  };
+  if ($('btn-mg-sair')) $('btn-mg-sair').onclick = function () {
+    pararMinigamePi();
+    mostrarTela(estado.nome ? 'tela-inicio' : 'tela-entrada');
+  };
+  if ($('btn-mg-pausar')) $('btn-mg-pausar').onclick = function () {
+    if (!mg.rodando) return;
+    mg.pausado = !mg.pausado;
+    mg.ultimoT = performance.now();
+    mgAtualizarBotaoPausa();
+    mgRender();
+  };
+  if ($('btn-mg-iniciar')) $('btn-mg-iniciar').onclick = mgIniciarPartida;
+  if ($('btn-mg-jogar-novo')) $('btn-mg-jogar-novo').onclick = mgIniciarPartida;
+  if ($('mg-modos')) $('mg-modos').onclick = function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest('[data-mg-modo]');
+    if (!b) return;
+    mg.modo = b.getAttribute('data-mg-modo');
+    var todos = $('mg-modos').querySelectorAll('.mg-modo-btn');
+    for (var i = 0; i < todos.length; i++) todos[i].classList.toggle('ativo', todos[i] === b);
+    if (mg.rodando) mgIniciarPartida();
+    else { mgGerarZona(0); mgRender(); }
+  };
+
+  function mgBindHoldBtn(el, onDown, onUp) {
+    if (!el) return;
+    var setDown = function (ev) { ev.preventDefault(); el.classList.add('pressionado'); onDown(); };
+    var setUp = function (ev) { if (ev) ev.preventDefault(); el.classList.remove('pressionado'); if (onUp) onUp(); };
+    el.addEventListener('pointerdown', setDown);
+    el.addEventListener('pointerup', setUp);
+    el.addEventListener('pointerleave', setUp);
+    el.addEventListener('pointercancel', setUp);
+  }
+  mgBindHoldBtn($('mg-btn-esq'), function () { mg.keys.esq = true; }, function () { mg.keys.esq = false; });
+  mgBindHoldBtn($('mg-btn-dir'), function () { mg.keys.dir = true; }, function () { mg.keys.dir = false; });
+  mgBindHoldBtn($('mg-btn-pular'), function () { mgAcionarPulo(); }, function () { mgSoltarPulo(); });
+
+  document.addEventListener('keydown', function (ev) {
+    if (!$('tela-minigames') || $('tela-minigames').className.indexOf('ativa') === -1) return;
+    if (!mg.rodando) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); mgIniciarPartida(); }
+      return;
+    }
+    if (ev.key === 'p' || ev.key === 'P' || ev.key === 'Escape') {
+      ev.preventDefault();
+      mg.pausado = !mg.pausado; mg.ultimoT = performance.now(); mgAtualizarBotaoPausa(); mgRender();
+      return;
+    }
+    if (ev.key === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') { ev.preventDefault(); mg.keys.esq = true; }
+    else if (ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') { ev.preventDefault(); mg.keys.dir = true; }
+    else if (ev.key === 'ArrowUp' || ev.key === 'w' || ev.key === 'W' || ev.key === ' ') { ev.preventDefault(); mgAcionarPulo(); }
+  });
+  document.addEventListener('keyup', function (ev) {
+    if (ev.key === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') mg.keys.esq = false;
+    else if (ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') mg.keys.dir = false;
+    else if (ev.key === 'ArrowUp' || ev.key === 'w' || ev.key === 'W' || ev.key === ' ') mgSoltarPulo();
+  });
+
+  window.__mgTeste = {
+    abrir: abrirMinigamePi,
+    iniciar: mgIniciarPartida,
+    estado: function () { return mg; },
+    step: function (n) { for (var i = 0; i < (n || 1); i++) mgUpdate(1 / 60); mgRender(); }
+  };
   window.__quizChave = chaveDe;
 })();
 </script>
